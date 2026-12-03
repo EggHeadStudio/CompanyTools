@@ -1,10 +1,45 @@
-/* InvoicePico: same-origin offline application shell; never caches API requests, credentials or user documents. */
-const CACHE = 'invoicepico-shell-v0.9.0';
-const SHELL = ['./','./index.html','./styles.css','./manifest.webmanifest','./assets/logo.svg','./assets/icon-192.png','./assets/icon-512.png','./src/app.js','./src/backup.js','./src/db.js','./src/model.js','./src/pdf.js','./src/ocr.js','./src/stripe.js','./src/icons.js'];
-self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));});
-self.addEventListener('activate', event => {event.waitUntil(Promise.all([caches.keys().then(keys => Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()]));});
+/* InvoicePico offline shell. App shell requests refresh from the network and fall back to cache offline. */
+const CACHE = 'invoicepico-shell-v0.9.1';
+const SHELL = ['./','./index.html','./styles.css','./manifest.webmanifest','./assets/logo.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/app.js','./src/backup.js','./src/db.js','./src/model.js','./src/pdf.js','./src/ocr.js','./src/stripe.js','./src/icons.js'];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('invoicepico-shell-') && key !== CACHE).map(key => caches.delete(key)))),
+    self.clients.claim()
+  ]));
+});
+
+self.addEventListener('message', event => {
+  if(event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if(request.method!=='GET'|| new URL(request.url).origin!==self.location.origin || new URL(request.url).pathname.includes('/api/')) return;
-  event.respondWith(caches.match(request).then(hit=>hit || fetch(request).then(response => {if(response.ok){const copy=response.clone(); caches.open(CACHE).then(cache=>cache.put(request,copy));} return response;})));
+  const url = new URL(request.url);
+  if(request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if(response.ok) {
+        try {
+          const cache = await caches.open(CACHE);
+          await cache.put(request, response.clone());
+        } catch { /* A successful network response still works if storage is unavailable. */ }
+      }
+      return response;
+    } catch {
+      const cached = await caches.match(request);
+      if(cached) return cached;
+      if(request.mode === 'navigate') {
+        const shell = await caches.match('./index.html');
+        if(shell) return shell;
+      }
+      return new Response('Offline. Reconnect and reload InvoicePico.', {status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}});
+    }
+  })());
 });
