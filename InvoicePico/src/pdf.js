@@ -1,0 +1,99 @@
+/* Dependency-free, fully on-device A4 PDF exporter. Draws Unicode via Canvas and embeds JPEG pages
+   into a valid PDF 1.4 file. Rasterized text is an intentional v0.9 limitation. */
+import {calculateDocument,formatMoney,formatDate,KIND,safeFilePart} from './model.js';
+const W=1240,H=1754, PW=595.28,PH=841.89;
+const C={ink:'#222034',muted:'#77758a',border:'#e8e5f1',purple:'#7653ec',light:'#f6f3ff',white:'#ffffff',green:'#26a377'};
+function makeCanvas(){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
+function text(ctx,s,x,y,size=26,color=C.ink,weight='400',align='left') {ctx.fillStyle=color;ctx.font=`${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;ctx.textAlign=align;ctx.fillText(String(s??''),x,y)}
+function wrap(ctx,s,maxWidth,size=26,weight='400'){ctx.font=`${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;const words=String(s??'').replace(/\r/g,'').split(/\s+/),lines=[];let line='';for(const word of words){if(!word)continue;const candidate=line?`${line} ${word}`:word;if(ctx.measureText(candidate).width>maxWidth&&line){lines.push(line);line=word}else line=candidate;if(ctx.measureText(line).width>maxWidth){while(line.length>1&&ctx.measureText(line).width>maxWidth){const len=Math.max(1,Math.floor(line.length*maxWidth/ctx.measureText(line).width));lines.push(line.slice(0,len));line=line.slice(len)}}}if(line)lines.push(line);return lines.length?lines:['']}
+function multi(ctx,s,x,y,width,size=25,lineHeight=36,color=C.ink,weight='400',maxLines=8){const lines=wrap(ctx,s,width,size,weight).slice(0,maxLines);lines.forEach((l,i)=>text(ctx,l,x,y+i*lineHeight,size,color,weight));return y+lines.length*lineHeight}
+function rule(ctx,y,x=84,width=1072){ctx.strokeStyle=C.border;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+width,y);ctx.stroke()}
+function roundRect(ctx,x,y,w,h,r=22,fill=C.light){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function glyph(ctx,x,y){ctx.save();ctx.translate(x,y);ctx.strokeStyle=C.purple;ctx.lineWidth=6;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(0,-25);ctx.lineTo(32,-7);ctx.lineTo(0,11);ctx.lineTo(-32,-7);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(-30,9);ctx.lineTo(0,28);ctx.lineTo(30,9);ctx.moveTo(-30,24);ctx.lineTo(0,43);ctx.lineTo(30,24);ctx.stroke();ctx.restore()}
+function drawBase(ctx,doc,org,pageIndex,totalPages,plan,companyLogo=null){
+ ctx.fillStyle=C.white;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=C.purple;ctx.fillRect(0,0,W,13);
+ if(companyLogo){try{ctx.drawImage(companyLogo,83,77,65,65)}catch{glyph(ctx,112,112)}}else glyph(ctx,112,112);text(ctx,org.name||'Your company',170,110,33,C.ink,'700');
+ text(ctx,org.website||org.email||'',170,144,20,C.muted);
+ text(ctx,(KIND[doc.kind]||'Document').toUpperCase(),1155,111,42,C.ink,'800','right');
+ text(ctx,doc.number,1155,147,22,C.muted,'500','right');
+ rule(ctx,183);
+ roundRect(ctx,84,219,1072,208,20,'#f8f7fd');
+ text(ctx,'FROM',114,261,17,C.purple,'700');text(ctx,'BILL TO',653,261,17,C.purple,'700');
+ const seller=[org.name, [org.address,org.postalCode,org.city].filter(Boolean).join(', '),org.country,org.vatId?`Tax ID: ${org.vatId}`:'',org.email].filter(Boolean);
+ const buyer=doc.kind==='payslip'?[doc.employeeName,doc.employeeId?`Employee ID: ${doc.employeeId}`:'',`Pay period: ${formatDate(doc.payPeriodStart)} – ${formatDate(doc.payPeriodEnd)}`].filter(Boolean):[doc.client?.name,[doc.client?.address,doc.client?.postalCode,doc.client?.city].filter(Boolean).join(', '),doc.client?.country,doc.client?.vatId?`Tax ID: ${doc.client.vatId}`:'',doc.client?.email].filter(Boolean);
+ seller.slice(0,5).forEach((line,i)=>{text(ctx,String(line).slice(0,48),114,298+i*27,20,i===0?C.ink:C.muted,i===0?'700':'400')});
+ buyer.slice(0,5).forEach((line,i)=>{text(ctx,String(line).slice(0,48),653,298+i*27,20,i===0?C.ink:C.muted,i===0?'700':'400')});
+ const fields=doc.kind==='payslip'?[['Issued',formatDate(doc.issueDate)],['Period start',formatDate(doc.payPeriodStart)],['Period end',formatDate(doc.payPeriodEnd)],['Currency',doc.currency]]:[['Issued',formatDate(doc.issueDate)],['Due date',formatDate(doc.dueDate)],['Reference',doc.reference||'—'],['Currency',doc.currency]];
+ fields.forEach(([label,val],i)=>{const x=93+i*267;text(ctx,label.toUpperCase(),x,486,16,C.muted,'700');text(ctx,String(val).slice(0,25),x,522,22,C.ink,'600')});
+ rule(ctx,554);
+ rule(ctx,1667);text(ctx,`Page ${pageIndex+1} of ${totalPages}`,1155,1700,17,C.muted,'400','right');
+ if(plan==='simple')text(ctx,'Created with InvoicePico',86,1700,17,C.muted);
+ else text(ctx,'Thank you for your business.',86,1700,17,C.muted);
+}
+function drawTableHead(ctx,y){roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,'DESCRIPTION',105,y+35,17,C.purple,'700');text(ctx,'QTY',730,y+35,17,C.purple,'700','right');text(ctx,'UNIT PRICE',905,y+35,17,C.purple,'700','right');text(ctx,'TAX',1011,y+35,17,C.purple,'700','right');text(ctx,'AMOUNT',1132,y+35,17,C.purple,'700','right');return y+60}
+function drawTotal(ctx,doc,org,totals,y){const money=v=>formatMoney(v,doc.currency);const rows=doc.kind==='payslip'?[['Gross pay',totals.gross],['Deductions',-totals.deductions]]:[['Subtotal',totals.subtotal],...(totals.lineDiscount?[['Line discounts',-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[['Invoice discount',-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(t=>t.tax).map(t=>[`Tax (${t.rate}%)`,t.tax]),...(totals.shipping?[['Additional fees',totals.shipping]]:[])];
+ const boxY=y+24;roundRect(ctx,610,boxY,545,Math.max(168,rows.length*46+98),20,'#f8f6ff');
+ let cy=boxY+43;rows.forEach(([key,val])=>{text(ctx,key,639,cy,20,C.muted);text(ctx,money(val),1125,cy,21,C.ink,'600','right');cy+=45});rule(ctx,cy-19,639,486);cy+=32;
+ text(ctx,doc.kind==='payslip'?'NET PAY':doc.kind==='quote'?'QUOTE TOTAL':doc.kind==='credit'?'TOTAL CREDIT':doc.kind==='receipt'?'TOTAL PAID':'TOTAL DUE',639,cy,24,C.ink,'700');text(ctx,money(totals.total),1126,cy,33,C.purple,'800','right');
+ const textY=Math.max(boxY+Math.max(168,rows.length*46+98)+48,y+240);
+ if(doc.kind!=='payslip'){
+   if(doc.terms){text(ctx,'PAYMENT TERMS',92,textY,17,C.purple,'700');multi(ctx,doc.terms,92,textY+33,490,20,30,C.muted,'400',2)}
+   if(org.iban||org.bank){text(ctx,'PAYMENT DETAILS',635,textY,17,C.purple,'700');const bank=[org.bank,org.iban?`IBAN: ${org.iban}`:'',org.bic?`BIC: ${org.bic}`:''].filter(Boolean).join(' · ');multi(ctx,bank,635,textY+33,490,20,30,C.muted,'400',2)}
+   if(doc.notes&&textY+160<1640){text(ctx,'NOTES',92,textY+118,17,C.purple,'700');multi(ctx,doc.notes,92,textY+149,1020,19,28,C.muted,'400',2)}
+ }else{ text(ctx,'IMPORTANT',92,textY,18,C.purple,'700');multi(ctx,'Manually prepared payroll statement. Deductions and local employment-law compliance must be independently verified.',92,textY+33,1000,20,30,C.muted,'400',3); }
+}
+function renderDocumentPages(doc,org,plan,companyLogo=null){const totals=calculateDocument(doc);const canvases=[],chunks=[];let current=[],height=0;
+ let temp=makeCanvas().getContext('2d');const start=615,limitY=1275;
+ if(doc.kind==='payslip'){
+   const rows=[...(doc.earnings||[]).map(l=>({...l,group:'earnings'})),...(doc.deductions||[]).map(l=>({...l,group:'deductions'}))];
+   rows.forEach(row=>{const sz=69;if(height+sz>limitY-start&&current.length){chunks.push(current);current=[];height=0}current.push(row);height+=sz});
+ }else{
+   (doc.lines||[]).forEach(row=>{const desc=String(row.description||'Item');const lines=wrap(temp,desc,540,23);const sz=Math.max(74,34+lines.length*28+((row.discount||0)>0?17:0));if(height+sz>limitY-start&&current.length){chunks.push(current);current=[];height=0}current.push(row);height+=sz});
+ }
+ chunks.push(current);
+ if(chunks.length>0){let lastHeight=chunks.at(-1).reduce((sum,r)=>sum+Math.max(74,34+wrap(temp,String(r.description||'Item'),540,23).length*28),0);if(lastHeight>480)chunks.push([])}
+ const count=chunks.length;
+ chunks.forEach((rows,p)=>{
+  const canvas=makeCanvas(),ctx=canvas.getContext('2d');drawBase(ctx,doc,org,p,count,plan,companyLogo);let y=603;
+  if(doc.kind==='payslip'){
+    roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,'PAY COMPONENT',105,y+35,17,C.purple,'700');text(ctx,'AMOUNT',1132,y+35,17,C.purple,'700','right');y+=62;
+    for(const r of rows){text(ctx,String(r.description||'Payment').slice(0,76),107,y+30,23,C.ink,'500');text(ctx,formatMoney(r.group==='deductions'?-r.amount:r.amount,doc.currency),1132,y+30,23,C.ink,'600','right');y+=66;rule(ctx,y,104,1040)}
+  }else{
+    y=drawTableHead(ctx,y);
+    for(const row of rows){const t=totals.lines.find(x=>x.id===row.id)||{};const descriptionLines=wrap(ctx,row.description||'Item',530,23);const h=Math.max(74,34+descriptionLines.length*28+((row.discount||0)>0?17:0));
+      descriptionLines.forEach((line,i)=>text(ctx,line,106,y+31+i*28,23,C.ink,'500'));
+      if(row.discount>0)text(ctx,`${row.discount}% line discount`,106,y+descriptionLines.length*28+24,16,C.purple);
+      text(ctx,String(row.quantity),728,y+30,23,C.ink,'400','right');text(ctx,formatMoney(row.price,doc.currency),905,y+30,22,C.ink,'400','right');text(ctx,`${row.taxRate||0}%`,1011,y+30,22,C.ink,'400','right');text(ctx,formatMoney(t.total||0,doc.currency),1133,y+30,22,C.ink,'600','right');y+=h;rule(ctx,y,100,1042);
+    }
+  }
+  if(p===chunks.length-1)drawTotal(ctx,doc,org,totals,Math.max(y+20,905));else text(ctx,'Continued on next page',1150,1599,20,C.muted,'400','right');
+  canvases.push(canvas);
+ });return canvases;
+}
+function jpgBytes(canvas){const data=canvas.toDataURL('image/jpeg',.91).split(',')[1];const binary=atob(data),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes}
+export function pdfFromCanvases(canvases){
+ const enc=new TextEncoder(),parts=[];let pos=0;const offsets=[0];
+ const push=value=>{const b=typeof value==='string'?enc.encode(value):value;parts.push(b);pos+=b.length};
+ const object=(id,value)=>{offsets[id]=pos;push(`${id} 0 obj\n`);if(Array.isArray(value))value.forEach(push);else push(value);push('\nendobj\n')};
+ push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ const kids=canvases.map((_,i)=>`${3+i*3} 0 R`).join(' ');object(2,`<< /Type /Pages /Count ${canvases.length} /Kids [${kids}] >>`);
+ canvases.forEach((canvas,i)=>{
+   const pageId=3+i*3,contentId=4+i*3,imgId=5+i*3,jpeg=jpgBytes(canvas);
+   object(pageId,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+   const stream=`q\n${PW} 0 0 ${PH} 0 0 cm\n/Im0 Do\nQ\n`;object(contentId,[`<< /Length ${enc.encode(stream).length} >>\nstream\n`,stream,'endstream']);
+   object(imgId,[`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,jpeg,'\nendstream']);
+ });
+ const xref=pos;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let id=1;id<offsets.length;id++)push(`${String(offsets[id]).padStart(10,'0')} 00000 n \n`);
+ push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+export async function generatePdf(doc,org,plan){
+ let companyLogo=null;
+ if(typeof org.logoData==='string'&&org.logoData.startsWith('data:image/')){
+   try{companyLogo=new Image();companyLogo.src=org.logoData;await companyLogo.decode()}catch{companyLogo=null}
+ }
+ return pdfFromCanvases(renderDocumentPages(doc,org,plan,companyLogo));
+}
+export function pdfFilename(doc){return `${safeFilePart(doc.number)}-${safeFilePart(doc.client?.name||doc.employeeName||'document')}.pdf`}

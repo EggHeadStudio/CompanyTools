@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">InvoicePico logo</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9a2ff"/><stop offset=".5" stop-color="#8d63ff"/><stop offset="1" stop-color="#6541e9"/></linearGradient></defs>
+<path d="M64 9 111 36 111 91 64 118 17 91 17 36Z" fill="#251b45" stroke="url(#g)" stroke-width="6" stroke-linejoin="round"/>
+<path d="m64 27 31 18-31 18-31-18 31-18Z" fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+<path d="m31 62 33 19 33-19" fill="none" stroke="#b6a1ff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="m31 79 33 19 33-19" fill="none" stroke="#7c5df0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

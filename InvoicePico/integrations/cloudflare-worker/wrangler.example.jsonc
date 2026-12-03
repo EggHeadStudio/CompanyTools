@@ -1,0 +1,16 @@
+{
+  // Copy to wrangler.jsonc, configure IDs and set secrets outside Git.
+  "name": "invoicepico-billing",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "FRONTEND_ORIGIN": "https://your-user.github.io",
+    "FRONTEND_URL": "https://your-user.github.io/EggHeadStudio_CompanyTools/InvoicePico/",
+    "FIREBASE_PROJECT_ID": "YOUR_REAL_FIREBASE_PROJECT_ID",
+    "STRIPE_PRICE_SIMPLE": "price_REPLACE",
+    "STRIPE_PRICE_ADVANCED": "price_REPLACE",
+    "STRIPE_PRICE_ENTREPRENEUR": "price_REPLACE"
+  },
+  "d1_databases": [{"binding":"BILLING","database_name":"invoicepico-billing","database_id":"REPLACE_WITH_D1_ID"}]
+}

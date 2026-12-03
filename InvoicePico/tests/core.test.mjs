@@ -1,0 +1,38 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS} from '../src/model.js';
+import {encryptBackup,decryptBackup} from '../src/backup.js';
+import {parseContactText} from '../src/ocr.js';
+
+const sample=(kind='invoice')=>{const ws=createWorkspace('Test Ltd','entrepreneur');ws.org.name='Test Ltd';const d=makeDocument(ws,kind);d.client={name:'Acme Ltd'};d.lines=[{id:'one',description:'Service',quantity:2,price:100,taxRate:25.5,discount:0}];return {ws,d}};
+test('all three demonstration tiers exist independently',()=>{const d=demoWorkspaces();assert.equal(d.length,3);assert.deepEqual(d.map(x=>x.plan),['simple','advanced','entrepreneur']);assert.equal(new Set(d.map(x=>x.id)).size,3)});
+test('default sample document amount is mathematically exact',()=>{const {d}=sample();const r=calculateDocument(d);assert.equal(r.subtotal,200);assert.equal(r.tax,51);assert.equal(r.total,251)});
+test('line discounts applied before tax',()=>{const {d}=sample();d.lines[0].discount=10;const r=calculateDocument(d);assert.equal(r.lineDiscount,20);assert.equal(r.tax,45.9);assert.equal(r.total,225.9)});
+test('global discount distributed across differing tax rates',()=>{const {d}=sample();d.lines=[{id:'a',description:'A',quantity:1,price:100,taxRate:25,discount:0},{id:'b',description:'B',quantity:1,price:100,taxRate:0,discount:0}];d.discountType='fixed';d.discountValue=20;const t=calculateDocument(d);assert.equal(t.subtotal,200);assert.equal(t.invoiceDiscount,20);assert.equal(t.tax,22.5);assert.equal(t.total,202.5)});
+test('shipping excluded from tax and included in total',()=>{const {d}=sample();d.shipping=20;const t=calculateDocument(d);assert.equal(t.tax,51);assert.equal(t.total,271)});
+test('excessive discount cannot make negative document total',()=>{const {d}=sample();d.discountType='fixed';d.discountValue=999999;const t=calculateDocument(d);assert.equal(t.invoiceDiscount,200);assert.equal(t.total,0)});
+test('fractional quantity and rounding handled',()=>{const {d}=sample();d.lines[0].quantity=1.5;d.lines[0].price=2.33;d.lines[0].taxRate=25.5;const t=calculateDocument(d);assert.equal(t.subtotal,3.5);assert.equal(t.tax,0.89);assert.equal(t.total,4.39)});
+test('payroll deductions compute manually without implied tax rate',()=>{const {d}=sample('payslip');d.earnings=[{description:'Base',amount:4000},{description:'Bonus',amount:500}];d.deductions=[{description:'Withheld',amount:1125}];const t=calculateDocument(d);assert.equal(t.gross,4500);assert.equal(t.deductions,1125);assert.equal(t.total,3375)});
+test('numbering increments within each type and current year',()=>{const ws=createWorkspace();ws.documents.push(makeDocument(ws,'invoice'));const next=makeDocument(ws,'invoice');assert.match(next.number,/INV-\d{4}-0002/);assert.match(documentNumber(ws,'quote'),/QTE-\d{4}-0001/)});
+test('tax values outside range constrained',()=>{const {d}=sample();d.lines[0].taxRate=200;const r=calculateDocument(d);assert.equal(r.tax,200)});
+test('validation catches missing customer and zero lines',()=>{const {ws,d}=sample();d.client={name:''};d.lines=[];const errors=validateDocument(d,ws.org);assert.ok(errors.some(e=>e.includes('customer')));assert.ok(errors.some(e=>e.includes('line')))});
+test('paid plans are distinct capability previews',()=>{assert.equal(PLANS.simple.features.includes('payslip'),false);assert.equal(PLANS.entrepreneur.features.includes('payslip'),true);assert.ok(PLANS.advanced.price<PLANS.entrepreneur.price)});
+test('malformed import rejected',()=>{assert.throws(()=>sanitizeImportedWorkspace({clients:[],org:{}}),/Unsupported/)});
+test('import becomes a new distinct workspace',()=>{const ws=createWorkspace();const imported=sanitizeImportedWorkspace(ws);assert.notEqual(imported.id,ws.id);assert.equal(imported.plan,ws.plan)});
+test('encrypted backup contains no plaintext customer/company name',async()=>{const ws=createWorkspace('Secret Customer Ltd');const s=await encryptBackup(ws,'safe-backup-passphrase');assert.ok(s.includes('AES-256-GCM'));assert.ok(!s.includes('Secret Customer Ltd'));const unwrapped=await decryptBackup(s,'safe-backup-passphrase');assert.equal(unwrapped.name,'Secret Customer Ltd');assert.notEqual(unwrapped.id,ws.id)});
+test('wrong backup password rejected',async()=>{const s=await encryptBackup(createWorkspace(),'password-1234');await assert.rejects(()=>decryptBackup(s,'bad-password'),/Unable to unlock/)});
+test('short backup passphrase rejected',async()=>{await assert.rejects(()=>encryptBackup(createWorkspace(),'short'),/10 characters/)});
+test('corrupt backup format rejected',async()=>{await assert.rejects(()=>decryptBackup('{"format":"wrong"}','long-password'),/Unsupported/)});
+test('scan extraction finds name, email and VAT number',()=>{const c=parseContactText('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT: GB123456789');assert.equal(c.name,'Acme Ltd');assert.equal(c.email,'contact@acme.com');assert.ok(c.vatId.includes('GB'))});
+test('format money across global currencies',()=>{assert.match(formatMoney(10.5,'EUR'),/10[.,]50/);assert.ok(formatMoney(20,'JPY').includes('20'))});
+test('encryption works for a workspace larger than typical JS spread-call limits',async()=>{
+ const ws=createWorkspace('Growing business');
+ ws.clients=Array.from({length:2200},(_,i)=>({id:`c${i}`,name:`Customer ${i}`,address:'Long Street 100, Helsinki Finland',email:`customer${i}@example.test`}));
+ const encrypted=await encryptBackup(ws,'safe-backup-passphrase');const restored=await decryptBackup(encrypted,'safe-backup-passphrase');
+ assert.equal(restored.clients.length,2200);
+});
+test('global discount with a zero-price final row never overtaxes other lines',()=>{
+ const {d}=sample();d.lines=[{id:'a',description:'Charge',quantity:1,price:100,taxRate:25,discount:0},{id:'b',description:'Free',quantity:1,price:0,taxRate:0,discount:0}];
+ d.discountType='fixed';d.discountValue=20;const t=calculateDocument(d);
+ assert.equal(t.tax,20);assert.equal(t.total,100);
+});

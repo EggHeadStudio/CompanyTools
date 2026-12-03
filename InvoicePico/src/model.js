@@ -1,0 +1,105 @@
+/* InvoicePico financial and workspace model. Pure ES module: no network or dependencies. */
+export const CURRENCIES = ['EUR','GBP','USD','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','JPY','INR','SGD','AED','ZAR'];
+export const COUNTRIES = ['Finland','United Kingdom','Ireland','Germany','France','Spain','Netherlands','Sweden','Norway','Denmark','United States','Canada','Australia','New Zealand','Other'];
+export const PLANS = {
+  simple: {label:'Simple',price:2.99,features:['invoice','receipt'],maxProfiles:1},
+  advanced: {label:'Advanced',price:4.99,features:['invoice','quote','credit','receipt'],maxProfiles:2},
+  entrepreneur: {label:'Entrepreneur',price:9.99,features:['invoice','quote','credit','receipt','payslip'],maxProfiles:10},
+};
+export const KIND = {invoice:'Invoice',quote:'Quote',credit:'Credit note',receipt:'Receipt',payslip:'Payroll statement'};
+export const STATUS = ['draft','sent','paid','overdue','cancelled'];
+export const validCurrency = c => CURRENCIES.includes(c) ? c : 'EUR';
+export const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+export const today = () => {const n = new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
+export const futureDate = (days=14) => {const d = new Date(); d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+export const num = v => {const n = Number(v); return Number.isFinite(n) ? n : 0};
+export const cents = n => Math.round((num(n)+Number.EPSILON)*100);
+export const fromCents = n => n/100;
+export const limit = (value,min,max) => Math.min(max,Math.max(min,num(value)));
+export const formatMoney = (value,currency='EUR',locale='en-GB') => {
+ try {return new Intl.NumberFormat(locale,{style:'currency',currency:validCurrency(currency),maximumFractionDigits:2}).format(num(value))}
+ catch {return `${num(value).toFixed(2)} ${currency}`}
+};
+export const formatDate = (d,locale='en-GB') => {if(!d) return '—'; const date = new Date(`${d}T12:00:00`); return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric'}).format(date)};
+export const cleanText = (s,max=500) => String(s??'').trim().slice(0,max);
+export const cleanTax = x => limit(x,0,100);
+export const isValidEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s??''));
+export const emptyClient = () => ({id:uid(),name:'',email:'',address:'',city:'',postalCode:'',country:'',vatId:'',phone:'',reference:''});
+export const emptyLine = () => ({id:uid(),description:'',quantity:1,unit:'pcs',price:0,taxRate:0,discount:0});
+export const emptyPayrollLine = (label='Salary') => ({id:uid(),description:label,amount:0});
+export function calculateDocument(doc){
+ if(doc.kind==='payslip'){
+   const gross = (doc.earnings||[]).reduce((s,l)=>s+cents(l.amount),0);
+   const deductions = (doc.deductions||[]).reduce((s,l)=>s+cents(l.amount),0);
+   return {subtotal:fromCents(gross),lineDiscount:0,invoiceDiscount:0,tax:0,shipping:0,total:fromCents(gross-deductions),gross:fromCents(gross),deductions:fromCents(deductions),lines:[],taxGroups:[]};
+ }
+ const lineData=(doc.lines||[]).map(line=>{
+   const original=cents(limit(line.quantity,0,1e9)*limit(line.price,0,1e10));
+   const discount=Math.round(original*limit(line.discount,0,100)/100);
+   return {id:line.id,description:line.description,quantity:num(line.quantity),price:num(line.price),original,discount,net:original-discount,taxRate:cleanTax(line.taxRate)};
+ });
+ const subtotal=lineData.reduce((s,l)=>s+l.original,0), lineDiscount=lineData.reduce((s,l)=>s+l.discount,0);
+ const netBeforeGlobal=subtotal-lineDiscount;
+ const lastEligibleIndex=lineData.map((l,i)=>l.net>0?i:-1).filter(i=>i>=0).at(-1)??-1;
+ const globalDiscount=Math.min(netBeforeGlobal,doc.discountType==='fixed'? cents(Math.max(0,num(doc.discountValue))) : Math.round(netBeforeGlobal*limit(doc.discountValue,0,100)/100));
+ let allocated=0; const lines=lineData.map((l,i)=>{
+   const apportioned = i===lastEligibleIndex ? globalDiscount-allocated : (l.net&&netBeforeGlobal?Math.round(globalDiscount*l.net/netBeforeGlobal):0);
+   allocated+=apportioned;
+   const taxable=Math.max(0,l.net-apportioned);
+   const tax=Math.round(taxable*l.taxRate/100);
+   return {...l,apportioned,taxable,tax,total:taxable+tax};
+ });
+ const taxGroups=Object.values(lines.reduce((acc,l)=>{
+   const key=String(l.taxRate); acc[key]??={rate:l.taxRate,taxable:0,tax:0};acc[key].taxable+=l.taxable;acc[key].tax+=l.tax;return acc;
+ },{})).sort((a,b)=>a.rate-b.rate).map(x=>({rate:x.rate,taxable:fromCents(x.taxable),tax:fromCents(x.tax)}));
+ const tax=lines.reduce((s,l)=>s+l.tax,0), shipping=Math.max(0,cents(doc.shipping));
+ const grand=netBeforeGlobal-globalDiscount+tax+shipping;
+ return {subtotal:fromCents(subtotal),lineDiscount:fromCents(lineDiscount),invoiceDiscount:fromCents(globalDiscount),tax:fromCents(tax),shipping:fromCents(shipping),total:fromCents(grand),lines:lines.map(l=>({...l,original:fromCents(l.original),discount:fromCents(l.discount),net:fromCents(l.net),apportioned:fromCents(l.apportioned),taxable:fromCents(l.taxable),tax:fromCents(l.tax),total:fromCents(l.total)})),taxGroups};
+}
+export function documentNumber(ws,kind){const prefix={invoice:'INV',quote:'QTE',credit:'CRN',receipt:'RCP',payslip:'PAY'}[kind]||'DOC';const year=new Date().getFullYear();const list=ws.documents||[];const serial=list.reduce((m,d)=>{if(d.kind!==kind)return m;const match=String(d.number).match(new RegExp(`^${prefix}-${year}-(\\d+)$`));return match?Math.max(m,Number(match[1])):m;},0)+1;return `${prefix}-${year}-${String(serial).padStart(4,'0')}`;}
+export function makeDocument(ws,kind='invoice'){
+ const doc={id:uid(),kind,number:documentNumber(ws,kind),status:kind==='receipt'?'paid':'draft',issueDate:today(),dueDate:futureDate(14),currency:ws.org.currency||'EUR',clientId:'',client:{...emptyClient()},lines:[emptyLine()],discountType:'percent',discountValue:0,shipping:0,reference:'',notes:'',terms:'Payment due within 14 days.',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),payPeriodStart:today(),payPeriodEnd:today(),employeeName:'',employeeId:'',earnings:[emptyPayrollLine('Base pay')],deductions:[emptyPayrollLine('Tax / withholding')],paidDate:today(),relatedNumber:''};
+ if(kind==='payslip') {doc.lines=[];doc.status='draft'}
+ return doc;
+}
+function demoData(id,plan){
+ const client1={...emptyClient(),id:`${id}-c1`,name:'Northline Studio Ltd',email:'hello@northline.example',address:'18 Willow Street',city:'London',postalCode:'EC2A 4BX',country:'United Kingdom',vatId:'GB 123 4567 89'};
+ const client2={...emptyClient(),id:`${id}-c2`,name:'Lumen Works',email:'team@lumen.example',address:'Hallituskatu 12',city:'Helsinki',postalCode:'00100',country:'Finland'};
+ const base={id,name:plan==='simple'?'Simple demo workspace':plan==='advanced'?'Advanced demo workspace':'Entrepreneur demo workspace',plan,isDemo:true,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),org:{name:'Your Studio Ltd',email:'hello@yourstudio.example',address:'42 South Street',city:'Helsinki',postalCode:'00100',country:'Finland',vatId:'FI12345678',registration:'1234567-8',phone:'+358 40 123 4567',website:'yourstudio.example',bank:'',iban:'FI21 1234 5600 0007 85',bic:'',currency:'EUR',logoData:'',accent:'#7554eb'},clients:[client1,client2],catalog:[{id:`${id}-p1`,name:'Design consultation',description:'Professional consulting services',unit:'hours',price:85,taxRate:25.5},{id:`${id}-p2`,name:'Brand identity package',description:'Identity concept and deliverables',unit:'project',price:650,taxRate:25.5}],documents:[],settings:{appearance:'light',locale:'en-GB',defaultTax:25.5,autoBackupReminder:true,lastBackup:''}};
+ const d1=makeDocument(base,'invoice');Object.assign(d1,{id:`${id}-d1`,number:`INV-${new Date().getFullYear()}-0001`,clientId:client1.id,client:{...client1},status:'paid',issueDate:today(),dueDate:futureDate(14),lines:[{id:`${id}-l1`,description:'Brand design workshop',quantity:2,unit:'hours',price:125,taxRate:0,discount:0},{id:`${id}-l2`,description:'Visual identity concept',quantity:1,unit:'project',price:790,taxRate:0,discount:5}]});
+ const d2=makeDocument(base,'invoice');Object.assign(d2,{id:`${id}-d2`,number:`INV-${new Date().getFullYear()}-0002`,clientId:client2.id,client:{...client2},status:'sent',issueDate:today(),dueDate:futureDate(14),lines:[{id:`${id}-l3`,description:'Web application consultation',quantity:6,unit:'hours',price:85,taxRate:25.5,discount:0}]});
+ const d3=makeDocument(base,'quote');Object.assign(d3,{id:`${id}-d3`,number:`QTE-${new Date().getFullYear()}-0001`,clientId:client2.id,client:{...client2},lines:[{id:`${id}-l4`,description:'Monthly website maintenance',quantity:12,unit:'months',price:45,taxRate:25.5,discount:0}]});
+ base.documents=[d2,d1,...(plan!=='simple'?[d3]:[])];return base;
+}
+export function demoWorkspaces(){return [demoData('demo-simple','simple'),demoData('demo-advanced','advanced'),demoData('demo-entrepreneur','entrepreneur')];}
+export function createWorkspace(name='My company',plan='simple'){
+ const ws=demoData(`local-${uid()}`,plan);ws.name=cleanText(name,80)||'My company';ws.isDemo=false;ws.clients=[];ws.catalog=[];ws.documents=[];ws.org={...ws.org,name:ws.name,email:'',address:'',city:'',postalCode:'',country:'Finland',vatId:'',registration:'',phone:'',website:'',bank:'',iban:'',bic:'',logoData:''};return ws;
+}
+export function sanitizeImportedWorkspace(ws){
+ if(!ws||typeof ws!=='object'||!Array.isArray(ws.documents)||!Array.isArray(ws.clients)||!ws.org||typeof ws.org!=='object')throw new Error('Unsupported or damaged workspace');
+ if(ws.documents.length>25000||ws.clients.length>25000||(ws.catalog||[]).length>25000)throw new Error('Backup exceeds safety limits');
+ const clean={...ws,id:`local-${uid()}`,name:cleanText(ws.name,100)||'Imported workspace',isDemo:false,plan:PLANS[ws.plan]?ws.plan:'simple',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+ clean.org={...ws.org,name:cleanText(ws.org.name,200),currency:validCurrency(ws.org.currency),logoData:typeof ws.org.logoData==='string'&&/^data:image\/(png|jpeg|webp);base64,/i.test(ws.org.logoData)&&ws.org.logoData.length<1_000_000?ws.org.logoData:''};
+ clean.clients=ws.clients.filter(c=>c&&typeof c==='object').map(c=>({...c,id:cleanText(c.id,120)||uid(),name:cleanText(c.name,200)}));
+ clean.catalog=(ws.catalog||[]).filter(c=>c&&typeof c==='object');
+ clean.documents=ws.documents.filter(d=>d&&typeof d==='object'&&Object.hasOwn(KIND,d.kind)).map(d=>({...d,id:cleanText(d.id,120)||uid(),currency:validCurrency(d.currency),number:cleanText(d.number,100),lines:Array.isArray(d.lines)?d.lines.slice(0,2000):[],earnings:Array.isArray(d.earnings)?d.earnings.slice(0,2000):[],deductions:Array.isArray(d.deductions)?d.deductions.slice(0,2000):[]}));
+ clean.settings={appearance:'light',locale:'en-GB',defaultTax:0,autoBackupReminder:true,...(ws.settings||{})};return clean;
+}
+export function validateDocument(doc,org){const errors=[];
+ if(!cleanText(org.name)) errors.push('Add your company name in Settings.');
+ if(!cleanText(doc.number))errors.push('Enter a document number.');
+ if(!doc.issueDate)errors.push('Enter an issue date.');
+ if(doc.kind==='payslip'){
+   if(!cleanText(doc.employeeName))errors.push('Enter the employee name.');
+   if(!doc.payPeriodStart||!doc.payPeriodEnd)errors.push('Set the pay period.');
+   if(!doc.earnings?.length)errors.push('Add at least one earnings line.');
+ }else{
+   if(!cleanText(doc.client?.name))errors.push('Enter the customer name.');
+   if(!doc.lines?.length)errors.push('Add at least one line item.');
+   if(doc.lines?.some(l=>!cleanText(l.description)))errors.push('Every line must have a description.');
+   if(doc.lines?.length>120)errors.push('PDF export currently supports at most 120 line items.');
+   if(['invoice','credit'].includes(doc.kind)&&!doc.dueDate)errors.push('Enter a due date.');
+ }
+ return errors;
+}
+export function safeFilePart(s){return String(s||'document').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').slice(0,90)};
