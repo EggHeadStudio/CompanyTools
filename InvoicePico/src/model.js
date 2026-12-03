@@ -1,4 +1,5 @@
 /* InvoicePico financial and workspace model. Pure ES module: no network or dependencies. */
+import {LANGUAGES,t} from './i18n.js';
 export const CURRENCIES = ['EUR','GBP','USD','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','JPY','INR','SGD','AED','ZAR'];
 export const COUNTRIES = ['Finland','United Kingdom','Ireland','Germany','France','Spain','Netherlands','Sweden','Norway','Denmark','United States','Canada','Australia','New Zealand','Other'];
 export const PLANS = {
@@ -8,6 +9,7 @@ export const PLANS = {
 };
 export const KIND = {invoice:'Invoice',quote:'Quote',credit:'Credit note',receipt:'Receipt',payslip:'Payroll statement'};
 export const STATUS = ['draft','sent','paid','overdue','cancelled'];
+export const isSupportedLanguage = code => LANGUAGES.some(language=>language.code===code);
 export const validCurrency = c => CURRENCIES.includes(c) ? c : 'EUR';
 export const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 export const today = () => {const n = new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
@@ -58,22 +60,23 @@ export function calculateDocument(doc){
 }
 export function documentNumber(ws,kind){const prefix={invoice:'INV',quote:'QTE',credit:'CRN',receipt:'RCP',payslip:'PAY'}[kind]||'DOC';const year=new Date().getFullYear();const list=ws.documents||[];const serial=list.reduce((m,d)=>{if(d.kind!==kind)return m;const match=String(d.number).match(new RegExp(`^${prefix}-${year}-(\\d+)$`));return match?Math.max(m,Number(match[1])):m;},0)+1;return `${prefix}-${year}-${String(serial).padStart(4,'0')}`;}
 export function makeDocument(ws,kind='invoice'){
- const doc={id:uid(),kind,number:documentNumber(ws,kind),status:kind==='receipt'?'paid':'draft',issueDate:today(),dueDate:futureDate(14),currency:ws.org.currency||'EUR',clientId:'',client:{...emptyClient()},lines:[emptyLine()],discountType:'percent',discountValue:0,shipping:0,reference:'',notes:'',terms:'Payment due within 14 days.',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),payPeriodStart:today(),payPeriodEnd:today(),employeeName:'',employeeId:'',earnings:[emptyPayrollLine('Base pay')],deductions:[emptyPayrollLine('Tax / withholding')],paidDate:today(),relatedNumber:''};
+ const documentLanguage=isSupportedLanguage(ws.settings?.defaultDocumentLanguage)?ws.settings.defaultDocumentLanguage:'en';
+ const doc={id:uid(),kind,documentLanguage,number:documentNumber(ws,kind),status:kind==='receipt'?'paid':'draft',issueDate:today(),dueDate:futureDate(14),currency:ws.org.currency||'EUR',clientId:'',client:{...emptyClient()},lines:[emptyLine()],discountType:'percent',discountValue:0,shipping:0,reference:'',notes:'',terms:t('Payment due within 14 days',documentLanguage),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),payPeriodStart:today(),payPeriodEnd:today(),employeeName:'',employeeId:'',earnings:[emptyPayrollLine(t('Base pay',documentLanguage))],deductions:[emptyPayrollLine(t('Tax / withholding',documentLanguage))],paidDate:today(),relatedNumber:''};
  if(kind==='payslip') {doc.lines=[];doc.status='draft'}
  return doc;
 }
-function demoData(id,plan){
+function demoData(id,plan,defaultDocumentLanguage='en'){
  const client1={...emptyClient(),id:`${id}-c1`,name:'Northline Studio Ltd',email:'hello@northline.example',address:'18 Willow Street',city:'London',postalCode:'EC2A 4BX',country:'United Kingdom',vatId:'GB 123 4567 89'};
  const client2={...emptyClient(),id:`${id}-c2`,name:'Lumen Works',email:'team@lumen.example',address:'Hallituskatu 12',city:'Helsinki',postalCode:'00100',country:'Finland'};
- const base={id,name:plan==='simple'?'Simple demo workspace':plan==='advanced'?'Advanced demo workspace':'Entrepreneur demo workspace',plan,isDemo:true,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),org:{name:'Your Studio Ltd',email:'hello@yourstudio.example',address:'42 South Street',city:'Helsinki',postalCode:'00100',country:'Finland',vatId:'FI12345678',registration:'1234567-8',phone:'+358 40 123 4567',website:'yourstudio.example',bank:'',iban:'FI21 1234 5600 0007 85',bic:'',currency:'EUR',logoData:'',accent:'#7554eb'},clients:[client1,client2],catalog:[{id:`${id}-p1`,name:'Design consultation',description:'Professional consulting services',unit:'hours',price:85,taxRate:25.5},{id:`${id}-p2`,name:'Brand identity package',description:'Identity concept and deliverables',unit:'project',price:650,taxRate:25.5}],documents:[],settings:{appearance:'light',locale:'en-GB',defaultTax:25.5,autoBackupReminder:true,lastBackup:''}};
+ const base={id,name:plan==='simple'?'Simple demo workspace':plan==='advanced'?'Advanced demo workspace':'Entrepreneur demo workspace',plan,isDemo:true,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),org:{name:'Your Studio Ltd',email:'hello@yourstudio.example',address:'42 South Street',city:'Helsinki',postalCode:'00100',country:'Finland',vatId:'FI12345678',registration:'1234567-8',phone:'+358 40 123 4567',website:'yourstudio.example',bank:'',iban:'FI21 1234 5600 0007 85',bic:'',currency:'EUR',logoData:'',accent:'#7554eb'},clients:[client1,client2],catalog:[{id:`${id}-p1`,name:'Design consultation',description:'Professional consulting services',unit:'hours',price:85,taxRate:25.5},{id:`${id}-p2`,name:'Brand identity package',description:'Identity concept and deliverables',unit:'project',price:650,taxRate:25.5}],documents:[],settings:{appearance:'light',locale:'en-GB',defaultTax:25.5,defaultDocumentLanguage:isSupportedLanguage(defaultDocumentLanguage)?defaultDocumentLanguage:'en',autoBackupReminder:true,lastBackup:''}};
  const d1=makeDocument(base,'invoice');Object.assign(d1,{id:`${id}-d1`,number:`INV-${new Date().getFullYear()}-0001`,clientId:client1.id,client:{...client1},status:'paid',issueDate:today(),dueDate:futureDate(14),lines:[{id:`${id}-l1`,description:'Brand design workshop',quantity:2,unit:'hours',price:125,taxRate:0,discount:0},{id:`${id}-l2`,description:'Visual identity concept',quantity:1,unit:'project',price:790,taxRate:0,discount:5}]});
  const d2=makeDocument(base,'invoice');Object.assign(d2,{id:`${id}-d2`,number:`INV-${new Date().getFullYear()}-0002`,clientId:client2.id,client:{...client2},status:'sent',issueDate:today(),dueDate:futureDate(14),lines:[{id:`${id}-l3`,description:'Web application consultation',quantity:6,unit:'hours',price:85,taxRate:25.5,discount:0}]});
  const d3=makeDocument(base,'quote');Object.assign(d3,{id:`${id}-d3`,number:`QTE-${new Date().getFullYear()}-0001`,clientId:client2.id,client:{...client2},lines:[{id:`${id}-l4`,description:'Monthly website maintenance',quantity:12,unit:'months',price:45,taxRate:25.5,discount:0}]});
  base.documents=[d2,d1,...(plan!=='simple'?[d3]:[])];return base;
 }
-export function demoWorkspaces(){return [demoData('demo-simple','simple'),demoData('demo-advanced','advanced'),demoData('demo-entrepreneur','entrepreneur')];}
-export function createWorkspace(name='My company',plan='simple'){
- const ws=demoData(`local-${uid()}`,plan);ws.name=cleanText(name,80)||'My company';ws.isDemo=false;ws.clients=[];ws.catalog=[];ws.documents=[];ws.org={...ws.org,name:ws.name,email:'',address:'',city:'',postalCode:'',country:'Finland',vatId:'',registration:'',phone:'',website:'',bank:'',iban:'',bic:'',logoData:''};return ws;
+export function demoWorkspaces(defaultDocumentLanguage='en'){return [demoData('demo-simple','simple',defaultDocumentLanguage),demoData('demo-advanced','advanced',defaultDocumentLanguage),demoData('demo-entrepreneur','entrepreneur',defaultDocumentLanguage)];}
+export function createWorkspace(name='My company',plan='simple',defaultDocumentLanguage='en'){
+ const ws=demoData(`local-${uid()}`,plan,defaultDocumentLanguage);ws.name=cleanText(name,80)||'My company';ws.isDemo=false;ws.clients=[];ws.catalog=[];ws.documents=[];ws.org={...ws.org,name:ws.name,email:'',address:'',city:'',postalCode:'',country:'Finland',vatId:'',registration:'',phone:'',website:'',bank:'',iban:'',bic:'',logoData:''};return ws;
 }
 export function sanitizeImportedWorkspace(ws){
  if(!ws||typeof ws!=='object'||!Array.isArray(ws.documents)||!Array.isArray(ws.clients)||!ws.org||typeof ws.org!=='object')throw new Error('Unsupported or damaged workspace');
@@ -82,8 +85,8 @@ export function sanitizeImportedWorkspace(ws){
  clean.org={...ws.org,name:cleanText(ws.org.name,200),currency:validCurrency(ws.org.currency),logoData:typeof ws.org.logoData==='string'&&/^data:image\/(png|jpeg|webp);base64,/i.test(ws.org.logoData)&&ws.org.logoData.length<1_000_000?ws.org.logoData:''};
  clean.clients=ws.clients.filter(c=>c&&typeof c==='object').map(c=>({...c,id:cleanText(c.id,120)||uid(),name:cleanText(c.name,200)}));
  clean.catalog=(ws.catalog||[]).filter(c=>c&&typeof c==='object');
- clean.documents=ws.documents.filter(d=>d&&typeof d==='object'&&Object.hasOwn(KIND,d.kind)).map(d=>({...d,id:cleanText(d.id,120)||uid(),currency:validCurrency(d.currency),number:cleanText(d.number,100),lines:Array.isArray(d.lines)?d.lines.slice(0,2000):[],earnings:Array.isArray(d.earnings)?d.earnings.slice(0,2000):[],deductions:Array.isArray(d.deductions)?d.deductions.slice(0,2000):[]}));
- clean.settings={appearance:'light',locale:'en-GB',defaultTax:0,autoBackupReminder:true,...(ws.settings||{})};return clean;
+ clean.documents=ws.documents.filter(d=>d&&typeof d==='object'&&Object.hasOwn(KIND,d.kind)).map(d=>({...d,id:cleanText(d.id,120)||uid(),documentLanguage:isSupportedLanguage(d.documentLanguage)?d.documentLanguage:'en',currency:validCurrency(d.currency),number:cleanText(d.number,100),lines:Array.isArray(d.lines)?d.lines.slice(0,2000):[],earnings:Array.isArray(d.earnings)?d.earnings.slice(0,2000):[],deductions:Array.isArray(d.deductions)?d.deductions.slice(0,2000):[]}));
+ clean.settings={appearance:'light',locale:'en-GB',defaultTax:0,defaultDocumentLanguage:'en',autoBackupReminder:true,...(ws.settings||{})};if(!isSupportedLanguage(clean.settings.defaultDocumentLanguage))clean.settings.defaultDocumentLanguage='en';return clean;
 }
 export function validateDocument(doc,org){const errors=[];
  if(!cleanText(org.name)) errors.push('Add your company name in Settings.');

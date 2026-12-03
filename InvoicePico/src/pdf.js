@@ -1,6 +1,7 @@
 /* Dependency-free, fully on-device A4 PDF exporter. Draws Unicode via Canvas and embeds JPEG pages
    into a valid PDF 1.4 file. Rasterized text is an intentional v0.9 limitation. */
 import {calculateDocument,formatMoney,formatDate,KIND,safeFilePart} from './model.js';
+import {t,documentLocale} from './i18n.js';
 const W=1240,H=1754, PW=595.28,PH=841.89;
 const C={ink:'#222034',muted:'#77758a',border:'#e8e5f1',purple:'#7653ec',light:'#f6f3ff',white:'#ffffff',green:'#26a377'};
 function makeCanvas(){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
@@ -10,38 +11,34 @@ function multi(ctx,s,x,y,width,size=25,lineHeight=36,color=C.ink,weight='400',ma
 function rule(ctx,y,x=84,width=1072){ctx.strokeStyle=C.border;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+width,y);ctx.stroke()}
 function roundRect(ctx,x,y,w,h,r=22,fill=C.light){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function glyph(ctx,x,y){ctx.save();ctx.translate(x,y);ctx.strokeStyle=C.purple;ctx.lineWidth=6;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(0,-25);ctx.lineTo(32,-7);ctx.lineTo(0,11);ctx.lineTo(-32,-7);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(-30,9);ctx.lineTo(0,28);ctx.lineTo(30,9);ctx.moveTo(-30,24);ctx.lineTo(0,43);ctx.lineTo(30,24);ctx.stroke();ctx.restore()}
+function label(doc,key,params={}){return t(key,doc.documentLanguage||'en',params)}
 function drawBase(ctx,doc,org,pageIndex,totalPages,plan,companyLogo=null){
- ctx.fillStyle=C.white;ctx.fillRect(0,0,W,H);
- ctx.fillStyle=C.purple;ctx.fillRect(0,0,W,13);
+ const locale=documentLocale(doc.documentLanguage||'en'),date=d=>formatDate(d,locale),money=(v)=>formatMoney(v,doc.currency,locale);
+ ctx.fillStyle=C.white;ctx.fillRect(0,0,W,H);ctx.fillStyle=C.purple;ctx.fillRect(0,0,W,13);
  if(companyLogo){try{ctx.drawImage(companyLogo,83,77,65,65)}catch{glyph(ctx,112,112)}}else glyph(ctx,112,112);text(ctx,org.name||'Your company',170,110,33,C.ink,'700');
- text(ctx,org.website||org.email||'',170,144,20,C.muted);
- text(ctx,(KIND[doc.kind]||'Document').toUpperCase(),1155,111,42,C.ink,'800','right');
- text(ctx,doc.number,1155,147,22,C.muted,'500','right');
- rule(ctx,183);
- roundRect(ctx,84,219,1072,208,20,'#f8f7fd');
- text(ctx,'FROM',114,261,17,C.purple,'700');text(ctx,'BILL TO',653,261,17,C.purple,'700');
- const seller=[org.name, [org.address,org.postalCode,org.city].filter(Boolean).join(', '),org.country,org.vatId?`Tax ID: ${org.vatId}`:'',org.email].filter(Boolean);
- const buyer=doc.kind==='payslip'?[doc.employeeName,doc.employeeId?`Employee ID: ${doc.employeeId}`:'',`Pay period: ${formatDate(doc.payPeriodStart)} – ${formatDate(doc.payPeriodEnd)}`].filter(Boolean):[doc.client?.name,[doc.client?.address,doc.client?.postalCode,doc.client?.city].filter(Boolean).join(', '),doc.client?.country,doc.client?.vatId?`Tax ID: ${doc.client.vatId}`:'',doc.client?.email].filter(Boolean);
+ text(ctx,org.website||org.email||'',170,144,20,C.muted);text(ctx,label(doc,KIND[doc.kind]||'Invoice').toUpperCase(),1155,111,42,C.ink,'800','right');
+ text(ctx,doc.number,1155,147,22,C.muted,'500','right');rule(ctx,183);roundRect(ctx,84,219,1072,208,20,'#f8f7fd');
+ text(ctx,label(doc,'FROM'),114,261,17,C.purple,'700');text(ctx,label(doc,'BILL TO'),653,261,17,C.purple,'700');
+ const seller=[org.name,[org.address,org.postalCode,org.city].filter(Boolean).join(', '),org.country,org.vatId?`${label(doc,'Tax ID')}: ${org.vatId}`:'',org.email].filter(Boolean);
+ const buyer=doc.kind==='payslip'?[doc.employeeName,doc.employeeId?`${label(doc,'Employee ID')}: ${doc.employeeId}`:'',`${label(doc,'Period start')}: ${date(doc.payPeriodStart)} – ${date(doc.payPeriodEnd)}`].filter(Boolean):[doc.client?.name,[doc.client?.address,doc.client?.postalCode,doc.client?.city].filter(Boolean).join(', '),doc.client?.country,doc.client?.vatId?`${label(doc,'Tax ID')}: ${doc.client.vatId}`:'',doc.client?.email].filter(Boolean);
  seller.slice(0,5).forEach((line,i)=>{text(ctx,String(line).slice(0,48),114,298+i*27,20,i===0?C.ink:C.muted,i===0?'700':'400')});
  buyer.slice(0,5).forEach((line,i)=>{text(ctx,String(line).slice(0,48),653,298+i*27,20,i===0?C.ink:C.muted,i===0?'700':'400')});
- const fields=doc.kind==='payslip'?[['Issued',formatDate(doc.issueDate)],['Period start',formatDate(doc.payPeriodStart)],['Period end',formatDate(doc.payPeriodEnd)],['Currency',doc.currency]]:[['Issued',formatDate(doc.issueDate)],['Due date',formatDate(doc.dueDate)],['Reference',doc.reference||'—'],['Currency',doc.currency]];
- fields.forEach(([label,val],i)=>{const x=93+i*267;text(ctx,label.toUpperCase(),x,486,16,C.muted,'700');text(ctx,String(val).slice(0,25),x,522,22,C.ink,'600')});
- rule(ctx,554);
- rule(ctx,1667);text(ctx,`Page ${pageIndex+1} of ${totalPages}`,1155,1700,17,C.muted,'400','right');
- if(plan==='simple')text(ctx,'Created with InvoicePico',86,1700,17,C.muted);
- else text(ctx,'Thank you for your business.',86,1700,17,C.muted);
+ const fields=doc.kind==='payslip'?[[label(doc,'Issued'),date(doc.issueDate)],[label(doc,'Period start'),date(doc.payPeriodStart)],[label(doc,'Period end'),date(doc.payPeriodEnd)],[label(doc,'Currency'),doc.currency]]:[[label(doc,'Issued'),date(doc.issueDate)],[label(doc,'Due date'),date(doc.dueDate)],[label(doc,'Reference'),doc.reference||'—'],[label(doc,'Currency'),doc.currency]];
+ fields.forEach(([field,value],i)=>{const x=93+i*267;text(ctx,field.toUpperCase(),x,486,16,C.muted,'700');text(ctx,String(value).slice(0,25),x,522,22,C.ink,'600')});
+ rule(ctx,554);rule(ctx,1667);text(ctx,label(doc,'Page {page} of {total}',{page:pageIndex+1,total:totalPages}),1155,1700,17,C.muted,'400','right');
+ if(plan==='simple')text(ctx,label(doc,'Created with InvoicePico'),86,1700,17,C.muted);else text(ctx,label(doc,'Thank you for your business.'),86,1700,17,C.muted);
 }
-function drawTableHead(ctx,y){roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,'DESCRIPTION',105,y+35,17,C.purple,'700');text(ctx,'QTY',730,y+35,17,C.purple,'700','right');text(ctx,'UNIT PRICE',905,y+35,17,C.purple,'700','right');text(ctx,'TAX',1011,y+35,17,C.purple,'700','right');text(ctx,'AMOUNT',1132,y+35,17,C.purple,'700','right');return y+60}
-function drawTotal(ctx,doc,org,totals,y){const money=v=>formatMoney(v,doc.currency);const rows=doc.kind==='payslip'?[['Gross pay',totals.gross],['Deductions',-totals.deductions]]:[['Subtotal',totals.subtotal],...(totals.lineDiscount?[['Line discounts',-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[['Invoice discount',-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(t=>t.tax).map(t=>[`Tax (${t.rate}%)`,t.tax]),...(totals.shipping?[['Additional fees',totals.shipping]]:[])];
+function drawTableHead(ctx,y,doc){roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,label(doc,'DESCRIPTION'),105,y+35,17,C.purple,'700');text(ctx,label(doc,'QTY'),730,y+35,17,C.purple,'700','right');text(ctx,label(doc,'UNIT PRICE'),905,y+35,17,C.purple,'700','right');text(ctx,label(doc,'TAX'),1011,y+35,17,C.purple,'700','right');text(ctx,label(doc,'AMOUNT'),1132,y+35,17,C.purple,'700','right');return y+60}
+function drawTotal(ctx,doc,org,totals,y){const locale=documentLocale(doc.documentLanguage||'en'),money=v=>formatMoney(v,doc.currency,locale);const rows=doc.kind==='payslip'?[[label(doc,'Gross pay'),totals.gross],[label(doc,'Deductions'),-totals.deductions]]:[[label(doc,'Subtotal'),totals.subtotal],...(totals.lineDiscount?[[label(doc,'Line discounts'),-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[[label(doc,'Invoice discount'),-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(t=>t.tax).map(t=>[`${label(doc,'TAX')} (${t.rate}%)`,t.tax]),...(totals.shipping?[[label(doc,'Additional fees'),totals.shipping]]:[])];
  const boxY=y+24;roundRect(ctx,610,boxY,545,Math.max(168,rows.length*46+98),20,'#f8f6ff');
  let cy=boxY+43;rows.forEach(([key,val])=>{text(ctx,key,639,cy,20,C.muted);text(ctx,money(val),1125,cy,21,C.ink,'600','right');cy+=45});rule(ctx,cy-19,639,486);cy+=32;
- text(ctx,doc.kind==='payslip'?'NET PAY':doc.kind==='quote'?'QUOTE TOTAL':doc.kind==='credit'?'TOTAL CREDIT':doc.kind==='receipt'?'TOTAL PAID':'TOTAL DUE',639,cy,24,C.ink,'700');text(ctx,money(totals.total),1126,cy,33,C.purple,'800','right');
+ const totalKey=doc.kind==='payslip'?'NET PAY':doc.kind==='quote'?'QUOTE TOTAL':doc.kind==='credit'?'TOTAL CREDIT':doc.kind==='receipt'?'TOTAL PAID':'TOTAL DUE';text(ctx,label(doc,totalKey),639,cy,24,C.ink,'700');text(ctx,money(totals.total),1126,cy,33,C.purple,'800','right');
  const textY=Math.max(boxY+Math.max(168,rows.length*46+98)+48,y+240);
  if(doc.kind!=='payslip'){
-   if(doc.terms){text(ctx,'PAYMENT TERMS',92,textY,17,C.purple,'700');multi(ctx,doc.terms,92,textY+33,490,20,30,C.muted,'400',2)}
-   if(org.iban||org.bank){text(ctx,'PAYMENT DETAILS',635,textY,17,C.purple,'700');const bank=[org.bank,org.iban?`IBAN: ${org.iban}`:'',org.bic?`BIC: ${org.bic}`:''].filter(Boolean).join(' · ');multi(ctx,bank,635,textY+33,490,20,30,C.muted,'400',2)}
-   if(doc.notes&&textY+160<1640){text(ctx,'NOTES',92,textY+118,17,C.purple,'700');multi(ctx,doc.notes,92,textY+149,1020,19,28,C.muted,'400',2)}
- }else{ text(ctx,'IMPORTANT',92,textY,18,C.purple,'700');multi(ctx,'Manually prepared payroll statement. Deductions and local employment-law compliance must be independently verified.',92,textY+33,1000,20,30,C.muted,'400',3); }
+   if(doc.terms){text(ctx,label(doc,'PAYMENT TERMS'),92,textY,17,C.purple,'700');multi(ctx,doc.terms,92,textY+33,490,20,30,C.muted,'400',2)}
+   if(org.iban||org.bank){text(ctx,label(doc,'PAYMENT DETAILS'),635,textY,17,C.purple,'700');const bank=[org.bank,org.iban?`IBAN: ${org.iban}`:'',org.bic?`BIC: ${org.bic}`:''].filter(Boolean).join(' · ');multi(ctx,bank,635,textY+33,490,20,30,C.muted,'400',2)}
+   if(doc.notes&&textY+160<1640){text(ctx,label(doc,'NOTES'),92,textY+118,17,C.purple,'700');multi(ctx,doc.notes,92,textY+149,1020,19,28,C.muted,'400',2)}
+ }else{ text(ctx,label(doc,'IMPORTANT'),92,textY,18,C.purple,'700');multi(ctx,label(doc,'Manual payroll statement'),92,textY+33,1000,20,30,C.muted,'400',3); }
 }
 function renderDocumentPages(doc,org,plan,companyLogo=null){const totals=calculateDocument(doc);const canvases=[],chunks=[];let current=[],height=0;
  let temp=makeCanvas().getContext('2d');const start=615,limitY=1275;
@@ -57,14 +54,14 @@ function renderDocumentPages(doc,org,plan,companyLogo=null){const totals=calcula
  chunks.forEach((rows,p)=>{
   const canvas=makeCanvas(),ctx=canvas.getContext('2d');drawBase(ctx,doc,org,p,count,plan,companyLogo);let y=603;
   if(doc.kind==='payslip'){
-    roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,'PAY COMPONENT',105,y+35,17,C.purple,'700');text(ctx,'AMOUNT',1132,y+35,17,C.purple,'700','right');y+=62;
-    for(const r of rows){text(ctx,String(r.description||'Payment').slice(0,76),107,y+30,23,C.ink,'500');text(ctx,formatMoney(r.group==='deductions'?-r.amount:r.amount,doc.currency),1132,y+30,23,C.ink,'600','right');y+=66;rule(ctx,y,104,1040)}
+    roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,label(doc,'PAY COMPONENT'),105,y+35,17,C.purple,'700');text(ctx,label(doc,'AMOUNT'),1132,y+35,17,C.purple,'700','right');y+=62;
+    for(const r of rows){text(ctx,String(r.description||'Payment').slice(0,76),107,y+30,23,C.ink,'500');text(ctx,formatMoney(r.group==='deductions'?-r.amount:r.amount,doc.currency,documentLocale(doc.documentLanguage||'en')),1132,y+30,23,C.ink,'600','right');y+=66;rule(ctx,y,104,1040)}
   }else{
-    y=drawTableHead(ctx,y);
+    y=drawTableHead(ctx,y,doc);
     for(const row of rows){const t=totals.lines.find(x=>x.id===row.id)||{};const descriptionLines=wrap(ctx,row.description||'Item',530,23);const h=Math.max(74,34+descriptionLines.length*28+((row.discount||0)>0?17:0));
       descriptionLines.forEach((line,i)=>text(ctx,line,106,y+31+i*28,23,C.ink,'500'));
-      if(row.discount>0)text(ctx,`${row.discount}% line discount`,106,y+descriptionLines.length*28+24,16,C.purple);
-      text(ctx,String(row.quantity),728,y+30,23,C.ink,'400','right');text(ctx,formatMoney(row.price,doc.currency),905,y+30,22,C.ink,'400','right');text(ctx,`${row.taxRate||0}%`,1011,y+30,22,C.ink,'400','right');text(ctx,formatMoney(t.total||0,doc.currency),1133,y+30,22,C.ink,'600','right');y+=h;rule(ctx,y,100,1042);
+      if(row.discount>0)text(ctx,`${row.discount}% ${label(doc,'Line discounts')}`,106,y+descriptionLines.length*28+24,16,C.purple);
+      const locale=documentLocale(doc.documentLanguage||'en');text(ctx,new Intl.NumberFormat(locale).format(Number(row.quantity)||0),728,y+30,23,C.ink,'400','right');text(ctx,formatMoney(row.price,doc.currency,locale),905,y+30,22,C.ink,'400','right');text(ctx,`${new Intl.NumberFormat(locale).format(Number(row.taxRate)||0)}%`,1011,y+30,22,C.ink,'400','right');text(ctx,formatMoney(t.total||0,doc.currency,locale),1133,y+30,22,C.ink,'600','right');y+=h;rule(ctx,y,100,1042);
     }
   }
   if(p===chunks.length-1)drawTotal(ctx,doc,org,totals,Math.max(y+20,905));else text(ctx,'Continued on next page',1150,1599,20,C.muted,'400','right');

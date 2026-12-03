@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText} from '../src/ocr.js';
+import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale} from '../src/i18n.js';
 
 const sample=(kind='invoice')=>{const ws=createWorkspace('Test Ltd','entrepreneur');ws.org.name='Test Ltd';const d=makeDocument(ws,kind);d.client={name:'Acme Ltd'};d.lines=[{id:'one',description:'Service',quantity:2,price:100,taxRate:25.5,discount:0}];return {ws,d}};
 test('all three demonstration tiers exist independently',()=>{const d=demoWorkspaces();assert.equal(d.length,3);assert.deepEqual(d.map(x=>x.plan),['simple','advanced','entrepreneur']);assert.equal(new Set(d.map(x=>x.id)).size,3)});
@@ -35,4 +36,30 @@ test('global discount with a zero-price final row never overtaxes other lines',(
  const {d}=sample();d.lines=[{id:'a',description:'Charge',quantity:1,price:100,taxRate:25,discount:0},{id:'b',description:'Free',quantity:1,price:0,taxRate:0,discount:0}];
  d.discountType='fixed';d.discountValue=20;const t=calculateDocument(d);
  assert.equal(t.tax,20);assert.equal(t.total,100);
+});
+test('all supported locales have native names and core interface and document labels',()=>{
+ assert.equal(LANGUAGES.length,23);
+ for(const {code} of LANGUAGES)for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code),`${code} is missing: ${key}`);assert.ok(t(key,code))}
+});
+test('browser language detection handles regional tags and falls back safely',()=>{
+ assert.equal(detectLanguage(['fi-FI','en-US']),'fi');assert.equal(detectLanguage(['pt-BR']),'pt-BR');assert.equal(detectLanguage(['pt-AO']),'pt-PT');assert.equal(detectLanguage(['ja-JP']),'en');assert.equal(documentLocale('uk'),'uk-UA');
+});
+test('manual interface preference persists separately from a document language',()=>{
+ const values=new Map();const storage={getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value)};
+ assert.equal(saveInterfaceLanguage('fi',storage),'fi');assert.equal(storage.getItem('invoicepico_interface_language'),'fi');
+ const ws=createWorkspace('Language Ltd','simple','fi'),doc=makeDocument(ws,'invoice');doc.documentLanguage='de';
+ assert.equal(ws.settings.defaultDocumentLanguage,'fi');assert.equal(doc.documentLanguage,'de');assert.equal(ws.settings.interfaceLanguage,undefined);
+});
+test('document language stays per-document and does not change calculations or currency',()=>{
+ const ws=createWorkspace('Language Ltd','simple','fi'),a=makeDocument(ws,'invoice'),b=makeDocument(ws,'payslip');a.lines=[{id:'one',description:'Service',quantity:2,price:100,taxRate:25,discount:0}];
+ const total=calculateDocument(a).total;a.documentLanguage='de';b.documentLanguage='en';assert.equal(calculateDocument(a).total,total);assert.equal(a.currency,'EUR');assert.equal(b.documentLanguage,'en');assert.equal(ws.settings.defaultDocumentLanguage,'fi');
+});
+test('backup round trip preserves workspace document language and shared interface preference',async()=>{
+ const ws=createWorkspace('Language Ltd','simple','fi'),doc=makeDocument(ws,'invoice');doc.documentLanguage='de';ws.documents.push(doc);
+ const encoded=await encryptBackup(ws,'safe-backup-passphrase',{interfaceLanguage:'fi'}),restored=await decryptBackup(encoded,'safe-backup-passphrase');
+ assert.equal(restored.settings.defaultDocumentLanguage,'fi');assert.equal(restored.documents[0].documentLanguage,'de');assert.equal(restored.__backupPreferences.interfaceLanguage,'fi');
+});
+test('legacy documents without language use English when imported',()=>{
+ const ws=createWorkspace('Legacy Ltd');const legacy=structuredClone(ws);legacy.documents=[{id:'old',kind:'invoice',currency:'EUR',number:'INV-OLD',lines:[]}];delete legacy.settings.defaultDocumentLanguage;
+ const restored=sanitizeImportedWorkspace(legacy);assert.equal(restored.settings.defaultDocumentLanguage,'en');assert.equal(restored.documents[0].documentLanguage,'en');
 });

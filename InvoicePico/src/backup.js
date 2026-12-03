@@ -1,5 +1,5 @@
 /* Encrypted, manual multi-device transfer. Never transmits workspace data to a server. */
-import {sanitizeImportedWorkspace,safeFilePart} from './model.js';
+import {sanitizeImportedWorkspace,safeFilePart,isSupportedLanguage} from './model.js';
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 const b64=bytes=>{const data=new Uint8Array(bytes);let result='';for(let i=0;i<data.length;i+=8192)result+=String.fromCharCode(...data.subarray(i,i+8192));return btoa(result)};
 const unb64=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0));
@@ -8,10 +8,10 @@ async function deriveKey(passphrase,salt){
  const base=await crypto.subtle.importKey('raw',encoder.encode(passphrase),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
-export async function encryptBackup(workspace,passphrase){
+export async function encryptBackup(workspace,passphrase,preferences={}){
  if(typeof passphrase!=='string'||passphrase.length<10)throw new Error('Choose a backup passphrase of at least 10 characters.');
  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
- const payload={format:'invoicepico.workspace',version:1,exportedAt:new Date().toISOString(),workspace};
+ const payload={format:'invoicepico.workspace',version:1,exportedAt:new Date().toISOString(),preferences:{interfaceLanguage:isSupportedLanguage(preferences.interfaceLanguage)?preferences.interfaceLanguage:undefined},workspace};
  const key=await deriveKey(passphrase,salt);
  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(JSON.stringify(payload)));
  return JSON.stringify({format:'invoicepico.encrypted-backup',version:1,kdf:'PBKDF2-SHA256',iterations:ITERATIONS,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(encrypted)},null,2);
@@ -25,7 +25,7 @@ export async function decryptBackup(text,passphrase){
    const key=await deriveKey(passphrase,salt);
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,unb64(env.data));
    const data=JSON.parse(decoder.decode(plain));if(data.format!=='invoicepico.workspace'||data.version!==1)throw new Error('Invalid workspace');
-   return sanitizeImportedWorkspace(data.workspace);
+   const workspace=sanitizeImportedWorkspace(data.workspace);if(isSupportedLanguage(data.preferences?.interfaceLanguage))workspace.__backupPreferences={interfaceLanguage:data.preferences.interfaceLanguage};return workspace;
  }catch{throw new Error('Unable to unlock this backup. The password may be incorrect or the file may be damaged.')}
 }
 export function downloadBlob(data,filename,mime='application/octet-stream'){

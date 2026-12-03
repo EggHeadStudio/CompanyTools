@@ -3,12 +3,15 @@ This verifies UI and calculation but NOT actual IndexedDB persistence or GitHub 
 """
 from pathlib import Path
 import base64, re
+import os, shutil, tempfile
 from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
-JS=['model','db','backup','pdf','ocr','stripe','icons','app']
+OUT=Path(tempfile.gettempdir())
+CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+JS=['i18n','model','db','backup','pdf','ocr','stripe','icons','app']
 parts=[]
 for name in JS:
-    source=(PROJECT/'src'/f'{name}.js').read_text()
+    source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
     source=re.sub(r'^import .*?;\s*$', '', source, flags=re.MULTILINE)
     source=re.sub(r'\bexport\s+(?=(?:const|let|var|function|class|async))','',source)
     if name=='icons':
@@ -25,9 +28,9 @@ function requestResult(result,tx){const req={};setTimeout(()=>{req.result=result
 const fakeDB={objectStoreNames:{contains:k=>true},createObjectStore(k){},transaction(name,mode){const tx={objectStore(n){return{getAll:()=>requestResult([...memory.values()],tx),get:(id)=>requestResult(memory.get(id),tx),put:(x)=>{memory.set(x.id,x);return requestResult(x.id,tx)},delete:(id)=>{memory.delete(id);return requestResult(undefined,tx)}}}};return tx}};
 Object.defineProperty(window,'indexedDB',{configurable:true,value:{open:()=>{const req={};setTimeout(()=>{req.result=fakeDB;req.onupgradeneeded?.();req.onsuccess?.()},6);return req}}});
 '''
-html=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>{(PROJECT/"styles.css").read_text()}</style></head><body><div id="app"></div></body></html>'
+html=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>{(PROJECT/"styles.css").read_text(encoding="utf-8")}</style></head><body><div id="app"></div></body></html>'
 with sync_playwright() as p:
-    b=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    b=p.chromium.launch(headless=True,executable_path=CHROMIUM if Path(CHROMIUM).exists() or shutil.which(CHROMIUM) else None,args=['--no-sandbox'])
     errors=[]
     context=b.new_context(viewport={'width':1440,'height':920}, device_scale_factor=1,accept_downloads=True)
     page=context.new_page()
@@ -36,18 +39,31 @@ with sync_playwright() as p:
     page.add_script_tag(content=polyfill+'\n'+bundle)
     page.wait_for_timeout(600)
     print('LANDING H1',page.locator('h1').first.inner_text() if page.locator('h1').count() else None)
-    page.screenshot(path='/mnt/data/invoicepico_landing.png',full_page=True)
+    if page.locator('.boot h1').count():
+        print('INITIALIZATION ERROR',page.locator('.boot').inner_text(),errors)
+        b.close();raise SystemExit(1)
+    page.locator('[data-interface-language]').select_option('fi')
+    assert page.locator('html').get_attribute('lang')=='fi'
+    assert page.evaluate("localStorage.getItem('invoicepico_interface_language')")=='fi'
+    page.screenshot(path=str(OUT/'invoicepico_landing.png'),full_page=True)
     # call route through URL hash rather than navigate to external site
-    page.get_by_role('link',name='Open demos').first.click()
+    page.locator('a[href="#/signin"]').first.click()
     page.wait_for_timeout(450)
     print('SIGN IN',page.get_by_text('Welcome to InvoicePico.').count(),page.url)
-    page.get_by_role('button',name='Advanced test workspace').click()
+    assert page.locator('html').get_attribute('lang')=='fi'
+    assert page.evaluate("localStorage.getItem('invoicepico_interface_language')")=='fi'
+    page.locator('[data-action="open-demo"][data-plan="advanced"]').click()
     page.wait_for_timeout(650)
     print('DASHBOARD',page.get_by_text('Good to see you.').count(),page.url)
-    page.screenshot(path='/mnt/data/invoicepico_dashboard.png',full_page=True)
-    page.get_by_role('button',name='New invoice').first.click()
+    assert page.locator('[data-interface-language]').input_value()=='fi'
+    page.screenshot(path=str(OUT/'invoicepico_dashboard.png'),full_page=True)
+    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
     page.wait_for_timeout(500)
     print('EDITOR',page.get_by_text('Document details').count(),page.url)
+    page.locator('[data-doc-field="documentLanguage"]').select_option('de')
+    assert page.evaluate('currentDoc().documentLanguage')=='de'
+    page.locator('[data-interface-language]').select_option('en')
+    assert page.evaluate('currentDoc().documentLanguage')=='de'
     page.locator('[data-client-picker]').select_option('demo-advanced-c2')
     page.wait_for_timeout(300)
     page.locator('[data-line="0"][data-lfield="description"]').fill('Premium consulting service')
@@ -55,14 +71,14 @@ with sync_playwright() as p:
     page.locator('[data-line="0"][data-lfield="taxRate"]').fill('25.5')
     page.wait_for_timeout(800)
     print('TOTAL',page.locator('#editor-totals').inner_text()[:100])
-    page.screenshot(path='/mnt/data/invoicepico_editor.png',full_page=True)
+    page.screenshot(path=str(OUT/'invoicepico_editor.png'),full_page=True)
     pdf_info=page.evaluate('''async () => {let d=currentDoc();let data=await generatePdf(d,ws.org,ws.plan);return {size:data.size,type:data.type,number:d.number,errors:validateDocument(d,ws.org)}}''')
     print('PDF info',pdf_info)
     raw_pdf=page.evaluate('''async () => Array.from(new Uint8Array(await (await generatePdf(currentDoc(),currentDoc().sellerSnapshot||ws.org,ws.plan)).arrayBuffer()))''')
-    Path('/mnt/data/invoicepico_test_invoice.pdf').write_bytes(bytes(raw_pdf))
+    (OUT/'invoicepico_test_invoice.pdf').write_bytes(bytes(raw_pdf))
     print('PDF saved for pdfinfo:',len(raw_pdf))
     long_pdf=page.evaluate('''async () => {const d=structuredClone(currentDoc());d.lines=Array.from({length:32},(_,i)=>({id:'line'+i,description:'Web application consultation phase '+(i+1)+' with full documentation and review',quantity:1,unit:'hours',price:85,taxRate:25.5,discount:0}));return Array.from(new Uint8Array(await (await generatePdf(d,ws.org,ws.plan)).arrayBuffer()))}''')
-    Path('/mnt/data/invoicepico_test_long_invoice.pdf').write_bytes(bytes(long_pdf))
+    (OUT/'invoicepico_test_long_invoice.pdf').write_bytes(bytes(long_pdf))
     print('LONG PDF bytes',len(long_pdf))
     page.evaluate("() => goto('/app/scan')")
     page.wait_for_timeout(300)
@@ -81,10 +97,10 @@ with sync_playwright() as p:
     mp=mc.new_page();mp.set_content(html);mp.add_script_tag(content=polyfill+'\n'+bundle);mp.wait_for_timeout(500)
     mp.evaluate("() => goto('/signin')");mp.wait_for_timeout(350)
     mp.get_by_role('button',name='Entrepreneur test workspace').click();mp.wait_for_timeout(500)
-    mp.screenshot(path='/mnt/data/invoicepico_mobile.png',full_page=True)
+    mp.screenshot(path=str(OUT/'invoicepico_mobile.png'),full_page=True)
     print('MOBILE width overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
     print('MOBILE nav',mp.locator('.mobile-nav a').count())
     mp.locator('[data-action="new-doc"][data-kind="payslip"]').last.click();mp.wait_for_timeout(650)
     print('PAYROLL editor',mp.get_by_text('Employee & pay period').count(), 'overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
-    mp.screenshot(path='/mnt/data/invoicepico_mobile_editor.png',full_page=True)
+    mp.screenshot(path=str(OUT/'invoicepico_mobile_editor.png'),full_page=True)
     mc.close();context.close();b.close()
