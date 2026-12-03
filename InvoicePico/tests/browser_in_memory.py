@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n','model','db','backup','pdf','ocr','stripe','icons','app']
+JS=['i18n','model','db','backup','pdf','ocr','stripe','icons','legal','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
@@ -23,6 +23,7 @@ bundle='\n'.join(parts)
 # stub IndexedDB with asynchronous request fulfillment
 polyfill='''
 const memory=new Map();const memoryLocal=new Map();
+document.startViewTransition=undefined;
 Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>memoryLocal.get(k)||null,setItem:(k,v)=>memoryLocal.set(k,String(v)),removeItem:k=>memoryLocal.delete(k)}});
 function requestResult(result,tx){const req={};setTimeout(()=>{req.result=result;req.onsuccess&&req.onsuccess({target:req});setTimeout(()=>tx.oncomplete&&tx.oncomplete(),0)},5);return req}
 const fakeDB={objectStoreNames:{contains:k=>true},createObjectStore(k){},transaction(name,mode){const tx={objectStore(n){return{getAll:()=>requestResult([...memory.values()],tx),get:(id)=>requestResult(memory.get(id),tx),put:(x)=>{memory.set(x.id,x);return requestResult(x.id,tx)},delete:(id)=>{memory.delete(id);return requestResult(undefined,tx)}}}};return tx}};
@@ -45,6 +46,22 @@ with sync_playwright() as p:
     page.locator('[data-interface-language]').select_option('fi')
     assert page.locator('html').get_attribute('lang')=='fi'
     assert page.evaluate("localStorage.getItem('invoicepico_interface_language')")=='fi'
+    assert page.locator('a[href="#/legal/terms"]').count()==1
+    for slug in ['terms','privacy','data-backups','billing','cookies-storage','responsible-computing','company']:
+        page.evaluate(f"() => goto('/legal/{slug}')")
+        page.wait_for_timeout(120)
+        assert page.locator('.legal-document h1').count()==1, f'Public legal route did not render: {slug}'
+        assert 'Authoritative source: English' in page.locator('.legal-meta').inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Legal desktop page overflows: {slug}'
+        if slug=='privacy': page.screenshot(path=str(OUT/'invoicepico_legal_desktop.png'),full_page=True)
+    page.locator('.legal-footer a[data-action="scroll"][data-target="pricing"]').click()
+    page.wait_for_timeout(250)
+    assert page.locator('#pricing').count()==1, 'Legal footer pricing link did not return to landing section'
+    page.evaluate("() => goto('/privacy')")
+    page.wait_for_timeout(150)
+    assert page.locator('.legal-document h1').inner_text()=='Privacy Policy'
+    page.evaluate("() => goto('/')")
+    page.wait_for_timeout(180)
     page.screenshot(path=str(OUT/'invoicepico_landing.png'),full_page=True)
     # call route through URL hash rather than navigate to external site
     page.locator('a[href="#/signin"]').first.click()
@@ -90,7 +107,24 @@ with sync_playwright() as p:
     print('BACKUP',page.locator('[data-form="backup-export"]').count())
     page.evaluate("() => goto('/app/billing')")
     page.wait_for_timeout(350)
-    print('BILLING',page.get_by_text('Explore the entire product.').count())
+    print('BILLING banner',page.get_by_text('Explore the product. No surprise charges.').count())
+    ack=page.locator('[data-form="legal-acknowledgement"]')
+    assert ack.count()==1
+    assert ack.locator('[data-action="record-local-ack"]').is_disabled()
+    assert ack.locator('button[aria-disabled="true"]').is_disabled()
+    ack.locator('[name="termsAccepted"]').check()
+    ack.locator('[name="privacyAcknowledged"]').check()
+    assert ack.locator('[data-action="record-local-ack"]').is_enabled()
+    assert ack.locator('button[aria-disabled="true"]').is_disabled()
+    ack.locator('[data-action="record-local-ack"]').click()
+    page.wait_for_timeout(100)
+    assert page.evaluate("JSON.parse(localStorage.getItem('invoicepico_legal_acknowledgements'))[0].recordType")=='local-preview-only'
+    assert page.evaluate("JSON.parse(localStorage.getItem('invoicepico_legal_acknowledgements'))[0].tamperResistant") is False
+    page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(250)
+    page.evaluate("() => {window.__confirmCalled=false;window.confirm=()=>{window.__confirmCalled=true;return false}}")
+    page.locator('[data-action="delete-workspace"]').click()
+    assert page.evaluate('window.__confirmCalled')
+    assert page.evaluate("!!localStorage.getItem('invoicepico_active')")
     print('ERRORS',errors[:20])
     # mobile separate browser with independent fake storage
     mc=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
@@ -100,6 +134,11 @@ with sync_playwright() as p:
     mp.screenshot(path=str(OUT/'invoicepico_mobile.png'),full_page=True)
     print('MOBILE width overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
     print('MOBILE nav',mp.locator('.mobile-nav a').count())
+    mp.evaluate("() => goto('/legal/privacy')");mp.wait_for_timeout(250)
+    assert mp.locator('.legal-document h1').inner_text()=='Privacy Policy'
+    mp.screenshot(path=str(OUT/'invoicepico_legal_mobile.png'),full_page=True)
+    print('MOBILE legal width overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
+    mp.evaluate("() => goto('/app/dashboard')");mp.wait_for_timeout(350)
     mp.locator('[data-action="new-doc"][data-kind="payslip"]').last.click();mp.wait_for_timeout(650)
     print('PAYROLL editor',mp.get_by_text('Employee & pay period').count(), 'overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
     mp.screenshot(path=str(OUT/'invoicepico_mobile_editor.png'),full_page=True)

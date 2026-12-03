@@ -1,17 +1,26 @@
 # Development status
 
-## Language implementation
+## Implemented in this batch
 
-- Shared interface-language preference is wired into the public landing page and application header.
-- Workspace default document language and per-document overrides are stored independently.
-- Generated labels and locale-specific dates/numbers use the document language; user-entered content and financial calculations remain unchanged.
-- Interface preference and document settings are carried through supported encrypted backup export/import flows.
-- Service worker precache includes the i18n module.
-- Automated model, syntax, and in-memory browser checks pass locally.
+- Seven English canonical legal-information drafts, versioned and marked for legal review.
+- Public Legal & Privacy routes and footer; in-app Legal & Privacy section from Settings.
+- Factual local-first storage, backup, billing preview and host-log disclosures based on `DATA_FLOW_AUDIT.md`.
+- Lightweight by Design landing section with qualified, non-quantified claims.
+- Subscription review controls and local-only, non-tamper-resistant test acknowledgment record. Payment remains disabled.
+- Last successful backup status on the backup screen; restore remains a new-workspace operation.
+- Legal UI titles translated in the current 23 locale dictionaries; legal clauses remain in canonical English unless reviewed translations are supplied.
+- 31 automated tests and JavaScript/service-worker syntax checks pass; local GitHub Pages subpath simulation, real IndexedDB, service worker/offline legal route and desktop/mobile legal layouts were checked.
 
-## Outstanding work
+## Existing product language status
 
-- Translate and review every public, sign-in, subscription, application, settings, and editor string for all 23 locales. Current dictionaries are partial, so this batch does not meet full internationalization coverage yet.
-- Perform native-speaker review and a visual check of each locale, including mobile header/selector behavior and document previews.
-- Verify PDF font coverage on target browsers and embed suitable fonts if reliable multilingual output is required.
-- Test actual persistence, backup restore, service-worker update, and PWA install flows in hosted browsers. The in-memory browser harness cannot validate these integrations.
+- The Interface Language preference is shared across the landing page and application, while default and per-document languages stay independent.
+- The application has 23 locale options, but full translations of every public and authenticated screen are not complete. Common labels are translated broadly and Finnish has additional partial coverage; untranslated interface copy falls back to English.
+- Legal document content remains English by design until reviewed translations exist. The selected invoice/document language never changes legal text.
+
+## Release status
+
+**Not ready for commercial release.** Legal identity placeholders and hosting/payment processing facts remain unresolved; documents need review by a qualified professional familiar with Finnish/EU software contracts and privacy law. See `LEGAL_RELEASE_CHECKLIST.md`.
+
+## Technical limits
+
+Source review and local tests do not verify live GitHub Pages traffic and provider processing, actual browser/OS OCR behavior, cross-device backup workflows, iOS/Safari persistence, or PWA installation. Future Stripe/Firebase/Cloudflare integration requires a fresh data-flow audit, updated privacy notice and provider agreements before activation. Full non-English legal translations are not provided or treated as authoritative.

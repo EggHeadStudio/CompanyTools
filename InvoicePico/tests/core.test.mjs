@@ -1,9 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText} from '../src/ocr.js';
 import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale} from '../src/i18n.js';
+import {LEGAL_DOCUMENTS,LEGAL_INDEX,LEGAL_VERSION,createLocalAcknowledgement} from '../src/legal.js';
 
 const sample=(kind='invoice')=>{const ws=createWorkspace('Test Ltd','entrepreneur');ws.org.name='Test Ltd';const d=makeDocument(ws,kind);d.client={name:'Acme Ltd'};d.lines=[{id:'one',description:'Service',quantity:2,price:100,taxRate:25.5,discount:0}];return {ws,d}};
 test('all three demonstration tiers exist independently',()=>{const d=demoWorkspaces();assert.equal(d.length,3);assert.deepEqual(d.map(x=>x.plan),['simple','advanced','entrepreneur']);assert.equal(new Set(d.map(x=>x.id)).size,3)});
@@ -62,4 +64,26 @@ test('backup round trip preserves workspace document language and shared interfa
 test('legacy documents without language use English when imported',()=>{
  const ws=createWorkspace('Legacy Ltd');const legacy=structuredClone(ws);legacy.documents=[{id:'old',kind:'invoice',currency:'EUR',number:'INV-OLD',lines:[]}];delete legacy.settings.defaultDocumentLanguage;
  const restored=sanitizeImportedWorkspace(legacy);assert.equal(restored.settings.defaultDocumentLanguage,'en');assert.equal(restored.documents[0].documentLanguage,'en');
+});
+test('all seven legal drafts are directly addressable and explicitly marked as drafts',()=>{
+ assert.equal(LEGAL_DOCUMENTS.length,7);assert.equal(Object.keys(LEGAL_INDEX).length,7);
+ for(const slug of ['terms','privacy','data-backups','billing','cookies-storage','responsible-computing','company'])assert.ok(LEGAL_INDEX[slug]);
+ assert.match(LEGAL_INDEX.company.sections[0][1],/INSERT VERIFIED LEGAL NAME/);
+ assert.match(LEGAL_INDEX.billing.sections[0][1],/No live subscriptions/);
+ assert.match(LEGAL_INDEX.privacy.sections[1][1],/IndexedDB/);
+ assert.ok(LEGAL_INDEX['data-backups'].sections.some(([title])=>title==='EggHeadStudio responsibilities'));
+ assert.ok(LEGAL_INDEX['data-backups'].sections.some(([title])=>title.startsWith('Customer responsibilities')));
+ assert.ok(LEGAL_VERSION.startsWith('draft-'));
+});
+test('local legal test acknowledgment requires both explicit choices and is never represented as secure evidence',()=>{
+ assert.throws(()=>createLocalAcknowledgement({termsAccepted:true,privacyAcknowledged:false}),/review both/i);
+ const record=createLocalAcknowledgement({termsAccepted:true,privacyAcknowledged:true,tier:'advanced',interfaceLanguage:'fi',now:'2026-12-03T12:00:00.000Z'});
+ assert.equal(record.recordType,'local-preview-only');assert.equal(record.tamperResistant,false);assert.equal(record.termsVersion,LEGAL_VERSION);assert.equal(record.accountIdentifier,null);assert.equal(record.checkoutSessionReference,null);assert.equal(record.documentLanguage,'en');assert.equal(record.interfaceLanguage,'fi');
+});
+test('static validation build has no app upload, analytics or active billing flow',async()=>{
+ const [html,app,ocr,stripe,worker]=await Promise.all(['../index.html','../src/app.js','../src/ocr.js','../src/stripe.js','../sw.js'].map(path=>readFile(new URL(path,import.meta.url),'utf8')));
+ assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/fonts\.googleapis|googletagmanager|google-analytics|facebook\.net/i);
+ assert.doesNotMatch(app,/\bfetch\s*\(|XMLHttpRequest|sendBeacon/i);assert.doesNotMatch(ocr,/\bfetch\s*\(|XMLHttpRequest|sendBeacon/i);
+ assert.match(stripe,/enabled\s*:\s*false/);assert.doesNotMatch(app,/startCheckout\s*\(/);
+ assert.match(worker,/url\.origin\s*!==\s*self\.location\.origin/);assert.match(worker,/request\.method\s*!==\s*'GET'/);
 });
