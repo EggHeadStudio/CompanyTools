@@ -3,18 +3,18 @@
 **Not deployed. Not activated. No real subscriptions or email/password accounts exist in v0.9.**
 
 ## Phase 1 — private local test (now)
-- `src/stripe.js` has `BILLING_CONFIG.enabled=false`; all pricing is informational and demo profile switching remains local only.
+- `src/stripe.js` has `BILLING_CONFIG.enabled=false`; no commercial price is selected or offered and demo profile switching remains local only.
 - GitHub Pages serves a static application; no payment credentials appear in JS.
 - Validate PDF, backup, mobile and document model before enabling payments.
 
 ## Phase 2 — verified identity
 1. Create a Firebase Authentication project with Email Link or email/password + email verification. Disable unused auth providers.
-2. Add front-end Firebase Auth only after selecting the desired consent/privacy and identity approach. Firebase auth data is stored at Firebase; invoice content remains local.
+2. Add front-end Firebase Auth only after selecting and documenting the identity, privacy notice, lawful basis and data minimization approach. Authentication is not itself a GDPR consent mechanism. Firebase auth data would be processed by that provider; invoice content should remain local unless a separately reviewed feature changes this.
 3. Add a real `getIdToken()` flow to the app's auth session, remove demo plan authorization from production, and check Firebase ID tokens on the Worker.
 4. The Worker scaffold checks RSA-SHA256 signature and claims (`aud`, `iss`, `sub`, `iat`, `exp`, `auth_time`) against Google's published keys. Review security, revocation behavior, `email_verified`, and caching before launch.
 
 ## Phase 3 — Stripe Billing
-1. Create prices for Simple (€2.99), Advanced (€4.99), Entrepreneur (€9.99), including annual versions if desired.
+1. Do not create live prices yet. First approve the seller/Merchant-of-Record, customer type, sales territories, feature matrix, tax display, billing interval, renewal, cancellation, refund and withdrawal terms. No launch price is selected in this repository.
 2. Use Stripe TEST mode first. Create a separate Cloudflare Worker and D1 database (not used by GitHub Pages itself).
 3. Copy `integrations/cloudflare-worker/wrangler.example.jsonc` to `wrangler.jsonc`; fill frontend origin and full site return URL, Firebase project ID, D1 database ID and Stripe **price IDs**.
 4. Store `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as encrypted Cloudflare secrets, NEVER in the GitHub Pages source. Execute `schema.sql` on D1.

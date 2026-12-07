@@ -1,6 +1,6 @@
 # InvoicePico data-flow audit
 
-**Scope checked:** repository source in this workspace, including `index.html`, `src/app.js`, `src/i18n.js`, `src/legal.js`, `src/db.js`, `src/backup.js`, `src/pdf.js`, `src/ocr.js`, `src/stripe.js`, and `sw.js`. **Audit date:** 3 December 2026. This is a source review, not a live hosting-provider audit or packet capture.
+**Scope checked:** repository source in this workspace, including `index.html`, app modules, integrations and legal pages. **Audit date:** 7 December 2026. This is a source review, not a live hosting-provider audit or packet capture. Detailed activity/role/retention rows are in `PRIVACY_PROCESSING_REGISTER.md`; service and transfer inventory is in `THIRD_PARTY_SERVICES_AND_TRANSFERS.md`.
 
 ## Data handled in the browser
 
@@ -23,7 +23,7 @@ The user may independently send, print, email, upload or save an exported docume
 - `index.html` references local styles, icons, manifest and JavaScript. No remote fonts, analytics scripts, ad pixels or remote UI libraries were found in the application shell.
 - The application has no analytics/tracking integration or document API. The only `fetch` calls are inside the disabled Stripe adapter (`src/stripe.js`); no app checkout action invokes them in this build. `BILLING_CONFIG.enabled` is `false`, Firebase is disabled, and no Stripe secret appears in frontend source.
 - The public production URL is served by GitHub Pages. GitHub's published privacy statement says it may collect technical information from visitors to GitHub Pages, including IP address logs. EggHeadStudio's exact role, GitHub configuration, processing terms, retention, locations and transfer safeguards for this deployment were not established by source review and need confirmation. Do not claim that the website collects no personal data.
-- `sw.js` precaches a fixed list of same-origin static app files and its fetch handler also caches same-origin GET responses except paths beginning `/api/`; it skips non-GET and cross-origin requests. No workspace-data GET endpoint is used by this app and no workspace records or generated PDFs are explicitly added to the cache. Re-audit if same-origin APIs are added.
+- `sw.js` precaches an explicit shell and its fetch handler also runtime-caches same-origin successful GET responses except request paths containing `/api/`; it skips non-GET and cross-origin requests. No workspace-data GET endpoint is used by this app and no workspace records or generated PDFs are explicitly added to the cache. This is broader than a strict static-only allowlist: any future same-origin sensitive GET endpoint outside `/api/` could be cached. Do not add such an endpoint without cache exclusion and tests.
 - No application cookies, `sessionStorage`, analytics identifiers or optional tracking storage were found. Browser/host infrastructure may have separate behavior; confirm against current provider terms.
 
 ## Future integrations (not active)
@@ -39,4 +39,4 @@ Stripe checkout/portal adapter code is present but disabled and not connected to
 
 ## Required before release
 
-Confirm provider identity and GitHub's terms/DPA and deployment details; map controller/processor roles and lawful bases for host and support data; verify recipients, transfer mechanism, location and retention; define incident handling; decide whether a DPA is needed for any business-service configuration; and repeat a production network/hosting review after each integration change.
+Confirm provider identity and GitHub's terms/DPA and deployment details; map controller/processor roles and lawful bases for host and support data; verify recipients, transfer mechanism, location and retention; define incident handling; decide whether a DPA is needed for any business-service configuration; and repeat a production network/hosting review after each integration change. Never describe a source-only audit as a full GDPR assessment or claim that no personal information is processed by the host.

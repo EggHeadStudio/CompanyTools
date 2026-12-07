@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n','model','db','backup','pdf','ocr','stripe','icons','legal','app']
+JS=['i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     assert page.locator('html').get_attribute('lang')=='fi'
     assert page.evaluate("localStorage.getItem('invoicepico_interface_language')")=='fi'
     assert page.locator('a[href="#/legal/terms"]').count()==1
-    for slug in ['terms','privacy','data-backups','billing','cookies-storage','responsible-computing','company']:
+    for slug in ['terms','privacy','data-backups','billing','consumer-rights','cookies-storage','responsible-computing','company']:
         page.evaluate(f"() => goto('/legal/{slug}')")
         page.wait_for_timeout(120)
         assert page.locator('.legal-document h1').count()==1, f'Public legal route did not render: {slug}'
@@ -60,6 +60,14 @@ with sync_playwright() as p:
     page.evaluate("() => goto('/privacy')")
     page.wait_for_timeout(150)
     assert page.locator('.legal-document h1').inner_text()=='Privacy Policy'
+    page.evaluate("() => goto('/withdrawal')")
+    page.wait_for_timeout(120)
+    assert page.get_by_text('This page does not submit a request or create a receipt.').count()==1
+    assert page.get_by_role('heading',name='Withdrawal & cancellation').count()==1
+    page.keyboard.press('Tab')
+    assert page.evaluate("document.activeElement.classList.contains('skip-link')"), 'Keyboard skip link did not receive focus'
+    page.keyboard.press('Enter')
+    assert page.evaluate("document.activeElement.id === 'page-content'"), 'Skip link did not move focus to main content'
     page.evaluate("() => goto('/')")
     page.wait_for_timeout(180)
     page.screenshot(path=str(OUT/'invoicepico_landing.png'),full_page=True)
@@ -73,6 +81,10 @@ with sync_playwright() as p:
     page.wait_for_timeout(650)
     print('DASHBOARD',page.get_by_text('Good to see you.').count(),page.url)
     assert page.locator('[data-interface-language]').input_value()=='fi'
+    page.evaluate("() => goto('/app/legal')");page.wait_for_timeout(200)
+    assert page.locator('.release-readiness').count()==1
+    assert page.get_by_text('Commercial release: BLOCKED').count()==1
+    page.evaluate("() => goto('/app/dashboard')");page.wait_for_timeout(200)
     page.screenshot(path=str(OUT/'invoicepico_dashboard.png'),full_page=True)
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
     page.wait_for_timeout(500)
@@ -108,6 +120,7 @@ with sync_playwright() as p:
     page.evaluate("() => goto('/app/billing')")
     page.wait_for_timeout(350)
     print('BILLING banner',page.get_by_text('Explore the product. No surprise charges.').count())
+    assert page.get_by_text('not for sale').count()==3
     ack=page.locator('[data-form="legal-acknowledgement"]')
     assert ack.count()==1
     assert ack.locator('[data-action="record-local-ack"]').is_disabled()
@@ -138,6 +151,9 @@ with sync_playwright() as p:
     assert mp.locator('.legal-document h1').inner_text()=='Privacy Policy'
     mp.screenshot(path=str(OUT/'invoicepico_legal_mobile.png'),full_page=True)
     print('MOBILE legal width overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
+    mp.evaluate("() => goto('/withdrawal')");mp.wait_for_timeout(200)
+    assert mp.get_by_role('heading',name='Withdrawal & cancellation').count()==1
+    assert mp.evaluate('document.documentElement.scrollWidth <= innerWidth')
     mp.evaluate("() => goto('/app/dashboard')");mp.wait_for_timeout(350)
     mp.locator('[data-action="new-doc"][data-kind="payslip"]').last.click();mp.wait_for_timeout(650)
     print('PAYROLL editor',mp.get_by_text('Employee & pay period').count(), 'overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))

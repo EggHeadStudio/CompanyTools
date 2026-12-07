@@ -3,9 +3,9 @@ import {LANGUAGES,t} from './i18n.js';
 export const CURRENCIES = ['EUR','GBP','USD','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','JPY','INR','SGD','AED','ZAR'];
 export const COUNTRIES = ['Finland','United Kingdom','Ireland','Germany','France','Spain','Netherlands','Sweden','Norway','Denmark','United States','Canada','Australia','New Zealand','Other'];
 export const PLANS = {
-  simple: {label:'Simple',price:2.99,features:['invoice','receipt'],maxProfiles:1},
-  advanced: {label:'Advanced',price:4.99,features:['invoice','quote','credit','receipt'],maxProfiles:2},
-  entrepreneur: {label:'Entrepreneur',price:9.99,features:['invoice','quote','credit','receipt','payslip'],maxProfiles:10},
+  simple: {label:'Simple',features:['invoice','receipt'],maxProfiles:1},
+  advanced: {label:'Advanced',features:['invoice','quote','credit','receipt'],maxProfiles:2},
+  entrepreneur: {label:'Entrepreneur',features:['invoice','quote','credit','receipt','payslip'],maxProfiles:10},
 };
 export const KIND = {invoice:'Invoice',quote:'Quote',credit:'Credit note',receipt:'Receipt',payslip:'Payroll statement'};
 export const STATUS = ['draft','sent','paid','overdue','cancelled'];

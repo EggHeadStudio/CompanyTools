@@ -1,0 +1,21 @@
+# Responsibility matrix
+
+**Scope:** current local validation build and required future commercial allocation. This is a product/security planning aid, not a contractual allocation of liability.
+
+| Topic | User / business customer | InvoicePico provider / EggHeadStudio (identity TBD) | Browser, host or selected third party |
+|---|---|---|---|
+| Local source data | Enters only necessary and lawful data; checks source, recipient permissions and accuracy. | No access through current app API; must not misstate this limitation. | Browser/device stores origin data; host serves static files and may process request metadata. |
+| Invoice/tax content | Selects correct jurisdiction, tax treatment, numbers, payment details, recipients and statutory records; reviews each PDF. | Must describe unverified country support accurately; address actionable defects and duties imposed by law. | None for document calculations in current client flow. |
+| Payroll template | Restricts sensitive employee/pay data, verifies calculations/fields and lawful basis, protects exported copies. | Must not market a certified or international payroll engine; avoid remote transfer without lawful design and disclosure. | Browser/device may store local content. |
+| OCR | Chooses image, reviews suggested data before saving, removes unnecessary source images. | Maintains local-only implementation or re-discloses any future service. | Native OCR implementation/OS internals can vary; source cannot inspect them. |
+| Local storage | Secures device/profile; exports before reset/clear; handles device replacement. | Maintains code quality/security for systems it controls and communicates material limitations; cannot retrieve data never received. | Browser controls eviction/profile deletion/storage behavior. |
+| Backups and retention | Creates, verifies and stores encrypted backup; protects password; meets statutory record retention; chooses destination. | Provides working export/restore and addresses defects subject to applicable law; should not disclaim own actionable fault. | User-selected cloud drive/email/print may receive the exported content and controls its processing. |
+| Hosting and incident response | Uses HTTPS and current browser; reports suspected issue through an eventual monitored channel. | Must identify host role/contract, maintain incident and request handling, assess notification duties and provide an actual contact. | GitHub Pages processes web delivery; actual logs, location and retention require owner/account verification. |
+| Customer personal data in future cloud feature | Customer may be controller for business records. | Role must be determined per purpose; if acting as processor, implement GDPR Art. 28 terms and controls before processing. | Selected cloud/subprocessors may also process under their roles and agreements. |
+| Payment and account | Supplies accurate checkout/account details, protects credentials and reports unauthorized use. | Select actual seller/MoR/processor model; use server-verified entitlements, secure acceptance/receipts, cancellation/refund/withdrawal and support. | Stripe/Firebase/Cloudflare are scaffold or future candidates only; none is active in current app flow. |
+| Consumer rights | Uses clear cancellation/withdrawal actions and retains acknowledgement. | Must honor applicable mandatory remedies, seller duties and response periods; cannot delegate all duties to processor. | Backend/email delivery provider may carry notice/receipt only after selected and disclosed. |
+| Security / third-party failures | Keeps device/backup credentials safe and reviews their chosen providers. | Responsible for actionable failures in provider-controlled code/systems and statutory duties; limits only after proportionate legal review. | Browser/host/cloud/provider failures are not automatically attributable to either party; facts and law determine responsibility. |
+
+## Non-negotiable release principle
+
+User backup duties and local-device risks do not waive provider responsibility for defects, misleading claims, security or privacy failures, and mandatory legal rights. Liability language must be reviewed for the final customer type and jurisdiction; no global immunity or automatic consumer cap is appropriate.

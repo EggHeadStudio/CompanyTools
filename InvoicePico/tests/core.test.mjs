@@ -6,6 +6,7 @@ import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText} from '../src/ocr.js';
 import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale} from '../src/i18n.js';
 import {LEGAL_DOCUMENTS,LEGAL_INDEX,LEGAL_VERSION,createLocalAcknowledgement} from '../src/legal.js';
+import {LEGAL_CONFIGURATION,commercialReleaseChecks,releaseReadiness} from '../src/release-readiness.js';
 
 const sample=(kind='invoice')=>{const ws=createWorkspace('Test Ltd','entrepreneur');ws.org.name='Test Ltd';const d=makeDocument(ws,kind);d.client={name:'Acme Ltd'};d.lines=[{id:'one',description:'Service',quantity:2,price:100,taxRate:25.5,discount:0}];return {ws,d}};
 test('all three demonstration tiers exist independently',()=>{const d=demoWorkspaces();assert.equal(d.length,3);assert.deepEqual(d.map(x=>x.plan),['simple','advanced','entrepreneur']);assert.equal(new Set(d.map(x=>x.id)).size,3)});
@@ -19,7 +20,7 @@ test('payroll deductions compute manually without implied tax rate',()=>{const {
 test('numbering increments within each type and current year',()=>{const ws=createWorkspace();ws.documents.push(makeDocument(ws,'invoice'));const next=makeDocument(ws,'invoice');assert.match(next.number,/INV-\d{4}-0002/);assert.match(documentNumber(ws,'quote'),/QTE-\d{4}-0001/)});
 test('tax values outside range constrained',()=>{const {d}=sample();d.lines[0].taxRate=200;const r=calculateDocument(d);assert.equal(r.tax,200)});
 test('validation catches missing customer and zero lines',()=>{const {ws,d}=sample();d.client={name:''};d.lines=[];const errors=validateDocument(d,ws.org);assert.ok(errors.some(e=>e.includes('customer')));assert.ok(errors.some(e=>e.includes('line')))});
-test('paid plans are distinct capability previews',()=>{assert.equal(PLANS.simple.features.includes('payslip'),false);assert.equal(PLANS.entrepreneur.features.includes('payslip'),true);assert.ok(PLANS.advanced.price<PLANS.entrepreneur.price)});
+test('demo tiers are distinct capability previews and contain no sale prices',()=>{assert.equal(PLANS.simple.features.includes('payslip'),false);assert.equal(PLANS.entrepreneur.features.includes('payslip'),true);for(const plan of Object.values(PLANS))assert.equal(Object.hasOwn(plan,'price'),false)});
 test('malformed import rejected',()=>{assert.throws(()=>sanitizeImportedWorkspace({clients:[],org:{}}),/Unsupported/)});
 test('import becomes a new distinct workspace',()=>{const ws=createWorkspace();const imported=sanitizeImportedWorkspace(ws);assert.notEqual(imported.id,ws.id);assert.equal(imported.plan,ws.plan)});
 test('encrypted backup contains no plaintext customer/company name',async()=>{const ws=createWorkspace('Secret Customer Ltd');const s=await encryptBackup(ws,'safe-backup-passphrase');assert.ok(s.includes('AES-256-GCM'));assert.ok(!s.includes('Secret Customer Ltd'));const unwrapped=await decryptBackup(s,'safe-backup-passphrase');assert.equal(unwrapped.name,'Secret Customer Ltd');assert.notEqual(unwrapped.id,ws.id)});
@@ -65,15 +66,27 @@ test('legacy documents without language use English when imported',()=>{
  const ws=createWorkspace('Legacy Ltd');const legacy=structuredClone(ws);legacy.documents=[{id:'old',kind:'invoice',currency:'EUR',number:'INV-OLD',lines:[]}];delete legacy.settings.defaultDocumentLanguage;
  const restored=sanitizeImportedWorkspace(legacy);assert.equal(restored.settings.defaultDocumentLanguage,'en');assert.equal(restored.documents[0].documentLanguage,'en');
 });
-test('all seven legal drafts are directly addressable and explicitly marked as drafts',()=>{
- assert.equal(LEGAL_DOCUMENTS.length,7);assert.equal(Object.keys(LEGAL_INDEX).length,7);
- for(const slug of ['terms','privacy','data-backups','billing','cookies-storage','responsible-computing','company'])assert.ok(LEGAL_INDEX[slug]);
- assert.match(LEGAL_INDEX.company.sections[0][1],/INSERT VERIFIED LEGAL NAME/);
+test('all eight legal drafts are directly addressable and explicitly marked as drafts',()=>{
+ assert.equal(LEGAL_DOCUMENTS.length,8);assert.equal(Object.keys(LEGAL_INDEX).length,8);
+ for(const slug of ['terms','privacy','data-backups','billing','consumer-rights','cookies-storage','responsible-computing','company'])assert.ok(LEGAL_INDEX[slug]);
+ assert.match(LEGAL_INDEX.company.sections[0][1],/PENDING — not supplied/);
  assert.match(LEGAL_INDEX.billing.sections[0][1],/No live subscriptions/);
  assert.match(LEGAL_INDEX.privacy.sections[1][1],/IndexedDB/);
+ assert.match(LEGAL_INDEX['consumer-rights'].sections[2][1],/19 June 2026/);
+ assert.match(LEGAL_INDEX.terms.sections.find(([title])=>title==='Proportionate liability and mandatory rights')[1],/No such cap is agreed/);
  assert.ok(LEGAL_INDEX['data-backups'].sections.some(([title])=>title==='EggHeadStudio responsibilities'));
  assert.ok(LEGAL_INDEX['data-backups'].sections.some(([title])=>title.startsWith('Customer responsibilities')));
  assert.ok(LEGAL_VERSION.startsWith('draft-'));
+});
+test('commercial release validator never approves this build and identifies missing owner inputs',()=>{
+ const checks=commercialReleaseChecks();
+ assert.equal(releaseReadiness().overall,'BLOCKED');
+ assert.ok(checks.some(x=>x.id==='seller-identity'&&x.status==='BLOCKED'));
+ assert.ok(checks.some(x=>x.id==='withdrawal-cancellation'&&x.status==='BLOCKED'));
+ assert.ok(checks.some(x=>x.id==='demo-mode'&&x.status==='PASS'));
+ assert.ok(checks.some(x=>x.id==='nonessential-tracking'&&x.status==='N/A'));
+ assert.equal(LEGAL_CONFIGURATION.legalSellerName,'');
+ assert.doesNotMatch(JSON.stringify(releaseReadiness()),/legally compliant/i);
 });
 test('local legal test acknowledgment requires both explicit choices and is never represented as secure evidence',()=>{
  assert.throws(()=>createLocalAcknowledgement({termsAccepted:true,privacyAcknowledged:false}),/review both/i);
@@ -86,4 +99,7 @@ test('static validation build has no app upload, analytics or active billing flo
  assert.doesNotMatch(app,/\bfetch\s*\(|XMLHttpRequest|sendBeacon/i);assert.doesNotMatch(ocr,/\bfetch\s*\(|XMLHttpRequest|sendBeacon/i);
  assert.match(stripe,/enabled\s*:\s*false/);assert.doesNotMatch(app,/startCheckout\s*\(/);
  assert.match(worker,/url\.origin\s*!==\s*self\.location\.origin/);assert.match(worker,/request\.method\s*!==\s*'GET'/);
+ assert.match(worker,/release-readiness\.js/);
+ assert.match(app,/function withdrawalPage\(\)/);assert.match(app,/This page does not submit a request or create a receipt/);
+ assert.match(app,/Demo preview <span>not for sale<\/span>/);assert.doesNotMatch(app,/€\$\{PLANS\[id\]\.price/);
 });
