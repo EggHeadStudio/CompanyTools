@@ -1,28 +1,31 @@
-# Branding and demo plan capability status
+﻿# Branding and demo plan capability status
 
-All three plan levels remain local **demo previews**. The browser-side matrix is centralized in `PLANS` in `src/model.js`; it is not a production entitlement system.
+All three tiers are local **demo previews**, not production entitlements.
 
 | Capability | Simple | Advanced | Entrepreneur |
 |---|---:|---:|---:|
 | Default InvoicePico document styling | Yes | Yes | Yes |
-| Company logo upload (PNG/JPEG/WebP; resized locally) | No | Yes | Yes |
-| Accent color with contrast threshold | No | Yes | Yes |
-| Logo size (small/medium/large) | No | No | Yes |
-| Logo placement (left/right) | No | No | Yes |
-| Workspace accent color | No | No | Yes |
-| Signature drawing and document placement | No | No | **Not implemented** |
+| Local company logo (PNG/JPEG/WebP) | No | Yes | Yes |
+| Document accent color | No | Yes | Yes |
+| Logo size and placement | No | No | Yes |
+| Classic / Modern / Compact layout choices | No | No | Yes |
+| Workspace accent | No | No | Yes |
+| Per-document visual signature mark | No | No | Yes |
+| Payslip signature | No | No | No |
 
-The Simple renderer suppresses the upper-left InvoicePico mark and shows the seller name there; its PDF footer says “Created with InvoicePico.” Advanced and Entrepreneur documents can use a validated local company raster logo and accent. Logo aspect ratio is preserved in PDF drawing. Entrepreneur placement and size are reflected in the preview/PDF; workspace accent is scoped to the authenticated workspace shell.
+Simple PDF output uses the seller name instead of the InvoicePico mark and adds a small product footer. Advanced and Entrepreneur can use a locally resized company logo and validated accent. Entrepreneur logo size/placement and selected layout are captured in document snapshots. The selected branding and signature data remain in the workspace object and encrypted backup.
 
-Brand settings are included in the existing workspace object and encrypted backup. New documents receive a small appearance snapshot. Existing sent documents keep their seller and appearance snapshots when settings change; legacy records are migrated to a best-effort snapshot. Duplicated documents are drafts and inherit the current preview tier and settings. Switching demo tiers does not delete saved logo/brand settings.
+Entrepreneur signatures use normalized vector points, with per-document enable, size and fixed placement choices. Pointer input supports mouse/touch/stylus-compatible events; the canvas uses `touch-action:none` during drawing. The PDF renderer draws the mark once in the concluding section/page, with a dedicated final page section when required by pagination. Payslips suppress signatures. A drawn mark is not an electronic identity or a verified signature.
 
-## Limits
+Compact uses distinct header/table positions, tighter row spacing and a higher line capacity. In a representative 34-row invoice test, Classic produced 10 pages and Compact 6. This is a sample, not a universal page-count guarantee.
 
-- Plan selection is client-side demonstration behavior, not an access-control boundary. Future paid entitlements need server verification.
-- There is no custom per-document branding editor, signature editor, signature renderer, live settings preview, or workspace logo in the app header yet. `document.signature` is reserved in the capability map but must not be presented as a delivered feature.
-- `modern` currently changes the document header accent bar; `compact` is stored as a preset but does not yet have a distinct compact pagination/layout implementation.
-- PDF preview and export have not had a dedicated visual comparison for every brand option, every document kind, or multipage output after these branding changes.
-- SVG upload is deliberately not accepted. Only PNG, JPEG and WebP images are accepted and rasterized locally.
-- Historical records created before this migration cannot recover a prior logo/theme that was never stored; their migration captures the current workspace appearance as the best available baseline.
+## Verification and limits
 
-The project remains blocked for commercial release under `COMMERCIAL_RELEASE_BLOCKERS.md`.
+- Capability gates and safe signature-coordinate import bounds have unit coverage.
+- Backup round-trip preserves signature and branding; the browser test confirms signature strokes survive a reload.
+- Representative Entrepreneur invoice PDF output was visually reviewed, including a multipage Compact final page with the signature.
+- Full combinations of brand accent, logo dimensions/aspect ratios, right placement, all document kinds, page sizes, localization and dense content have not been visually tested.
+- The PDF exporter rasterizes complete pages at 1240 × 1754 canvas resolution; PDF text is not selectable/searchable and output depends on browser/system font rendering.
+- Plan selection is client-side demo behavior, not a security boundary. SVG uploads are deliberately unsupported. Legacy documents cannot recover styling that was never captured.
+
+Commercial launch remains blocked; see `COMMERCIAL_RELEASE_BLOCKERS.md`.

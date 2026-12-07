@@ -40,3 +40,11 @@ Stripe checkout/portal adapter code is present but disabled and not connected to
 ## Required before release
 
 Confirm provider identity and GitHub's terms/DPA and deployment details; map controller/processor roles and lawful bases for host and support data; verify recipients, transfer mechanism, location and retention; define incident handling; decide whether a DPA is needed for any business-service configuration; and repeat a production network/hosting review after each integration change. Never describe a source-only audit as a full GDPR assessment or claim that no personal information is processed by the host.
+
+## Batch 004.1 supplement — OCR application and signature data
+
+The scan-to-document feature keeps OCR suggestions in page memory until the user applies reviewed fields or saves/updates a contact. Applying the scan writes only the approved contact fields to the selected local document after conflict handling. The implementation adds no OCR upload endpoint or remote OCR processor.
+
+Entrepreneur signature strokes are normalized point arrays stored as part of the selected document in IndexedDB. They are included in encrypted user-created backups and are sanitized on import. PDF generation draws the strokes locally in the browser. The app does not collect signature images or send stroke points to an application server. A signature is a visual document mark, not a verified identity credential.
+
+These statements describe application source behavior. They are not a packet capture of the live GitHub Pages host; static host request metadata can still be processed by the hosting provider.

@@ -2,22 +2,18 @@
 
 **Run date:** 7 December 2026
 
-## Performed
+## Automated and browser checks
 
-- `npm.cmd test`: 38/38 tests passed. Unit tests cover text extraction, labeled seller/buyer blocks, registration number/country parsing, OCR-language metadata and local-only OCR source references.
-- `npm.cmd run check`: passed across application modules and service worker.
-- `python tests/browser_in_memory.py`: passed its existing fake-IndexedDB browser flow, including manual scan text extraction, contact form, document/PDF, backup and mobile layout. No page errors or tested horizontal overflow.
-- Smart Scan view overflow was checked in the browser harness at 320, 375, 390, 430, 768, 1024 and 1440 px; all passed.
-- Separate local HTTP Playwright check used a synthetic canvas-rendered English business card at `http://127.0.0.1:8765/InvoicePico/`. The page loaded the local Tesseract API/core/model, recognized “Northstar Design Oy”, produced the editable review form and reported no console/page errors.
-- Local OCR assets and all eight model paths were served from the project subpath; no OCR CDN or OCR API was used.
-- `git diff --check`: passed; Git reported only its normal Windows LF/CRLF conversion notices.
+- `npm.cmd test`: 40/40 tests passed, including extraction parsing, seller/customer block distinction, OCR language metadata and local processing source checks.
+- `npm.cmd run check`: syntax checks passed for application modules and service worker.
+- `python tests/browser_batch_004_1.py`: existing-invoice source selection, manual text extraction, explicit buyer selection, application to the open document, populated name preservation, unchanged financial total, and no page errors.
+- The same browser test exercised the editor and scan screen at 320, 375, 390, 430, 768, 1024 and 1440 CSS pixel widths without horizontal overflow.
+- A separate local Edge/HTTP test exercised bundled English OCR against a synthetic business-card image. It recognized “Northstar Design Oy”; this is a single sample only.
 
 ## Not tested
 
-- Physical camera capture, camera-denied and camera-in-use behavior on real iPhone/Android devices.
-- Safari and Firefox OCR worker execution, low-memory devices, every model language, model cold-cache performance, and offline-first installation.
-- A broad corpus of synthetic invoice layouts, rotated/cropped edge cases, blurred/low-light images, and country-specific identifiers.
-- The existing in-memory browser harness uses fake IndexedDB and does not prove persistence or service-worker behavior. The one OCR end-to-end run was a manual local Chromium check, not a committed automated image fixture.
+- Physical iPhone/Android camera, denied/in-use camera permissions, Safari, Firefox, all OCR model languages, low-memory hardware, difficult photo conditions or a representative invoice image corpus.
+- Camera resources and worker behavior across actual device navigation/suspend/resume cycles.
+- Live GitHub Pages deployment, production cache behavior, installation or offline use.
 
-The recognition check confirms the local English OCR path only. It is not evidence that every image or language will parse correctly.
-
+Automated extraction checks and one image run do not establish accuracy on arbitrary source documents.

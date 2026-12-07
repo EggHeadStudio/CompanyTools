@@ -1,35 +1,28 @@
-# Smart Scan implementation status
+﻿# Smart Scan implementation status
 
 **Reviewed:** 7 December 2026
 
 ## Runtime
 
-- OCR engine: Tesseract.js **7.0.0**, Web Worker API, Apache-2.0.
-- OCR core: tesseract.js-core **7.0.0**, Apache-2.0.
-- Language model source: `tesseract-ocr/tessdata_fast`, Apache-2.0, LSTM models.
-- Languages shipped: English (`eng`), Finnish (`fin`), Estonian (`est`), Swedish (`swe`), German (`deu`), French (`fra`), Spanish (`spa`) and Turkish (`tur`).
-- The worker, four compatible core loader files, JavaScript API and compressed language data are stored under `assets/tesseract/`. Total checked-in asset size is about 40.9 MB.
-- OCR assets are lazy-loaded on the first scan. Requests use the current same-origin app base path, including the GitHub Pages `/CompanyTools/InvoicePico/` project path. The app does not call an OCR service or transmit the image/text.
-- Worker termination runs in a `finally` block. Images are limited to 12 MB and scaled to a 2400 px maximum edge; image bitmaps are closed after processing. Tesseract's trained data cache and the service worker may retain downloaded OCR assets locally for later/offline use.
+- Tesseract.js 7.0.0, local Web Worker and local `tessdata_fast` models for English, Finnish, Estonian, Swedish, German, French, Spanish and Turkish (about 40.9 MB of checked-in OCR assets).
+- OCR code and models load on demand from the same-origin application path. No OCR image/text API or third-party OCR service is used.
+- Images are limited to 12 MB and scaled to a 2400 px maximum edge. Temporary object URLs and camera tracks are released; worker shutdown is handled in the recognition lifecycle.
 
-## User flow implemented
+## Workflows
 
-- Camera button requests a rear-facing stream only after a click. Capture draws a temporary JPEG locally. Cancel, navigation and page exit stop all stream tracks.
-- File input supports JPG, PNG and WebP, including the mobile environment-camera hint. Desktop users can drop a file on the upload control.
-- Users can rotate, trim up to 35% from each image edge, retake/select another image, choose an OCR language, retry recognition, or paste text manually.
-- Extraction suggests a name, email, phone, postal code, city, country, VAT ID, business registration number and contact person using deterministic text heuristics. Labeled `FROM` and `BILL TO` sections allow an explicit supplier/customer choice.
-- Results remain editable. Saving creates a new contact only after the user submits the review form; the flow does not update an existing client automatically.
-- Recognition status and setup/recognition timeouts are surfaced without blocking the interface.
+- Camera capture, image selection/drop, rotation, crop, OCR-language choice, retry, and manual text extraction are supported.
+- The user can scan from an open document. Before leaving the editor the draft is saved; the route retains the document ID and returns to that editor.
+- Business card and existing invoice modes are distinct. Existing-invoice content requires explicit customer/Bill to or supplier/From selection before application.
+- Suggested contact fields are editable and individually approved. A user can apply reviewed fields to the open document, save a new client, or update a selected client after confirmation.
+- Conflicting populated document fields show a comparison and allow filling empty fields, replacing reviewed fields or canceling. Unrelated document and financial fields are not imported.
+- OCR data remains transient until the user applies/saves it. Current document contact fields and customer changes persist in local workspace storage.
 
-## Known limitations
+## Verification
 
-- The parser is heuristic and can misread OCR output, country names, phone numbers, addresses, or invoice role headings. It is not a certified data extractor. Verify every field.
-- No confidence percentage is shown. Tesseract's document-wide confidence is not a defensible field-level confidence signal.
-- No OCR model beyond the eight listed above is installed. Other UI languages do not imply OCR support.
-- The scan result currently saves a new contact; applying the result directly to an open document or confirming an overwrite of an existing contact is not implemented.
-- Camera permission/device behavior has not been tested on physical iOS or Android hardware. Browser camera access generally requires HTTPS or localhost.
-- Local processing means the app sends no image/text request. GitHub Pages still serves static files and may process ordinary visitor request metadata; see the data-flow and privacy documents.
+- Unit tests cover text-field extraction, labeled seller/customer blocks, OCR language metadata and local-source assumptions.
+- `tests/browser_batch_004_1.py` exercises existing-invoice role selection, application to an open invoice, preservation of a populated customer name, and unchanged invoice totals.
+- A separate local Edge test previously recognized a synthetic English business card using the bundled model. This is a one-run desktop test, not a broad image corpus evaluation.
 
-## Compatibility and provenance
+## Limitations
 
-The ESM API, worker, core loaders and models have local licenses alongside the assets. The versioned upstream API and local-file guidance are documented by the [Tesseract.js upstream README](https://github.com/naptha/tesseract.js/blob/master/README.md) and [local installation guide](https://github.com/naptha/tesseract.js/blob/master/docs/local-installation.md). Upstream documentation describes local worker/core/language paths and Web Worker recognition. This build uses version 7 APIs and has been exercised in desktop Chromium via the local `/InvoicePico/` path; no cross-browser compatibility claim is made.
+The parser is heuristic and can misread roles, addresses, identifiers and OCR errors. It has no defensible field-level confidence. Physical iOS/Android camera permissions and capture, Safari/Firefox workers, all OCR models, low-memory devices, difficult/rotated images and broad country-specific formats remain untested. Other UI languages do not imply OCR model support. The GitHub Pages host still receives normal static-site request metadata; “local OCR” only means image/text recognition is not sent to an application OCR service.

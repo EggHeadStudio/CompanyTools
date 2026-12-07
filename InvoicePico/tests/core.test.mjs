@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS,planHasCapability} from '../src/model.js';
+import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,sanitizeSignature,formatMoney,PLANS,planHasCapability} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText,OCR_LANGUAGES} from '../src/ocr.js';
 import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale} from '../src/i18n.js';
@@ -22,6 +22,11 @@ test('tax values outside range constrained',()=>{const {d}=sample();d.lines[0].t
 test('validation catches missing customer and zero lines',()=>{const {ws,d}=sample();d.client={name:''};d.lines=[];const errors=validateDocument(d,ws.org);assert.ok(errors.some(e=>e.includes('customer')));assert.ok(errors.some(e=>e.includes('line')))});
 test('demo tiers are distinct capability previews and contain no sale prices',()=>{assert.equal(PLANS.simple.features.includes('payslip'),false);assert.equal(PLANS.entrepreneur.features.includes('payslip'),true);for(const plan of Object.values(PLANS))assert.equal(Object.hasOwn(plan,'price'),false)});
 test('branding capabilities are centrally gated by demo plan',()=>{assert.equal(planHasCapability('simple','document.customLogo'),false);assert.equal(planHasCapability('advanced','document.customLogo'),true);assert.equal(planHasCapability('advanced','workspace.branding'),false);assert.equal(planHasCapability('entrepreneur','workspace.branding'),true);assert.equal(planHasCapability('entrepreneur','document.signature'),true)});
+test('signature defaults off and imports only safe normalized vector strokes',()=>{
+ const ws=createWorkspace('Signature Ltd','entrepreneur'),doc=makeDocument(ws,'invoice');assert.deepEqual(doc.signature,{enabled:false,position:'dedicated',size:'medium',strokes:[]});
+ const clean=sanitizeSignature({enabled:true,position:'seller',size:'large',strokes:[[{x:0,y:0},{x:1,y:1},{x:2,y:.5}],[{x:.2,y:.2}]]});
+ assert.equal(clean.enabled,true);assert.equal(clean.position,'seller');assert.equal(clean.size,'large');assert.deepEqual(clean.strokes,[[{x:0,y:0},{x:1,y:1}]]);
+});
 test('malformed import rejected',()=>{assert.throws(()=>sanitizeImportedWorkspace({clients:[],org:{}}),/Unsupported/)});
 test('import becomes a new distinct workspace',()=>{const ws=createWorkspace();const imported=sanitizeImportedWorkspace(ws);assert.notEqual(imported.id,ws.id);assert.equal(imported.plan,ws.plan)});
 test('import sanitizes logo formats and branding snapshot values',()=>{const ws=createWorkspace('Brand Ltd','simple'),doc=makeDocument(ws,'invoice');doc.sellerSnapshot={...ws.org,logoData:'data:image/svg+xml;base64,PHN2Zz4='};doc.brandingSnapshot={plan:'simple',accent:'url(javascript:alert(1))',logoPlacement:'outside',logoSize:'huge',layout:'freeform',signatureStrokes:[[{x:2,y:0},{x:.5,y:.5}]]};ws.org.logoData='data:image/svg+xml;base64,PHN2Zz4=';ws.documents.push(doc);const restored=sanitizeImportedWorkspace(ws);assert.equal(restored.org.logoData,'');assert.equal(restored.documents[0].sellerSnapshot.logoData,'');assert.equal(restored.documents[0].brandingSnapshot.accent,'#7653ec');assert.equal(restored.documents[0].brandingSnapshot.logoPlacement,'left');assert.equal(restored.documents[0].brandingSnapshot.signatureStrokes.length,0)});
@@ -63,9 +68,9 @@ test('document language stays per-document and does not change calculations or c
  const total=calculateDocument(a).total;a.documentLanguage='de';b.documentLanguage='en';assert.equal(calculateDocument(a).total,total);assert.equal(a.currency,'EUR');assert.equal(b.documentLanguage,'en');assert.equal(ws.settings.defaultDocumentLanguage,'fi');
 });
 test('backup round trip preserves workspace document language and shared interface preference',async()=>{
- const ws=createWorkspace('Language Ltd','simple','fi'),doc=makeDocument(ws,'invoice');doc.documentLanguage='de';doc.brandingSnapshot.accent='#244da0';ws.settings.workspaceBranding.accent='#287858';ws.documents.push(doc);
+ const ws=createWorkspace('Language Ltd','entrepreneur','fi'),doc=makeDocument(ws,'invoice');doc.documentLanguage='de';doc.brandingSnapshot.accent='#244da0';doc.brandingSnapshot.layout='compact';doc.signature={enabled:true,position:'below-notes',size:'large',strokes:[[{x:.1,y:.8},{x:.3,y:.4},{x:.9,y:.6}]]};ws.settings.workspaceBranding.accent='#287858';ws.documents.push(doc);
  const encoded=await encryptBackup(ws,'safe-backup-passphrase',{interfaceLanguage:'fi'}),restored=await decryptBackup(encoded,'safe-backup-passphrase');
- assert.equal(restored.settings.defaultDocumentLanguage,'fi');assert.equal(restored.documents[0].documentLanguage,'de');assert.equal(restored.documents[0].brandingSnapshot.accent,'#244da0');assert.equal(restored.settings.workspaceBranding.accent,'#287858');assert.equal(restored.__backupPreferences.interfaceLanguage,'fi');
+ assert.equal(restored.settings.defaultDocumentLanguage,'fi');assert.equal(restored.documents[0].documentLanguage,'de');assert.equal(restored.documents[0].brandingSnapshot.accent,'#244da0');assert.equal(restored.documents[0].brandingSnapshot.layout,'compact');assert.deepEqual(restored.documents[0].signature,doc.signature);assert.equal(restored.settings.workspaceBranding.accent,'#287858');assert.equal(restored.__backupPreferences.interfaceLanguage,'fi');
 });
 test('legacy documents without language use English when imported',()=>{
  const ws=createWorkspace('Legacy Ltd');const legacy=structuredClone(ws);legacy.documents=[{id:'old',kind:'invoice',currency:'EUR',number:'INV-OLD',lines:[]}];delete legacy.settings.defaultDocumentLanguage;
@@ -119,4 +124,10 @@ test('landing hero selects exactly one correctly based responsive WebP source',a
  assert.match(css,/@media\(max-width:1023px\)\{\.hero\{display:flex;flex-direction:column/);
  assert.match(css,/aspect-ratio:1080\/1920/);
  assert.ok(desktop.size>1000&&mobile.size>1000);
+});
+test('new scan, signature and compact controls use the existing translation and capability systems',async()=>{
+ const [app,pdf]=await Promise.all([readFile(new URL('../src/app.js',import.meta.url),'utf8'),readFile(new URL('../src/pdf.js',import.meta.url),'utf8')]);
+ for(const {code} of LANGUAGES)for(const key of ['Scan & Autofill','Apply to this document','Signature','Enable signature for this document','Compact'])assert.ok(hasTranslation(key,code),`${code} missing feature label: ${key}`);
+ assert.match(app,/data-action="apply-scan-to-document"/);assert.match(app,/reviewedScanValues\(form\)/);assert.match(app,/scanPartyConfirmed/);assert.match(app,/data-signature-field="enabled"/);
+ assert.match(pdf,/layout==='compact'/);assert.match(pdf,/function drawSignature\(/);assert.match(pdf,/doc\.kind==='payslip'\|\|!planHasCapability\(doc\.brandingSnapshot\?\.plan\|\|'simple','document\.signature'\)/);
 });
