@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS} from '../src/model.js';
+import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS,planHasCapability} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
-import {parseContactText} from '../src/ocr.js';
+import {parseContactText,OCR_LANGUAGES} from '../src/ocr.js';
 import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale} from '../src/i18n.js';
 import {LEGAL_DOCUMENTS,LEGAL_INDEX,LEGAL_VERSION,createLocalAcknowledgement} from '../src/legal.js';
 import {LEGAL_CONFIGURATION,commercialReleaseChecks,releaseReadiness} from '../src/release-readiness.js';
@@ -21,13 +21,18 @@ test('numbering increments within each type and current year',()=>{const ws=crea
 test('tax values outside range constrained',()=>{const {d}=sample();d.lines[0].taxRate=200;const r=calculateDocument(d);assert.equal(r.tax,200)});
 test('validation catches missing customer and zero lines',()=>{const {ws,d}=sample();d.client={name:''};d.lines=[];const errors=validateDocument(d,ws.org);assert.ok(errors.some(e=>e.includes('customer')));assert.ok(errors.some(e=>e.includes('line')))});
 test('demo tiers are distinct capability previews and contain no sale prices',()=>{assert.equal(PLANS.simple.features.includes('payslip'),false);assert.equal(PLANS.entrepreneur.features.includes('payslip'),true);for(const plan of Object.values(PLANS))assert.equal(Object.hasOwn(plan,'price'),false)});
+test('branding capabilities are centrally gated by demo plan',()=>{assert.equal(planHasCapability('simple','document.customLogo'),false);assert.equal(planHasCapability('advanced','document.customLogo'),true);assert.equal(planHasCapability('advanced','workspace.branding'),false);assert.equal(planHasCapability('entrepreneur','workspace.branding'),true);assert.equal(planHasCapability('entrepreneur','document.signature'),true)});
 test('malformed import rejected',()=>{assert.throws(()=>sanitizeImportedWorkspace({clients:[],org:{}}),/Unsupported/)});
 test('import becomes a new distinct workspace',()=>{const ws=createWorkspace();const imported=sanitizeImportedWorkspace(ws);assert.notEqual(imported.id,ws.id);assert.equal(imported.plan,ws.plan)});
+test('import sanitizes logo formats and branding snapshot values',()=>{const ws=createWorkspace('Brand Ltd','simple'),doc=makeDocument(ws,'invoice');doc.sellerSnapshot={...ws.org,logoData:'data:image/svg+xml;base64,PHN2Zz4='};doc.brandingSnapshot={plan:'simple',accent:'url(javascript:alert(1))',logoPlacement:'outside',logoSize:'huge',layout:'freeform',signatureStrokes:[[{x:2,y:0},{x:.5,y:.5}]]};ws.org.logoData='data:image/svg+xml;base64,PHN2Zz4=';ws.documents.push(doc);const restored=sanitizeImportedWorkspace(ws);assert.equal(restored.org.logoData,'');assert.equal(restored.documents[0].sellerSnapshot.logoData,'');assert.equal(restored.documents[0].brandingSnapshot.accent,'#7653ec');assert.equal(restored.documents[0].brandingSnapshot.logoPlacement,'left');assert.equal(restored.documents[0].brandingSnapshot.signatureStrokes.length,0)});
 test('encrypted backup contains no plaintext customer/company name',async()=>{const ws=createWorkspace('Secret Customer Ltd');const s=await encryptBackup(ws,'safe-backup-passphrase');assert.ok(s.includes('AES-256-GCM'));assert.ok(!s.includes('Secret Customer Ltd'));const unwrapped=await decryptBackup(s,'safe-backup-passphrase');assert.equal(unwrapped.name,'Secret Customer Ltd');assert.notEqual(unwrapped.id,ws.id)});
 test('wrong backup password rejected',async()=>{const s=await encryptBackup(createWorkspace(),'password-1234');await assert.rejects(()=>decryptBackup(s,'bad-password'),/Unable to unlock/)});
 test('short backup passphrase rejected',async()=>{await assert.rejects(()=>encryptBackup(createWorkspace(),'short'),/10 characters/)});
 test('corrupt backup format rejected',async()=>{await assert.rejects(()=>decryptBackup('{"format":"wrong"}','long-password'),/Unsupported/)});
 test('scan extraction finds name, email and VAT number',()=>{const c=parseContactText('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT: GB123456789');assert.equal(c.name,'Acme Ltd');assert.equal(c.email,'contact@acme.com');assert.ok(c.vatId.includes('GB'))});
+test('invoice scan distinguishes seller and buyer blocks when both are labeled',()=>{const text='FROM:\nSupplier Ltd\nSupplier Road 4\nsales@supplier.example\nVAT ID: DE123456789\nBILL TO:\nCustomer Oy\nBuyer Avenue 8\n00100 Helsinki\nhello@customer.example\nVAT ID: FI12345678';const buyer=parseContactText(text,'buyer'),seller=parseContactText(text,'seller');assert.equal(buyer.name,'Customer Oy');assert.equal(buyer.email,'hello@customer.example');assert.equal(buyer.city,'Helsinki');assert.equal(seller.name,'Supplier Ltd');assert.equal(seller.email,'sales@supplier.example');assert.equal(seller.partyBlocksDetected,true);const business=parseContactText('Example Oy\nY-tunnus: 1234567-8\nFinland');assert.equal(business.registrationNumber,'1234567-8');assert.equal(business.country,'Finland')});
+test('local OCR language assets cover all seven requested market languages and English',()=>{assert.deepEqual(Object.keys(OCR_LANGUAGES),['en','fi','et','sv','de','fr','es','tr']);assert.equal(OCR_LANGUAGES.fi.code,'fin')});
+test('scan source loads only local OCR code and has no TextDetector or remote URL dependency',async()=>{const source=await readFile(new URL('../src/ocr.js',import.meta.url),'utf8');assert.match(source,/assets\/tesseract/);assert.doesNotMatch(source,/TextDetector|https?:\/\//i)});
 test('format money across global currencies',()=>{assert.match(formatMoney(10.5,'EUR'),/10[.,]50/);assert.ok(formatMoney(20,'JPY').includes('20'))});
 test('encryption works for a workspace larger than typical JS spread-call limits',async()=>{
  const ws=createWorkspace('Growing business');
@@ -58,9 +63,9 @@ test('document language stays per-document and does not change calculations or c
  const total=calculateDocument(a).total;a.documentLanguage='de';b.documentLanguage='en';assert.equal(calculateDocument(a).total,total);assert.equal(a.currency,'EUR');assert.equal(b.documentLanguage,'en');assert.equal(ws.settings.defaultDocumentLanguage,'fi');
 });
 test('backup round trip preserves workspace document language and shared interface preference',async()=>{
- const ws=createWorkspace('Language Ltd','simple','fi'),doc=makeDocument(ws,'invoice');doc.documentLanguage='de';ws.documents.push(doc);
+ const ws=createWorkspace('Language Ltd','simple','fi'),doc=makeDocument(ws,'invoice');doc.documentLanguage='de';doc.brandingSnapshot.accent='#244da0';ws.settings.workspaceBranding.accent='#287858';ws.documents.push(doc);
  const encoded=await encryptBackup(ws,'safe-backup-passphrase',{interfaceLanguage:'fi'}),restored=await decryptBackup(encoded,'safe-backup-passphrase');
- assert.equal(restored.settings.defaultDocumentLanguage,'fi');assert.equal(restored.documents[0].documentLanguage,'de');assert.equal(restored.__backupPreferences.interfaceLanguage,'fi');
+ assert.equal(restored.settings.defaultDocumentLanguage,'fi');assert.equal(restored.documents[0].documentLanguage,'de');assert.equal(restored.documents[0].brandingSnapshot.accent,'#244da0');assert.equal(restored.settings.workspaceBranding.accent,'#287858');assert.equal(restored.__backupPreferences.interfaceLanguage,'fi');
 });
 test('legacy documents without language use English when imported',()=>{
  const ws=createWorkspace('Legacy Ltd');const legacy=structuredClone(ws);legacy.documents=[{id:'old',kind:'invoice',currency:'EUR',number:'INV-OLD',lines:[]}];delete legacy.settings.defaultDocumentLanguage;
@@ -108,8 +113,10 @@ test('landing hero selects exactly one correctly based responsive WebP source',a
   readFile(new URL('../src/app.js',import.meta.url),'utf8'),readFile(new URL('../styles.css',import.meta.url),'utf8'),
   stat(new URL('../assets/bg_desktop.webp',import.meta.url)),stat(new URL('../assets/bg_mobile.webp',import.meta.url))
  ]);
- assert.match(app,/<picture class="hero-picture"><source media="\(max-width: 1023px\)" srcset="\.\/assets\/bg_mobile\.webp"/);
- assert.match(app,/<img src="\.\/assets\/bg_desktop\.webp"[^>]+width="1920" height="1080"/);
+ assert.match(app,/<div class="hero-visual" aria-hidden="true"><picture class="hero-picture"><source media="\(max-width: 1023px\)" srcset="\.\/assets\/bg_mobile\.webp"/);
+ assert.match(app,/<img src="\.\/assets\/bg_desktop\.webp" alt=""[^>]+width="1920" height="1080"/);
+ assert.match(css,/\.hero\{position:relative;isolation:isolate;display:block;width:100vw/);
  assert.match(css,/@media\(max-width:1023px\)\{\.hero\{display:flex;flex-direction:column/);
+ assert.match(css,/aspect-ratio:1080\/1920/);
  assert.ok(desktop.size>1000&&mobile.size>1000);
 });

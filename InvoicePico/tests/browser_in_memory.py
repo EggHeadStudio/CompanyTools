@@ -81,6 +81,23 @@ with sync_playwright() as p:
     page.wait_for_timeout(650)
     print('DASHBOARD',page.get_by_text('Good to see you.').count(),page.url)
     assert page.locator('[data-interface-language]').input_value()=='fi'
+    page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(200)
+    assert page.locator('[data-company-logo]').count()==1
+    assert page.locator('[name="documentAccent"]').count()==1
+    assert page.locator('[name="workspaceAccent"]').count()==0
+    page.evaluate("() => goto('/app/billing')");page.wait_for_timeout(150)
+    page.locator('[data-action="switch-demo-plan"][data-plan="simple"]').click();page.wait_for_timeout(150)
+    page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(150)
+    assert page.locator('[data-company-logo]').count()==0
+    assert page.locator('[name="documentAccent"]').count()==0
+    page.evaluate("() => goto('/app/billing')");page.wait_for_timeout(150)
+    page.locator('[data-action="switch-demo-plan"][data-plan="entrepreneur"]').click();page.wait_for_timeout(150)
+    page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(150)
+    assert page.locator('[data-company-logo]').count()==1
+    assert page.locator('[name="logoSize"]').count()==1
+    assert page.locator('[name="workspaceAccent"]').count()==1
+    page.evaluate("() => goto('/app/billing')");page.wait_for_timeout(150)
+    page.locator('[data-action="switch-demo-plan"][data-plan="advanced"]').click();page.wait_for_timeout(150)
     page.evaluate("() => goto('/app/legal')");page.wait_for_timeout(200)
     assert page.locator('.release-readiness').count()==1
     assert page.get_by_text('Commercial release: BLOCKED').count()==1
@@ -89,6 +106,7 @@ with sync_playwright() as p:
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
     page.wait_for_timeout(500)
     print('EDITOR',page.get_by_text('Document details').count(),page.url)
+    assert page.evaluate('currentDoc().brandingSnapshot.plan')=='advanced'
     page.locator('[data-doc-field="documentLanguage"]').select_option('de')
     assert page.evaluate('currentDoc().documentLanguage')=='de'
     page.locator('[data-interface-language]').select_option('en')
@@ -114,6 +132,10 @@ with sync_playwright() as p:
     page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT GB123456789')
     page.get_by_role('button',name='Extract fields from text').click()
     print('SCAN',page.locator('[data-form="scanned-contact"] input[name="name"]').input_value())
+    for width in [320,375,390,430,768,1024,1440]:
+        page.set_viewport_size({'width':width,'height':900})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Smart Scan overflows at {width}px'
+    page.set_viewport_size({'width':1440,'height':920})
     page.evaluate("() => goto('/app/backups')")
     page.wait_for_timeout(350)
     print('BACKUP',page.locator('[data-form="backup-export"]').count())

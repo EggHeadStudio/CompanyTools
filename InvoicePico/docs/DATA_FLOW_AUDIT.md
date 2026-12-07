@@ -11,7 +11,7 @@
 | Invoices, quotes, credit notes, receipts, manual payroll statements, amounts, tax, notes, status, language | Stored in IndexedDB; calculations and previews are client-side | No application API/upload is present |
 | Active workspace identifier and Interface Language | `localStorage` keys `invoicepico_active` and `invoicepico_interface_language` | No |
 | Appearance, locale, default document language, last-backup timestamp | Workspace settings in IndexedDB | No |
-| Selected image for OCR | Browser file input, local object URL, optional native `TextDetector`; temporary result in app memory until saved | No image upload code found |
+| Selected image for OCR | Camera/file input or drag-drop, temporary object URL, local Tesseract.js worker and local language model; parsed suggestions remain in memory until saved | No image/text upload code found; software/model files come from the same-origin static app host |
 | PDF | Rendered with browser canvas and assembled in the browser; downloaded or printed only after user action | No |
 | Encrypted backup | Workspace JSON encrypted in browser with PBKDF2-SHA256 and AES-256-GCM; user downloads or selects a file destination | No automatic upload |
 | Support information | No in-app support form or support transmission flow found | None in this build |
