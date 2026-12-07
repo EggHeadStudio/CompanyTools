@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,stat} from 'node:fs/promises';
 import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,formatMoney,PLANS} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText} from '../src/ocr.js';
@@ -102,4 +102,14 @@ test('static validation build has no app upload, analytics or active billing flo
  assert.match(worker,/release-readiness\.js/);
  assert.match(app,/function withdrawalPage\(\)/);assert.match(app,/This page does not submit a request or create a receipt/);
  assert.match(app,/Demo preview <span>not for sale<\/span>/);assert.doesNotMatch(app,/€\$\{PLANS\[id\]\.price/);
+});
+test('landing hero selects exactly one correctly based responsive WebP source',async()=>{
+ const [app,css,desktop,mobile]=await Promise.all([
+  readFile(new URL('../src/app.js',import.meta.url),'utf8'),readFile(new URL('../styles.css',import.meta.url),'utf8'),
+  stat(new URL('../assets/bg_desktop.webp',import.meta.url)),stat(new URL('../assets/bg_mobile.webp',import.meta.url))
+ ]);
+ assert.match(app,/<picture class="hero-picture"><source media="\(max-width: 1023px\)" srcset="\.\/assets\/bg_mobile\.webp"/);
+ assert.match(app,/<img src="\.\/assets\/bg_desktop\.webp"[^>]+width="1920" height="1080"/);
+ assert.match(css,/@media\(max-width:1023px\)\{\.hero\{display:flex;flex-direction:column/);
+ assert.ok(desktop.size>1000&&mobile.size>1000);
 });
