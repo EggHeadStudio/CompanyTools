@@ -1,34 +1,21 @@
-﻿# Internationalization test report
+# Internationalization test report
 
-**Reviewed:** 7 December 2026
+**Reviewed:** 8 December 2026
 
-## Automated catalog coverage
+## Current status
 
-The existing catalog exposes 23 locales and 113 source keys. Current tests confirm that all 113 catalog keys have a non-empty value in each locale: **113/113 keys for each of 23 locales**. This measures the shared translation catalog only. It does not measure rendered UI coverage.
+Batch 004.2 localization is **incomplete**. The source inventory now contains 296 phrases, up from the formerly reported 113. All 23 dictionaries contain the shared 113 keys; Finnish contains all 296 discovered keys, while every other locale has 113 and is missing the 183 Finnish-only catalog entries. No empty catalog values or interpolation placeholder mismatches were found. Locale-specific plural selection works in tests, but translated plural wording remains unreviewed. The rendered audit still detects unchanged English-source text and accessibility attributes. Dictionary coverage is not equivalent to application coverage.
 
-New OCR, scan-review and signature feature labels have entries in all 23 dictionaries. Common document labels, status labels, navigation labels and several PDF terms are also present. The interface still contains extensive application-owned English literals outside the translated catalog, especially on landing, settings, editor, document-kind, validation, account and help views. Quotes, receipts, credit notes and payroll views have not received a complete rendered translation audit. No native-speaker review has been performed.
+The full exact inventory is in [`I18N_SOURCE_AUDIT.json`](I18N_SOURCE_AUDIT.json), with a readable summary in [`I18N_SOURCE_INVENTORY.md`](I18N_SOURCE_INVENTORY.md). The final report is [`BATCH_004_2_I18N_FINAL_REPORT.md`](BATCH_004_2_I18N_FINAL_REPORT.md).
 
-This report does **not** claim 100% application UI coverage. The Batch 004.1 full-localization requirement remains incomplete.
+## Automated results
 
-## Tested behavior
+- `npm.cmd test`: **42/42 passed**.
+- `npm.cmd run check`: passed.
+- `python tests/browser_batch_004_1.py`: passed language switching, existing draft/customer preservation, unchanged calculations, signature workflow and seven viewport widths.
+- `python tests/browser_i18n_coverage.py`: audit completed but its localization gate **fails** because source keys and rendered text/attributes remain untranslated. It reports 0 overflow cases and 0 page errors over 20 representative views, 23 locales and seven widths.
+- Interface switching English, Finnish, Ukrainian, then English preserved the unsaved description, invoice number, document language, currency, tax rate and computed totals.
 
-- Supported locale metadata, regional language detection and English fallback.
-- Non-empty catalog values for 113 shared keys in all 23 dictionaries.
-- Shared Interface Language preference storage and independence from default/per-document language.
-- Per-document language and amount/currency preservation through model operations and encrypted backup/restore.
-- Locale-aware PDF date/number/currency formatting in code paths; only a representative PDF sample was visually reviewed.
-- Localized keys for Scan & Autofill, reviewed application actions, signature controls and Compact.
+The browser inventory is representative, not exhaustive: validation and toast variants, complete branding/signature workflows, live camera usage, all restore interactions and native-speaker review remain outstanding.
 
-## Required follow-up
-
-Build a rendered-view inventory and translate all application-owned visible strings, including dynamic notifications, modals, validation, empty/loading states, accessibility names and every document editor. Add view-level assertions that detect untranslated English literals without treating user data or canonical English legal drafts as UI. Review translations with qualified speakers, especially financial/legal terminology and Greek/Cyrillic font rendering. Until then, these dictionaries provide partial interface support, not a fully localized release.
-
-## Commands
-
-```sh
-npm test
-npm run check
-python tests/browser_batch_004_1.py
-```
-
-The browser test expects the app served at `/InvoicePico/` on local port 8766 (or `INVOICEPICO_TEST_URL`). It validates a narrow feature workflow, not all locales or views.
+No 100% localization claim is made. See Batch 004.2 report for exact counts, tested screens, screenshots and limitations.

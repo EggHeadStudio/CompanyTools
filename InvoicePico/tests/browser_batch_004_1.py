@@ -23,6 +23,13 @@ with sync_playwright() as p:
     page.locator('a[href="#/signin"]').first.click()
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
     page.wait_for_timeout(400)
+    language=page.locator('[data-interface-language]').first
+    dashboard_labels=page.evaluate("async()=>{const m=await import('./src/i18n.js');return {fi:m.t('Dashboard','fi'),uk:m.t('Dashboard','uk')}}")
+    language.select_option('fi')
+    assert dashboard_labels['fi'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
+    language.select_option('uk')
+    assert dashboard_labels['uk'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
+    language.select_option('en')
     page.evaluate("location.hash='#/app/documents'")
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
     page.wait_for_timeout(350)

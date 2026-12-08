@@ -4,7 +4,7 @@ import {readFile,stat} from 'node:fs/promises';
 import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,sanitizeSignature,formatMoney,PLANS,planHasCapability} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText,OCR_LANGUAGES} from '../src/ocr.js';
-import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale} from '../src/i18n.js';
+import {LANGUAGES,CORE_TRANSLATION_SOURCE_KEYS,TRANSLATION_SOURCE_KEYS,TRANSLATION_KEY_COUNTS,MISSING_TRANSLATION_KEYS,EMPTY_TRANSLATION_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale,plural} from '../src/i18n.js';
 import {LEGAL_DOCUMENTS,LEGAL_INDEX,LEGAL_VERSION,createLocalAcknowledgement} from '../src/legal.js';
 import {LEGAL_CONFIGURATION,commercialReleaseChecks,releaseReadiness} from '../src/release-readiness.js';
 
@@ -52,7 +52,17 @@ test('global discount with a zero-price final row never overtaxes other lines',(
 });
 test('all supported locales have native names and core interface and document labels',()=>{
  assert.equal(LANGUAGES.length,23);
- for(const {code} of LANGUAGES)for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code),`${code} is missing: ${key}`);assert.ok(t(key,code))}
+ for(const {code} of LANGUAGES)for(const key of CORE_TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code),`${code} is missing core key: ${key}`);assert.ok(t(key,code))}
+});
+test('translation inventory reports locale-only source phrases and missing target values honestly',()=>{
+ assert.ok(TRANSLATION_SOURCE_KEYS.length>=CORE_TRANSLATION_SOURCE_KEYS.length);
+ assert.equal(TRANSLATION_KEY_COUNTS.en,TRANSLATION_SOURCE_KEYS.length);
+ for(const {code} of LANGUAGES.filter(x=>x.code!=='en'))assert.equal(MISSING_TRANSLATION_KEYS[code].length,TRANSLATION_SOURCE_KEYS.length-TRANSLATION_KEY_COUNTS[code],`${code} missing-key report is inconsistent`);
+ assert.ok(Object.values(MISSING_TRANSLATION_KEYS).some(keys=>keys.length>0),'Current untranslated gaps must remain visible to the audit.');
+ for(const {code} of LANGUAGES)assert.deepEqual(EMPTY_TRANSLATION_KEYS[code],[],`${code} has an empty translation`);
+});
+test('locale plural rules select supported categories for each language',()=>{
+ for(const {code,locale} of LANGUAGES){const rules=new Intl.PluralRules(locale),forms=Object.fromEntries(rules.resolvedOptions().pluralCategories.map(category=>[category,category]));for(const count of [0,1,2,5,21])assert.equal(plural(count,forms,code),rules.select(count),`${code} plural category for ${count}`)}
 });
 test('browser language detection handles regional tags and falls back safely',()=>{
  assert.equal(detectLanguage(['fi-FI','en-US']),'fi');assert.equal(detectLanguage(['pt-BR']),'pt-BR');assert.equal(detectLanguage(['pt-AO']),'pt-PT');assert.equal(detectLanguage(['ja-JP']),'en');assert.equal(documentLocale('uk'),'uk-UA');

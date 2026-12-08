@@ -1,0 +1,149 @@
+﻿"""Browser-level InvoicePico localization inventory and responsive gate.
+Requires a local server at /InvoicePico/ (default port 8766) and Playwright.
+Run: python tests/browser_i18n_coverage.py
+Set INVOICEPICO_TEST_URL to override the base URL.
+"""
+import json, os, re
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
+EDGE=Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+WIDTHS=[320,375,390,430,768,1024,1440]
+REPRESENTATIVE=['en','fi','et','de','es','tr','uk','el']
+OUT=Path(__file__).resolve().parents[1]/'docs'/'i18n-visual-checks'
+OUT.mkdir(parents=True,exist_ok=True)
+
+def launch_options():
+    options={'headless':True,'args':['--no-sandbox']}
+    if os.environ.get('INVOICEPICO_BROWSER'): options['executable_path']=os.environ['INVOICEPICO_BROWSER']
+    elif EDGE.exists(): options['executable_path']=str(EDGE)
+    return options
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(**launch_options())
+    context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce')
+    page=context.new_page(); errors=[]
+    page.on('pageerror',lambda error: errors.append(str(error)))
+    page.goto(BASE,wait_until='networkidle')
+    page.locator('a[href="#/signin"]').first.click()
+    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
+    page.wait_for_timeout(250)
+
+    # Switching between two non-English languages must use the original source,
+    # not attempt to reinterpret the first translation as an English key.
+    selector=page.locator('[data-interface-language]').first
+    expected=page.evaluate("async()=>{const m=await import('./src/i18n.js');return {fi:m.t('Dashboard','fi'),uk:m.t('Dashboard','uk')}}")
+    selector.select_option('fi');page.wait_for_timeout(20)
+    assert expected['fi'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
+    selector.select_option('uk');page.wait_for_timeout(20)
+    assert expected['uk'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
+    selector.select_option('en');page.wait_for_timeout(20)
+
+    routes=['/','/signin','/app/dashboard','/app/documents','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/billing','/app/help','/app/legal']
+    screens={}
+    def go(route):
+        page.evaluate('(r)=>location.hash="#"+r',route)
+        page.wait_for_timeout(90)
+    def visible_text():
+        return page.evaluate('''() => {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!el||el.closest('[data-no-i18n],[data-document-content],.legal-document-content'))continue;const s=n.nodeValue.trim();if(s&&el.getClientRects().length)a.push(s)}return a}''')
+    def visible_attributes():
+        return page.evaluate('''() => [...document.querySelectorAll('body *')].flatMap((el,index)=>{if(el.closest('[data-no-i18n],[data-document-content],.legal-document-content')||!el.getClientRects().length)return [];return ['aria-label','title','placeholder'].map(attr=>({index,attr,value:el.getAttribute(attr)})).filter(x=>x.value)})''')
+    def add(route):
+        screens[route]=visible_text()
+
+    for route in routes:
+        go(route);add(route)
+
+    for kind in ['invoice','quote','receipt','credit','payslip']:
+        go('/app/documents')
+        button=page.locator(f'[data-action="new-doc"][data-kind="{kind}"]').first
+        if button.count():
+            button.click();page.wait_for_timeout(110)
+            route='/app/doc/'+kind;add(route)
+            go('/app/documents')
+
+    go('/app/clients')
+    if page.locator('[data-action="open-client"]').count():
+        page.locator('[data-action="open-client"]').first.click();page.wait_for_timeout(80);add('/app/clients#new-client-modal')
+        page.locator('[data-action="dismiss-modal"]').click(position={'x':5,'y':5})
+    go('/app/catalog')
+    if page.locator('[data-action="open-item"]').count():
+        page.locator('[data-action="open-item"]').first.click();page.wait_for_timeout(80);add('/app/catalog#new-item-modal')
+        page.locator('[data-action="dismiss-modal"]').click(position={'x':5,'y':5})
+    go('/app/scan')
+    if page.locator('#scan-text').count():
+        page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
+        page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60);add('/app/scan#review')
+
+    # Confirm that an interface-language change does not rerender or discard an active draft.
+    go('/app/documents')
+    button=page.locator('[data-action="new-doc"][data-kind="invoice"]').first
+    if button.count():
+        button.click();page.wait_for_timeout(100)
+        page.locator('[data-line="0"][data-lfield="description"]').fill('Unsaved localization draft')
+        page.locator('[data-line="0"][data-lfield="price"]').fill('123.45')
+        page.locator('[data-line="0"][data-lfield="taxRate"]').fill('25')
+        page.wait_for_timeout(500)
+        selector=page.locator('[data-interface-language]').first
+        number_before=page.locator('[data-doc-field="number"]').input_value()
+        document_language_before=page.locator('#document-language').input_value()
+        financial_before=page.evaluate('''async()=>{const {readWorkspace}=await import('./src/db.js');const {calculateDocument}=await import('./src/model.js');const ws=await readWorkspace(localStorage.getItem('invoicepico_active'));const d=ws.documents.find(x=>x.id===location.hash.split('/').pop());return {totals:calculateDocument(d),currency:d.currency,documentLanguage:d.documentLanguage,taxRate:d.lines[0].taxRate,price:d.lines[0].price,quantity:d.lines[0].quantity}}''')
+        for language in ['fi','uk','en']:
+            selector.select_option(language);page.wait_for_timeout(30)
+            assert page.locator('[data-line="0"][data-lfield="description"]').input_value()=='Unsaved localization draft'
+            assert page.locator('[data-doc-field="number"]').input_value()==number_before
+            assert page.locator('#document-language').input_value()==document_language_before
+            financial_after=page.evaluate('''async()=>{const {readWorkspace}=await import('./src/db.js');const {calculateDocument}=await import('./src/model.js');const ws=await readWorkspace(localStorage.getItem('invoicepico_active'));const d=ws.documents.find(x=>x.id===location.hash.split('/').pop());return {totals:calculateDocument(d),currency:d.currency,documentLanguage:d.documentLanguage,taxRate:d.lines[0].taxRate,price:d.lines[0].price,quantity:d.lines[0].quantity}}''')
+            assert financial_after==financial_before
+
+    # Dictionary keys are loaded from the same shipped module used by the app.
+    catalog=page.evaluate('''async()=>{const m=await import('./src/i18n.js');const locales=m.LANGUAGES.map(x=>x.code),keys=m.TRANSLATION_SOURCE_KEYS,vars=s=>[...String(s).matchAll(/\\{(\\w+)\\}/g)].map(x=>x[1]).sort().join(',');return {locales,keys,keyCounts:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>m.hasTranslation(key,locale)).length])),missing:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>!m.hasTranslation(key,locale))])),empty:m.EMPTY_TRANSLATION_KEYS,placeholderMismatches:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>vars(m.t(key,'en'))!==vars(m.t(key,locale)))])),pluralCategories:Object.fromEntries(locales.map(locale=>{const rule=new Intl.PluralRules(m.documentLocale(locale));return [locale,rule.resolvedOptions().pluralCategories]})),unchangedEnglishCatalogKeys:Object.fromEntries(locales.filter(locale=>locale!=='en').map(locale=>[locale,keys.filter(key=>m.t(key,'en')===m.t(key,locale))]))}}''')
+    source_keys=catalog['keys']
+    untranslated={}; untranslated_attributes={}; overflow=[]; screenshot_paths=[]
+    for route in screens:
+        go(route)
+        selector=page.locator('[data-interface-language]').first
+        for width in WIDTHS:
+            page.set_viewport_size({'width':width,'height':900})
+            page.wait_for_timeout(30)
+            if selector.count(): selector.select_option('en')
+            else: page.evaluate("async()=>{const m=await import('./src/i18n.js');m.translateDom(document.body,'en')}")
+            english_nodes=visible_text(); english_attrs=visible_attributes()
+            for locale in catalog['locales']:
+                if selector.count(): selector.select_option(locale)
+                else: page.evaluate("async (code)=>{const m=await import('./src/i18n.js');m.translateDom(document.body,code)}",locale)
+                translated_nodes=visible_text(); translated_attrs=visible_attributes()
+                # Exact unchanged English source nodes are runtime fallback candidates.
+                unchanged=[]
+                for i,source in enumerate(english_nodes):
+                    if i>=len(translated_nodes): break
+                    if source==translated_nodes[i] and re.search(r'[A-Za-z\u00c0-\u024f\u0370-\u052f]',source) and not re.fullmatch(r'(InvoicePico|EggHeadStudio|Company Tools|EUR|USD|GBP|VAT|IBAN|BIC|SWIFT|PDF|OCR|FAQ|HTTP|A4|Letter)',source,re.I):
+                        unchanged.append(source)
+                if locale!='en' and unchanged:
+                    untranslated.setdefault(route,{}).setdefault(locale,set()).update(unchanged)
+                english_attr_map={(x['index'],x['attr']):x['value'] for x in english_attrs}
+                translated_attr_map={(x['index'],x['attr']):x['value'] for x in translated_attrs}
+                unchanged_attr=[source for key,source in english_attr_map.items() if key in translated_attr_map and source==translated_attr_map[key] and re.search(r'[A-Za-z\u00c0-\u024f\u0370-\u052f]',source) and not re.fullmatch(r'(InvoicePico|EggHeadStudio|Company Tools|EUR|USD|GBP|VAT|IBAN|BIC|SWIFT|PDF|OCR|FAQ|HTTP|A4|Letter)',source,re.I)]
+                if locale!='en' and unchanged_attr:
+                    untranslated_attributes.setdefault(route,{}).setdefault(locale,set()).update(unchanged_attr)
+                if page.evaluate('document.documentElement.scrollWidth>window.innerWidth'):
+                    overflow.append({'route':route,'locale':locale,'width':width,'scrollWidth':page.evaluate('document.documentElement.scrollWidth')})
+                if route=='/app/dashboard' and width==390 and locale in REPRESENTATIVE:
+                    page.set_viewport_size({'width':390,'height':844})
+                    target=OUT/f'dashboard-{locale}-390.png'
+                    page.screenshot(path=str(target),full_page=True)
+                    screenshot_paths.append(str(target.relative_to(OUT.parent)).replace('\\','/'))
+            go(route)
+
+    untranslated={route:{locale:sorted(values) for locale,values in languages.items()} for route,languages in untranslated.items()}
+    untranslated_attributes={route:{locale:sorted(values) for locale,values in languages.items()} for route,languages in untranslated_attributes.items()}
+    result={'localeCount':len(catalog['locales']),'sourceKeyCount':len(source_keys),'catalogKeysPerLocale':catalog['keyCounts'],'missingCatalogKeys':catalog['missing'],'emptyTranslationKeys':catalog['empty'],'pluralCategories':catalog['pluralCategories'],'placeholderMismatches':catalog['placeholderMismatches'],'unchangedEnglishCatalogKeys':catalog['unchangedEnglishCatalogKeys'],'screens':{route:{'visibleTextNodes':len(nodes),'uniqueTextNodes':len(set(nodes))} for route,nodes in screens.items()},'untranslatedCandidatesByScreenAndLocale':untranslated,'untranslatedAttributesByScreenAndLocale':untranslated_attributes,'overflow':overflow,'representativeScreenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors}
+    report=OUT.parent/'I18N_SOURCE_AUDIT.json'
+    report.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(json.dumps({'locales':result['localeCount'],'sourceKeys':result['sourceKeyCount'],'catalogKeysPerLocale':catalog['keyCounts'],'screens':result['screens'],'untranslatedScreenCount':len(untranslated),'overflowCount':len(overflow),'screenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors,'report':str(report)},ensure_ascii=False,indent=2))
+    # This gate intentionally fails while any catalog key, rendered string, responsive
+    # width or browser error remains unresolved. Use the resulting JSON for exact findings.
+    if any(catalog['missing'].values()) or any(catalog['empty'].values()) or any(catalog['placeholderMismatches'].values()) or untranslated or untranslated_attributes or overflow or errors:
+        raise SystemExit(1)
+    context.close();browser.close()

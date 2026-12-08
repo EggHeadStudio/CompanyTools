@@ -211,14 +211,22 @@ export function plural(count,forms,locale=DEFAULT_LANGUAGE){const rule=new Intl.
 export const documentLocale=code=>languageByCode(code).locale;
 export function languageOptions(selected){return LANGUAGES.map(({code,name})=>`<option value="${code}"${code===selected?' selected':''}>${name}</option>`).join('')}
 const REVERSE=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(Object.entries(COMMON[code]||{}).map(([source,target])=>[target,source]))]));
-function localizeValue(value,locale){const source=REVERSE[locale]?.[value]||value;return t(source,locale)}
+const TEXT_SOURCES=new WeakMap(),ATTRIBUTE_SOURCES=new WeakMap();
+function sourceValue(value,locale){return Object.hasOwn(COMMON.en,value)?value:REVERSE[locale]?.[value]||value}
 const MISSING_KEYS=new Set();
 export function translateDom(root,locale){
   if(!root||!COMMON[locale])return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  for(const node of nodes){if(node.parentElement?.closest('[data-document-content],[data-no-i18n]'))continue;const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed)continue;const updated=localizeValue(trimmed,locale);if(updated!==trimmed){const start=raw.indexOf(trimmed),end=start+trimmed.length;node.nodeValue=raw.slice(0,start)+updated+raw.slice(end)}}
+  for(const node of nodes){if(node.parentElement?.closest('[data-document-content],[data-no-i18n]'))continue;const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed)continue;const previous=TEXT_SOURCES.get(node),source=previous?.lastValue===raw?previous.source:sourceValue(trimmed,locale),updated=t(source,locale);if(updated!==trimmed){const start=raw.indexOf(trimmed),end=start+trimmed.length;node.nodeValue=raw.slice(0,start)+updated+raw.slice(end)}TEXT_SOURCES.set(node,{source,lastValue:node.nodeValue||''})}
   const attrs=['aria-label','title','placeholder'];
-  for(const el of root.querySelectorAll?.('*')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;for(const attr of attrs){const value=el.getAttribute(attr);if(value){const updated=localizeValue(value,locale);if(updated!==value)el.setAttribute(attr,updated)}}}
+  for(const el of root.querySelectorAll?.('*')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;let values=ATTRIBUTE_SOURCES.get(el);if(!values){values={};ATTRIBUTE_SOURCES.set(el,values)}for(const attr of attrs){const value=el.getAttribute(attr);if(value){const previous=values[attr],source=previous?.lastValue===value?previous.source:sourceValue(value,locale),updated=t(source,locale);if(updated!==value)el.setAttribute(attr,updated);values[attr]={source,lastValue:el.getAttribute(attr)||''}}}}
 }
-export const TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);
+export const CORE_TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);
+export const TRANSLATION_SOURCE_KEYS=[...new Set(Object.values(COMMON).flatMap(entries=>Object.keys(entries)))];
+// Locale-only source phrases are canonical English keys, not translations supplied
+// to other locales. Keep missing target values absent so coverage tooling can report them.
+for(const key of TRANSLATION_SOURCE_KEYS)if(!Object.hasOwn(COMMON.en,key))COMMON.en[key]=key;
+export const TRANSLATION_KEY_COUNTS=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.keys(COMMON[code]||{}).length]));
+export const MISSING_TRANSLATION_KEYS=Object.fromEntries(LANGUAGES.filter(({code})=>code!=='en').map(({code})=>[code,TRANSLATION_SOURCE_KEYS.filter(key=>!Object.hasOwn(COMMON[code]||{},key))]));
+export const EMPTY_TRANSLATION_KEYS=Object.fromEntries(LANGUAGES.map(({code})=>[code,TRANSLATION_SOURCE_KEYS.filter(key=>Object.hasOwn(COMMON[code]||{},key)&&!(typeof COMMON[code][key]==='string'&&COMMON[code][key].trim()))]));
