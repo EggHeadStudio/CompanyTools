@@ -1,4 +1,6 @@
 /* Local, extensible i18n primitives. English source keys are stable; locale names stay native. */
+import {EXTRA_TRANSLATIONS} from './i18n-extra.js';
+import {GENERATED_TRANSLATIONS} from './i18n-generated.js';
 export const LANGUAGES = [
   ['en','English','en-GB'],['fi','Suomi','fi-FI'],['et','Eesti','et-EE'],['sv','Svenska','sv-SE'],['nb','Norsk bokmål','nb-NO'],['da','Dansk','da-DK'],['de','Deutsch','de-DE'],['es','Español','es-ES'],['tr','Türkçe','tr-TR'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['nl','Nederlands','nl-NL'],['pl','Polski','pl-PL'],['pt-PT','Português (Portugal)','pt-PT'],['pt-BR','Português (Brasil)','pt-BR'],['uk','Українська','uk-UA'],['cs','Čeština','cs-CZ'],['sk','Slovenčina','sk-SK'],['hu','Magyar','hu-HU'],['ro','Română','ro-RO'],['el','Ελληνικά','el-GR'],['lt','Lietuvių','lt-LT'],['lv','Latviešu','lv-LV']
 ].map(([code,name,locale])=>({code,name,locale,dir:'ltr'}));
@@ -188,6 +190,8 @@ const SCAN_MESSAGE_TRANSLATIONS={
  lv:{'Back to open document':'Atgriezties atvērtajā dokumentā','Reviewed contact details applied to the open document.':'Pārbaudītā kontaktinformācija pievienota atvērtajam dokumentam.','Select at least one reviewed field to apply.':'Izvēlieties vismaz vienu pārbaudītu lauku, ko lietot.'}
 };
 for(const [locale,entries] of Object.entries(SCAN_MESSAGE_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(GENERATED_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(EXTRA_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 
 export const DEFAULT_LANGUAGE='en';
 export const LANGUAGE_STORAGE_KEY='invoicepico_interface_language';
@@ -218,7 +222,7 @@ export function translateDom(root,locale){
   if(!root||!COMMON[locale])return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  for(const node of nodes){if(node.parentElement?.closest('[data-document-content],[data-no-i18n]'))continue;const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed)continue;const previous=TEXT_SOURCES.get(node),source=previous?.lastValue===raw?previous.source:sourceValue(trimmed,locale),updated=t(source,locale);if(updated!==trimmed){const start=raw.indexOf(trimmed),end=start+trimmed.length;node.nodeValue=raw.slice(0,start)+updated+raw.slice(end)}TEXT_SOURCES.set(node,{source,lastValue:node.nodeValue||''})}
+  for(const node of nodes){if(node.parentElement?.closest('[data-document-content],[data-no-i18n],input,textarea,select,[contenteditable="true"]'))continue;const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed)continue;const previous=TEXT_SOURCES.get(node),source=previous?.lastValue===raw?previous.source:sourceValue(trimmed,locale),updated=t(source,locale);if(updated!==trimmed){const start=raw.indexOf(trimmed),end=start+trimmed.length;node.nodeValue=raw.slice(0,start)+updated+raw.slice(end)}TEXT_SOURCES.set(node,{source,lastValue:node.nodeValue||''})}
   const attrs=['aria-label','title','placeholder'];
   for(const el of root.querySelectorAll?.('*')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;let values=ATTRIBUTE_SOURCES.get(el);if(!values){values={};ATTRIBUTE_SOURCES.set(el,values)}for(const attr of attrs){const value=el.getAttribute(attr);if(value){const previous=values[attr],source=previous?.lastValue===value?previous.source:sourceValue(value,locale),updated=t(source,locale);if(updated!==value)el.setAttribute(attr,updated);values[attr]={source,lastValue:el.getAttribute(attr)||''}}}}
 }

@@ -54,12 +54,17 @@ test('all supported locales have native names and core interface and document la
  assert.equal(LANGUAGES.length,23);
  for(const {code} of LANGUAGES)for(const key of CORE_TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code),`${code} is missing core key: ${key}`);assert.ok(t(key,code))}
 });
-test('translation inventory reports locale-only source phrases and missing target values honestly',()=>{
+test('all locale catalogs include the full source inventory without empty values or placeholder drift',()=>{
  assert.ok(TRANSLATION_SOURCE_KEYS.length>=CORE_TRANSLATION_SOURCE_KEYS.length);
  assert.equal(TRANSLATION_KEY_COUNTS.en,TRANSLATION_SOURCE_KEYS.length);
- for(const {code} of LANGUAGES.filter(x=>x.code!=='en'))assert.equal(MISSING_TRANSLATION_KEYS[code].length,TRANSLATION_SOURCE_KEYS.length-TRANSLATION_KEY_COUNTS[code],`${code} missing-key report is inconsistent`);
- assert.ok(Object.values(MISSING_TRANSLATION_KEYS).some(keys=>keys.length>0),'Current untranslated gaps must remain visible to the audit.');
- for(const {code} of LANGUAGES)assert.deepEqual(EMPTY_TRANSLATION_KEYS[code],[],`${code} has an empty translation`);
+ const vars=value=>[...String(value).matchAll(/\{(\w+)\}/g)].map(match=>match[1]).sort().join(',');
+ for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],TRANSLATION_SOURCE_KEYS.length,`${code} key count`);assert.deepEqual(MISSING_TRANSLATION_KEYS[code]||[],[],`${code} missing keys`);assert.deepEqual(EMPTY_TRANSLATION_KEYS[code],[],`${code} empty values`);for(const key of TRANSLATION_SOURCE_KEYS)assert.equal(vars(t(key,'en')),vars(t(key,code)),`${code} placeholder mismatch: ${key}`)}
+});
+test('Estonian localization group completes all current source keys with matching placeholders',()=>{
+ assert.equal(TRANSLATION_KEY_COUNTS.et,TRANSLATION_SOURCE_KEYS.length);
+ assert.deepEqual(MISSING_TRANSLATION_KEYS.et,[]);
+ const vars=value=>[...String(value).matchAll(/\{(\w+)\}/g)].map(match=>match[1]).sort().join(',');
+ for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(t(key,'et').trim(),`et empty translation: ${key}`);assert.equal(vars(t(key,'en')),vars(t(key,'et')),`et placeholder mismatch: ${key}`)}
 });
 test('locale plural rules select supported categories for each language',()=>{
  for(const {code,locale} of LANGUAGES){const rules=new Intl.PluralRules(locale),forms=Object.fromEntries(rules.resolvedOptions().pluralCategories.map(category=>[category,category]));for(const count of [0,1,2,5,21])assert.equal(plural(count,forms,code),rules.select(count),`${code} plural category for ${count}`)}

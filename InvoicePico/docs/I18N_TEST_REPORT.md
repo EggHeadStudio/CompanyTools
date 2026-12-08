@@ -1,5 +1,7 @@
 # Internationalization test report
 
+> **Current results:** See [`RELEASE_CLOSURE_A_STATUS.md`](RELEASE_CLOSURE_A_STATUS.md) for updated catalog counts, current browser coverage findings, and test results. The historical status below predates Release Closure A.
+
 **Reviewed:** 8 December 2026
 
 ## Current status

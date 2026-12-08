@@ -45,12 +45,15 @@ with sync_playwright() as p:
     def go(route):
         page.evaluate('(r)=>location.hash="#"+r',route)
         page.wait_for_timeout(90)
+    def go_hash(hash_value):
+        page.evaluate('(h)=>location.hash=h',hash_value)
+        page.wait_for_timeout(90)
     def visible_text():
-        return page.evaluate('''() => {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!el||el.closest('[data-no-i18n],[data-document-content],.legal-document-content'))continue;const s=n.nodeValue.trim();if(s&&el.getClientRects().length)a.push(s)}return a}''')
+        return page.evaluate('''() => {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!el||el.closest('[data-no-i18n],[data-document-content],.legal-document-content,input,textarea,select,[contenteditable="true"]'))continue;const s=n.nodeValue.trim();if(s&&el.getClientRects().length)a.push(s)}return a}''')
     def visible_attributes():
         return page.evaluate('''() => [...document.querySelectorAll('body *')].flatMap((el,index)=>{if(el.closest('[data-no-i18n],[data-document-content],.legal-document-content')||!el.getClientRects().length)return [];return ['aria-label','title','placeholder'].map(attr=>({index,attr,value:el.getAttribute(attr)})).filter(x=>x.value)})''')
     def add(route):
-        screens[route]=visible_text()
+        screens[route]={'hash':page.evaluate('location.hash'),'text':visible_text()}
 
     for route in routes:
         go(route);add(route)
@@ -58,10 +61,14 @@ with sync_playwright() as p:
     for kind in ['invoice','quote','receipt','credit','payslip']:
         go('/app/documents')
         button=page.locator(f'[data-action="new-doc"][data-kind="{kind}"]').first
-        if button.count():
-            button.click();page.wait_for_timeout(110)
-            route='/app/doc/'+kind;add(route)
-            go('/app/documents')
+        try: button.wait_for(state='visible',timeout=3000)
+        except Exception: pass
+        assert button.count(),f'{kind} creation control is missing from Documents'
+        button.click();page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_timeout(180)
+        assert page.locator('.editor-form').count(),f'{kind} editor did not open: {page.evaluate("location.hash")}'
+        assert 'Not found' not in page.locator('#app').inner_text(),f'{kind} editor opened a missing document'
+        route='/app/doc/'+kind;add(route)
+        go('/app/documents')
 
     go('/app/clients')
     if page.locator('[data-action="open-client"]').count():
@@ -76,11 +83,25 @@ with sync_playwright() as p:
         page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
         page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60);add('/app/scan#review')
 
+    # A language change keeps a currently open modal and its unsaved field value.
+    go('/app/clients');page.locator('[data-action="open-client"]').click();page.wait_for_timeout(80)
+    modal_name=page.locator('[data-form="client"] input[name="name"]');modal_name.fill('Unsaved modal localization draft')
+    modal_hash=page.evaluate('location.hash');selector=page.locator('[data-interface-language]').first
+    for language in ['fi','uk','en']:
+        selector.select_option(language);page.wait_for_timeout(30)
+        assert modal_name.input_value()=='Unsaved modal localization draft'
+        assert page.locator('[data-form="client"]').is_visible()
+        assert page.evaluate('location.hash')==modal_hash
+    page.locator('[data-action="dismiss-modal"]').click(position={'x':5,'y':5})
+
     # Confirm that an interface-language change does not rerender or discard an active draft.
     go('/app/documents')
     button=page.locator('[data-action="new-doc"][data-kind="invoice"]').first
     if button.count():
         button.click();page.wait_for_timeout(100)
+        picker=page.locator('[data-client-picker]')
+        if picker.count() and picker.locator('option').count()>1:
+            picker.select_option(index=1);page.wait_for_timeout(150)
         page.locator('[data-line="0"][data-lfield="description"]').fill('Unsaved localization draft')
         page.locator('[data-line="0"][data-lfield="price"]').fill('123.45')
         page.locator('[data-line="0"][data-lfield="taxRate"]').fill('25')
@@ -88,12 +109,16 @@ with sync_playwright() as p:
         selector=page.locator('[data-interface-language]').first
         number_before=page.locator('[data-doc-field="number"]').input_value()
         document_language_before=page.locator('#document-language').input_value()
+        client_before=page.locator('[data-client-picker]').input_value()
+        route_before=page.evaluate('location.hash')
         financial_before=page.evaluate('''async()=>{const {readWorkspace}=await import('./src/db.js');const {calculateDocument}=await import('./src/model.js');const ws=await readWorkspace(localStorage.getItem('invoicepico_active'));const d=ws.documents.find(x=>x.id===location.hash.split('/').pop());return {totals:calculateDocument(d),currency:d.currency,documentLanguage:d.documentLanguage,taxRate:d.lines[0].taxRate,price:d.lines[0].price,quantity:d.lines[0].quantity}}''')
         for language in ['fi','uk','en']:
             selector.select_option(language);page.wait_for_timeout(30)
             assert page.locator('[data-line="0"][data-lfield="description"]').input_value()=='Unsaved localization draft'
             assert page.locator('[data-doc-field="number"]').input_value()==number_before
             assert page.locator('#document-language').input_value()==document_language_before
+            assert page.locator('[data-client-picker]').input_value()==client_before
+            assert page.evaluate('location.hash')==route_before
             financial_after=page.evaluate('''async()=>{const {readWorkspace}=await import('./src/db.js');const {calculateDocument}=await import('./src/model.js');const ws=await readWorkspace(localStorage.getItem('invoicepico_active'));const d=ws.documents.find(x=>x.id===location.hash.split('/').pop());return {totals:calculateDocument(d),currency:d.currency,documentLanguage:d.documentLanguage,taxRate:d.lines[0].taxRate,price:d.lines[0].price,quantity:d.lines[0].quantity}}''')
             assert financial_after==financial_before
 
@@ -102,7 +127,22 @@ with sync_playwright() as p:
     source_keys=catalog['keys']
     untranslated={}; untranslated_attributes={}; overflow=[]; screenshot_paths=[]
     for route in screens:
-        go(route)
+        go_hash(screens[route]['hash'])
+        if route.startswith('/app/doc/') and not page.locator('.editor-form').count():
+            kind=route.split('/')[-1]
+            go('/app/documents')
+            button=page.locator(f'[data-action="new-doc"][data-kind="{kind}"]').first
+            button.wait_for(state='visible',timeout=3000);button.click()
+            page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_timeout(180)
+            assert page.locator('.editor-form').count(),f'{kind} editor could not be restored for the language matrix'
+            screens[route]['hash']=page.evaluate('location.hash')
+        if route.endswith('#new-client-modal') and page.locator('[data-action="open-client"]').count():
+            page.locator('[data-action="open-client"]').first.click();page.wait_for_timeout(80)
+        elif route.endswith('#new-item-modal') and page.locator('[data-action="open-item"]').count():
+            page.locator('[data-action="open-item"]').first.click();page.wait_for_timeout(80)
+        elif route.endswith('#review') and page.locator('#scan-text').count():
+            page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
+            page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60)
         selector=page.locator('[data-interface-language]').first
         for width in WIDTHS:
             page.set_viewport_size({'width':width,'height':900})
@@ -138,7 +178,7 @@ with sync_playwright() as p:
 
     untranslated={route:{locale:sorted(values) for locale,values in languages.items()} for route,languages in untranslated.items()}
     untranslated_attributes={route:{locale:sorted(values) for locale,values in languages.items()} for route,languages in untranslated_attributes.items()}
-    result={'localeCount':len(catalog['locales']),'sourceKeyCount':len(source_keys),'catalogKeysPerLocale':catalog['keyCounts'],'missingCatalogKeys':catalog['missing'],'emptyTranslationKeys':catalog['empty'],'pluralCategories':catalog['pluralCategories'],'placeholderMismatches':catalog['placeholderMismatches'],'unchangedEnglishCatalogKeys':catalog['unchangedEnglishCatalogKeys'],'screens':{route:{'visibleTextNodes':len(nodes),'uniqueTextNodes':len(set(nodes))} for route,nodes in screens.items()},'untranslatedCandidatesByScreenAndLocale':untranslated,'untranslatedAttributesByScreenAndLocale':untranslated_attributes,'overflow':overflow,'representativeScreenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors}
+    result={'localeCount':len(catalog['locales']),'sourceKeyCount':len(source_keys),'catalogKeysPerLocale':catalog['keyCounts'],'missingCatalogKeys':catalog['missing'],'emptyTranslationKeys':catalog['empty'],'pluralCategories':catalog['pluralCategories'],'placeholderMismatches':catalog['placeholderMismatches'],'unchangedEnglishCatalogKeys':catalog['unchangedEnglishCatalogKeys'],'screens':{route:{'hash':screen['hash'],'visibleTextNodes':len(screen['text']),'uniqueTextNodes':len(set(screen['text']))} for route,screen in screens.items()},'untranslatedCandidatesByScreenAndLocale':untranslated,'untranslatedAttributesByScreenAndLocale':untranslated_attributes,'overflow':overflow,'representativeScreenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors}
     report=OUT.parent/'I18N_SOURCE_AUDIT.json'
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'locales':result['localeCount'],'sourceKeys':result['sourceKeyCount'],'catalogKeysPerLocale':catalog['keyCounts'],'screens':result['screens'],'untranslatedScreenCount':len(untranslated),'overflowCount':len(overflow),'screenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors,'report':str(report)},ensure_ascii=False,indent=2))

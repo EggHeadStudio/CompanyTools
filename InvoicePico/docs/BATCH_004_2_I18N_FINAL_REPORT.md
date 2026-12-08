@@ -1,5 +1,7 @@
 # InvoicePico Batch 004.2 - 23-language localization report
 
+> **Superseded status:** The current Release Closure A implementation and validation results are in [`RELEASE_CLOSURE_A_STATUS.md`](RELEASE_CLOSURE_A_STATUS.md). This earlier batch report retains the findings as they stood before the catalog-completion work.
+
 **Reviewed:** 8 December 2026  
 **Result: Incomplete.** No commit or push was made.
 
