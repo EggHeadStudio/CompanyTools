@@ -50,7 +50,8 @@ def snapshot(page, root):
       }
       for(const e of root.querySelectorAll('[data-i18n-key]')){
         if(e.closest(ignored))continue;
-        rows.push(['key',e.dataset.i18nKey,e.dataset.i18nCount??null,e.textContent.trim()]);
+        const params={};for(const [dataKey,value] of Object.entries(e.dataset)){if(!dataKey.startsWith('i18nParam')||dataKey.endsWith('Key'))continue;const suffix=dataKey.slice(9),name=suffix.charAt(0).toLowerCase()+suffix.slice(1),sourceKey=e.dataset[`i18nParam${suffix}Key`];params[name]=sourceKey?{key:sourceKey}:value}
+        rows.push(['key',e.dataset.i18nKey,e.dataset.i18nCount??null,e.textContent.trim(),params]);
       }
       for(const e of root.querySelectorAll('*')){
         if(e.closest(ignored))continue;
@@ -69,7 +70,7 @@ def check_localized(page, rows, root, locale, where, untranslated):
     expected = page.evaluate("""async ({rows,locale})=>{
       const m=await import('./src/i18n.js');
       return rows.map(r=>{
-        if(r[0]==='key')return ['key',r[1],r[2],m.t(r[1],locale,r[2]===null?{}:{count:r[2]})];
+        if(r[0]==='key'){const params=Object.fromEntries(Object.entries(r[4]||{}).map(([name,value])=>[name,value&&typeof value==='object'&&value.key?m.t(value.key,locale):value]));if(r[2]!==null)params.count=r[2];return ['key',r[1],r[2],m.t(r[1],locale,params),r[4]||{}]}
         if(r[0]==='attr')return ['attr',r[1],m.t(r[2],locale)];
         if(r[0]==='option')return ['option',r[1],m.t(r[1],locale)];
         if(r[0]==='country-option'){const display=new Intl.DisplayNames([m.languageByCode(locale).locale],{type:'region'});return ['country-option',r[1],display.of(r[1])||r[1]];}
@@ -86,6 +87,7 @@ def check_localized(page, rows, root, locale, where, untranslated):
             if(r[0]==='country-option')continue;
             const key=r[0]==='key'||r[0]==='option'?r[1]:r[0]==='attr'?r[2]:r[1];
             if(!allowed.includes(key)&&!(naturalPairs.includes(locale+'|'+key))&&m.t(key,locale)===key)bad.push(key);
+            if(r[0]==='key')for(const value of Object.values(r[4]||{}))if(value&&typeof value==='object'&&value.key&&m.t(value.key,locale)===value.key)bad.push(value.key);
           }
           return [...new Set(bad)];
         }""", {"rows": rows, "locale": locale, "allowed": list(NATURAL_IDENTICAL), "naturalPairs": [l+"|"+k for l,k in NATURAL_IDENTICAL_PAIRS]})
@@ -191,6 +193,7 @@ with sync_playwright() as playwright:
       workspace.settings.documentBranding={...workspace.settings.documentBranding,accent:'#244da0',layout:'compact'};
       workspace.settings.workspaceBranding={accent:'#287858',text:'#ffffff'};
       const client=model.emptyClient();Object.assign(client,{name:'Synthetic Backup Client',email:'client@example.test',country:'Finland'});workspace.clients.push(client);
+      workspace.catalog.push({id:'a32-synthetic-service',name:'Synthetic OCR review',description:'Málaga • Αθήνα • Київ',unit:'hours',price:150,taxRate:20});
       const doc=model.makeDocument(workspace,'invoice');doc.documentLanguage='de';doc.clientId=client.id;doc.client={...client};doc.currency='EUR';
       doc.lines=[{...model.emptyLine(),description:'Synthetic consultation',quantity:2,unit:'hours',price:125,taxRate:20}];
       doc.signature={enabled:true,position:'below-notes',size:'large',strokes:[[{x:.1,y:.8},{x:.3,y:.4},{x:.9,y:.6}]]};
@@ -207,9 +210,9 @@ with sync_playwright() as playwright:
     restored = page.evaluate('''async()=>{
       const db=await import('./src/db.js'),model=await import('./src/model.js');
       const all=await db.listWorkspaces(),w=all.find(item=>item.name==='A3.2 Synthetic Workspace');
-      if(!w)return null;const d=w.documents[0];return {company:w.org.name,email:w.org.email,client:w.clients[0]?.name,currency:d.currency,documentLanguage:d.documentLanguage,total:model.calculateDocument(d).total,defaultDocumentLanguage:w.settings.defaultDocumentLanguage,accent:w.settings.documentBranding.accent,layout:d.brandingSnapshot.layout,workspaceAccent:w.settings.workspaceBranding.accent,signature:d.signature.enabled,signatureSize:d.signature.size,signatureStrokes:d.signature.strokes.length,interfaceLanguage:localStorage.getItem('invoicepico_interface_language')};
+      if(!w)return null;const d=w.documents[0];return {company:w.org.name,email:w.org.email,client:w.clients[0]?.name,product:w.catalog[0],currency:d.currency,documentLanguage:d.documentLanguage,total:model.calculateDocument(d).total,defaultDocumentLanguage:w.settings.defaultDocumentLanguage,accent:w.settings.documentBranding.accent,layout:d.brandingSnapshot.layout,workspaceAccent:w.settings.workspaceBranding.accent,signature:d.signature.enabled,signatureSize:d.signature.size,signatureStrokes:d.signature.strokes.length,interfaceLanguage:localStorage.getItem('invoicepico_interface_language')};
     }''')
-    assert restored == {"company":"A3.2 Synthetic Studio","email":"synthetic@example.test","client":"Synthetic Backup Client","currency":"EUR","documentLanguage":"de","total":300,"defaultDocumentLanguage":"fi","accent":"#244da0","layout":"compact","workspaceAccent":"#287858","signature":True,"signatureSize":"large","signatureStrokes":1,"interfaceLanguage":"fi"}, f"Encrypted restore lost synthetic workspace values: {restored}"
+    assert restored == {"company":"A3.2 Synthetic Studio","email":"synthetic@example.test","client":"Synthetic Backup Client","product":{"id":"a32-synthetic-service","name":"Synthetic OCR review","description":"Málaga • Αθήνα • Київ","unit":"hours","price":150,"taxRate":20},"currency":"EUR","documentLanguage":"de","total":300,"defaultDocumentLanguage":"fi","accent":"#244da0","layout":"compact","workspaceAccent":"#287858","signature":True,"signatureSize":"large","signatureStrokes":1,"interfaceLanguage":"fi"}, f"Encrypted restore lost synthetic workspace values: {restored}"
 
     # A delete confirmation is localized and dismissed; the workspace remains present.
     page.evaluate("location.hash='#/app/settings'")

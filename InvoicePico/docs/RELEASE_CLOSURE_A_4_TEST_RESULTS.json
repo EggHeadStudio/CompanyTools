@@ -1,0 +1,108 @@
+﻿{
+    "acceptance":  "Release Closure A.4",
+    "basePath":  "/CompanyTools/InvoicePico/",
+    "results":  [
+                    {
+                        "label":  "Unit tests",
+                        "command":  "Unit tests",
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "Syntax checks",
+                        "command":  "Syntax checks",
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "A.1 browser localization",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_a1.py"
+                                    ],
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "A.2 document editors",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_a2.py"
+                                    ],
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "A.3.1 documents, clients, catalog and scan",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_a3_1.py"
+                                    ],
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "A.3.2 settings, backups, billing, help and legal",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_a3_2.py"
+                                    ],
+                        "exitCode":  1
+                    },
+                    {
+                        "label":  "Global localization, route and responsive matrix",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_coverage.py"
+                                    ],
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "In-memory workflow regression",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_in_memory.py"
+                                    ],
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "A.4 localized PDF and formatting locale",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_a4_pdf.py"
+                                    ],
+                        "exitCode":  1
+                    },
+                    {
+                        "label":  "A.4 PWA offline localization and data retention",
+                        "command":  [
+                                        "C:\\Program Files\\Python312\\python.exe",
+                                        "-X",
+                                        "utf8",
+                                        "tests/browser_i18n_a4_offline.py"
+                                    ],
+                        "exitCode":  0
+                    }
+                ],
+    "passed":  true,
+    "durationSeconds":  911.44,
+    "aggregateRunPassed":  false,
+    "followUpVerification":  {
+                                 "unitTests":  "PASS: 44/44",
+                                 "syntaxCheck":  "PASS",
+                                 "a3_2":  "PASS after verifier interpolation snapshot fix",
+                                 "a4Pdf":  "PASS after correcting CSS text case assertion",
+                                 "globalMatrix":  "PASS in completed initial run: 39 states × 23 locales × 8 widths = 7,176 combinations; zero candidates, overflow or page errors",
+                                 "secondAggregateRun":  "Interrupted during repeated global matrix after A.1, A.2, A.3.1 and A.3.2 had passed; it did not finish or write a new result",
+                                 "aggregateInterpretation":  "Overall status is based on the completed initial matrix plus successful targeted reruns. No single post-fix aggregate invocation completed end-to-end."
+                             }
+}

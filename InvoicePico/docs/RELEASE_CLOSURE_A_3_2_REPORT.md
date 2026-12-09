@@ -4,7 +4,7 @@
 
 ## Localization completed
 
-- Added and translated **292 A.3.2 source keys** across all 23 supported interface languages. Each locale now has **746/746** catalog entries, with no missing keys, empty translations, or placeholder mismatches.
+- The A.3.2 source-scope inventory contains **292 keys**. Of these, **246 were new** to the catalog and **46 were already present** in the preceding 500-key catalog. The resulting catalog had **746/746** entries in each of the 23 supported interface languages, with no missing keys, empty translations, or placeholder mismatches. The earlier wording that said all 292 were added was inaccurate; the per-locale 746 total was correct.
 - Localized the settings form and live preview controls, backup export/restore workflows, plan and billing preview, help content, legal navigation and metadata, dialogs, validation, notifications, and relevant accessible names and option labels.
 - Localized country names with the browser's locale-aware `Intl.DisplayNames`; country codes, currency codes, and technical format identifiers remain unchanged.
 - Interface-language changes preserve the current route, unsaved settings and backup fields, document preview language and content, calculations, and local UI state where practical. The live preview continues to use Document Language independently of Interface Language.

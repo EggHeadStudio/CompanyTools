@@ -315,6 +315,60 @@ const A1_A11Y_VALUES={
 };
 for(const [locale,entries] of Object.entries(A1_A11Y_VALUES))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(A3_1_OVERRIDES))Object.assign(COMMON[locale],entries);
+const A4_GLOBAL_TEXT={
+ en:{Editor:'Editor'},fi:{Editor:'Muokkain'},et:{Editor:'Redaktor'},sv:{Editor:'Redigerare'},nb:{Editor:'Redigering'},da:{Editor:'Redigering'},de:{Editor:'Bearbeitung'},es:{Editor:'Edición'},tr:{Editor:'Düzenleyici'},fr:{Editor:'Éditeur'},it:{Editor:'Modifica'},nl:{Editor:'Bewerken'},pl:{Editor:'Edytor'},'pt-PT':{Editor:'Editor de documentos'},'pt-BR':{Editor:'Edição'},uk:{Editor:'Редактор'},cs:{Editor:'Úprava'},sk:{Editor:'Úprava'},hu:{Editor:'Szerkesztő'},ro:{Editor:'Editare'},el:{Editor:'Επεξεργαστής'},lt:{Editor:'Redaktorius'},lv:{Editor:'Redaktors'}
+};
+for(const [locale,entries] of Object.entries(A4_GLOBAL_TEXT))Object.assign(COMMON[locale],entries);
+const A4_TERMINOLOGY_REVIEW={
+ fi:{'A practical guide to local storage, export and recovery.':'Käytännön opas paikalliseen tallennukseen, vientiin ja palautukseen.'},
+ et:{'A practical guide to local storage, export and recovery.':'Praktiline juhend kohaliku salvestamise, ekspordi ja taastamise kohta.'},
+ sv:{'A practical guide to local storage, export and recovery.':'En praktisk guide till lokal lagring, export och återställning.'},
+ nb:{'A practical guide to local storage, export and recovery.':'En praktisk veiledning i lokal lagring, eksport og gjenoppretting.'},
+ da:{'A practical guide to local storage, export and recovery.':'En praktisk guide til lokal lagring, eksport og gendannelse.'},
+ de:{'A practical guide to local storage, export and recovery.':'Ein praktischer Leitfaden zu lokaler Speicherung, Export und Wiederherstellung.'},
+ es:{'A practical guide to local storage, export and recovery.':'Guía práctica sobre almacenamiento local, exportación y recuperación.'},
+ tr:{'A practical guide to local storage, export and recovery.':'Yerel depolama, dışa aktarma ve kurtarma için pratik bir kılavuz.'},
+ fr:{'A practical guide to local storage, export and recovery.':'Guide pratique du stockage local, de l’exportation et de la récupération.'},
+ it:{'A practical guide to local storage, export and recovery.':'Guida pratica alla conservazione locale, all’esportazione e al ripristino.'},
+ nl:{'A practical guide to local storage, export and recovery.':'Praktische gids voor lokale opslag, export en herstel.'},
+ pl:{'A practical guide to local storage, export and recovery.':'Praktyczny przewodnik po lokalnym przechowywaniu, eksporcie i odzyskiwaniu danych.'},
+ 'pt-PT':{'A practical guide to local storage, export and recovery.':'Guia prático de armazenamento local, exportação e recuperação.'},
+ 'pt-BR':{'A practical guide to local storage, export and recovery.':'Guia prático de armazenamento local, exportação e recuperação.'},
+ uk:{'A practical guide to local storage, export and recovery.':'Практичний посібник із локального зберігання, експорту та відновлення.','Original invoice reference':'Посилання на оригінальний рахунок','Customer reference':'Референс клієнта','Client reference / PO':'Референс клієнта / номер замовлення'},
+ cs:{'A practical guide to local storage, export and recovery.':'Praktický průvodce místním ukládáním, exportem a obnovením.'},
+ sk:{'A practical guide to local storage, export and recovery.':'Praktický sprievodca miestnym ukladaním, exportom a obnovou.'},
+ hu:{'A practical guide to local storage, export and recovery.':'Gyakorlati útmutató a helyi tároláshoz, exportáláshoz és helyreállításhoz.'},
+ ro:{'A practical guide to local storage, export and recovery.':'Ghid practic pentru stocarea locală, export și recuperare.'},
+ el:{'A practical guide to local storage, export and recovery.':'Πρακτικός οδηγός για τοπική αποθήκευση, εξαγωγή και ανάκτηση.'},
+ lt:{'A practical guide to local storage, export and recovery.':'Praktinis vietinio saugojimo, eksportavimo ir atkūrimo vadovas.'},
+ lv:{'A practical guide to local storage, export and recovery.':'Praktisks ceļvedis par lokālo glabāšanu, eksportēšanu un atjaunošanu.'}
+};
+for(const [locale,entries] of Object.entries(A4_TERMINOLOGY_REVIEW))Object.assign(COMMON[locale],entries);
+const A4_STATUS_LABELS={
+ fi:{PASS:'HYVÄKSYTTY',REVIEW:'TARKISTETTAVA',BLOCKED:'ESTETTY'},
+ et:{PASS:'LÄBITUD',REVIEW:'ÜLEVAATUS',BLOCKED:'BLOKEERITUD'},
+ sv:{PASS:'GODKÄND',REVIEW:'GRANSKNING',BLOCKED:'BLOCKERAD'},
+ nb:{PASS:'GODKJENT',REVIEW:'GJENNOMGANG',BLOCKED:'BLOKKERT'},
+ da:{PASS:'GODKENDT',REVIEW:'GENNEMGANG',BLOCKED:'BLOKERET'},
+ de:{PASS:'BESTANDEN',REVIEW:'PRÜFUNG',BLOCKED:'BLOCKIERT'},
+ es:{PASS:'APROBADO',REVIEW:'REVISIÓN',BLOCKED:'BLOQUEADO'},
+ tr:{PASS:'GEÇTİ',REVIEW:'İNCELEME',BLOCKED:'ENGELLENDİ'},
+ fr:{PASS:'VALIDÉ',REVIEW:'À VÉRIFIER',BLOCKED:'BLOQUÉ'},
+ it:{PASS:'SUPERATO',REVIEW:'DA RIVEDERE',BLOCKED:'BLOCCATO'},
+ nl:{PASS:'GESLAAGD',REVIEW:'BEOORDELING',BLOCKED:'GEBLOKKEERD'},
+ pl:{PASS:'ZALICZONE',REVIEW:'DO WERYFIKACJI',BLOCKED:'ZABLOKOWANE'},
+ 'pt-PT':{PASS:'APROVADO',REVIEW:'REVISÃO',BLOCKED:'BLOQUEADO'},
+ 'pt-BR':{PASS:'APROVADO',REVIEW:'REVISÃO',BLOCKED:'BLOQUEADO',Backups:'Cópias de segurança'},
+ uk:{PASS:'ПРОЙДЕНО',REVIEW:'ПОТРІБНА ПЕРЕВІРКА',BLOCKED:'ЗАБЛОКОВАНО'},
+ cs:{PASS:'SPLNĚNO',REVIEW:'KONTROLA',BLOCKED:'ZABLOKOVÁNO'},
+ sk:{PASS:'SPLNENÉ',REVIEW:'PRESKÚMANIE',BLOCKED:'ZABLOKOVANÉ'},
+ hu:{PASS:'MEGFELELT',REVIEW:'FELÜLVIZSGÁLAT',BLOCKED:'BLOKKOLVA'},
+ ro:{PASS:'PROMOVAT',REVIEW:'REVIZUIRE',BLOCKED:'BLOCAT'},
+ el:{PASS:'ΕΠΙΤΥΧΙΑ',REVIEW:'ΕΛΕΓΧΟΣ',BLOCKED:'ΑΠΟΚΛΕΙΣΜΕΝΟ'},
+ lt:{PASS:'ĮVYKDYTA',REVIEW:'PERŽIŪRA',BLOCKED:'UŽBLOKUOTA'},
+ lv:{PASS:'IZPILDĪTS',REVIEW:'PĀRBAUDE',BLOCKED:'BLOĶĒTS'}
+};
+for(const [locale,entries] of Object.entries(A4_STATUS_LABELS))Object.assign(COMMON[locale],entries);
 const REVERSE=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(Object.entries(COMMON[code]||{}).map(([source,target])=>[target,source]))]));
 const TEXT_SOURCES=new WeakMap(),ATTRIBUTE_SOURCES=new WeakMap();
 function sourceValue(value,locale){return Object.hasOwn(COMMON.en,value)?value:REVERSE[locale]?.[value]||value}
@@ -326,7 +380,7 @@ export function translateDom(root,locale){
   for(const node of nodes){if(node.parentElement?.closest('[data-document-content],[data-no-i18n],input,textarea,select,[contenteditable="true"]'))continue;const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed)continue;const previous=TEXT_SOURCES.get(node),source=previous?.lastValue===raw?previous.source:sourceValue(trimmed,locale),updated=t(source,locale);if(updated!==trimmed){const start=raw.indexOf(trimmed),end=start+trimmed.length;node.nodeValue=raw.slice(0,start)+updated+raw.slice(end)}TEXT_SOURCES.set(node,{source,lastValue:node.nodeValue||''})}
   const attrs=['aria-label','title','placeholder'];
   for(const el of root.querySelectorAll?.('*')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;let values=ATTRIBUTE_SOURCES.get(el);if(!values){values={};ATTRIBUTE_SOURCES.set(el,values)}for(const attr of attrs){const value=el.getAttribute(attr);if(value){const previous=values[attr],source=previous?.lastValue===value?previous.source:sourceValue(value,locale),updated=t(source,locale);if(updated!==value)el.setAttribute(attr,updated);values[attr]={source,lastValue:el.getAttribute(attr)||''}}}}
-  for(const el of root.querySelectorAll?.('[data-i18n-key]')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;const count=el.dataset.i18nCount,updated=t(el.dataset.i18nKey,locale,count===undefined?{}:{count});if(el.textContent!==updated)el.textContent=updated}
+  for(const el of root.querySelectorAll?.('[data-i18n-key]')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;const params={};for(const [dataKey,value] of Object.entries(el.dataset)){if(!dataKey.startsWith('i18nParam')||dataKey.endsWith('Key'))continue;const suffix=dataKey.slice(9),name=suffix.charAt(0).toLowerCase()+suffix.slice(1),sourceKey=el.dataset[`i18nParam${suffix}Key`];params[name]=sourceKey?t(sourceKey,locale):value}const count=el.dataset.i18nCount;if(count!==undefined)params.count=count;const updated=t(el.dataset.i18nKey,locale,params);if(el.textContent!==updated)el.textContent=updated}
 }
 export {A1_PUBLIC_KEYS,A2_EDITOR_KEYS,A3_1_KEYS,A3_2_KEYS};
 export const CORE_TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);

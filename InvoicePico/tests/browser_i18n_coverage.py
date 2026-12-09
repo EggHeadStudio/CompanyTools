@@ -1,4 +1,4 @@
-﻿"""Browser-level InvoicePico localization inventory and responsive gate.
+"""Browser-level InvoicePico localization inventory and responsive gate.
 Requires a local server at /InvoicePico/ (default port 8766) and Playwright.
 Run: python tests/browser_i18n_coverage.py
 Set INVOICEPICO_TEST_URL to override the base URL.
@@ -9,8 +9,16 @@ from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 EDGE=Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
-WIDTHS=[320,375,390,430,768,1024,1440]
+WIDTHS=[320,375,390,430,768,1024,1440,1920]
 REPRESENTATIVE=['en','fi','et','de','es','tr','uk','el']
+NATURAL_IDENTICAL_PAIRS={
+    ('fr','Actions'),('fr','Client'),('fr','Documents'),('fr','Signature'),('fr','Entrepreneur'),
+    ('ro','Client'),('ro','Document'),('nl','Product'),('nl','Privacy'),('it','Privacy'),
+    ('es','Subtotal'),('pt-PT','Subtotal'),('pt-BR','Subtotal'),('ro','Subtotal'),
+    ('nl','Website'),('de','Website'),('de','Modern'),('nl','Modern'),('ro','Modern'),
+    ('sv','Modern'),('tr','Modern'),('fr','Compact'),('nl','Compact'),('ro','Compact'),
+    ('fr','Graphite'),('nl','Percentage (%)'),('da','Version'),('de','Version'),('fr','Version'),('sv','Version'),
+}
 OUT=Path(__file__).resolve().parents[1]/'docs'/'i18n-visual-checks'
 OUT.mkdir(parents=True,exist_ok=True)
 
@@ -26,6 +34,7 @@ with sync_playwright() as p:
     page=context.new_page(); errors=[]
     page.on('pageerror',lambda error: errors.append(str(error)))
     page.goto(BASE,wait_until='networkidle')
+    page.locator('[data-interface-language]').first.select_option('en')
     page.locator('a[href="#/signin"]').first.click()
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
     page.wait_for_timeout(250)
@@ -40,7 +49,8 @@ with sync_playwright() as p:
     assert expected['uk'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
     selector.select_option('en');page.wait_for_timeout(20)
 
-    routes=['/','/signin','/app/dashboard','/app/documents','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/billing','/app/help','/app/legal']
+    legal_slugs=['terms','privacy','data-backups','billing','consumer-rights','cookies-storage','responsible-computing','company']
+    routes=['/','/signin','/withdrawal','/privacy','/legal']+[f'/legal/{slug}' for slug in legal_slugs]+['/app/dashboard','/app/documents','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/billing','/app/help','/app/legal']+[f'/app/legal/{slug}' for slug in legal_slugs]
     screens={}
     def go(route):
         page.evaluate('(r)=>location.hash="#"+r',route)
@@ -49,11 +59,11 @@ with sync_playwright() as p:
         page.evaluate('(h)=>location.hash=h',hash_value)
         page.wait_for_timeout(90)
     def visible_text():
-        return page.evaluate('''() => {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!el||el.closest('[data-no-i18n],[data-document-content],.legal-document-content,input,textarea,select,[contenteditable="true"]'))continue;const s=n.nodeValue.trim();if(s&&el.getClientRects().length)a.push(s)}return a}''')
+        return page.evaluate('''() => {const path=el=>{const parts=[];while(el&&el!==document.body){const tag=el.tagName.toLowerCase(),siblings=[...el.parentElement.children].filter(x=>x.tagName===el.tagName);parts.unshift(`${tag}:nth-of-type(${siblings.indexOf(el)+1})`);el=el.parentElement}return parts.join('>')};const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode()){const n=w.currentNode,el=n.parentElement;if(!el||el.closest('[data-no-i18n],[data-document-content],.legal-document-content,input,textarea,select,[contenteditable="true"]'))continue;const text=n.nodeValue.trim();if(text&&el.getClientRects().length){const index=[...n.parentNode.childNodes].filter(x=>x.nodeType===Node.TEXT_NODE).indexOf(n);a.push({path:path(el)+`::text(${index})`,text})}}return a}''')
     def visible_attributes():
-        return page.evaluate('''() => [...document.querySelectorAll('body *')].flatMap((el,index)=>{if(el.closest('[data-no-i18n],[data-document-content],.legal-document-content')||!el.getClientRects().length)return [];return ['aria-label','title','placeholder'].map(attr=>({index,attr,value:el.getAttribute(attr)})).filter(x=>x.value)})''')
+        return page.evaluate('''() => {const path=el=>{const parts=[];while(el&&el!==document.body){const tag=el.tagName.toLowerCase(),siblings=[...el.parentElement.children].filter(x=>x.tagName===el.tagName);parts.unshift(`${tag}:nth-of-type(${siblings.indexOf(el)+1})`);el=el.parentElement}return parts.join('>')};return [...document.querySelectorAll('body *')].flatMap(el=>{if(el.closest('[data-no-i18n],[data-document-content],.legal-document-content')||!el.getClientRects().length)return [];return ['aria-label','title','placeholder'].map(attr=>({path:path(el),attr,value:el.getAttribute(attr)})).filter(x=>x.value)})}''')
     def add(route):
-        screens[route]={'hash':page.evaluate('location.hash'),'text':visible_text()}
+        screens[route]={'hash':page.evaluate('location.hash'),'text':[node['text'] for node in visible_text()]}
 
     for route in routes:
         go(route);add(route)
@@ -126,25 +136,26 @@ with sync_playwright() as p:
     catalog=page.evaluate('''async()=>{const m=await import('./src/i18n.js');const locales=m.LANGUAGES.map(x=>x.code),keys=m.TRANSLATION_SOURCE_KEYS,vars=s=>[...String(s).matchAll(/\\{(\\w+)\\}/g)].map(x=>x[1]).sort().join(',');return {locales,keys,keyCounts:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>m.hasTranslation(key,locale)).length])),missing:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>!m.hasTranslation(key,locale))])),empty:m.EMPTY_TRANSLATION_KEYS,placeholderMismatches:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>vars(m.t(key,'en'))!==vars(m.t(key,locale)))])),pluralCategories:Object.fromEntries(locales.map(locale=>{const rule=new Intl.PluralRules(m.documentLocale(locale));return [locale,rule.resolvedOptions().pluralCategories]})),unchangedEnglishCatalogKeys:Object.fromEntries(locales.filter(locale=>locale!=='en').map(locale=>[locale,keys.filter(key=>m.t(key,'en')===m.t(key,locale))]))}}''')
     source_keys=catalog['keys']
     untranslated={}; untranslated_attributes={}; overflow=[]; screenshot_paths=[]
-    for route in screens:
+    def restore_state(route):
         go_hash(screens[route]['hash'])
         if route.startswith('/app/doc/') and not page.locator('.editor-form').count():
             kind=route.split('/')[-1]
             go('/app/documents')
             button=page.locator(f'[data-action="new-doc"][data-kind="{kind}"]').first
             button.wait_for(state='visible',timeout=3000);button.click()
-            page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_timeout(180)
-            assert page.locator('.editor-form').count(),f'{kind} editor could not be restored for the language matrix'
+            page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_selector('.editor-form')
             screens[route]['hash']=page.evaluate('location.hash')
-        if route.endswith('#new-client-modal') and page.locator('[data-action="open-client"]').count():
-            page.locator('[data-action="open-client"]').first.click();page.wait_for_timeout(80)
-        elif route.endswith('#new-item-modal') and page.locator('[data-action="open-item"]').count():
+        if route.endswith('#new-client-modal') and not page.locator('[data-form="client"]').is_visible():
+            page.locator('[data-action="open-client"]').first.click();page.wait_for_selector('[data-form="client"]')
+        elif route.endswith('#new-item-modal') and not page.locator('[data-form="item"]').is_visible():
             page.locator('[data-action="open-item"]').first.click();page.wait_for_timeout(80)
-        elif route.endswith('#review') and page.locator('#scan-text').count():
+        elif route.endswith('#review') and page.locator('#scan-text').count() and not page.locator('[data-form="scanned-contact"]').count():
             page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
             page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60)
-        selector=page.locator('[data-interface-language]').first
+    for route in screens:
         for width in WIDTHS:
+            restore_state(route)
+            selector=page.locator('[data-interface-language]').first
             page.set_viewport_size({'width':width,'height':900})
             page.wait_for_timeout(30)
             if selector.count(): selector.select_option('en')
@@ -154,17 +165,17 @@ with sync_playwright() as p:
                 if selector.count(): selector.select_option(locale)
                 else: page.evaluate("async (code)=>{const m=await import('./src/i18n.js');m.translateDom(document.body,code)}",locale)
                 translated_nodes=visible_text(); translated_attrs=visible_attributes()
-                # Exact unchanged English source nodes are runtime fallback candidates.
+                translated_by_path={node['path']:node['text'] for node in translated_nodes}
                 unchanged=[]
-                for i,source in enumerate(english_nodes):
-                    if i>=len(translated_nodes): break
-                    if source==translated_nodes[i] and re.search(r'[A-Za-z\u00c0-\u024f\u0370-\u052f]',source) and not re.fullmatch(r'(InvoicePico|EggHeadStudio|Company Tools|EUR|USD|GBP|VAT|IBAN|BIC|SWIFT|PDF|OCR|FAQ|HTTP|A4|Letter)',source,re.I):
+                for node in english_nodes:
+                    source=node['text']
+                if translated_by_path.get(node['path'])==source and re.search(r'[A-Za-z\u00c0-\u024f\u0370-\u052f]',source) and not re.fullmatch(r'(InvoicePico|EggHeadStudio|Company Tools|EUR|USD|GBP|VAT|IBAN|BIC|SWIFT|BIC / SWIFT|PDF|OCR|FAQ|HTTP|A4|Letter|LU)',source,re.I) and (locale,source) not in NATURAL_IDENTICAL_PAIRS:
                         unchanged.append(source)
                 if locale!='en' and unchanged:
                     untranslated.setdefault(route,{}).setdefault(locale,set()).update(unchanged)
-                english_attr_map={(x['index'],x['attr']):x['value'] for x in english_attrs}
-                translated_attr_map={(x['index'],x['attr']):x['value'] for x in translated_attrs}
-                unchanged_attr=[source for key,source in english_attr_map.items() if key in translated_attr_map and source==translated_attr_map[key] and re.search(r'[A-Za-z\u00c0-\u024f\u0370-\u052f]',source) and not re.fullmatch(r'(InvoicePico|EggHeadStudio|Company Tools|EUR|USD|GBP|VAT|IBAN|BIC|SWIFT|PDF|OCR|FAQ|HTTP|A4|Letter)',source,re.I)]
+                english_attr_map={(x['path'],x['attr']):x['value'] for x in english_attrs}
+                translated_attr_map={(x['path'],x['attr']):x['value'] for x in translated_attrs}
+                unchanged_attr=[source for key,source in english_attr_map.items() if key in translated_attr_map and source==translated_attr_map[key] and re.search(r'[A-Za-z\u00c0-\u024f\u0370-\u052f]',source) and not re.fullmatch(r'(InvoicePico|EggHeadStudio|Company Tools|EUR|USD|GBP|VAT|IBAN|BIC|SWIFT|BIC / SWIFT|PDF|OCR|FAQ|HTTP|A4|Letter|LU)',source,re.I) and (locale,source) not in NATURAL_IDENTICAL_PAIRS]
                 if locale!='en' and unchanged_attr:
                     untranslated_attributes.setdefault(route,{}).setdefault(locale,set()).update(unchanged_attr)
                 if page.evaluate('document.documentElement.scrollWidth>window.innerWidth'):
@@ -174,11 +185,10 @@ with sync_playwright() as p:
                     target=OUT/f'dashboard-{locale}-390.png'
                     page.screenshot(path=str(target),full_page=True)
                     screenshot_paths.append(str(target.relative_to(OUT.parent)).replace('\\','/'))
-            go(route)
 
     untranslated={route:{locale:sorted(values) for locale,values in languages.items()} for route,languages in untranslated.items()}
     untranslated_attributes={route:{locale:sorted(values) for locale,values in languages.items()} for route,languages in untranslated_attributes.items()}
-    result={'localeCount':len(catalog['locales']),'sourceKeyCount':len(source_keys),'catalogKeysPerLocale':catalog['keyCounts'],'missingCatalogKeys':catalog['missing'],'emptyTranslationKeys':catalog['empty'],'pluralCategories':catalog['pluralCategories'],'placeholderMismatches':catalog['placeholderMismatches'],'unchangedEnglishCatalogKeys':catalog['unchangedEnglishCatalogKeys'],'screens':{route:{'hash':screen['hash'],'visibleTextNodes':len(screen['text']),'uniqueTextNodes':len(set(screen['text']))} for route,screen in screens.items()},'untranslatedCandidatesByScreenAndLocale':untranslated,'untranslatedAttributesByScreenAndLocale':untranslated_attributes,'overflow':overflow,'representativeScreenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors}
+    result={'baseUrl':BASE,'widths':WIDTHS,'responsiveMatrixCombinations':len(screens)*len(WIDTHS)*len(catalog['locales']),'localeCount':len(catalog['locales']),'sourceKeyCount':len(source_keys),'catalogKeysPerLocale':catalog['keyCounts'],'missingCatalogKeys':catalog['missing'],'emptyTranslationKeys':catalog['empty'],'pluralCategories':catalog['pluralCategories'],'placeholderMismatches':catalog['placeholderMismatches'],'unchangedEnglishCatalogKeys':catalog['unchangedEnglishCatalogKeys'],'screens':{route:{'hash':screen['hash'],'visibleTextNodes':len(screen['text']),'uniqueTextNodes':len(set(screen['text']))} for route,screen in screens.items()},'untranslatedCandidatesByScreenAndLocale':untranslated,'untranslatedAttributesByScreenAndLocale':untranslated_attributes,'overflow':overflow,'representativeScreenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors}
     report=OUT.parent/'I18N_SOURCE_AUDIT.json'
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'locales':result['localeCount'],'sourceKeys':result['sourceKeyCount'],'catalogKeysPerLocale':catalog['keyCounts'],'screens':result['screens'],'untranslatedScreenCount':len(untranslated),'overflowCount':len(overflow),'screenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors,'report':str(report)},ensure_ascii=False,indent=2))

@@ -60,6 +60,13 @@ test('all locale catalogs include the full source inventory without empty values
  const vars=value=>[...String(value).matchAll(/\{(\w+)\}/g)].map(match=>match[1]).sort().join(',');
  for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],TRANSLATION_SOURCE_KEYS.length,`${code} key count`);assert.deepEqual(MISSING_TRANSLATION_KEYS[code]||[],[],`${code} missing keys`);assert.deepEqual(EMPTY_TRANSLATION_KEYS[code],[],`${code} empty values`);for(const key of TRANSLATION_SOURCE_KEYS)assert.equal(vars(t(key,'en')),vars(t(key,code)),`${code} placeholder mismatch: ${key}`)}
 });
+test('A.4 terminology corrections remove source-language artifacts in key recovery and reference labels',()=>{
+ const recovery='A practical guide to local storage, export and recovery.';
+ for(const {code} of LANGUAGES.filter(({code})=>code!=='en'))assert.ok(!/^A\s/.test(t(recovery,code)),`${code} recovery guide retained the English article`);
+ assert.equal(t('Customer reference','uk'),'Референс клієнта');
+ assert.equal(t('Original invoice reference','uk'),'Посилання на оригінальний рахунок');
+ assert.equal(t('Client reference / PO','uk'),'Референс клієнта / номер замовлення');
+});
 test('Estonian localization group completes all current source keys with matching placeholders',()=>{
  assert.equal(TRANSLATION_KEY_COUNTS.et,TRANSLATION_SOURCE_KEYS.length);
  assert.deepEqual(MISSING_TRANSLATION_KEYS.et,[]);
