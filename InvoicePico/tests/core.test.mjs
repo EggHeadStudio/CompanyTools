@@ -126,7 +126,7 @@ test('static validation build has no app upload, analytics or active billing flo
  assert.match(worker,/url\.origin\s*!==\s*self\.location\.origin/);assert.match(worker,/request\.method\s*!==\s*'GET'/);
  assert.match(worker,/release-readiness\.js/);
  assert.match(app,/function withdrawalPage\(\)/);assert.match(app,/This page does not submit a request or create a receipt/);
- assert.match(app,/Demo preview <span>not for sale<\/span>/);assert.doesNotMatch(app,/€\$\{PLANS\[id\]\.price/);
+ assert.match(app,/\$\{h\(t\('Demo preview',interfaceLanguage\)\)\} <span>\$\{h\(t\('not for sale',interfaceLanguage\)\)\}<\/span>/);assert.doesNotMatch(app,/€\$\{PLANS\[id\]\.price/);
 });
 test('landing hero selects exactly one correctly based responsive WebP source',async()=>{
  const [app,css,desktop,mobile]=await Promise.all([

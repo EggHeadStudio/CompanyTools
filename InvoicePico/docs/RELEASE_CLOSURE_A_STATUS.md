@@ -58,3 +58,15 @@ Examples still present in the source-candidate inventory include landing-page fe
 ## Remaining work
 
 The 296-entry catalog is complete structurally, but the release definition of done is not met. The required work is the untranslated application-owned copy and accessibility text listed in the browser report, plus independent review of generated translations. No localization-completion claim is made.
+
+## Release Closure A.1 progress — 9 December 2026
+
+**Status: Incomplete.** Shared application navigation and the dashboard have explicit bindings and a passing scoped gate. The landing page and sign-in/demo selection still need full copy and accessibility localization; this is not an A.1 completion claim.
+
+- Added translations for 17 dashboard/shared source phrases, three tier labels, and two accessibility labels in the 22 non-English locales, plus the `test workspace` key for all 23 locales. The resulting 23 phrases provide 506 non-English locale values. Eleven identical words are accepted in the scoped gate as valid locale forms (`Status` in seven locales, `Client` in French and Romanian, `Actions` in French, and `Entrepreneur` in French). The current catalog union contains 315 keys in each locale.
+- Added explicit bindings for the dashboard chart label, document type, table actions, plan/demo labels, shared branding labels, and skip/navigation accessibility text. Added a persistent language selector to sign-in and aligned it within the auth header.
+- `tests/browser_i18n_a1.py`: dashboard/shared key gate passed with 0 unresolved values. Browser interaction checks passed in 23 locales, with route and unsaved sign-in field preserved; widths 320–1440 px passed for dashboard, landing, and sign-in in Finnish, German, Estonian, Greek, and Ukrainian.
+- `npm.cmd test`: 43/43 passed. `npm.cmd run check`: passed.
+- The requested existing 23-locale/20-state browser coverage run completed with the global gate failing: untranslated candidates remain across all 20 states and 14 mobile-width overflow cases remain on the out-of-scope billing page. It recorded 0 browser errors and preserved the invoice draft during language switching. Details are in [`RELEASE_CLOSURE_A_1_REPORT.md`](RELEASE_CLOSURE_A_1_REPORT.md).
+
+Remaining: localize and gate all visible landing-page hero, feature, pricing, trust, FAQ and footer copy, plus the sign-in explanation, workspace-creation controls, and their accessible labels. The scoped test checks representative runtime strings on those two views, but it does not yet scan every visible string there.
