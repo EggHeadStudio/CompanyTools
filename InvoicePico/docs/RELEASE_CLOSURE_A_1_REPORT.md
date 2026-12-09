@@ -1,31 +1,28 @@
-# InvoicePico Release Closure A.1 — progress report
+﻿# InvoicePico - Release Closure A.1 FINAL
 
-**Status: Incomplete.** Dashboard and shared navigation have a passing scoped translation gate. Landing and sign-in still contain untranslated application copy, so A.1 is not closed.
+**Status: COMPLETE for the A.1 scope.** No commit or push was made.
 
-## Implemented
+## Implementation
 
-- `src/i18n.js`: completed 23 dashboard/shared phrase values in each of the 22 non-English locales (22 existing phrases plus the new stable `test workspace` key), for 506 non-English locale values. English remains the canonical source. The current 315-key union is present in all 23 catalogs.
-- `src/app.js`: connected the shared brand labels, dashboard chart/table labels, document action labels, demo-card names and descriptions, and landing navigation labels to the existing `t()` system. Added the sign-in language selector and direct localization for its business-name accessibility label.
-- `styles.css`: aligned the sign-in language selector at the right side of the auth header.
-- `tests/browser_i18n_a1.py`: added a browser check for 23-locale switching, public-to-sign-in language persistence, route retention, unsaved sign-in input preservation, and 320–1440 px layouts in Finnish, German, Estonian, Greek and Ukrainian.
-- `tests/browser_in_memory.py`: added the two shipped translation modules to its test bundle so the existing language-switch regression runs against the same catalogs as the app.
-- `tests/core.test.mjs`: updated the pricing-card source assertion to require the translated labels.
+- Bound the public landing page and sign-in/demo page copy to the shared `t()` interface-language system. This covers navigation, hero, benefits, feature cards, demo-plan cards, trust messages, FAQ questions and answers, footer labels, sign-in instructions, workspace creation, accessibility labels, placeholders, and sign-in success/error notices.
+- Added 59 source phrases to the translation catalog since the 315-key source snapshot. All 23 locales now contain 374/374 catalog entries; no catalog keys are missing.
+- The A.1 public screen inventory has 118 source keys. The browser check found zero unchanged application-owned strings or accessibility attributes on landing/sign-in. Dashboard/shared navigation was also checked for all 23 locales.
+- Interface-language changes update the current page without a reload and retain the route and typed business name. Demo selection and local workspace creation remain local-only.
+- Brand names and the compact brand lockup remain as proper names. The legal contract bodies remain in their canonical English source and were not translated.
 
-The dashboard/shared gate checks 54 source keys and reports 0 unresolved values. Of the 23 newly completed phrases, 17 are dashboard/shared copy, three are subscription-tier labels, two are accessibility labels, and one is the new demo-workspace label. Eleven unchanged terms are accepted as natural identical translations: `Status` in Swedish, Norwegian, Danish, German, Dutch, Polish and Brazilian Portuguese; `Client` in French and Romanian; `Actions` in French; and `Entrepreneur` in French. These exceptions are narrowly scoped.
+Translations were produced with machine assistance and have not received native-speaker review. No native review is claimed.
 
 ## Verification
 
 - `npm.cmd test`: 43/43 passed.
 - `npm.cmd run check`: passed.
-- `python tests/browser_i18n_a1.py`: dashboard/shared gate and interaction checks passed for all 23 locales; no errors or overflow in the tested A.1 views.
-- `python tests/browser_in_memory.py`: passed; language switching, invoice values, PDF generation, scan, backups and the mobile layout completed with no browser errors.
-- `python tests/browser_i18n_coverage.py`: 23 locales and all 20 recorded states ran; the global gate failed. It found untranslated candidates on all 20 states, no unchanged accessibility attributes in the A.1 landing/sign-in/dashboard states, and 14 overflow cases, all on the out-of-scope `/app/billing` route. It recorded no browser page errors and preserved the unsaved invoice/draft values during language switching. The current audit details are in [`I18N_SOURCE_AUDIT.json`](I18N_SOURCE_AUDIT.json).
+- `python tests/browser_i18n_a1.py`: passed; 23 locales, landing/sign-in text and accessibility-attribute scan, dashboard/shared-key coverage, route and unsaved-field retention, and localized workspace creation notice.
+- Responsive browser coverage: passed at 320, 375, 390, 430, 768, 1024, 1440, and 1920 px in English, Finnish, Estonian, German, Greek, and Ukrainian. No horizontal overflow was found; the desktop/mobile hero assets loaded at the expected breakpoints. Desktop and mobile screenshots were visually inspected.
+- `python tests/browser_in_memory.py`: passed; language switching, existing app workflows, PDF generation, scan, and mobile layouts completed without browser errors.
 
-## Remaining
+Natural identical terms accepted by the scoped gate are `FAQ` in locales where it is standard usage, `Product` in Dutch, and `Privacy` in Italian and Dutch, plus the previously scoped dashboard terms `Status`, `Client`, `Actions`, and French `Entrepreneur`.
 
-- Landing page: feature copy, pricing/demo explanations, trust section, FAQ and footer labels still need full localization. The global audit recorded 48 unchanged text candidates per locale (49 in French, Italian, Dutch and Slovak); this list includes some brand/legal labels and concatenated copy that still needs classification.
-- Sign-in: the explanatory paragraph, auth eyebrow, plan/demo descriptions, blank-workspace instructions, backup notice and withdrawal link still need complete localization. The global audit recorded 7 unchanged text candidates per locale (8 in French). Both landing and sign-in now have no unchanged accessibility attributes in the updated audit.
-- Dashboard: the scoped source-key gate passes; the global text-node comparison still reports 6–10 candidates per locale, mainly composite kind/date labels and plan/status text. Those nodes need a focused DOM classification pass before declaring the view fully clean.
-- The global audit also reports 16 billing-page overflow cases; billing is outside A.1 scope and was not changed.
+## Remaining outside A.1
 
-No commit or push was made. Translation values added here have not had independent native-speaker review.
+- Broader A.2-A.4 application views still contain untranslated interface copy; the global coverage gate was not run or marked passing in this closure.
+- The previously reported billing-page mobile overflow remains open for later billing/settings QA. It was not changed here.

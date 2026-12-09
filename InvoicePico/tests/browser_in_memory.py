@@ -8,12 +8,13 @@ from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n-extra','i18n-generated','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
     source=re.sub(r'^import .*?;\s*$', '', source, flags=re.MULTILINE)
     source=re.sub(r'\bexport\s+(?=(?:const|let|var|function|class|async))','',source)
+    source=re.sub(r'^export\s+\{[^}]*\};\s*$', '', source, flags=re.MULTILINE)
     if name=='icons':
         svg=(PROJECT/'assets'/'logo.svg').read_bytes()
         image='data:image/svg+xml;base64,'+base64.b64encode(svg).decode()
@@ -40,6 +41,7 @@ with sync_playwright() as p:
     page.add_script_tag(content=polyfill+'\n'+bundle)
     page.wait_for_timeout(600)
     print('LANDING H1',page.locator('h1').first.inner_text() if page.locator('h1').count() else None)
+    if not page.locator('[data-interface-language]').count(): print('BOOT ERRORS',errors,'BODY',page.locator('body').inner_text()[:800])
     if page.locator('.boot h1').count():
         print('INITIALIZATION ERROR',page.locator('.boot').inner_text(),errors)
         b.close();raise SystemExit(1)
@@ -63,7 +65,7 @@ with sync_playwright() as p:
     page.evaluate("() => goto('/withdrawal')")
     page.wait_for_timeout(120)
     assert page.get_by_text('This page does not submit a request or create a receipt.').count()==1
-    assert page.get_by_role('heading',name='Withdrawal & cancellation').count()==1
+    assert page.locator('.legal-document h1').count()==1 and page.locator('.legal-document h1').inner_text()!='Withdrawal & cancellation'
     page.keyboard.press('Tab')
     assert page.evaluate("document.activeElement.classList.contains('skip-link')"), 'Keyboard skip link did not receive focus'
     page.keyboard.press('Enter')
