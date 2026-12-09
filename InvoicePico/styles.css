@@ -97,6 +97,7 @@
 .page-head h1{overflow-wrap:anywhere}
 @media(max-width:360px){.page-head h1{font-size:clamp(23px,7vw,27px)}}
 @media(max-width:700px){.page-head .page-actions{min-width:0}.page-head .page-actions .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-align:center}}
+@media(max-width:700px){.page-head .page-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.page-head .page-actions .btn{width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:auto}.page-head .page-actions .btn-primary{grid-column:1/-1}}
 .settings-menu a{min-width:0;overflow-wrap:anywhere;word-break:break-word}.settings-menu a>svg{flex-shrink:0}
 @media(max-width:700px){.form-footer .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}}
 .settings-template-preview .panel-head{align-items:flex-start}.settings-preview-frame{max-height:min(72vh,720px);overflow:auto;background:#f0eff7;border:1px solid var(--line);border-radius:13px;padding:10px}.settings-preview-frame .document-preview{width:100%;min-height:0;font-size:clamp(7px,.73vw,11px)}

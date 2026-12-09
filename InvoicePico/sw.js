@@ -1,6 +1,6 @@
 /* InvoicePico offline shell. App shell requests refresh from the network and fall back to cache offline. */
-const CACHE = 'invoicepico-shell-v0.9.5';
-const SHELL = ['./','./index.html','./styles.css','./manifest.webmanifest','./assets/logo.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/app.js','./src/i18n.js','./src/legal.js','./src/release-readiness.js','./src/backup.js','./src/db.js','./src/model.js','./src/pdf.js','./src/ocr.js','./src/stripe.js','./src/icons.js'];
+const CACHE = 'invoicepico-shell-v0.9.6';
+const SHELL = ['./','./index.html','./styles.css','./manifest.webmanifest','./assets/logo.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/app.js','./src/i18n.js','./src/i18n-a2-editor.js','./src/legal.js','./src/release-readiness.js','./src/backup.js','./src/db.js','./src/model.js','./src/pdf.js','./src/ocr.js','./src/stripe.js','./src/icons.js'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

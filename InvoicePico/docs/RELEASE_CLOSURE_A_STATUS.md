@@ -1,19 +1,19 @@
-﻿# InvoicePico release status
+# InvoicePico release status
 
-**Overall localization status: Incomplete. Release Closure A.1: Complete.** No commit or push was made.
+**Overall localization status: Incomplete. Release Closures A.1 and A.2: Complete.** No commit or push was made.
 
-## A.1 completion
+## A.1
 
-The landing page, sign-in/demo page, dashboard, and shared navigation use the common interface-language preference across all 23 supported locales. The A.1 browser gate now scans rendered text and accessibility attributes on the full landing and sign-in views, checks dashboard/shared source keys, and passes with zero unchanged application-owned source candidates. Language switching retains the current route and typed sign-in business name.
+The public landing page, sign-in/demo page, dashboard and shared navigation use the common interface-language preference across all 23 supported locales. The A.1 browser gate passed with zero unchanged application-owned candidates, and it verified route and sign-in draft retention. Details: [RELEASE_CLOSURE_A_1_REPORT.md](RELEASE_CLOSURE_A_1_REPORT.md).
 
-The catalog contains 374 source keys in each locale, with no missing entries. A.1 added 59 source phrases since the earlier 315-key snapshot. Translation prose is machine-assisted and has not received native-speaker review.
+## A.2
 
-Verification: `npm.cmd test` 43/43 passed; `npm.cmd run check` passed; `python tests/browser_i18n_a1.py` passed across 23 locales; `python tests/browser_in_memory.py` passed. A.1 responsive checks covered 320, 375, 390, 430, 768, 1024, 1440, and 1920 px in English, Finnish, Estonian, German, Greek, and Ukrainian, with no horizontal overflow.
+All existing invoice, quote, receipt, credit note and payslip editor controls are connected to the shared translation system. The catalog now has 434 complete entries in each of 23 locales, including 60 new A.2 source keys. The A.2 browser gate passed for all five editor routes and all locales, with zero verified untranslated application-owned editor strings. Interface/document language independence, unsaved values, totals, signature data, PDF generation and responsive layouts passed. Translation text is machine-assisted and has not received native-speaker review.
 
-Full details: [`RELEASE_CLOSURE_A_1_REPORT.md`](RELEASE_CLOSURE_A_1_REPORT.md).
+Details: [RELEASE_CLOSURE_A_2_REPORT.md](RELEASE_CLOSURE_A_2_REPORT.md).
 
 ## Still open
 
-- A.2-A.4 screens outside this closure still need localization implementation and coverage.
-- Billing-page mobile overflow remains for later billing/settings QA; it is outside A.1.
+- Release Closures A.3 and A.4: other application screens still need localization implementation and coverage.
+- Billing-page mobile overflow remains for later billing/settings QA; it is outside A.2.
 - Canonical English legal contract bodies remain untranslated and unchanged.

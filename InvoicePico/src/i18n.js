@@ -2,6 +2,7 @@
 import {EXTRA_TRANSLATIONS} from './i18n-extra.js';
 import {GENERATED_TRANSLATIONS} from './i18n-generated.js';
 import {A1_PUBLIC_KEYS,A1_PUBLIC_TRANSLATIONS} from './i18n-a1-public.js';
+import {A2_EDITOR_KEYS,A2_EDITOR_TRANSLATIONS} from './i18n-a2-editor.js';
 export const LANGUAGES = [
   ['en','English','en-GB'],['fi','Suomi','fi-FI'],['et','Eesti','et-EE'],['sv','Svenska','sv-SE'],['nb','Norsk bokmål','nb-NO'],['da','Dansk','da-DK'],['de','Deutsch','de-DE'],['es','Español','es-ES'],['tr','Türkçe','tr-TR'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['nl','Nederlands','nl-NL'],['pl','Polski','pl-PL'],['pt-PT','Português (Portugal)','pt-PT'],['pt-BR','Português (Brasil)','pt-BR'],['uk','Українська','uk-UA'],['cs','Čeština','cs-CZ'],['sk','Slovenčina','sk-SK'],['hu','Magyar','hu-HU'],['ro','Română','ro-RO'],['el','Ελληνικά','el-GR'],['lt','Lietuvių','lt-LT'],['lv','Latviešu','lv-LV']
 ].map(([code,name,locale])=>({code,name,locale,dir:'ltr'}));
@@ -194,6 +195,9 @@ for(const [locale,entries] of Object.entries(SCAN_MESSAGE_TRANSLATIONS))Object.a
 for(const [locale,entries] of Object.entries(GENERATED_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(EXTRA_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(A1_PUBLIC_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(A2_EDITOR_TRANSLATIONS)){const additions=Object.fromEntries(Object.entries(entries).filter(([key])=>!Object.hasOwn(COMMON[locale]||{},key)||COMMON[locale][key]===key));Object.assign(COMMON[locale],additions)}
+const A2_EDITOR_OVERRIDES={sv:{'Medium':'Medel'},da:{'Download PDF':'Hent PDF','Medium':'Mellem'},de:{'Disc %':'Rabatt %'},cs:{'Email':'E-mail'},sk:{'Email':'E-mail'},el:{'Email':'E-mail'},ro:{'TOTAL CREDIT':'TOTAL DE CREDIT'}};
+for(const [locale,entries] of Object.entries(A2_EDITOR_OVERRIDES))Object.assign(COMMON[locale],entries);
 
 export const DEFAULT_LANGUAGE='en';
 export const LANGUAGE_STORAGE_KEY='invoicepico_interface_language';
@@ -289,7 +293,7 @@ export function translateDom(root,locale){
   const attrs=['aria-label','title','placeholder'];
   for(const el of root.querySelectorAll?.('*')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;let values=ATTRIBUTE_SOURCES.get(el);if(!values){values={};ATTRIBUTE_SOURCES.set(el,values)}for(const attr of attrs){const value=el.getAttribute(attr);if(value){const previous=values[attr],source=previous?.lastValue===value?previous.source:sourceValue(value,locale),updated=t(source,locale);if(updated!==value)el.setAttribute(attr,updated);values[attr]={source,lastValue:el.getAttribute(attr)||''}}}}
 }
-export {A1_PUBLIC_KEYS};
+export {A1_PUBLIC_KEYS,A2_EDITOR_KEYS};
 export const CORE_TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);
 export const TRANSLATION_SOURCE_KEYS=[...new Set(Object.values(COMMON).flatMap(entries=>Object.keys(entries)))];
 // Locale-only source phrases are canonical English keys, not translations supplied
