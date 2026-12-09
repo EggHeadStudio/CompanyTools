@@ -3,6 +3,7 @@ import {EXTRA_TRANSLATIONS} from './i18n-extra.js';
 import {GENERATED_TRANSLATIONS} from './i18n-generated.js';
 import {A1_PUBLIC_KEYS,A1_PUBLIC_TRANSLATIONS} from './i18n-a1-public.js';
 import {A2_EDITOR_KEYS,A2_EDITOR_TRANSLATIONS} from './i18n-a2-editor.js';
+import {A3_1_KEYS,A3_1_TRANSLATIONS} from './i18n-a3-1.js';
 export const LANGUAGES = [
   ['en','English','en-GB'],['fi','Suomi','fi-FI'],['et','Eesti','et-EE'],['sv','Svenska','sv-SE'],['nb','Norsk bokmål','nb-NO'],['da','Dansk','da-DK'],['de','Deutsch','de-DE'],['es','Español','es-ES'],['tr','Türkçe','tr-TR'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['nl','Nederlands','nl-NL'],['pl','Polski','pl-PL'],['pt-PT','Português (Portugal)','pt-PT'],['pt-BR','Português (Brasil)','pt-BR'],['uk','Українська','uk-UA'],['cs','Čeština','cs-CZ'],['sk','Slovenčina','sk-SK'],['hu','Magyar','hu-HU'],['ro','Română','ro-RO'],['el','Ελληνικά','el-GR'],['lt','Lietuvių','lt-LT'],['lv','Latviešu','lv-LV']
 ].map(([code,name,locale])=>({code,name,locale,dir:'ltr'}));
@@ -196,6 +197,35 @@ for(const [locale,entries] of Object.entries(GENERATED_TRANSLATIONS))Object.assi
 for(const [locale,entries] of Object.entries(EXTRA_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(A1_PUBLIC_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(A2_EDITOR_TRANSLATIONS)){const additions=Object.fromEntries(Object.entries(entries).filter(([key])=>!Object.hasOwn(COMMON[locale]||{},key)||COMMON[locale][key]===key));Object.assign(COMMON[locale],additions)}
+const A3_1_EXTRA_KEYS=['Status','Close panel','Save changes','tax','Reference'];
+A3_1_KEYS.push(...A3_1_EXTRA_KEYS);
+Object.assign(COMMON.en,Object.fromEntries(A3_1_KEYS.map(key=>[key,key])));
+for(const [locale,entries] of Object.entries(A3_1_TRANSLATIONS)){const additions=Object.fromEntries(Object.entries(entries).filter(([key,value])=>A3_1_KEYS.includes(key)&&(!Object.hasOwn(COMMON[locale]||{},key)||COMMON[locale][key]===key)&&typeof value==='string'&&value.trim()));Object.assign(COMMON[locale],additions)}
+const A3_1_OVERRIDES={
+ fi:{'Smart Scan':'Älykäs skannaus','Status':'Tila','Close panel':'Sulje paneeli','Save changes':'Tallenna muutokset','tax':'vero','Reference':'Viite'},
+ et:{'Status':'Olek','Close panel':'Sulge paneel','Save changes':'Salvesta muudatused','tax':'maks','Reference':'Viide'},
+ sv:{'Smart Scan':'Smartskanning','Status':'Läge','Close panel':'Stäng panelen','Save changes':'Spara ändringar','tax':'skatt','Reference':'Referens'},
+ nb:{'Status':'Tilstand','Close panel':'Lukk panelet','Save changes':'Lagre endringer','tax':'skatt','Reference':'Referanse'},
+ da:{'Status':'Tilstand','Close panel':'Luk panel','Save changes':'Gem ændringer','tax':'skat','Reference':'Henvisning'},
+ de:{'Status':'Zustand','Close panel':'Panel schließen','Save changes':'Änderungen speichern','tax':'Steuer','Reference':'Referenz'},
+ es:{'Status':'Estado','Close panel':'Cerrar panel','Save changes':'Guardar cambios','tax':'impuesto','Reference':'Referencia'},
+ tr:{'Status':'Durum','Close panel':'Paneli kapat','Save changes':'Değişiklikleri kaydet','tax':'vergi','Reference':'Referans'},
+ fr:{'Status':'Statut','Close panel':'Fermer le panneau','Save changes':'Enregistrer les modifications','tax':'taxe','Reference':'Référence'},
+ it:{'Status':'Stato','Close panel':'Chiudi pannello','Save changes':'Salva modifiche','tax':'imposta','Reference':'Riferimento','{count} saved contacts':'{count} contatti salvati','{count} catalog entries':'{count} voci di catalogo'},
+ nl:{'Status':'Toestand','Close panel':'Paneel sluiten','Save changes':'Wijzigingen opslaan','tax':'belasting','Reference':'Referentie'},
+ pl:{'Status':'Stan','Close panel':'Zamknij panel','Save changes':'Zapisz zmiany','tax':'podatek','Reference':'Odniesienie'},
+ 'pt-PT':{'Status':'Estado','Close panel':'Fechar painel','Save changes':'Guardar alterações','tax':'imposto','Reference':'Referência','{count} catalog entries':'{count} entradas no catálogo'},
+ 'pt-BR':{'Status':'Situação','Close panel':'Fechar painel','Save changes':'Salvar alterações','tax':'imposto','Reference':'Referência','{count} catalog entries':'{count} entradas no catálogo'},
+ uk:{'Status':'Статус','Close panel':'Закрити панель','Save changes':'Зберегти зміни','tax':'податок','Reference':'Посилання'},
+ cs:{'Smart Scan':'Inteligentní skenování','Status':'Stav','Close panel':'Zavřít panel','Save changes':'Uložit změny','tax':'daň','Reference':'Odkaz'},
+ sk:{'Status':'Stav','Close panel':'Zavrieť panel','Save changes':'Uložiť zmeny','tax':'daň','Reference':'Referencia'},
+ hu:{'Smart Scan':'Intelligens szkennelés','Status':'Állapot','Close panel':'Panel bezárása','Save changes':'Módosítások mentése','tax':'adó','Reference':'Hivatkozás'},
+ ro:{'Status':'Stare','Close panel':'Închide panoul','Save changes':'Salvează modificările','tax':'taxă','Reference':'Referință'},
+ el:{'Status':'Κατάσταση','Close panel':'Κλείσιμο πίνακα','Save changes':'Αποθήκευση αλλαγών','tax':'φόρος','Reference':'Αναφορά'},
+ lt:{'Status':'Būsena','Close panel':'Uždaryti skydelį','Save changes':'Išsaugoti pakeitimus','tax':'mokestis','Reference':'Nuoroda'},
+ lv:{'Status':'Statuss','Close panel':'Aizvērt paneli','Save changes':'Saglabāt izmaiņas','tax':'nodoklis','Reference':'Atsauce'}
+};
+for(const [locale,entries] of Object.entries(A3_1_OVERRIDES))Object.assign(COMMON[locale],entries);
 const A2_EDITOR_OVERRIDES={sv:{'Medium':'Medel'},da:{'Download PDF':'Hent PDF','Medium':'Mellem'},de:{'Disc %':'Rabatt %'},cs:{'Email':'E-mail'},sk:{'Email':'E-mail'},el:{'Email':'E-mail'},ro:{'TOTAL CREDIT':'TOTAL DE CREDIT'}};
 for(const [locale,entries] of Object.entries(A2_EDITOR_OVERRIDES))Object.assign(COMMON[locale],entries);
 
@@ -281,6 +311,7 @@ const A1_A11Y_VALUES={
  lv:{'Highlights':'Izceltais','Business name':'Uzņēmuma nosaukums'}
 };
 for(const [locale,entries] of Object.entries(A1_A11Y_VALUES))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(A3_1_OVERRIDES))Object.assign(COMMON[locale],entries);
 const REVERSE=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(Object.entries(COMMON[code]||{}).map(([source,target])=>[target,source]))]));
 const TEXT_SOURCES=new WeakMap(),ATTRIBUTE_SOURCES=new WeakMap();
 function sourceValue(value,locale){return Object.hasOwn(COMMON.en,value)?value:REVERSE[locale]?.[value]||value}
@@ -292,8 +323,9 @@ export function translateDom(root,locale){
   for(const node of nodes){if(node.parentElement?.closest('[data-document-content],[data-no-i18n],input,textarea,select,[contenteditable="true"]'))continue;const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed)continue;const previous=TEXT_SOURCES.get(node),source=previous?.lastValue===raw?previous.source:sourceValue(trimmed,locale),updated=t(source,locale);if(updated!==trimmed){const start=raw.indexOf(trimmed),end=start+trimmed.length;node.nodeValue=raw.slice(0,start)+updated+raw.slice(end)}TEXT_SOURCES.set(node,{source,lastValue:node.nodeValue||''})}
   const attrs=['aria-label','title','placeholder'];
   for(const el of root.querySelectorAll?.('*')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;let values=ATTRIBUTE_SOURCES.get(el);if(!values){values={};ATTRIBUTE_SOURCES.set(el,values)}for(const attr of attrs){const value=el.getAttribute(attr);if(value){const previous=values[attr],source=previous?.lastValue===value?previous.source:sourceValue(value,locale),updated=t(source,locale);if(updated!==value)el.setAttribute(attr,updated);values[attr]={source,lastValue:el.getAttribute(attr)||''}}}}
+  for(const el of root.querySelectorAll?.('[data-i18n-key]')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;const count=el.dataset.i18nCount,updated=t(el.dataset.i18nKey,locale,count===undefined?{}:{count});if(el.textContent!==updated)el.textContent=updated}
 }
-export {A1_PUBLIC_KEYS,A2_EDITOR_KEYS};
+export {A1_PUBLIC_KEYS,A2_EDITOR_KEYS,A3_1_KEYS};
 export const CORE_TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);
 export const TRANSLATION_SOURCE_KEYS=[...new Set(Object.values(COMMON).flatMap(entries=>Object.keys(entries)))];
 // Locale-only source phrases are canonical English keys, not translations supplied
