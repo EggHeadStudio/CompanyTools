@@ -105,3 +105,8 @@
 @media(max-width:700px){.scan-review-grid{grid-template-columns:minmax(0,1fr)}.scan-review-field{min-width:0}.scan-field-approve{min-width:0;overflow-wrap:anywhere}.toolbar-tabs{flex-wrap:wrap;overflow:visible}.tab{white-space:normal}}
 @media(min-width:701px) and (max-width:1100px){.scan-review-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){#scan-result form>.btn{box-sizing:border-box;min-width:0;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-align:center}}
+
+@media(max-width:850px){.backup-grid .btn,.backup-grid~.panel .btn{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}.backup-grid [data-form="backup-import"]>.btn{display:flex;width:100%}.legal-acceptance-panel h2{overflow-wrap:anywhere}.pricing-inside>.price-card{min-width:0}.price-card .btn,.legal-acceptance-panel .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.legal-acceptance-panel button+button{margin-left:0}}
+
+@media(min-width:701px) and (max-width:1100px){.pricing-inside{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-inside>.price-card{min-width:0}.pricing-inside .plan-price{font-size:clamp(23px,3vw,30px)}}
+@media(min-width:701px) and (max-width:850px){.pricing-inside{grid-template-columns:1fr}}

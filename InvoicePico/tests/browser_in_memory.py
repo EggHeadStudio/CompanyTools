@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
@@ -53,7 +53,8 @@ with sync_playwright() as p:
         page.evaluate(f"() => goto('/legal/{slug}')")
         page.wait_for_timeout(120)
         assert page.locator('.legal-document h1').count()==1, f'Public legal route did not render: {slug}'
-        assert 'Authoritative source: English' in page.locator('.legal-meta').inner_text()
+        source_label=page.evaluate("t('Authoritative source: English','fi')")
+        assert source_label in page.locator('.legal-meta').inner_text()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Legal desktop page overflows: {slug}'
         if slug=='privacy': page.screenshot(path=str(OUT/'invoicepico_legal_desktop.png'),full_page=True)
     page.locator('.legal-footer a[data-action="scroll"][data-target="pricing"]').click()
@@ -102,7 +103,8 @@ with sync_playwright() as p:
     page.locator('[data-action="switch-demo-plan"][data-plan="advanced"]').click();page.wait_for_timeout(150)
     page.evaluate("() => goto('/app/legal')");page.wait_for_timeout(200)
     assert page.locator('.release-readiness').count()==1
-    assert page.get_by_text('Commercial release: BLOCKED').count()==1
+    release_label=page.evaluate("t('Commercial release: {status}','fi',{status:t('BLOCKED','fi')})")
+    assert page.get_by_text(release_label).count()==1
     page.evaluate("() => goto('/app/dashboard')");page.wait_for_timeout(200)
     page.screenshot(path=str(OUT/'invoicepico_dashboard.png'),full_page=True)
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
