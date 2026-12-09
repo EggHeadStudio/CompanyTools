@@ -112,3 +112,15 @@
 @media(min-width:701px) and (max-width:850px){.pricing-inside{grid-template-columns:1fr}}
 .auth-aside,.auth-main{min-width:0}
 .legal-back{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+/* Invoice field visibility controls and reference metadata. */
+.document-field-visibility{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.visibility-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.visibility-heading strong{font-size:13px;font-weight:800;color:var(--ink)}
+.visibility-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+.visibility-option{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:10px;color:var(--ink-soft);font-size:12px;line-height:1.35;cursor:pointer}
+.visibility-option input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}.visibility-option input:disabled{cursor:not-allowed}.visibility-option:has(input:disabled){opacity:.7;cursor:not-allowed}
+.payment-reference-card .helptext{display:block;min-height:1.25em}.payment-reference-card .color-warning{color:var(--danger,#b43e5f)}
+.preview-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:14px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--document-surface,#f8f6ff)}
+.preview-reference{display:flex;flex-direction:column;gap:4px;min-width:0}.preview-reference small{font-size:.68em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--document-label-color,#6e49c9)}.preview-reference b{overflow-wrap:anywhere;font-weight:700;color:#282438}
+.preview-optional-field,.preview-payment-details{font-size:.77em;color:#898296;line-height:1.55;overflow-wrap:anywhere}.preview-optional-field b,.preview-payment-details b{font-weight:800}
+@media(max-width:600px){.visibility-options{grid-template-columns:minmax(0,1fr)}.document-field-visibility{padding:14px}.preview-reference-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#settings-form>.form-grid{grid-template-columns:minmax(0,1fr)}}

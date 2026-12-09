@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,sanitizeSignature,formatMoney,PLANS,planHasCapability} from '../src/model.js';
+import {calculateDocument,makeDocument,createWorkspace,demoWorkspaces,documentNumber,validateDocument,sanitizeImportedWorkspace,sanitizeSignature,formatMoney,PLANS,planHasCapability,DOCUMENT_FIELD_DEFAULTS,DOCUMENT_FIELD_KEYS,PAYMENT_REFERENCE_SCHEMES,SUPPORTED_PAYMENT_REFERENCE_SCHEMES,effectiveDocumentFieldVisibility,resolvePaymentProfile,sanitizePaymentReference,validateUnstructuredPaymentReference} from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {parseContactText,OCR_LANGUAGES} from '../src/ocr.js';
 import {LANGUAGES,CORE_TRANSLATION_SOURCE_KEYS,TRANSLATION_SOURCE_KEYS,TRANSLATION_KEY_COUNTS,MISSING_TRANSLATION_KEYS,EMPTY_TRANSLATION_KEYS,t,hasTranslation,detectLanguage,saveInterfaceLanguage,documentLocale,plural} from '../src/i18n.js';
@@ -152,4 +152,48 @@ test('new scan, signature and compact controls use the existing translation and 
  for(const {code} of LANGUAGES)for(const key of ['Scan & Autofill','Apply to this document','Signature','Enable signature for this document','Compact'])assert.ok(hasTranslation(key,code),`${code} missing feature label: ${key}`);
  assert.match(app,/data-action="apply-scan-to-document"/);assert.match(app,/reviewedScanValues\(form\)/);assert.match(app,/scanPartyConfirmed/);assert.match(app,/data-signature-field="enabled"/);
  assert.match(pdf,/layout==='compact'/);assert.match(pdf,/function drawSignature\(/);assert.match(pdf,/doc\.kind==='payslip'\|\|!planHasCapability\(doc\.brandingSnapshot\?\.plan\|\|'simple','document\.signature'\)/);
+});
+
+test('B.1 reference concepts remain separate and payment terms are initialized without appended data',()=>{
+ const {ws,d}=sample('invoice');
+ assert.match(d.number,/^INV-\d{4}-\d{4}$/);assert.equal(d.reference,'');assert.deepEqual(d.paymentReference,{scheme:'none',value:''});
+ d.reference='PO-12345678';d.paymentReference={scheme:'unstructured',value:'BANK REF 65463'};
+ assert.equal(d.reference,'PO-12345678');assert.equal(d.paymentReference.value,'BANK REF 65463');assert.equal(d.terms,'Payment due within 14 days');
+ d.documentLanguage='de';assert.equal(d.terms,'Payment due within 14 days','changing document language must not rewrite existing user content');
+});
+test('B.1 field visibility inherits creation-time defaults, allows draft overrides and freezes issued appearance',()=>{
+ const ws=createWorkspace('Visibility Ltd');ws.settings.documentFieldVisibility={...DOCUMENT_FIELD_DEFAULTS,customerEmail:false,notes:false};
+ const d=makeDocument(ws,'invoice');assert.equal(effectiveDocumentFieldVisibility(d,ws).customerEmail,false);assert.equal(effectiveDocumentFieldVisibility(d,ws).sellerEmail,true);
+ d.fieldVisibility={customerEmail:true,customerReference:false};assert.equal(effectiveDocumentFieldVisibility(d,ws).customerEmail,true);assert.equal(effectiveDocumentFieldVisibility(d,ws).customerReference,false);
+ ws.settings.documentFieldVisibility.notes=true;assert.equal(effectiveDocumentFieldVisibility(d,ws).notes,false,'workspace defaults only seed new documents');
+ d.status='sent';d.visibilitySnapshot=effectiveDocumentFieldVisibility(d,ws);ws.settings.documentFieldVisibility.customerEmail=true;d.fieldVisibility.customerEmail=false;
+ assert.equal(effectiveDocumentFieldVisibility(d,ws).customerEmail,true,'issued appearance uses the frozen snapshot');assert.equal(effectiveDocumentFieldVisibility(d,ws).customerReference,false);
+});
+test('B.1 conservative visibility policy keeps essential party, tax and bank details outside optional toggles',()=>{
+ for(const field of ['customerEmail','customerPhone','sellerEmail','sellerPhone','sellerWebsite','customerReference','paymentReference','paymentTerms','notes','additionalInfo'])assert.ok(DOCUMENT_FIELD_KEYS.includes(field));
+ for(const protectedField of ['sellerName','sellerAddress','sellerCountry','sellerVatId','customerName','customerAddress','customerVatId','invoiceNumber','issueDate','bankDetails'])assert.ok(!DOCUMENT_FIELD_KEYS.includes(protectedField));
+});
+test('B.1 core references and visibility are available in all three plan tiers',()=>{
+ for(const plan of ['simple','advanced','entrepreneur']){const ws=createWorkspace(`${plan} workspace`);ws.plan=plan;const d=makeDocument(ws,'invoice');assert.equal(d.paymentReference.scheme,'none');assert.ok(Object.hasOwn(d,'reference'));assert.ok(DOCUMENT_FIELD_KEYS.includes('customerReference'));assert.equal(effectiveDocumentFieldVisibility(d,ws).customerReference,true)}
+});
+test('B.1 payment profiles derive from the account or seller country, never interface language',()=>{
+ const ws=createWorkspace('Profile Ltd');ws.org.country='Finland';ws.org.iban='FI21 1234';ws.org.currency='EUR';ws.settings.paymentProfileCountry='auto';
+ assert.equal(resolvePaymentProfile(ws),'FI');ws.org.iban='DE89 3704';assert.equal(resolvePaymentProfile(ws),'DE');
+ const doc=makeDocument(ws,'invoice');doc.paymentProfileCountry='NL';assert.equal(resolvePaymentProfile(ws,doc),'NL');
+ ws.settings.paymentProfileCountry='SE';doc.paymentProfileCountry='workspace';assert.equal(resolvePaymentProfile(ws,doc),'SE');
+ assert.equal(ws.org.iban,'DE89 3704');assert.equal(ws.org.currency,'EUR');assert.deepEqual(SUPPORTED_PAYMENT_REFERENCE_SCHEMES,['none','unstructured']);
+});
+test('B.1 reference validation stays explicitly unstructured and preserves unsupported schemes safely',()=>{
+ assert.equal(validateUnstructuredPaymentReference('INV REF 123'), 'valid');assert.equal(validateUnstructuredPaymentReference('x'.repeat(141)),'too-long');assert.equal(validateUnstructuredPaymentReference('bad\nref'),'control-character');
+ const safe=sanitizePaymentReference({scheme:'rf-standard-not-enabled',value:'RF value 65463'});assert.equal(safe.scheme,'none');assert.equal(safe.unsupportedScheme,'rf-standard-not-enabled');assert.equal(safe.value,'RF value 65463');
+ assert.equal(PAYMENT_REFERENCE_SCHEMES.fiDomestic.implemented,false);assert.equal(PAYMENT_REFERENCE_SCHEMES.iso11649.implemented,false);assert.equal(PAYMENT_REFERENCE_SCHEMES.seOcr.implemented,false);
+});
+test('B.1 visibility, payment references and profile survive encrypted backup restore',async()=>{
+ const {ws,d}=sample('invoice');d.reference='PO-2026-7';d.paymentReference={scheme:'unstructured',value:'ACCT MATCH 65463'};d.paymentProfileCountry='DE';d.visibilityDefaultsSnapshot={...DOCUMENT_FIELD_DEFAULTS,customerEmail:false};d.fieldVisibility={notes:false};d.visibilitySnapshot=null;d.additionalInfo='Keep this extra note';ws.settings.documentFieldVisibility={...DOCUMENT_FIELD_DEFAULTS,sellerPhone:false};ws.settings.paymentProfileCountry='FI';ws.documents.push(d);
+ const restored=await decryptBackup(await encryptBackup(ws,'safe-backup-passphrase'),'safe-backup-passphrase'),copy=restored.documents.find(x=>x.id===d.id);
+ assert.equal(copy.reference,'PO-2026-7');assert.deepEqual(copy.paymentReference,{scheme:'unstructured',value:'ACCT MATCH 65463',unsupportedScheme:''});assert.equal(copy.paymentProfileCountry,'DE');assert.equal(copy.visibilityDefaultsSnapshot.customerEmail,false);assert.equal(copy.fieldVisibility.notes,false);assert.equal(copy.additionalInfo,'Keep this extra note');assert.equal(restored.settings.documentFieldVisibility.sellerPhone,false);assert.equal(restored.settings.paymentProfileCountry,'FI');assert.equal(calculateDocument(copy).total,calculateDocument(d).total);
+});
+test('B.1 new document controls are translated in all 23 supported locales',()=>{
+ const keys=['Payment reference','Payment reference scheme','No payment reference','Unstructured / free-text','Payment profile','Use workspace profile','Use payment-account country or seller country','Fields shown in document','Show {field} in document','Additional information','Customer reference / purchase order','Saved contact reference','Reference must be 140 characters or fewer.','Reference cannot contain control characters.','This reference is unstructured and is not validated against a national scheme.','This saved reference scheme is unavailable; the entered value has been preserved.','Visibility defaults affect new documents. Drafts keep their overrides, and issued documents keep their saved appearance.','Visibility is locked because this document has been issued.'];
+ for(const {code} of LANGUAGES)for(const key of keys)assert.ok(hasTranslation(key,code),`${code} missing B.1 label: ${key}`);
 });
