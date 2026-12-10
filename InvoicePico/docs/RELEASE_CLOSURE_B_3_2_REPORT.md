@@ -22,7 +22,7 @@
 
 - The invoice editor includes a compact remittance-mode selector, message field, live availability status, readable QR, read-only payload, and copy action. EPC visibility defaults off for all subscription tiers and follows the existing workspace-default, per-document override, and issued-document snapshot system.
 - Remittance mode and message persist with the document, survive duplication and encrypted backup/restore, and are not stored as a QR bitmap. Issued invoices retain their own payment data and visibility.
-- The shared A4 renderer places valid payment codes on the payment page. PDF tests exercised Classic, Modern, and Compact layouts across all three plan variants. The Finnish barcode and QR share one payment page where applicable; no extra blank code page was created.
+- The shared A4 renderer places valid payment codes in the lower area of the invoice's last page when the invoice content leaves enough room. The QR occupies the lower-left area; the Finnish bank barcode is at lower right, with its virtual digits directly beneath. A separate payment-code page is retained as a fallback for documents whose content or signature needs the reserved area. PDF tests exercised Classic, Modern, and Compact layouts across all three plan variants.
 - The service-worker shell cache was versioned to `v0.9.19` and includes the new translations, validator, and QR encoder.
 
 ## Acceptance results
@@ -49,13 +49,13 @@
 | Existing browser regressions | PASS — B.1, B.2.1, B.2.2, B.3.1, A.4 PDF, offline/PWA, in-memory |
 | `git diff --check` | PASS |
 
-The B.3.2 browser test independently decoded the generated SVG and a QR rendered into the exported PDF using OpenCV. Nine PDF render combinations (three plans × three layouts) contained the QR payment page. UI checks also covered the five existing payment profiles, interface/document language independence, backup persistence, and all eight viewport widths.
+The B.3.2 browser test independently decoded the generated SVG and a QR rendered into the exported PDF using OpenCV. Nine PDF render combinations (three plans × three layouts) placed the QR on the invoice's first page for the short-invoice fixture; that fixture also placed the Finnish barcode and virtual digits on that page. UI checks also covered the five existing payment profiles, interface/document language independence, backup persistence, and all eight viewport widths.
 
 ## External verification and remaining work
 
 - **Banking-app acceptance is unverified.** Independent decoding proves the QR payload can be recovered from the tested image and PDF; it does not prove support by every banking application or receiving PSP. No universal compatibility claim is made.
 - **B.3.1 remains BLOCKED** until a calibrated ISO/IEC 15416 verifier measures a printed sample against the requested grade and a physical bank reader is tested. The Finance Finland v5 example-3 discrepancy also remains open for external clarification. No physical certification was simulated.
-- **B.3.3 was not started.** Broader invoice-template and payment-code placement redesign remains for that separate batch.
+- **Long-content fallback:** documents that do not leave enough safe room after totals, terms, notes, or signature retain a separate payment-code page. This avoids covering invoice content or colliding with the footer.
 - No Git commit or push was performed.
 
 ## Sources

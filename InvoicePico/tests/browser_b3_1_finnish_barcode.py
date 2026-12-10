@@ -38,9 +38,8 @@ with sync_playwright() as playwright:
     reference.fill('559582243294671');page.wait_for_function("value => document.querySelector('#virtual-payment-code')?.value === value",arg=PAYLOAD)
 
     bank=page.locator('[data-visibility-field="bankBarcode"]');virtual=page.locator('[data-visibility-field="virtualBankBarcode"]')
-    bank.check();virtual.check();page.wait_for_function("() => document.querySelector('[data-preview-page-count=editor]')?.textContent.includes('of 2')")
-    page.locator('[data-action="preview-page"][data-viewer="editor"][data-delta="1"]').click()
-    page.wait_for_function("() => document.querySelector('[data-preview-canvas=editor]')?.getAttribute('aria-label')?.includes('Page 2')")
+    bank.check();virtual.check();page.wait_for_function("() => document.querySelector('[data-preview-page-count=editor]')?.textContent.includes('of 1')")
+    page.wait_for_function("() => document.querySelector('[data-preview-canvas=editor]')?.getAttribute('aria-label')?.includes('Page 1')")
     page.wait_for_timeout(650)
     page.screenshot(path=str(Path(gettempdir())/'invoicepico-b3-1-payment-page.png'),full_page=True)
 
@@ -59,14 +58,14 @@ with sync_playwright() as playwright:
       return out;
     }""",PAYLOAD)
     for result in results:
-        assert result['size']>1000 and result['pages']=='/Count 2',f"{result['layout']} expected invoice and payment-code pages: {result}"
+        assert result['size']>1000 and result['pages']=='/Count 1',f"{result['layout']} payment codes should fit the first invoice page: {result}"
         assert result['hasVirtualCode'] and result['hasVectorBars'] and result['hasQuietZone'],f"{result['layout']} omitted virtual data or vector barcode"
         dims=result['dimensions'];assert dims and abs(dims['widthMm']-92.7)<0.2 and abs(dims['heightMm']-11.5)<0.1 and abs(dims['leftQuietMm']-20)<0.1 and abs(dims['rightQuietMm']-20)<0.1,f"{result['layout']} physical symbol dimensions or quiet zones are incorrect: {dims}"
 
     # Visibility flags remain independent: virtual-only has no vector symbol; both hidden omit the code page.
     bank.uncheck();page.wait_for_timeout(650)
     state=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(x=>location.hash.endsWith(x.id));const b=await generatePdf(d,d.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings),s=new TextDecoder('latin1').decode(await b.arrayBuffer());return {pages:s.includes('/Count 2')?'/Count 2':s.includes('/Count 1')?'/Count 1':'unknown',bars:s.includes('0 0 0 rg'),virtual:d.fieldVisibility.virtualBankBarcode,bank:d.fieldVisibility.bankBarcode}}""")
-    assert state['pages']=='/Count 2' and not state['bars'] and state['virtual'] is True and state['bank'] is False,state
+    assert state['pages']=='/Count 1' and not state['bars'] and state['virtual'] is True and state['bank'] is False,state
     virtual.uncheck();page.wait_for_timeout(650)
     hidden=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(x=>location.hash.endsWith(x.id));const b=await generatePdf(d,d.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings),s=new TextDecoder('latin1').decode(await b.arrayBuffer());return s.includes('/Count 2')?'/Count 2':s.includes('/Count 1')?'/Count 1':'unknown'}""")
     assert hidden=='/Count 1','Hiding both options must omit the payment-code page'
@@ -81,7 +80,7 @@ with sync_playwright() as playwright:
     # The workspace controls are defaults for future documents; they remain stored locally.
     page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#settings-form')
     page.locator('[name="defaultVisibility_bankBarcode"]').check();page.locator('[name="defaultVisibility_virtualBankBarcode"]').check()
-    page.wait_for_function("() => document.querySelector('[data-preview-page-count=settings]')?.textContent.includes('of 2')")
+    page.wait_for_function("() => document.querySelector('[data-preview-page-count=settings]')?.textContent.includes('of 1')")
     page.locator('[data-action="save-settings"]').click();page.wait_for_timeout(200)
     page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-visibility-field="bankBarcode"]')
     assert page.locator('[data-visibility-field="bankBarcode"]').is_checked()

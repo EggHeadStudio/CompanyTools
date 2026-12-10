@@ -20,6 +20,8 @@ with sync_playwright() as playwright:
     context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce',permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
+    cache_name=page.evaluate("""async()=>{await navigator.serviceWorker.ready;return (await caches.keys()).find(key=>key.startsWith('invoicepico-shell-'))||null}""")
+    assert cache_name=='invoicepico-shell-v0.9.20', f'Updated service-worker shell cache should activate: {cache_name}'
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')
     page.evaluate("location.hash='#/app/documents'")
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
@@ -50,7 +52,7 @@ with sync_playwright() as playwright:
     image=cv2.imread(str(qr_path));decoded,points,_=cv2.QRCodeDetector().detectAndDecode(image)
     assert points is not None and decoded==payload, 'Independent OpenCV decoder did not recover the EPC payload from the UI QR.'
 
-    # Render the same saved invoice through the production PDF module, then independently decode its QR page.
+    # Render the same saved invoice through the production PDF module, then independently decode its inline QR.
     page.wait_for_timeout(900)
     pdf_result=page.evaluate("""async () => {
       const {readWorkspace}=await import('./src/db.js');
@@ -62,9 +64,9 @@ with sync_playwright() as playwright:
       for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
       return {pageCount:pages.length,pdf:btoa(binary)};
     }""")
-    assert pdf_result['pageCount']==2
+    assert pdf_result['pageCount']==1, f'Payment QR should fit the first invoice page: {pdf_result["pageCount"]}'
     pdf_path=Path(gettempdir())/'invoicepico-b3-2.pdf';pdf_path.write_bytes(base64.b64decode(pdf_result['pdf']))
-    document=fitz.open(pdf_path);assert len(document)==2
+    document=fitz.open(pdf_path);assert len(document)==1
     found=[]
     for pdf_page in document:
         pix=pdf_page.get_pixmap(matrix=fitz.Matrix(3,3),alpha=False)
@@ -85,7 +87,19 @@ with sync_playwright() as playwright:
       }
       return results;
     }""")
-    assert len(variants)==9 and all(item['pages']==2 and item['qrModules']>0 for item in variants)
+    assert len(variants)==9 and all(item['pages']==1 and item['qrModules']>0 for item in variants)
+
+    # Long invoices keep all payment codes readable on a dedicated final page when the invoice page has no safe room.
+    fallback=page.evaluate("""async () => {
+      const {readWorkspace}=await import('./src/db.js');
+      const {renderDocumentPages}=await import('./src/pdf.js');
+      const workspace=await readWorkspace(localStorage.getItem('invoicepico_active'));
+      const id=location.hash.split('/').at(-1),source=workspace.documents.find(item=>item.id===id),document=structuredClone(source);
+      document.lines=Array.from({length:24},(_,index)=>({...source.lines[0],id:`fallback-${index}`,description:`Extended service ${index+1} with detailed scope and supporting work`}));
+      const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,'entrepreneur',null,workspace.settings.locale,workspace.settings);
+      return {pages:pages.length,qrPage:pages.findIndex(item=>(item.__vectorQrRects||[]).length>0),barcodePage:pages.findIndex(item=>(item.__vectorRects||[]).length>0)};
+    }""")
+    assert fallback['pages']>1 and fallback['qrPage']==fallback['pages']-1 and fallback['barcodePage']==fallback['pages']-1, f'Long invoice fallback should keep payment symbols together on its final page: {fallback}'
 
     # Explicit unstructured mode is saved with the document and occupies its own EPC field.
     page.locator('[data-visibility-field="bankBarcode"]').uncheck()
