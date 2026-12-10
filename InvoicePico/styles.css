@@ -126,3 +126,11 @@
 @media(max-width:600px){.visibility-options{grid-template-columns:minmax(0,1fr)}.document-field-visibility{padding:14px}.preview-reference-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.payment-reference-input-row{flex-wrap:wrap}.payment-reference-input-row input{flex-basis:100%}.payment-reference-input-row .btn{width:100%}}
 @media(max-width:600px){#settings-form>.form-grid{grid-template-columns:minmax(0,1fr)}}
+.field input,.field select,.field textarea,.input{min-width:0;max-width:100%}
+.field input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding-inline:8px;overflow:hidden}
+.field input[type="date"]::-webkit-date-and-time-value{min-width:0;text-align:left;padding:0}
+.field input[type="date"]::-webkit-datetime-edit,.field input[type="date"]::-webkit-datetime-edit-fields-wrapper{min-width:0;padding:0}
+.field input[type="date"]::-webkit-calendar-picker-indicator{flex:0 0 auto;margin-inline-start:2px;padding:0}
+.preview-scale.a4-preview-frame{height:min(72vh,720px);min-height:320px;max-height:none;display:flex;flex-direction:column;gap:7px;overflow:hidden;padding:8px}
+@media(max-width:700px){.preview-scale.a4-preview-frame{height:min(56vh,480px);min-height:280px}}
+@media(max-width:600px){.editor-card .form-grid>.date-field{grid-column:1/-1}}
