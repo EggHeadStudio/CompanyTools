@@ -1,5 +1,5 @@
-/* Dependency-free, fully on-device A4 PDF exporter. Draws Unicode via Canvas and embeds JPEG pages
-   into a valid PDF 1.4 file. Rasterized text is an intentional v0.9 limitation. */
+/* On-device A4 PDF renderer. Canvas remains the shared layout/preview surface; exports replace its
+   raster text with embedded, searchable Unicode PDF text while retaining raster graphics. */
 import {calculateDocument,formatMoney,formatDate,KIND,safeFilePart,planHasCapability,effectiveDocumentFieldVisibility,DOCUMENT_FIELD_DEFAULTS,PAYMENT_REFERENCE_SCHEMES,resolvePaymentProfile} from './model.js';
 import {t} from './i18n.js';
 import {formatPaymentReference} from './payment-reference.js';
@@ -7,8 +7,8 @@ import {encodeFinnishVirtualBarcode,encodeFinnishCode128C,validateFinnishPayment
 import {validateEpcPaymentData,encodeEpcQr} from './payment-code-epc.js';
 const W=1240,H=1754, PW=595.28,PH=841.89;
 const C={ink:'#222034',muted:'#77758a',border:'#e8e5f1',purple:'#7653ec',light:'#f6f3ff',white:'#ffffff',green:'#26a377'};
-function makeCanvas(){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
-function text(ctx,s,x,y,size=26,color=C.ink,weight='400',align='left') {ctx.fillStyle=color;ctx.font=`${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;ctx.textAlign=align;ctx.fillText(String(s??''),x,y)}
+function makeCanvas(pdfTextOnly=false){const c=document.createElement('canvas');c.width=W;c.height=H;c.__pdfTextOnly=pdfTextOnly;if(pdfTextOnly)c.__pdfTextCommands=[];return c}
+function text(ctx,s,x,y,size=26,color=C.ink,weight='400',align='left') {const value=String(s??'');ctx.fillStyle=color;ctx.font=`${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;ctx.textAlign=align;if(ctx.canvas.__pdfTextOnly)ctx.canvas.__pdfTextCommands.push({text:value,x,y,size,color,weight,align});else ctx.fillText(value,x,y)}
 function wrap(ctx,s,maxWidth,size=26,weight='400'){ctx.font=`${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;const words=String(s??'').replace(/\r/g,'').split(/\s+/),lines=[];let line='';for(const word of words){if(!word)continue;const candidate=line?`${line} ${word}`:word;if(ctx.measureText(candidate).width>maxWidth&&line){lines.push(line);line=word}else line=candidate;if(ctx.measureText(line).width>maxWidth){while(line.length>1&&ctx.measureText(line).width>maxWidth){const len=Math.max(1,Math.floor(line.length*maxWidth/ctx.measureText(line).width));lines.push(line.slice(0,len));line=line.slice(len)}}}if(line)lines.push(line);return lines.length?lines:['']}
 function multi(ctx,s,x,y,width,size=25,lineHeight=36,color=C.ink,weight='400',maxLines=8){const lines=wrap(ctx,s,width,size,weight).slice(0,maxLines);lines.forEach((l,i)=>text(ctx,l,x,y+i*lineHeight,size,color,weight));return y+lines.length*lineHeight}
 function rule(ctx,y,x=84,width=1072){ctx.strokeStyle=C.border;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+width,y);ctx.stroke()}
@@ -37,10 +37,32 @@ function drawBase(ctx,doc,org,pageIndex,totalPages,plan,companyLogo=null,layout=
  return ruleY+(compact?40:49);
 }
 function drawTableHead(ctx,y,doc,plan,compact=false){const accent=accentFor(doc,plan),height=compact?44:54,baseline=compact?29:35;roundRect(ctx,84,y,1072,height,10,'#f4f1ff');text(ctx,label(doc,'DESCRIPTION'),105,y+baseline,compact?15:17,accent,'700');text(ctx,label(doc,'QTY'),730,y+baseline,compact?15:17,accent,'700','right');text(ctx,label(doc,'UNIT PRICE'),905,y+baseline,compact?15:17,accent,'700','right');text(ctx,label(doc,'TAX'),1011,y+baseline,compact?15:17,accent,'700','right');text(ctx,label(doc,'AMOUNT'),1132,y+baseline,compact?15:17,accent,'700','right');return y+(compact?48:60)}
-function drawTotal(ctx,doc,org,totals,y,plan,formatLocale='en-GB',visible=DOCUMENT_FIELD_DEFAULTS){const accent=accentFor(doc,plan),money=v=>formatMoney(v,doc.currency,formatLocale);const rows=doc.kind==='payslip'?[[label(doc,'Gross pay'),totals.gross],[label(doc,'Deductions'),-totals.deductions]]:[[label(doc,'Subtotal'),totals.subtotal],...(totals.lineDiscount?[[label(doc,'Line discounts'),-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[[label(doc,'Invoice discount'),-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(t=>t.tax).map(t=>[`${label(doc,'TAX')} (${t.rate}%)`,t.tax]),...(totals.shipping?[[label(doc,'Additional fees'),totals.shipping]]:[])];const boxY=y+24;roundRect(ctx,610,boxY,545,Math.max(168,rows.length*46+98),20,'#f8f6ff');let cy=boxY+43;rows.forEach(([key,val])=>{text(ctx,key,639,cy,20,C.muted);text(ctx,money(val),1125,cy,21,C.ink,'600','right');cy+=45});rule(ctx,cy-19,639,486);cy+=32;const totalKey=doc.kind==='payslip'?'NET PAY':doc.kind==='quote'?'QUOTE TOTAL':doc.kind==='credit'?'TOTAL CREDIT':doc.kind==='receipt'?'TOTAL PAID':'TOTAL DUE';text(ctx,label(doc,totalKey),639,cy,24,C.ink,'700');text(ctx,money(totals.total),1126,cy,33,accent,'800','right');const textY=Math.max(boxY+Math.max(168,rows.length*46+98)+48,y+240);if(doc.kind!=='payslip'){const termsOn=visible.paymentTerms&&!!doc.terms,bankOn=!!(org.iban||org.bank||(doc.paymentReference?.scheme==='seOcr'&&org.bankgiro)),notesOn=visible.notes&&!!doc.notes,additionalOn=visible.additionalInfo&&!!doc.additionalInfo;let extraY=textY;if(termsOn||bankOn){if(termsOn){text(ctx,label(doc,'PAYMENT TERMS'),92,extraY,17,C.purple,'700');multi(ctx,doc.terms,92,extraY+33,490,20,30,C.muted,'400',2)}if(bankOn){const bankX=termsOn?635:92;text(ctx,label(doc,'PAYMENT DETAILS'),bankX,extraY,17,C.purple,'700');const bank=[org.bank,doc.paymentReference?.scheme==='seOcr'&&org.bankgiro?`${label(doc,'Bankgiro number')}: ${org.bankgiro}`:'',org.iban?`IBAN: ${org.iban}`:'',org.bic?`BIC: ${org.bic}`:''].filter(Boolean).join(' \u00b7 ');multi(ctx,bank,bankX,extraY+33,termsOn?490:1020,20,30,C.muted,'400',2)}extraY+=92}for(const [enabled,key,value] of [[notesOn,'NOTES',doc.notes],[additionalOn,'Additional information',doc.additionalInfo]])if(enabled&&extraY+64<1640){text(ctx,label(doc,key),92,extraY+17,17,C.purple,'700');extraY=multi(ctx,value,92,extraY+46,1020,19,28,C.muted,'400',3)+8}}else{text(ctx,label(doc,'IMPORTANT'),92,textY,18,C.purple,'700');multi(ctx,label(doc,'Manual payroll statement'),92,textY+33,1000,20,30,C.muted,'400',3)}}
+function drawTotal(ctx,doc,org,totals,y,plan,formatLocale='en-GB',visible=DOCUMENT_FIELD_DEFAULTS){
+ const accent=accentFor(doc,plan),money=value=>formatMoney(value,doc.currency,formatLocale);
+ const rows=doc.kind==='payslip'
+  ?[[label(doc,'Gross pay'),totals.gross],[label(doc,'Deductions'),-totals.deductions]]
+  :[[label(doc,'Subtotal'),totals.subtotal],...(totals.lineDiscount?[[label(doc,'Line discounts'),-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[[label(doc,'Invoice discount'),-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(item=>item.tax).map(item=>[`${label(doc,'TAX')} (${item.rate}%)`,item.tax]),...(totals.shipping?[[label(doc,'Additional fees'),totals.shipping]]:[])];
+ const boxY=y+24;roundRect(ctx,610,boxY,545,Math.max(168,rows.length*46+98),20,'#f8f6ff');let cy=boxY+43;
+ rows.forEach(([key,value])=>{text(ctx,key,639,cy,20,C.muted);text(ctx,money(value),1125,cy,21,C.ink,'600','right');cy+=45});
+ rule(ctx,cy-19,639,486);cy+=32;
+ const totalKey=doc.kind==='payslip'?'NET PAY':doc.kind==='quote'?'QUOTE TOTAL':doc.kind==='credit'?'TOTAL CREDIT':doc.kind==='receipt'?'TOTAL PAID':'TOTAL DUE';
+ text(ctx,label(doc,totalKey),639,cy,24,C.ink,'700');text(ctx,money(totals.total),1126,cy,33,accent,'800','right');
+ const textY=Math.max(boxY+Math.max(168,rows.length*46+98)+48,y+240);
+ if(doc.kind!=='payslip'){
+  const termsOn=visible.paymentTerms&&!!doc.terms,bankOn=visible.paymentDetails!==false&&!!(org.iban||org.bank||(doc.paymentReference?.scheme==='seOcr'&&org.bankgiro)),notesOn=visible.notes&&!!doc.notes,additionalOn=visible.additionalInfo&&!!doc.additionalInfo;let extraY=textY;
+  if(termsOn||bankOn){
+   if(termsOn){const lines=wrap(ctx,doc.terms,490,20);text(ctx,label(doc,'PAYMENT TERMS'),92,extraY,17,C.purple,'700');multi(ctx,doc.terms,92,extraY+33,490,20,30,C.muted,'400',lines.length)}
+   if(bankOn){const bankX=termsOn?635:92,bankWidth=termsOn?490:1020,bank=[org.bank,doc.paymentReference?.scheme==='seOcr'&&org.bankgiro?`${label(doc,'Bankgiro number')}: ${org.bankgiro}`:'',org.iban?`IBAN: ${org.iban}`:'',org.bic?`BIC: ${org.bic}`:''].filter(Boolean).join(' ? '),lines=wrap(ctx,bank,bankWidth,20);text(ctx,label(doc,'PAYMENT DETAILS'),bankX,extraY,17,C.purple,'700');multi(ctx,bank,bankX,extraY+33,bankWidth,20,30,C.muted,'400',lines.length)}
+   extraY+=92;
+  }
+  for(const [enabled,key,value] of [[notesOn,'NOTES',doc.notes],[additionalOn,'Additional information',doc.additionalInfo]])if(enabled){text(ctx,label(doc,key),92,extraY+17,17,C.purple,'700');extraY=multi(ctx,value,92,extraY+46,1020,19,28,C.muted,'400',wrap(ctx,value,1020,19).length)+8}
+ }else{text(ctx,label(doc,'IMPORTANT'),92,textY,18,C.purple,'700');multi(ctx,label(doc,'Manual payroll statement'),92,textY+33,1000,20,30,C.muted,'400',3)}
+}
 function drawSignature(ctx,doc){const sig=doc.signature;if(doc.kind==='payslip'||!planHasCapability(doc.brandingSnapshot?.plan||'simple','document.signature')||!sig?.enabled||!Array.isArray(sig.strokes)||!sig.strokes.length)return;const chosenScale={small:.72,medium:1,large:1.28}[sig.size]||1,scale=sig.position==='seller'?Math.min(chosenScale,.55):chosenScale,width=190*scale,height=58*scale,x=sig.position==='seller'?110:86,y=sig.position==='seller'?425:sig.position==='below-notes'?1438:1460;text(ctx,label(doc,'Signature'),x,y,15,C.muted,'600');ctx.save();ctx.translate(x,y+8);ctx.scale(width,height);ctx.strokeStyle=C.ink;ctx.lineWidth=.014;ctx.lineCap='round';ctx.lineJoin='round';for(const stroke of sig.strokes){if(stroke.length<2)continue;ctx.beginPath();stroke.forEach((point,index)=>index?ctx.lineTo(point.x,point.y):ctx.moveTo(point.x,point.y));ctx.stroke()}ctx.restore()}
-function estimatedTotalsBottom(ctx,doc,org,totals,y,visible){const rows=[[label(doc,'Subtotal'),totals.subtotal],...(totals.lineDiscount?[[label(doc,'Line discounts'),-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[[label(doc,'Invoice discount'),-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(t=>t.tax).map(t=>[`${label(doc,'TAX')} (${t.rate}%)`,t.tax]),...(totals.shipping?[[label(doc,'Additional fees'),totals.shipping]]:[])],boxBottom=y+24+Math.max(168,rows.length*46+98),textY=Math.max(boxBottom+48,y+240);let bottom=boxBottom,extraY=textY;const termsOn=visible.paymentTerms&&!!doc.terms,bankOn=!!(org.iban||org.bank||(doc.paymentReference?.scheme==='seOcr'&&org.bankgiro)),notesOn=visible.notes&&!!doc.notes,additionalOn=visible.additionalInfo&&!!doc.additionalInfo;if(termsOn||bankOn){extraY+=92;bottom=Math.max(bottom,extraY)}for(const [enabled,value] of [[notesOn,doc.notes],[additionalOn,doc.additionalInfo]])if(enabled&&extraY+64<1640){extraY=extraY+46+Math.min(3,wrap(ctx,value,1020,19).length)*28+8;bottom=Math.max(bottom,extraY)}return bottom}
+function estimatedTotalsBottom(ctx,doc,org,totals,y,visible){const rows=[[label(doc,'Subtotal'),totals.subtotal],...(totals.lineDiscount?[[label(doc,'Line discounts'),-totals.lineDiscount]]:[]),...(totals.invoiceDiscount?[[label(doc,'Invoice discount'),-totals.invoiceDiscount]]:[]),...totals.taxGroups.filter(t=>t.tax).map(t=>[`${label(doc,'TAX')} (${t.rate}%)`,t.tax]),...(totals.shipping?[[label(doc,'Additional fees'),totals.shipping]]:[])],boxBottom=y+24+Math.max(168,rows.length*46+98),textY=Math.max(boxBottom+48,y+240);let bottom=boxBottom,extraY=textY;const termsOn=visible.paymentTerms&&!!doc.terms,bankOn=visible.paymentDetails!==false&&!!(org.iban||org.bank||(doc.paymentReference?.scheme==='seOcr'&&org.bankgiro)),notesOn=visible.notes&&!!doc.notes,additionalOn=visible.additionalInfo&&!!doc.additionalInfo;if(termsOn||bankOn){extraY+=92;bottom=Math.max(bottom,extraY)}for(const [enabled,value] of [[notesOn,doc.notes],[additionalOn,doc.additionalInfo]])if(enabled){extraY=extraY+46+wrap(ctx,value,1020,19).length*28+8;bottom=Math.max(bottom,extraY)}return bottom}
 function invoiceRowHeight(ctx,row,compact){const lines=wrap(ctx,row.description||'Item',compact?550:530,compact?20:23);return Math.max(compact?52:74,(compact?27:34)+lines.length*(compact?23:28)+((row.discount||0)>0?15:17))}
+function documentTextContinuations(ctx,doc,org,totals,y,visible){const updated={...visible},termsOn=visible.paymentTerms&&!!doc.terms,bankOn=visible.paymentDetails!==false&&!!(org.iban||org.bank||(doc.paymentReference?.scheme==='seOcr'&&org.bankgiro)),notesOn=visible.notes&&!!doc.notes,additionalOn=visible.additionalInfo&&!!doc.additionalInfo,estimated=estimatedTotalsBottom(ctx,doc,org,totals,y,visible),moveNotes=(notesOn||additionalOn)&&estimated+64>=1640,entries=[];if(termsOn&&wrap(ctx,doc.terms,490,20).length>2){updated.paymentTerms=false;entries.push([label(doc,'PAYMENT TERMS'),doc.terms])}if(bankOn){const bank=[org.bank,doc.paymentReference?.scheme==='seOcr'&&org.bankgiro?`${label(doc,'Bankgiro number')}: ${org.bankgiro}`:'',org.iban?`IBAN: ${org.iban}`:'',org.bic?`BIC: ${org.bic}`:''].filter(Boolean).join(' · '),bankWidth=termsOn&&!updated.paymentTerms?1020:termsOn?490:1020;if(wrap(ctx,bank,bankWidth,20).length>2){updated.paymentDetails=false;entries.push([label(doc,'PAYMENT DETAILS'),bank])}}if(moveNotes){if(notesOn){updated.notes=false;entries.push([label(doc,'NOTES'),doc.notes])}if(additionalOn){updated.additionalInfo=false;entries.push([label(doc,'Additional information'),doc.additionalInfo])}}if(!entries.length)return {pages:[],visible:updated};const pages=[[]];let yPosition=760;for(const [heading,value] of entries){const lines=wrap(ctx,value,1020,19);let offset=0;while(offset<lines.length){if(yPosition+80>1580){pages.push([]);yPosition=760}const available=Math.max(1,Math.floor((1580-yPosition-45)/28)),part=lines.slice(offset,offset+available);pages.at(-1).push({heading,lines:part});offset+=part.length;yPosition+=42+part.length*28+24}}return {pages:pages.filter(blocks=>blocks.length),visible:updated}}
+function drawDocumentTextPage(ctx,doc,org,companyLogo,canvas,plan,formatLocale,visible,pageIndex,totalPages,blocks){drawBase(ctx,doc,org,pageIndex,totalPages,plan,companyLogo,doc.brandingSnapshot?.layout||'classic',formatLocale,visible);let y=760;for(const block of blocks){text(ctx,block.heading,84,y,20,C.purple,'700');y+=38;for(const line of block.lines){text(ctx,line,84,y,19,C.ink,'400');y+=28}y+=24}}
 function code128SymbolWidth(payload,moduleWidth=1.65){return encodeFinnishCode128C(payload).moduleCount*moduleWidth}
 function paymentCodesInlineThreshold(epcData,paymentCodes){let threshold=Infinity;if(epcData){const qr=epcData.symbol,side=(qr.size+qr.quietZone*2)*3;threshold=Math.min(threshold,1615-side-42)}if(paymentCodes?.showBarcode)threshold=Math.min(threshold,(paymentCodes.showVirtual?1470:1510)-80);else if(paymentCodes?.showVirtual)threshold=Math.min(threshold,1490);return threshold}
 function drawQrSymbol(ctx,canvas,epcData,x,y,scale=3){const qr=epcData.symbol,quiet=qr.quietZone*scale,side=(qr.size+qr.quietZone*2)*scale;ctx.fillStyle='#fff';ctx.fillRect(x,y,side,side);ctx.fillStyle='#000';const rects=[];for(let row=0;row<qr.size;row++)for(let col=0;col<qr.size;col++)if(qr.modules[row][col]){const rect={x:x+quiet+col*scale,y:y+quiet+row*scale,width:scale,height:scale};rects.push(rect);ctx.fillRect(rect.x,rect.y,rect.width,rect.height)}canvas.__vectorQrQuietZone={x,y,width:side,height:side};canvas.__vectorQrRects=rects;return side}
@@ -56,9 +78,10 @@ function drawPaymentCodesPage(doc,org,companyLogo,canvas,plan,formatLocale,pageI
  let y=860;for(const [titleText,value] of details){text(ctx,titleText.toUpperCase(),84,y,14,C.muted,'700');text(ctx,value,84,y+27,20,C.ink,'500');y+=61}
  drawInlinePaymentCodes(ctx,canvas,doc,plan,data,epcData);
 }
-export function renderDocumentPages(doc,org,plan,companyLogo=null,formatLocale='en-GB',workspaceSettings={}){
+export function renderDocumentPages(doc,org,plan,companyLogo=null,formatLocale='en-GB',workspaceSettings={},renderOptions={}){
  const totals=calculateDocument(doc),visible=effectiveDocumentFieldVisibility(doc,{org,settings:workspaceSettings}),layout=plan==='entrepreneur'&&doc.brandingSnapshot?.layout==='compact'?'compact':'classic',compact=layout==='compact',signatureOn=doc.kind!=='payslip'&&doc.signature?.enabled&&planHasCapability(plan,'document.signature'),canvases=[],chunks=[];
- let current=[],height=0,temp=makeCanvas().getContext('2d'),layoutCanvas=makeCanvas(),startY=drawBase(layoutCanvas.getContext('2d'),doc,org,0,1,plan,companyLogo,layout,formatLocale,visible),start=startY,limitY=compact?1370:1275;
+ const pdfTextOnly=renderOptions.pdfTextOnly===true;
+ let current=[],height=0,temp=makeCanvas().getContext('2d'),layoutCanvas=makeCanvas(pdfTextOnly),startY=drawBase(layoutCanvas.getContext('2d'),doc,org,0,1,plan,companyLogo,layout,formatLocale,visible),start=startY,limitY=compact?1370:1275;
  if(doc.kind==='payslip'){
   const rows=[...(doc.earnings||[]).map(l=>({...l,group:'earnings'})),...(doc.deductions||[]).map(l=>({...l,group:'deductions'}))];
   rows.forEach(row=>{const sz=69;if(height+sz>limitY-start&&current.length){chunks.push(current);current=[];height=0}current.push(row);height+=sz});
@@ -67,16 +90,19 @@ export function renderDocumentPages(doc,org,plan,companyLogo=null,formatLocale='
  }
  chunks.push(current);
  if(chunks.length>0){const lastHeight=chunks.at(-1).reduce((sum,row)=>sum+invoiceRowHeight(temp,row,compact),0);if(lastHeight>(signatureOn?270:480)||signatureOn&&(totals.taxGroups.length>4||(doc.notes||'').length>180))chunks.push([])}
- const paymentCodes=finnishPaymentCodeData(doc,org,totals,workspaceSettings,visible),epcQr=epcPaymentCodeData(doc,org,totals,visible,workspaceSettings,paymentCodes),hasPaymentCodes=!!(paymentCodes||epcQr);
- let inlineCodes=false;
- if(hasPaymentCodes&&!signatureOn&&doc.kind==='invoice'){
-  let tableY=startY+(compact?48:60);for(const row of chunks.at(-1))tableY+=invoiceRowHeight(temp,row,compact);
-  const totalsY=Math.max(tableY+20,compact?820:905),contentBottom=estimatedTotalsBottom(temp,doc,org,totals,totalsY,visible);
-  inlineCodes=contentBottom<paymentCodesInlineThreshold(epcQr,paymentCodes);
- }
- const hasPaymentPage=hasPaymentCodes&&!inlineCodes,count=chunks.length+(hasPaymentPage?1:0);
+  let lastTableY=startY+(compact?48:60);for(const row of chunks.at(-1))lastTableY+=invoiceRowHeight(temp,row,compact);
+  const lastTotalsY=Math.max(lastTableY+20,compact?820:905);
+  const continuations=doc.kind==='payslip'?{pages:[],visible}:{...documentTextContinuations(temp,doc,org,totals,lastTotalsY,visible)};
+  const totalsVisible=continuations.visible;
+  const paymentCodes=finnishPaymentCodeData(doc,org,totals,workspaceSettings,visible),epcQr=epcPaymentCodeData(doc,org,totals,visible,workspaceSettings,paymentCodes),hasPaymentCodes=!!(paymentCodes||epcQr);
+  let inlineCodes=false;
+  if(hasPaymentCodes&&!signatureOn&&doc.kind==='invoice'){
+   const contentBottom=estimatedTotalsBottom(temp,doc,org,totals,lastTotalsY,totalsVisible);
+   inlineCodes=contentBottom<paymentCodesInlineThreshold(epcQr,paymentCodes);
+  }
+  const hasPaymentPage=hasPaymentCodes&&!inlineCodes,count=chunks.length+continuations.pages.length+(hasPaymentPage?1:0);
  chunks.forEach((rows,pageIndex)=>{
-  const canvas=makeCanvas(),ctx=canvas.getContext('2d');drawBase(ctx,doc,org,pageIndex,count,plan,companyLogo,layout,formatLocale,visible);let y=startY;
+  const canvas=makeCanvas(pdfTextOnly),ctx=canvas.getContext('2d');drawBase(ctx,doc,org,pageIndex,count,plan,companyLogo,layout,formatLocale,visible);let y=startY;
   if(doc.kind==='payslip'){
    roundRect(ctx,84,y,1072,54,10,'#f4f1ff');text(ctx,label(doc,'PAY COMPONENT'),105,y+35,17,C.purple,'700');text(ctx,label(doc,'AMOUNT'),1132,y+35,17,C.purple,'700','right');y+=62;
    for(const row of rows){text(ctx,String(row.description||'Payment').slice(0,76),107,y+30,23,C.ink,'500');text(ctx,formatMoney(row.group==='deductions'?-row.amount:row.amount,doc.currency,formatLocale),1132,y+30,23,C.ink,'600','right');y+=66;rule(ctx,y,104,1040)}
@@ -88,36 +114,32 @@ export function renderDocumentPages(doc,org,plan,companyLogo=null,formatLocale='
     text(ctx,new Intl.NumberFormat(formatLocale).format(Number(row.quantity)||0),728,y+(compact?25:30),compact?19:23,C.ink,'400','right');text(ctx,formatMoney(row.price,doc.currency,formatLocale),905,y+(compact?25:30),compact?18:22,C.ink,'400','right');text(ctx,`${new Intl.NumberFormat(formatLocale).format(Number(row.taxRate)||0)}%`,1011,y+(compact?25:30),compact?18:22,C.ink,'400','right');text(ctx,formatMoney(lineTotals.total||0,doc.currency,formatLocale),1133,y+(compact?25:30),compact?18:22,C.ink,'600','right');y+=rowHeight;rule(ctx,y,100,1042);
    }
   }
-  if(pageIndex===chunks.length-1){drawTotal(ctx,doc,org,totals,Math.max(y+20,compact?820:905),plan,formatLocale,visible);if(inlineCodes)drawInlinePaymentCodes(ctx,canvas,doc,plan,paymentCodes,epcQr);drawSignature(ctx,doc)}else text(ctx,'Continued on next page',1150,1599,20,C.muted,'400','right');
+  if(pageIndex===chunks.length-1){drawTotal(ctx,doc,org,totals,Math.max(y+20,compact?820:905),plan,formatLocale,totalsVisible);if(inlineCodes)drawInlinePaymentCodes(ctx,canvas,doc,plan,paymentCodes,epcQr);drawSignature(ctx,doc)}else text(ctx,'Continued on next page',1150,1599,20,C.muted,'400','right');
   canvases.push(canvas);
  });
- if(hasPaymentPage){const canvas=makeCanvas();drawPaymentCodesPage(doc,org,companyLogo,canvas,plan,formatLocale,chunks.length,count,workspaceSettings,paymentCodes,epcQr);canvases.push(canvas)}
+ continuations.pages.forEach((blocks,index)=>{const canvas=makeCanvas(pdfTextOnly);drawDocumentTextPage(canvas.getContext('2d'),doc,org,companyLogo,canvas,plan,formatLocale,totalsVisible,chunks.length+index,count,blocks);canvases.push(canvas)});
+  if(hasPaymentPage){const canvas=makeCanvas(pdfTextOnly);drawPaymentCodesPage(doc,org,companyLogo,canvas,plan,formatLocale,chunks.length+continuations.pages.length,count,workspaceSettings,paymentCodes,epcQr);canvases.push(canvas)}
  return canvases;
 }
 function jpgBytes(canvas){const data=canvas.toDataURL('image/jpeg',.91).split(',')[1];const binary=atob(data),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes}
-export function pdfFromCanvases(canvases){
- const enc=new TextEncoder(),parts=[];let pos=0;const offsets=[0];
- const push=value=>{const b=typeof value==='string'?enc.encode(value):value;parts.push(b);pos+=b.length};
- const object=(id,value)=>{offsets[id]=pos;push(`${id} 0 obj\n`);if(Array.isArray(value))value.forEach(push);else push(value);push('\nendobj\n')};
- push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
- object(1,'<< /Type /Catalog /Pages 2 0 R >>');
- const kids=canvases.map((_,i)=>`${3+i*3} 0 R`).join(' ');object(2,`<< /Type /Pages /Count ${canvases.length} /Kids [${kids}] >>`);
- canvases.forEach((canvas,i)=>{
-   const pageId=3+i*3,contentId=4+i*3,imgId=5+i*3,jpeg=jpgBytes(canvas);
-   object(pageId,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>`);
-    const vectorParts=[];for(const [boxName,rectName] of [['__vectorQuietZone','__vectorRects'],['__vectorQrQuietZone','__vectorQrRects']])if(canvas[boxName]&&canvas[rectName]?.length){const box=canvas[boxName];vectorParts.push(`q\n1 1 1 rg\n${(box.x*PW/W).toFixed(3)} ${(PH-(box.y+box.height)*PH/H).toFixed(3)} ${(box.width*PW/W).toFixed(3)} ${(box.height*PH/H).toFixed(3)} re f\n0 0 0 rg\n${canvas[rectName].map(rect=>`${(rect.x*PW/W).toFixed(3)} ${(PH-(rect.y+rect.height)*PH/H).toFixed(3)} ${(rect.width*PW/W).toFixed(3)} ${(rect.height*PH/H).toFixed(3)} re f\n`).join('')}Q\n`)}const vector=vectorParts.join('');
-    const stream=`q\n${PW} 0 0 ${PH} 0 0 cm\n/Im0 Do\nQ\n${vector}`;object(contentId,[`<< /Length ${enc.encode(stream).length} >>\nstream\n`,stream,'endstream']);
-   object(imgId,[`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,jpeg,'\nendstream']);
- });
- const xref=pos;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let id=1;id<offsets.length;id++)push(`${String(offsets[id]).padStart(10,'0')} 00000 n \n`);
- push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
- return new Blob(parts,{type:'application/pdf'});
+let pdfEnginePromise,fontBytesPromise;
+function appendLocalScript(path,globalName){if(globalThis[globalName])return Promise.resolve();return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(path,document.baseURI).href;script.onload=()=>globalThis[globalName]?resolve():reject(new Error(`Local PDF dependency did not expose ${globalName}.`));script.onerror=()=>reject(new Error(`Could not load local PDF dependency: ${path}`));document.head.append(script)})}
+async function loadPdfEngine(){if(!pdfEnginePromise)pdfEnginePromise=(async()=>{await Promise.all([appendLocalScript('./src/vendor/pdf-lib-1.17.1.min.js','PDFLib'),appendLocalScript('./src/vendor/fontkit-1.1.1.umd.min.js','fontkit')]);return {PDFDocument:globalThis.PDFLib.PDFDocument,rgb:globalThis.PDFLib.rgb,fontkit:globalThis.fontkit}})();return pdfEnginePromise}
+async function loadPdfFonts(){if(!fontBytesPromise)fontBytesPromise=Promise.all(['./assets/fonts/NotoSans-Regular.ttf','./assets/fonts/NotoSans-Bold.ttf'].map(async path=>{const response=await fetch(new URL(path,document.baseURI));if(!response.ok)throw new Error(`Could not load local Unicode PDF font (${response.status}): ${path}`);return new Uint8Array(await response.arrayBuffer())}));return fontBytesPromise}
+function pdfColor(hex,rgb){const value=String(hex||'').replace('#','');if(!/^(?:[\da-f]{3}|[\da-f]{6})$/i.test(value))throw new Error(`Unsupported PDF text color: ${hex}`);const expanded=value.length===3?[...value].map(char=>char+char).join(''):value;return rgb(parseInt(expanded.slice(0,2),16)/255,parseInt(expanded.slice(2,4),16)/255,parseInt(expanded.slice(4,6),16)/255)}
+function validatePdfTextGlyphs(value,characters){for(const character of value){const codePoint=character.codePointAt(0);if(!characters.has(codePoint))throw new Error(`The bundled PDF font does not support U+${codePoint.toString(16).toUpperCase().padStart(4,'0')} (${character}). Choose a supported character or font.`)}}
+function drawPdfText(page,commands,fonts,charsets){for(const command of commands||[]){const value=String(command.text??'');if(!value)continue;const bold=Number.parseInt(command.weight,10)>=600,font=bold?fonts.bold:fonts.regular,characters=bold?charsets.bold:charsets.regular;validatePdfTextGlyphs(value,characters);const size=command.size*PW/W,width=font.widthOfTextAtSize(value,size),align=command.align||'left';let x=command.x*PW/W;if(align==='right')x-=width;else if(align==='center')x-=width/2;const y=PH-command.y*PH/H;page.drawText(value,{x,y,size,font,color:pdfColor(command.color,globalThis.PDFLib.rgb)})}}
+function drawPdfVectors(page,canvas,rgb){for(const [boxName,rectName] of [['__vectorQuietZone','__vectorRects'],['__vectorQrQuietZone','__vectorQrRects']])if(canvas[boxName]&&canvas[rectName]?.length){const box=canvas[boxName];page.drawRectangle({x:box.x*PW/W,y:PH-(box.y+box.height)*PH/H,width:box.width*PW/W,height:box.height*PH/H,color:rgb(1,1,1)});for(const rect of canvas[rectName])page.drawRectangle({x:rect.x*PW/W,y:PH-(rect.y+rect.height)*PH/H,width:rect.width*PW/W,height:rect.height*PH/H,color:rgb(0,0,0)})}}
+export async function pdfFromCanvases(canvases){
+ const {PDFDocument,rgb,fontkit}=await loadPdfEngine(),[regularBytes,boldBytes]=await loadPdfFonts(),pdf=await PDFDocument.create();pdf.registerFontkit(fontkit);const [regular,bold]=await Promise.all([pdf.embedFont(regularBytes,{subset:true}),pdf.embedFont(boldBytes,{subset:true})]),fonts={regular,bold},charsets={regular:new Set(regular.getCharacterSet()),bold:new Set(bold.getCharacterSet())};
+ for(const canvas of canvases){const page=pdf.addPage([PW,PH]),background=await pdf.embedJpg(jpgBytes(canvas));page.drawImage(background,{x:0,y:0,width:PW,height:PH});drawPdfText(page,canvas.__pdfTextCommands,fonts,charsets);drawPdfVectors(page,canvas,rgb)}
+ return new Blob([await pdf.save()],{type:'application/pdf'});
 }
 export async function generatePdf(doc,org,plan,formatLocale='en-GB',workspaceSettings={}){
  const renderPlan=doc.brandingSnapshot?.plan||plan;let companyLogo=null;
  if(renderPlan!=='simple'&&typeof org.logoData==='string'&&org.logoData.startsWith('data:image/')){
    try{companyLogo=new Image();companyLogo.src=org.logoData;await companyLogo.decode()}catch{companyLogo=null}
  }
- return pdfFromCanvases(renderDocumentPages(doc,org,renderPlan,companyLogo,formatLocale,workspaceSettings));
+ return pdfFromCanvases(renderDocumentPages(doc,org,renderPlan,companyLogo,formatLocale,workspaceSettings,{pdfTextOnly:true}));
 }
 export function pdfFilename(doc){return `${safeFilePart(doc.number)}-${safeFilePart(doc.client?.name||doc.employeeName||'document')}.pdf`}

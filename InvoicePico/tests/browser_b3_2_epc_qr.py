@@ -21,7 +21,9 @@ with sync_playwright() as playwright:
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
     cache_name=page.evaluate("""async()=>{await navigator.serviceWorker.ready;return (await caches.keys()).find(key=>key.startsWith('invoicepico-shell-'))||null}""")
-    assert cache_name=='invoicepico-shell-v0.9.20', f'Updated service-worker shell cache should activate: {cache_name}'
+    assert cache_name=='invoicepico-shell-v0.9.22', f'Updated service-worker shell cache should activate: {cache_name}'
+    cached_pdf_assets=page.evaluate("async name=>{const cache=await caches.open(name),urls=(await cache.keys()).map(request=>new URL(request.url).pathname);return ['NotoSans-Regular.ttf','NotoSans-Bold.ttf','pdf-lib-1.17.1.min.js','fontkit-1.1.1.umd.min.js'].map(asset=>[asset,urls.some(url=>url.endsWith('/'+asset))])}",cache_name)
+    assert all(present for _,present in cached_pdf_assets), f'Offline PDF dependencies are missing from the shell cache: {cached_pdf_assets}'
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')
     page.evaluate("location.hash='#/app/documents'")
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
@@ -54,19 +56,25 @@ with sync_playwright() as playwright:
 
     # Render the same saved invoice through the production PDF module, then independently decode its inline QR.
     page.wait_for_timeout(900)
+    context.set_offline(True)
     pdf_result=page.evaluate("""async () => {
       const {readWorkspace}=await import('./src/db.js');
       const {renderDocumentPages,pdfFromCanvases}=await import('./src/pdf.js');
       const workspace=await readWorkspace(localStorage.getItem('invoicepico_active'));
       const id=location.hash.split('/').at(-1),document=workspace.documents.find(item=>item.id===id);
-      const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,document.brandingSnapshot?.plan||workspace.plan,null,workspace.settings.locale,workspace.settings);
-      const bytes=new Uint8Array(await pdfFromCanvases(pages).arrayBuffer());let binary='';
+      const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,document.brandingSnapshot?.plan||workspace.plan,null,workspace.settings.locale,workspace.settings,{pdfTextOnly:true});
+      const blob=await pdfFromCanvases(pages),bytes=new Uint8Array(await blob.arrayBuffer());let binary='';
       for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
       return {pageCount:pages.length,pdf:btoa(binary)};
     }""")
+    context.set_offline(False)
     assert pdf_result['pageCount']==1, f'Payment QR should fit the first invoice page: {pdf_result["pageCount"]}'
     pdf_path=Path(gettempdir())/'invoicepico-b3-2.pdf';pdf_path.write_bytes(base64.b64decode(pdf_result['pdf']))
     document=fitz.open(pdf_path);assert len(document)==1
+    extracted=document[0].get_text();normalized=' '.join(extracted.split())
+    for required in ['INV-2026-0003','Your Studio Ltd','TOTAL DUE','IBAN: FI21 1234 5600 0007 85','RF56 1000 0000 00','Virtual payment code']:
+        assert required in normalized, f'Searchable PDF text is missing {required!r}: {normalized}'
+        assert document[0].search_for(required), f'PDF text search did not locate visible text {required!r}'
     found=[]
     for pdf_page in document:
         pix=pdf_page.get_pixmap(matrix=fitz.Matrix(3,3),alpha=False)
@@ -151,4 +159,4 @@ with sync_playwright() as playwright:
     assert page.locator('[data-visibility-field="epcQr"]').is_checked(), 'Workspace EPC QR default did not apply to a new invoice.'
     assert not errors, errors
     document.close();browser.close()
-    print('B.3.2 UI/PDF QR decoded independently; explicit remittance, persistence, locales, profiles, and eight responsive widths passed.')
+    print('B.3.2 UI/PDF QR decoded independently; offline searchable PDF export, explicit remittance, persistence, locales, profiles, and eight responsive widths passed.')

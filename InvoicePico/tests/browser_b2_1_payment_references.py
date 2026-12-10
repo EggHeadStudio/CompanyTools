@@ -94,15 +94,16 @@ with sync_playwright() as playwright:
     # PDF output includes the formatted reference in each existing layout.
     pdf=page.evaluate("""async()=>{
       const {generatePdf}=await import('./src/pdf.js'),{readWorkspace}=await import('./src/db.js'),workspace=await readWorkspace(localStorage.getItem('invoicepico_active')),doc=structuredClone(workspace.documents.find(item=>location.hash.endsWith(item.id)));
-      const original=CanvasRenderingContext2D.prototype.fillText,results=[];
+      const original=CanvasRenderingContext2D.prototype.fillText,originalData=HTMLCanvasElement.prototype.toDataURL,results=[];let currentTexts=null;
+      HTMLCanvasElement.prototype.toDataURL=function(type,...args){if(this.__pdfTextCommands&&currentTexts)currentTexts.push(...this.__pdfTextCommands.map(command=>command.text));return originalData.call(this,type,...args)};
       try{for(const layout of ['classic','modern','compact']){
         doc.brandingSnapshot={...doc.brandingSnapshot,plan:'entrepreneur',layout};
-        const texts=[];CanvasRenderingContext2D.prototype.fillText=function(value,...args){texts.push(String(value));return original.call(this,value,...args)};
+        const texts=[];currentTexts=texts;CanvasRenderingContext2D.prototype.fillText=function(value,...args){texts.push(String(value));return original.call(this,value,...args)};
         const blob=await generatePdf(doc,doc.sellerSnapshot||workspace.org,'entrepreneur',workspace.settings.locale||'en-GB',workspace.settings);
-        const hidden=structuredClone(doc);hidden.fieldVisibility={...hidden.fieldVisibility,paymentReference:false};const hiddenTexts=[];CanvasRenderingContext2D.prototype.fillText=function(value,...args){hiddenTexts.push(String(value));return original.call(this,value,...args)};
+        const hidden=structuredClone(doc);hidden.fieldVisibility={...hidden.fieldVisibility,paymentReference:false};const hiddenTexts=[];currentTexts=hiddenTexts;CanvasRenderingContext2D.prototype.fillText=function(value,...args){hiddenTexts.push(String(value));return original.call(this,value,...args)};
         await generatePdf(hidden,hidden.sellerSnapshot||workspace.org,'entrepreneur',workspace.settings.locale||'en-GB',workspace.settings);
         results.push({layout,size:blob.size,texts,hiddenTexts});
-      }}finally{CanvasRenderingContext2D.prototype.fillText=original}
+      }}finally{CanvasRenderingContext2D.prototype.fillText=original;HTMLCanvasElement.prototype.toDataURL=originalData}
       return results;
     }""")
     for result in pdf:

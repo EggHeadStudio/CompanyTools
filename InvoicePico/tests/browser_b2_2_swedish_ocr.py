@@ -122,13 +122,14 @@ with sync_playwright() as p:
       const {readWorkspace}=await import('./src/db.js'),model=await import('./src/model.js'),{generatePdf}=await import('./src/pdf.js');
       const workspace=await readWorkspace(localStorage.getItem('invoicepico_active'));
       const doc=structuredClone(workspace.documents.find(item=>location.hash.endsWith(item.id)));
-      const total=model.calculateDocument(doc).total,original=CanvasRenderingContext2D.prototype.fillText,results=[];
+      const total=model.calculateDocument(doc).total,original=CanvasRenderingContext2D.prototype.fillText,originalData=HTMLCanvasElement.prototype.toDataURL,results=[];let currentText=null;
+      HTMLCanvasElement.prototype.toDataURL=function(type,...args){if(this.__pdfTextCommands&&currentText)currentText.push(...this.__pdfTextCommands.map(command=>command.text));return originalData.call(this,type,...args)};
       try{for(const layout of ['classic','modern','compact']){
-        doc.brandingSnapshot={...doc.brandingSnapshot,plan:'entrepreneur',layout};const text=[];
+        doc.brandingSnapshot={...doc.brandingSnapshot,plan:'entrepreneur',layout};const text=[];currentText=text;
         CanvasRenderingContext2D.prototype.fillText=function(value,...args){text.push(String(value));return original.call(this,value,...args)};
         const pdf=await generatePdf(doc,doc.sellerSnapshot||workspace.org,'entrepreneur',workspace.settings.locale||'en-GB',workspace.settings);
         results.push({layout,size:pdf.size,text,total:model.calculateDocument(doc).total,bankgiro:workspace.org.bankgiro});
-      }}finally{CanvasRenderingContext2D.prototype.fillText=original}
+      }}finally{CanvasRenderingContext2D.prototype.fillText=original;HTMLCanvasElement.prototype.toDataURL=originalData}
       return results;
     }''')
     for result in rendered:

@@ -78,14 +78,14 @@ with sync_playwright() as playwright:
       const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');
       const ws=await readWorkspace(localStorage.getItem('invoicepico_active')),doc=ws.documents.find(item=>location.hash.endsWith(item.id));
       if(!doc)throw new Error('Current invoice missing from local storage');
-      const original=CanvasRenderingContext2D.prototype.fillText,originalData=HTMLCanvasElement.prototype.toDataURL,results=[],captures=[];let captureNext=false;
-      HTMLCanvasElement.prototype.toDataURL=function(type,...args){if(type==='image/jpeg'&&captureNext){captureNext=false;captures.push(originalData.call(this,'image/png'))}return originalData.call(this,type,...args)};
+      const original=CanvasRenderingContext2D.prototype.fillText,originalData=HTMLCanvasElement.prototype.toDataURL,results=[],captures=[];let captureNext=false,currentTexts=null;
+      HTMLCanvasElement.prototype.toDataURL=function(type,...args){if(this.__pdfTextCommands&&currentTexts)currentTexts.push(...this.__pdfTextCommands.map(command=>command.text));if(type==='image/jpeg'&&captureNext){captureNext=false;captures.push(originalData.call(this,'image/png'))}return originalData.call(this,type,...args)};
       try{for(const layout of ['classic','modern','compact']){
         const copy=structuredClone(doc);copy.status='draft';copy.visibilitySnapshot=null;copy.brandingSnapshot={...copy.brandingSnapshot,plan:'entrepreneur',layout};
-        const texts=[];CanvasRenderingContext2D.prototype.fillText=function(value,...args){texts.push(String(value));return original.call(this,value,...args)};
+        const texts=[];currentTexts=texts;CanvasRenderingContext2D.prototype.fillText=function(value,...args){texts.push(String(value));return original.call(this,value,...args)};
         captureNext=true;
         const blob=await generatePdf(copy,copy.sellerSnapshot||ws.org,'entrepreneur',ws.settings.locale||'en-GB',ws.settings);
-        const hidden=structuredClone(copy);hidden.fieldVisibility={...hidden.fieldVisibility,customerReference:false,paymentReference:false};const hiddenTexts=[];CanvasRenderingContext2D.prototype.fillText=function(value,...args){hiddenTexts.push(String(value));return original.call(this,value,...args)};await generatePdf(hidden,hidden.sellerSnapshot||ws.org,'entrepreneur',ws.settings.locale||'en-GB',ws.settings);
+        const hidden=structuredClone(copy);hidden.fieldVisibility={...hidden.fieldVisibility,customerReference:false,paymentReference:false};const hiddenTexts=[];currentTexts=hiddenTexts;CanvasRenderingContext2D.prototype.fillText=function(value,...args){hiddenTexts.push(String(value));return original.call(this,value,...args)};await generatePdf(hidden,hidden.sellerSnapshot||ws.org,'entrepreneur',ws.settings.locale||'en-GB',ws.settings);
         results.push({layout,size:blob.size,texts,hiddenTexts});
       }}finally{CanvasRenderingContext2D.prototype.fillText=original;HTMLCanvasElement.prototype.toDataURL=originalData}
       return {total:(await import('./src/model.js')).calculateDocument(doc).total,results,captures};

@@ -6,6 +6,7 @@ import base64, re
 import os, shutil, tempfile
 from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
+BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
@@ -39,12 +40,17 @@ function requestResult(result,tx){const req={};setTimeout(()=>{req.result=result
 const fakeDB={objectStoreNames:{contains:k=>true},createObjectStore(k){},transaction(name,mode){const tx={objectStore(n){return{getAll:()=>requestResult([...memory.values()],tx),get:(id)=>requestResult(memory.get(id),tx),put:(x)=>{memory.set(x.id,x);return requestResult(x.id,tx)},delete:(id)=>{memory.delete(id);return requestResult(undefined,tx)}}}};return tx}};
 Object.defineProperty(window,'indexedDB',{configurable:true,value:{open:()=>{const req={};setTimeout(()=>{req.result=fakeDB;req.onupgradeneeded?.();req.onsuccess?.()},6);return req}}});
 '''
-html=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>{(PROJECT/"styles.css").read_text(encoding="utf-8")}</style></head><body><div id="app"></div></body></html>'
+html=f'<!doctype html><html lang="en"><head><base href="{BASE}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>{(PROJECT/"styles.css").read_text(encoding="utf-8")}</style></head><body><div id="app"></div></body></html>'
 with sync_playwright() as p:
     b=p.chromium.launch(headless=True,executable_path=CHROMIUM if Path(CHROMIUM).exists() or shutil.which(CHROMIUM) else None,args=['--no-sandbox'])
     errors=[]
     context=b.new_context(viewport={'width':1440,'height':920}, device_scale_factor=1,accept_downloads=True)
     page=context.new_page()
+    def serve_test_font(route):
+        print('PDF FONT ROUTE',route.request.url,flush=True)
+        name=Path(route.request.url.split('/')[-1]).name
+        route.fulfill(path=str(PROJECT/'assets'/'fonts'/name),headers={'Access-Control-Allow-Origin':'*'})
+    page.route('**/InvoicePico/assets/fonts/*.ttf',serve_test_font)
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.set_content(html)
     page.add_script_tag(content=polyfill+'\n'+bundle)
@@ -84,7 +90,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(180)
     page.screenshot(path=str(OUT/'invoicepico_landing.png'),full_page=True)
     # call route through URL hash rather than navigate to external site
-    page.locator('a[href="#/signin"]').first.click()
+    page.evaluate("() => goto('/signin')")
     page.wait_for_timeout(450)
     print('SIGN IN',page.get_by_text('Welcome to InvoicePico.').count(),page.url)
     assert page.locator('html').get_attribute('lang')=='fi'

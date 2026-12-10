@@ -47,28 +47,28 @@ with sync_playwright() as playwright:
     results=page.evaluate("""async payload=>{
       const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');
       const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(item=>location.hash.endsWith(item.id));
-      const original=CanvasRenderingContext2D.prototype.fillText,oldToData=HTMLCanvasElement.prototype.toDataURL,out=[];
+      const original=CanvasRenderingContext2D.prototype.fillText,oldToData=HTMLCanvasElement.prototype.toDataURL,out=[];let currentText=null;
       try{for(const layout of ['classic','modern','compact']){
         const copy=structuredClone(d);copy.status='draft';copy.visibilitySnapshot=null;copy.brandingSnapshot={...copy.brandingSnapshot,plan:'entrepreneur',layout};
-        const text=[],symbols=[];CanvasRenderingContext2D.prototype.fillText=function(value,...args){text.push(String(value));return original.call(this,value,...args)};
-        HTMLCanvasElement.prototype.toDataURL=function(type,...args){if(this.__vectorRects?.length){const runs=this.__vectorRects,box=this.__vectorQuietZone,x=Math.min(...runs.map(r=>r.x)),right=Math.max(...runs.map(r=>r.x+r.width)),top=Math.min(...runs.map(r=>r.y)),bottom=Math.max(...runs.map(r=>r.y+r.height));symbols.push({widthMm:(right-x)*210/1240,heightMm:(bottom-top)*297/1754,leftQuietMm:(x-box.x)*210/1240,rightQuietMm:(box.x+box.width-right)*210/1240})}return oldToData.call(this,type,...args)};
+        const text=[],symbols=[];currentText=text;CanvasRenderingContext2D.prototype.fillText=function(value,...args){text.push(String(value));return original.call(this,value,...args)};
+        HTMLCanvasElement.prototype.toDataURL=function(type,...args){if(this.__pdfTextCommands&&currentText)currentText.push(...this.__pdfTextCommands.map(command=>command.text));if(this.__vectorRects?.length){const runs=this.__vectorRects,box=this.__vectorQuietZone,x=Math.min(...runs.map(r=>r.x)),right=Math.max(...runs.map(r=>r.x+r.width)),top=Math.min(...runs.map(r=>r.y)),bottom=Math.max(...runs.map(r=>r.y+r.height));symbols.push({widthMm:(right-x)*210/1240,heightMm:(bottom-top)*297/1754,leftQuietMm:(x-box.x)*210/1240,rightQuietMm:(box.x+box.width-right)*210/1240})}return oldToData.call(this,type,...args)};
         const blobs=await generatePdf(copy,copy.sellerSnapshot||w.org,'entrepreneur',w.settings.locale||'en-GB',w.settings),pdf=await blobs.arrayBuffer(),raw=new TextDecoder('latin1').decode(pdf);
-        out.push({layout,size:pdf.byteLength,pages:raw.includes('/Count 2')?'/Count 2':raw.includes('/Count 1')?'/Count 1':'unknown',hasVirtualCode:text.includes(payload),hasVectorBars:raw.includes('0 0 0 rg'),hasQuietZone:raw.includes('1 1 1 rg'),dimensions:symbols[0]});
+        out.push({layout,size:pdf.byteLength,pages:(await PDFLib.PDFDocument.load(pdf)).getPageCount(),hasVirtualCode:text.includes(payload),hasVectorBars:symbols.length>0,hasQuietZone:!!symbols[0]&&symbols[0].leftQuietMm>0&&symbols[0].rightQuietMm>0,dimensions:symbols[0]});
       }}finally{CanvasRenderingContext2D.prototype.fillText=original;HTMLCanvasElement.prototype.toDataURL=oldToData}
       return out;
     }""",PAYLOAD)
     for result in results:
-        assert result['size']>1000 and result['pages']=='/Count 1',f"{result['layout']} payment codes should fit the first invoice page: {result}"
+        assert result['size']>1000 and result['pages']==1,f"{result['layout']} payment codes should fit the first invoice page: {result}"
         assert result['hasVirtualCode'] and result['hasVectorBars'] and result['hasQuietZone'],f"{result['layout']} omitted virtual data or vector barcode"
         dims=result['dimensions'];assert dims and abs(dims['widthMm']-92.7)<0.2 and abs(dims['heightMm']-11.5)<0.1 and abs(dims['leftQuietMm']-20)<0.1 and abs(dims['rightQuietMm']-20)<0.1,f"{result['layout']} physical symbol dimensions or quiet zones are incorrect: {dims}"
 
     # Visibility flags remain independent: virtual-only has no vector symbol; both hidden omit the code page.
     bank.uncheck();page.wait_for_timeout(650)
-    state=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(x=>location.hash.endsWith(x.id));const b=await generatePdf(d,d.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings),s=new TextDecoder('latin1').decode(await b.arrayBuffer());return {pages:s.includes('/Count 2')?'/Count 2':s.includes('/Count 1')?'/Count 1':'unknown',bars:s.includes('0 0 0 rg'),virtual:d.fieldVisibility.virtualBankBarcode,bank:d.fieldVisibility.bankBarcode}}""")
-    assert state['pages']=='/Count 1' and not state['bars'] and state['virtual'] is True and state['bank'] is False,state
+    state=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(x=>location.hash.endsWith(x.id)),old=HTMLCanvasElement.prototype.toDataURL;let bars=false;HTMLCanvasElement.prototype.toDataURL=function(type,...args){bars=bars||!!this.__vectorRects?.length;return old.call(this,type,...args)};try{const b=await generatePdf(d,d.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings);return {pages:(await PDFLib.PDFDocument.load(await b.arrayBuffer())).getPageCount(),bars,virtual:d.fieldVisibility.virtualBankBarcode,bank:d.fieldVisibility.bankBarcode}}finally{HTMLCanvasElement.prototype.toDataURL=old}}""")
+    assert state['pages']==1 and not state['bars'] and state['virtual'] is True and state['bank'] is False,state
     virtual.uncheck();page.wait_for_timeout(650)
-    hidden=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(x=>location.hash.endsWith(x.id));const b=await generatePdf(d,d.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings),s=new TextDecoder('latin1').decode(await b.arrayBuffer());return s.includes('/Count 2')?'/Count 2':s.includes('/Count 1')?'/Count 1':'unknown'}""")
-    assert hidden=='/Count 1','Hiding both options must omit the payment-code page'
+    hidden=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),{generatePdf}=await import('./src/pdf.js');const w=await readWorkspace(localStorage.getItem('invoicepico_active')),d=w.documents.find(x=>location.hash.endsWith(x.id));const b=await generatePdf(d,d.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings);return (await PDFLib.PDFDocument.load(await b.arrayBuffer())).getPageCount()}""")
+    assert hidden==1,'Hiding both options must omit the payment-code page'
 
     # Invalid currency and reference suppress every generated representation.
     page.locator('[data-doc-field="currency"]').select_option('USD');page.wait_for_timeout(150)
