@@ -1,5 +1,5 @@
 /* InvoicePico offline shell. App shell requests refresh from the network and fall back to cache offline. */
-const CACHE = 'invoicepico-shell-v0.9.13';
+const CACHE = 'invoicepico-shell-v0.9.16';
 const SHELL = ['./','./index.html','./styles.css','./manifest.webmanifest','./assets/logo.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/app.js','./src/i18n.js','./src/i18n-extra.js','./src/i18n-generated.js','./src/i18n-a1-public.js','./src/i18n-a2-editor.js','./src/i18n-a3-1.js','./src/i18n-a3-2.js','./src/i18n-b1.js','./src/i18n-b2-1.js','./src/i18n-b2-2.js','./src/payment-reference.js','./src/legal.js','./src/release-readiness.js','./src/backup.js','./src/db.js','./src/model.js','./src/pdf.js','./src/ocr.js','./src/stripe.js','./src/icons.js'];
 
 self.addEventListener('install', event => {

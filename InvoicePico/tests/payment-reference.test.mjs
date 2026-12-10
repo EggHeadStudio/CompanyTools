@@ -16,7 +16,7 @@ import {B2_2_KEYS,B2_2_TRANSLATIONS} from '../src/i18n-b2-2.js';
 
 test('B.2.2 OCR interface strings cover all 23 supported locales',()=>{
  assert.equal(Object.keys(B2_2_TRANSLATIONS).length,23);
- for(const locale of Object.keys(B2_2_TRANSLATIONS))for(const key of B2_2_KEYS)assert.ok(B2_2_TRANSLATIONS[locale][key]?.trim(),`${locale} missing ${key}`);
+ for(const locale of Object.keys(B2_2_TRANSLATIONS))for(const key of B2_2_KEYS){const value=B2_2_TRANSLATIONS[locale][key];assert.ok(value?.trim(),`${locale} missing ${key}`);assert.ok(!value.includes('\uFFFD'),`${locale} has replacement-character corruption in ${key}`);assert.ok(!/[A-Za-z]\?[A-Za-z]/.test(value),`${locale} has lossy question-mark corruption in ${key}`)}
 });
 
 test('Bankgirot OCR official Modulus 10 vector and agreement modes',()=>{

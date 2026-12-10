@@ -2,7 +2,7 @@
 
 **Status reviewed:** 10 December 2026
 
-**Current translation catalog:** 799 entries in each of 23 locales after the B.2.2 OCR strings (787 after Release Closure B.2.1; 767 after B.1; 747 entries at the A.4 acceptance checkpoint).
+**Current translation catalog:** 812 entries in each of 23 locales after B.2.2 localization completion (787 after Release Closure B.2.1; 767 after B.1; 747 entries at the A.4 acceptance checkpoint).
 
 ## Release Closure A.4 — final engineering localization acceptance
 
@@ -34,8 +34,13 @@ Supported reference choices are FI domestic/RF/unstructured for FI, EE domestic/
 
 The catalog now contains **787 entries per locale** (20 added in each of 23 locales). Verification passed: **64/64 unit tests**, project syntax checks, B.2.1 browser workflows for all three plans, official vectors, concurrent allocation, issue/duplicate lifecycle, preview and all PDF layouts at eight viewport widths, B.1 browser regression, A.4 PDF, offline/PWA and in-memory regressions. Local browser tests used the `/CompanyTools/InvoicePico/` subpath; live deployment and bank acceptance were not tested. See [`RELEASE_CLOSURE_B_2_1_REPORT.md`](RELEASE_CLOSURE_B_2_1_REPORT.md).
 
+## Release Closure B.2.2 — Swedish Bankgirot OCR References
+
+**Engineering implementation and acceptance: COMPLETE.** OCR1, OCR2, OCR3 and OCR4 browser workflows pass, including agreement validation, per-invoice overrides, no-truncation safeguards and issued-document snapshots. OCR1 invalid checksums remain mathematically invalid and require explicit confirmation before issue; the state remains visible in the document and PDF. Swedish payment settings can be reset to safe defaults with confirmation while preserving company data, numbering and existing documents.
+
+Acceptance also passed for FI/EE/DE/NL/SE payment-profile transitions, Simple/Advanced/Entrepreneur tiers, Classic/Modern/Compact rendered PDFs, encrypted backup/restore through the UI, 23-locale OCR controls, offline behavior at `/CompanyTools/InvoicePico/`, and settings/editor layouts at eight widths from 320 to 1920 px. B.2.2 adds 25 localized OCR keys in each of 23 locales; total catalog is **812 entries per locale**. Verification: **67/67 unit tests**, syntax checks, B.2.2 browser acceptance, B.1 and B.2.1 browser regressions, A.3.2 localization, A.4 PDF, offline/PWA, in-memory and `git diff --check` all passed. Live GitHub Pages and physical devices were not tested; independent native-speaker review remains outstanding, and bank acceptance is not claimed. No B.3 work, commit or push was performed. See [`RELEASE_CLOSURE_B_2_2_REPORT.md`](RELEASE_CLOSURE_B_2_2_REPORT.md).
+
 ### Remaining B work
 
-- B.2.2: finish integrated acceptance, full localization and remaining OCR-mode/browser/PDF/offline coverage.
 - B.3: payment barcode and EPC QR encoding, after standards verification.
 - Add country-specific mandatory-field rules and perform native-speaker review for the 23 interface locales.

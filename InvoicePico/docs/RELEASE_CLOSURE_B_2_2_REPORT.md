@@ -1,34 +1,60 @@
-# Release Closure B.2.2 - Swedish Bankgirot OCR References
+# Release Closure B.2.2 — Swedish Bankgirot OCR References
 
-**Status: implementation in progress; release acceptance is not complete.**
+**Engineering acceptance: COMPLETE**
+**Reviewed:** 10 December 2026
+**Deployment and independent language review:** not performed
 
-## Implemented
+## Result
 
-- Added Swedish Bankgirot Modulus 10 generation and validation to the existing payment-reference engine. Whitespace is treated as presentation; non-digits, incorrect check digits and out-of-range references remain invalid.
-- Added OCR 1 (soft check-digit), OCR 2 (hard check-digit), OCR 3 (variable length digit) and OCR 4 (agreement-defined fixed lengths). OCR 4 requires one or two configured lengths; generation refuses to truncate an allocated sequence to fit.
-- Verified the official manual example `12345682`; its body `1234568` produces check digit `2`. The independently known Luhn vector `79927398713` is also covered by the same Modulus 10 arithmetic.
-- Added Swedish workspace settings for Bankgiro destination, agreement mode, permitted fixed lengths and the existing payment profile. OCR is exposed only for profile SE when a 7 to 8 digit manually supplied Bankgiro number, SEK currency and agreement mode are present. This checks only the documented number shape; ownership and account validity are not checked. An IBAN is not treated as a Bankgiro destination.
-- Added a per-invoice agreement-mode override, while fixed lengths are inherited from the workspace. Issued documents freeze the agreement snapshot. OCR 1 invalid check digits remain marked invalid and require explicit confirmation before issuing.
-- Reused the current workspace sequence allocator and atomic IndexedDB transaction. Generated values are checked against existing documents. Duplicates clear the payment reference and agreement snapshot.
-- Added conditional Bankgiro destination display to live preview and the existing shared PDF rendering path. The Bankgiro label follows Document Language. No barcode or QR payment code was added.
-- Preserved the existing encrypted backup format; added import sanitization for the Bankgiro destination and agreement snapshots. Bumped the offline shell cache to `invoicepico-shell-v0.9.13`.
-- Added twelve translated strings in all 23 interface locales (799 catalog keys per locale, based on the recorded 787-key B.2.1 baseline).
+The existing Swedish Bankgirot OCR implementation has completed the B.2.2 engineering acceptance scope. OCR1–OCR4 workflows, safe settings reset, country profiles, all three demo tiers and PDF layouts, encrypted backup/restore, 23-locale UI strings, offline shell behavior and responsive workflows are covered by the browser/regression checks below. No B.3 work, Git commit or push was performed.
 
-## Standards sources
+## Implementation changes
 
-Checked 10 December 2026. Bankgirot's [OCR reference-control page](https://www.bankgirot.se/en/services/incoming-payments/bankgiro-receivables/ocr-reference-control/) describes the bank-agreement control modes and 2 to 25 digit range. The [Bankgirot incoming-payments user manual](https://www.bankgirot.se/globalassets/dokument/anvandarmanualer/bankgiroinbetalningar_anvandarmanual_sv.pdf), cover dated October 2023, sections 5.2.1 through 5.2.3, describes Modulus 10 and the length digit, including `12345682`. The [Bankgirot FAQ](https://www.bankgirot.se/en/services/incoming-payments/bankgiro-receivables/faq/) describes Bankgiro numbers as 7 or 8 digits. No account ownership validation is claimed.
+- Added a small reset action for Swedish payment settings. It asks for confirmation, restores the automatic profile and clears the Swedish OCR agreement/fixed-length configuration. It preserves company data, bank details, numbering and existing documents.
+- OCR1 invalid-checksum issuing now requires an explicit confirmation. The saved document retains an audit marker, and the reference remains invalid in editor status/accessibility text and generated PDF. The application does not promise that a bank will accept it.
+- Changing a payment profile when the current reference is incompatible now requires an explicit choice; the current value is not silently converted. The decision is recorded on the local draft and surfaced for review. Editing clears the review marker.
+- Localized OCR agreement choices and their descriptions update immediately when Interface Language changes. Added localized reset, profile-switch, generation, Bankgiro validation/help, fixed-length validation and OCR1 override text. B.2.2 now provides 25 translated keys in each of 23 locales (575 locale-key values); no missing values, replacement characters or lossy question-mark substitutions were found by the focused checks.
+- PDF rendering includes a clear, localized invalid-OCR1 warning for documents issued after the explicit override.
+- Updated A4 preview accessibility labels to include the visible customer/payment references and OCR1 invalid state. Updated browser checks to use the current A4 canvas preview.
+- Added required B.2.2 localization asset to the app-shell list and bumped the service-worker cache to `invoicepico-shell-v0.9.16`.
 
-## Verification
+## Acceptance matrix
 
-- Node suite: **67/67 passed** after the final OCR 4 no-truncation guard and localization coverage test.
-- `npm run check`: passed after the final OCR 4 guard.
-- `tests/browser_b2_2_swedish_ocr.py`: passed. It configures SE/SEK/Bankgiro/OCR2, verifies persistence across reload, generates a reference, switches Interface Language while preserving the value, and checks overflow at 320, 375, 390, 430, 768, 1024, 1440 and 1920 px in Swedish, Finnish, English and German.
-- Updated A4 preview canvas accessible names to include the current page and visible payment reference in Document Language. The B.2.1 browser test now asserts this accessible content (including visibility toggling) and passes its FI/EE/RF, lifecycle, all-plan, all-layout and width coverage.
+| Area | Result |
+|---|---|
+| OCR1 browser workflow | **PASS** — valid generation, manual invalid reference, explicit issue confirmation, reopen and rendered PDF warning; checksum remains invalid |
+| OCR2 browser workflow | **PASS** — strict validation and invalid issue prevention |
+| OCR3 browser workflow | **PASS** — min/normal/max lengths, independently checked vector, length digit and check digit validation, no truncation |
+| OCR4 browser workflow | **PASS** — required fixed lengths, generation limits, missing/invalid values and no sequence truncation |
+| Safe settings reset | **PASS** — cancel/apply, reload and preservation of issued document, reference, agreement snapshot and company/bank data |
+| Five payment profiles | **PASS** — FI, EE, DE, NL and SE options and FI→SE, SE→DE, EE→NL, NL→FI, SE→FI→SE switches; no silent conversion |
+| Simple/Advanced/Entrepreneur | **PASS** — reference workflows and validations available in all three tiers |
+| Classic/Modern/Compact PDFs | **PASS** — rendered text checked for references, destination and payment labels; amount and layout checks retained |
+| Encrypted backup/restore | **PASS** — actual UI export/restore, wrong password rejection, issued and draft preservation, sequence continuity |
+| 23-locale UI acceptance | **PASS** — OCR controls, descriptions, preview accessible names and validation states checked through language switching; B.2.2 translation module has 25 keys per locale |
+| Offline/PWA | **PASS** — deployed-subpath fixture, offline settings/reference/PDF/language workflow, cache update and IndexedDB retention |
+| Responsive acceptance | **PASS** — settings/editor checked at 320, 375, 390, 430, 768, 1024, 1440 and 1920 px, across Swedish, Finnish, English and German |
+| Existing regression tests | **PASS** — 67/67 Node tests, syntax checks, B.1/B.2.1, A.3.2/A.4 PDF, offline and in-memory regressions |
 
-## Outstanding acceptance work
+## Verification record
 
-- Add or run browser coverage for OCR1 confirmation, OCR3/OCR4 UI workflows, all five profile switches, all three plans, per-invoice overrides, all three PDF layouts, encrypted backup/restore through the UI and offline startup. A settings reset-to-safe-defaults control is also not implemented.
-- The twelve added catalog strings are checked across all 23 locales. Some agreement-mode option descriptions and less common validation paths remain English; full application-owned string localization acceptance is therefore not met.
-- The B.2.1 preview assertion is now updated and passes. The focused B.2.2 browser test is not a substitute for the full B.2.2 acceptance matrix.
+- `npm.cmd test`: **67/67 passed**.
+- `npm.cmd run check`: **passed**.
+- `tests/browser_b2_2_swedish_ocr.py`: **passed**, exit code 0. The browser test is silent on success.
+- `tests/browser_b2_1_payment_references.py`: **passed**.
+- `tests/browser_b1_invoice_fields.py`: **passed**.
+- `tests/browser_i18n_a3_2.py`: **passed**; 6 routes × 23 locales and 240 responsive route/locale/width checks.
+- `tests/browser_i18n_a4_pdf.py`: **passed**; 40 rendered PDFs, 8 document locales, 5 document kinds, 3 invoice layouts.
+- `tests/run_a4_offline_github_path.py`: **passed** at `/CompanyTools/InvoicePico/`; all 23 locales cached, service-worker update verified, IndexedDB retained, OCR WASM not cached.
+- `tests/browser_in_memory.py`: **passed**.
+- `git diff --check`: **passed**.
 
-No B.3 work, Git commit or push was performed.
+The B.2.2 browser workflow covers OCR1 override persistence and PDF text, OCR2 rejection, OCR3 boundaries and independent vectors, OCR4 fixed-length/no-truncation behavior, five-country transitions, all plans/layouts, backup/restore through the app UI, offline generation/export, language switching and the eight responsive widths. Existing FI/EE/RF vectors and lifecycle checks remain green.
+
+## Standards and limitations
+
+Bankgirot's [OCR reference-control page](https://www.bankgirot.se/en/services/incoming-payments/bankgiro-receivables/ocr-reference-control/) describes agreement-dependent OCR controls and reference length. Its [incoming-payments user manual](https://www.bankgirot.se/globalassets/dokument/anvandarmanualer/bankgiroinbetalningar_anvandarmanual_sv.pdf) documents Modulus 10 and the length digit, including the `12345682` example. The implementation and local tests do not verify Bankgiro ownership or actual acceptance by any bank. Bank integration, barcodes and QR payment codes remain outside this release.
+
+The GitHub Pages base path and offline behavior were tested in a local deployment fixture; the live hosted site and physical iOS/Android/desktop devices were not tested. Translations are engineering-reviewed for coverage and format, but independent native-speaker review remains outstanding. These limitations do not change the local engineering acceptance result.
+
+No remaining B.2.2 engineering defects were found by the listed checks. No Git commit or push was made.

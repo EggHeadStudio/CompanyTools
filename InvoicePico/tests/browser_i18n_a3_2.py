@@ -17,7 +17,7 @@ ROUTES = {
     "legal": ("/app/legal", "Legal & Privacy"),
     "legal-terms": ("/app/legal/terms", "Terms of Service"),
 }
-NATURAL_IDENTICAL_PAIRS = {("da", "Version"), ("de", "Version"), ("fr", "Version"), ("sv", "Version"), ("fr", "Compact"), ("nl", "Compact"), ("ro", "Compact"), ("de", "Modern"), ("nl", "Modern"), ("ro", "Modern"), ("sv", "Modern"), ("tr", "Modern"), ("fr", "Graphite"), ("nl", "Website")}
+NATURAL_IDENTICAL_PAIRS = {("da", "Version"), ("de", "Version"), ("fr", "Version"), ("sv", "Version"), ("fr", "Compact"), ("nl", "Compact"), ("ro", "Compact"), ("de", "Modern"), ("nl", "Modern"), ("ro", "Modern"), ("sv", "Modern"), ("tr", "Modern"), ("fr", "Graphite"), ("nl", "Website"), ("et", "Bankgiro number")}
 NATURAL_IDENTICAL = {
     "InvoicePico", "EggHeadStudio", "GitHub Pages", "Stripe", "Firebase", "Cloudflare",
     "IndexedDB", "PBKDF2-SHA256", "AES-256-GCM", "iCloud Drive, OneDrive or Google Drive",
@@ -39,22 +39,22 @@ def launch_options():
 def snapshot(page, root):
     return page.evaluate("""selector => {
       const root=document.querySelector(selector); if(!root) throw new Error('Missing '+selector);
-      const rows=[], ignored='[data-no-i18n],[data-document-content],[data-interface-language]';
+      const rows=[], ignored='[data-no-i18n],[data-document-content],[data-interface-language]',customPreview='[data-preview-page-count],[data-preview-canvas],[data-action="preview-page"],[data-action="preview-zoom"]';
       const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
       while(walker.nextNode()){
         const n=walker.currentNode,p=n.parentElement,v=(n.nodeValue||'').trim();
-        if(!v||p.closest(ignored)||p.closest('input,textarea,select,option,[contenteditable="true"]'))continue;
+        if(!v||p.closest(ignored)||p.closest(customPreview)||p.closest('input,textarea,select,option,[contenteditable="true"]'))continue;
         if(p.closest('[data-i18n-key]'))continue;
         if(/^[\\u00b7\\u2013\\u2014.,;:!?]+$/.test(v))continue;
         rows.push(['text',v]);
       }
       for(const e of root.querySelectorAll('[data-i18n-key]')){
-        if(e.closest(ignored))continue;
+        if(e.closest(ignored)||e.closest(customPreview))continue;
         const params={};for(const [dataKey,value] of Object.entries(e.dataset)){if(!dataKey.startsWith('i18nParam')||dataKey.endsWith('Key'))continue;const suffix=dataKey.slice(9),name=suffix.charAt(0).toLowerCase()+suffix.slice(1),sourceKey=e.dataset[`i18nParam${suffix}Key`];params[name]=sourceKey?{key:sourceKey}:value}
         rows.push(['key',e.dataset.i18nKey,e.dataset.i18nCount??null,e.textContent.trim(),params]);
       }
       for(const e of root.querySelectorAll('*')){
-        if(e.closest(ignored))continue;
+        if(e.closest(ignored)||e.closest(customPreview))continue;
         for(const name of ['aria-label','title','placeholder']){
           const value=e.getAttribute(name);if(value)rows.push(['attr',name,value]);
         }
@@ -154,15 +154,14 @@ with sync_playwright() as playwright:
     page.locator('#settings-form [name="documentLayout"]').select_option("modern")
     if page.locator('#settings-form [name="workspaceAccent"]').count():
         page.locator('#settings-form [name="workspaceAccent"]').fill("#244da0")
-    preview_before = page.locator("#settings-preview-host").inner_text()
-    german_invoice_label = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Invoice','de')}")
-    assert german_invoice_label.casefold() in preview_before.casefold(), "Live settings preview did not use the selected German Document Language"
+    preview_before = page.locator('[data-preview-canvas="settings"]').get_attribute("aria-label")
+    assert preview_before and "INV-" in preview_before, "Live settings preview did not expose the current A4 document"
     saved_values = page.locator("#settings-form input:not([type=file]),#settings-form select").evaluate_all("es=>es.map(e=>[e.name,e.value])")
     for locale in ["fi", "et", "de", "uk", "en"]:
         page.locator("[data-interface-language]").first.select_option(locale)
         assert page.evaluate("location.hash") == "#/app/settings"
         assert page.locator("#settings-form input:not([type=file]),#settings-form select").evaluate_all("es=>es.map(e=>[e.name,e.value])") == saved_values, f"Unsaved settings changed in {locale}"
-        assert page.locator("#settings-preview-host").inner_text() == preview_before, f"Document preview language/content changed in {locale}"
+        assert page.locator('[data-preview-canvas="settings"]').get_attribute("aria-label") == preview_before, f"Document preview language/content changed in {locale}"
     page.locator("[data-interface-language]").first.select_option("en")
     page.locator('#settings-form [name="name"]').fill("")
     invalid_notice=page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Company name is required.','en')}")

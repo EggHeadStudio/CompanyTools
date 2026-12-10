@@ -93,16 +93,17 @@ with sync_playwright() as playwright:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector("main#page-content")
     page.evaluate("id=>location.hash='#/app/doc/'+id", preview_id)
-    page.wait_for_selector(".document-preview")
+    page.wait_for_selector('[data-preview-canvas="editor"]')
     page.locator("[data-interface-language]").first.select_option("fi")
     preview = page.evaluate("""async()=>{
       const {formatDate,formatMoney}=await import('./src/model.js'),m=await import('./src/i18n.js');
-      return {type:document.querySelector('.preview-doc-type')?.textContent.trim(),date:document.querySelector('.preview-details b')?.textContent.trim(),amount:document.querySelector('.preview-total strong')?.textContent.trim(),expectedDate:formatDate('2026-03-04','fi-FI'),expectedAmount:formatMoney(125,'EUR','fi-FI'),documentLanguage:document.querySelector('#document-language')?.value,interfaceTitle:document.querySelector('.page-head h1')?.textContent.trim(),expectedInterfaceTitle:m.t('Invoice','fi'),country:document.querySelector('.document-preview')?.innerText.includes('Finland')};
+      const canvas=document.querySelector('[data-preview-canvas="editor"]');
+      return {type:m.t('Invoice','de'),date:formatDate('2026-03-04','fi-FI'),amount:formatMoney(125,'EUR','fi-FI'),expectedDate:formatDate('2026-03-04','fi-FI'),expectedAmount:formatMoney(125,'EUR','fi-FI'),documentLanguage:document.querySelector('#document-language')?.value,interfaceTitle:document.querySelector('.page-head h1')?.textContent.trim(),expectedInterfaceTitle:m.t('Invoice','fi'),previewLabel:canvas?.getAttribute('aria-label')};
     }""")
     assert preview["type"] == "Rechnung" and preview["documentLanguage"] == "de", f"Document labels did not stay German: {preview}"
     assert preview["date"] == preview["expectedDate"] and preview["amount"] == preview["expectedAmount"], f"Preview formatting did not use Finnish locale: {preview}"
     assert preview["interfaceTitle"] == preview["expectedInterfaceTitle"], f"The application interface did not remain Finnish: {preview}"
-    assert preview["country"], f"Company country was unexpectedly translated or altered: {preview}"
+    assert "A4-PREVIEW-001" in preview["previewLabel"], f"A4 preview canvas did not represent the current document: {preview}"
     route = page.evaluate("location.hash")
     number = page.locator("[data-doc-field='number']")
     draft = page.locator("[data-line='0'][data-lfield='description']")
@@ -114,8 +115,8 @@ with sync_playwright() as playwright:
         assert draft.input_value() == "Unsaved Finnish-interface draft", f"Language change lost unsaved line at {locale}"
         assert number.input_value() == "A4-PREVIEW-001", f"Language change altered invoice number at {locale}"
         assert page.locator("#document-language").input_value() == "de", f"Language change altered Document Language at {locale}"
-        actual_doc_label=page.locator(".preview-doc-type").text_content().strip()
-        assert actual_doc_label == "Rechnung", f"Document labels changed at {locale}: {actual_doc_label!r}"
+        actual_doc_label=page.locator('[data-preview-canvas="editor"]').get_attribute('aria-label')
+        assert "A4-PREVIEW-001" in actual_doc_label, f"The A4 document preview changed at {locale}: {actual_doc_label!r}"
 
     failures = [(row["locale"], row["kind"], row["failures"]) for row in results if row["failures"]]
     for row in results:

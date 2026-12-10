@@ -1,0 +1,30 @@
+"""Run the offline regression beneath the deployed /CompanyTools/InvoicePico/ path."""
+import fnmatch
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+
+PROJECT=Path(__file__).resolve().parents[1]
+with tempfile.TemporaryDirectory(prefix='invoicepico-pages-offline-') as temporary:
+    root=Path(temporary)
+    published=root/'CompanyTools'/'InvoicePico'
+    ignored=shutil.ignore_patterns('.git','node_modules','tests','docs','__pycache__','.pytest_cache')
+    shutil.copytree(PROJECT,published,ignore=ignored)
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+    thread=threading.Thread(target=server.serve_forever,daemon=True)
+    thread.start()
+    env=os.environ.copy()
+    env['INVOICEPICO_TEST_URL']=f'http://127.0.0.1:{server.server_address[1]}/CompanyTools/InvoicePico/'
+    try:
+        result=subprocess.run([sys.executable,str(PROJECT/'tests'/'browser_i18n_a4_offline.py')],cwd=PROJECT,env=env)
+    finally:
+        server.shutdown()
+        thread.join(timeout=3)
+        server.server_close()
+    raise SystemExit(result.returncode)

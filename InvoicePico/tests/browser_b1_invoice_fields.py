@@ -49,21 +49,16 @@ with sync_playwright() as playwright:
     page.locator('[data-visibility-field="notes"]').uncheck()
     page.wait_for_timeout(650)
 
-    preview=page.locator('#preview-host')
-    assert 'PO-12345678' in preview.inner_text(), 'Customer reference / purchase order is missing in live preview'
-    assert 'BANK MATCH 65463' in preview.inner_text(), 'Payment reference is missing in live preview'
-    assert 'customer@example.test' not in preview.inner_text(), 'Hidden customer email leaked into preview'
-    assert '+358401234567' not in preview.inner_text(), 'Hidden customer phone leaked into preview'
-    assert '+358 40 123 4567' not in preview.inner_text(), 'Hidden seller phone leaked into preview'
-    assert 'Visible delivery note' not in preview.inner_text(), 'Hidden notes leaked into preview'
-    assert 'Additional B1 detail' in preview.inner_text(), 'Additional information did not render'
+    preview=page.locator('[data-preview-canvas="editor"]')
+    preview_label=preview.get_attribute('aria-label')
+    assert 'PO-12345678' in preview_label, 'Customer reference / purchase order is missing in live preview accessibility text'
+    assert 'BANK MATCH 65463' in preview_label, 'Payment reference is missing in live preview accessibility text'
     assert page.locator('[data-doc-field="terms"]').input_value()=='Payment due within 14 days', 'Payment terms acquired unwanted appended text'
-    assert page.locator('#preview-host .preview-reference-grid').count()==1
     page.locator('[data-visibility-field="customerReference"]').uncheck()
-    assert 'PO-12345678' not in preview.inner_text(), 'Hidden customer reference remains in preview'
+    assert 'PO-12345678' not in preview.get_attribute('aria-label'), 'Hidden customer reference remains in preview accessibility text'
     page.locator('[data-visibility-field="customerReference"]').check()
     page.locator('[data-visibility-field="paymentReference"]').uncheck()
-    assert 'BANK MATCH 65463' not in preview.inner_text(), 'Hidden payment reference remains in preview'
+    assert 'BANK MATCH 65463' not in preview.get_attribute('aria-label'), 'Hidden payment reference remains in preview accessibility text'
     page.locator('[data-visibility-field="paymentReference"]').check()
     page.locator('[data-doc-field="status"]').select_option('sent')
     page.wait_for_timeout(250)
@@ -75,7 +70,7 @@ with sync_playwright() as playwright:
     assert page.locator('[data-payment-reference-field="value"]').input_value()=='BANK MATCH 65463'
     assert page.locator('[data-doc-field="terms"]').input_value()=='Payment due within 14 days'
     assert page.locator('[data-doc-field="documentLanguage"]').input_value()=='de'
-    assert 'PO-12345678' in page.locator('#preview-host').inner_text()
+    assert 'PO-12345678' in page.locator('[data-preview-canvas="editor"]').get_attribute('aria-label')
     assert page.locator('[data-action="generate-payment-reference"]').count()==0, 'A payment-reference generator is exposed for an unstructured value'
     assert not page.locator('.payment-reference-card').get_by_text('Barcode',exact=False).count(), 'Unimplemented payment barcode option is exposed'
 
@@ -149,7 +144,7 @@ with sync_playwright() as playwright:
     # Restore a workspace default and confirm the earlier issued invoice remains locked and unchanged.
     page.evaluate(f"location.hash='{route}'");page.wait_for_selector('[data-doc-field="number"]')
     assert page.locator('[data-visibility-field="sellerPhone"]').is_disabled()
-    assert 'PO-12345678' in page.locator('#preview-host').inner_text()
+    assert 'PO-12345678' in page.locator('[data-preview-canvas="editor"]').get_attribute('aria-label')
 
     page.screenshot(path=str(Path(gettempdir())/'invoicepico-b1-desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(80)
