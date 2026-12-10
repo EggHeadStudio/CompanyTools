@@ -4,6 +4,7 @@ import {
  generateFinnishReference,generateEstonianReference,generateRFReference,
  validateFinnishReference,validateEstonianReference,validateRFReference,
  validatePaymentReference,formatPaymentReference,normalizePaymentReference
+ ,generateSwedishOcr,validateSwedishOcr,bankgirotMod10Digit
 } from '../src/payment-reference.js';
 import {
  allocateUniquePaymentReference,createWorkspace,makeDocument,sanitizeImportedWorkspace,
@@ -11,6 +12,43 @@ import {
 } from '../src/model.js';
 import {encryptBackup,decryptBackup} from '../src/backup.js';
 import {B2_1_KEYS,B2_1_TRANSLATIONS} from '../src/i18n-b2-1.js';
+import {B2_2_KEYS,B2_2_TRANSLATIONS} from '../src/i18n-b2-2.js';
+
+test('B.2.2 OCR interface strings cover all 23 supported locales',()=>{
+ assert.equal(Object.keys(B2_2_TRANSLATIONS).length,23);
+ for(const locale of Object.keys(B2_2_TRANSLATIONS))for(const key of B2_2_KEYS)assert.ok(B2_2_TRANSLATIONS[locale][key]?.trim(),`${locale} missing ${key}`);
+});
+
+test('Bankgirot OCR official Modulus 10 vector and agreement modes',()=>{
+ assert.equal(bankgirotMod10Digit('1234568'),'2');
+ assert.deepEqual(validateSwedishOcr('12345682',{mode:'ocr2'}),{valid:true,code:'valid',canonical:'12345682',formatted:'12345682'});
+ assert.equal(validateSwedishOcr('12345683',{mode:'ocr2'}).code,'invalid-check-digit');
+ assert.equal(generateSwedishOcr('123456',{mode:'ocr3'}),'12345682');
+ assert.equal(validateSwedishOcr('12345682',{mode:'ocr3'}).valid,true);
+ assert.equal(validateSwedishOcr('12345672',{mode:'ocr3'}).code,'invalid-length-digit');
+ assert.equal(validateSwedishOcr('12345682',{mode:'ocr1'}).valid,true);
+ assert.equal(validateSwedishOcr('12345682',{mode:'ocr4',fixedLengths:[8]}).valid,true);
+ assert.equal(validateSwedishOcr('12345682',{mode:'ocr4'}).code,'fixed-length-required');
+ assert.equal(generateSwedishOcr('123456',{mode:'ocr4',fixedLengths:[8]}),'01234566');
+ assert.equal(validateSwedishOcr('001234566',{mode:'ocr2'}).valid,true);
+ assert.equal(validateSwedishOcr('1'.repeat(26),{mode:'ocr2'}).code,'invalid-length');
+ assert.equal(validateSwedishOcr('12A4',{mode:'ocr2'}).code,'invalid-character');
+ assert.equal(validateSwedishOcr('18',{mode:'ocr2'}).valid,true);
+ assert.equal(validateSwedishOcr('12345682',{}).code,'agreement-required');
+});
+
+test('Swedish OCR allocations are agreement-aware, collision checked, and survive backup restore',async()=>{
+ const ws=createWorkspace('Swedish workspace');ws.org.country='Sweden';ws.org.currency='SEK';ws.org.bankgiro='1234567';ws.settings.paymentProfileCountry='SE';ws.settings.swedishOcrAgreement={mode:'ocr3',fixedLengths:[]};
+ const doc=makeDocument(ws,'invoice');doc.paymentProfileCountry='SE';ws.documents.push(doc);
+ assert.ok(paymentReferenceSchemesForProfile('SE',ws,doc).includes('seOcr'));
+ const first=allocateUniquePaymentReference(ws,doc,'seOcr');doc.paymentReference={scheme:'seOcr',value:first.value};
+ const next=allocateUniquePaymentReference(ws,{id:'other'},'seOcr');assert.notEqual(first.value,next.value);
+ doc.paymentReferenceAgreementSnapshot=first.agreement;doc.paymentReferenceFrozen=true;doc.status='sent';
+ const restored=await decryptBackup(await encryptBackup(ws,'safe-backup-passphrase'),'safe-backup-passphrase');
+ const clean=sanitizeImportedWorkspace(restored),copy=clean.documents.find(item=>item.id===doc.id);
+ assert.equal(clean.org.bankgiro,'1234567');assert.deepEqual(clean.settings.swedishOcrAgreement,{mode:'ocr3',fixedLengths:[]});
+ assert.deepEqual(copy.paymentReferenceAgreementSnapshot,{mode:'ocr3',fixedLengths:[]});assert.equal(copy.paymentReference.value,first.value);assert.equal(copy.paymentReferenceFrozen,true);
+});
 
 test('Finnish official vector, normalization, grouping, and round trip',()=>{
  assert.equal(generateFinnishReference('123456'),'1234561');

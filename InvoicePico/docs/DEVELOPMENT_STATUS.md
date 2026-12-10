@@ -2,7 +2,7 @@
 
 **Status reviewed:** 10 December 2026
 
-**Current translation catalog:** 787 complete entries in each of 23 locales after Release Closure B.2.1 (767 entries after B.1; 747 entries at the A.4 acceptance checkpoint).
+**Current translation catalog:** 799 entries in each of 23 locales after the B.2.2 OCR strings (787 after Release Closure B.2.1; 767 after B.1; 747 entries at the A.4 acceptance checkpoint).
 
 ## Release Closure A.4 — final engineering localization acceptance
 
@@ -16,7 +16,7 @@ The first aggregate run exposed two stale verifier assertions; both were fixed a
 - **C — commercial production readiness:** blocked. Seller/jurisdiction and market details, production authentication and checkout, legal review, customer-rights and incident workflows, hosting/security verification and country-specific compliance remain unresolved. No production readiness claim is made.
 - **Deployment/device verification:** the GitHub Pages subpath and offline behavior were simulated locally; live deployment, installation on real devices, safe-area and touch behavior were not checked.
 
-No new B/C/D scope was started, no commit or push was made, and no changes were made to protected calculations, database schema, backup encryption format, OCR algorithm, signature geometry, legal contract bodies, payment integrations or hero artwork.
+At the A.4 checkpoint, no B/C/D scope had started and protected calculations, database schema, backup encryption format, OCR algorithm, signature geometry, legal contract bodies, payment integrations and hero artwork were unchanged. In B.2.2, OCR-reference generation/validation was updated; no B.3 work, commit or push was made.
 
 ## Release Closure B.1 — professional invoice fields and payment-reference foundation
 
@@ -30,12 +30,12 @@ The catalog contained 767 entries per locale after B.1. Checks passed at that re
 
 **Engineering implementation: COMPLETE.** Finnish domestic 7–3–1, Estonian domestic 7–3–1 and ISO 11649 RF generation and validation are integrated locally with the B.1 payment profiles. The editor now validates manual input inline, blocks issue for invalid scheme values, confirms replacements, freezes issued references and clears payment references on duplicates. Workspace-scoped numeric allocation is persisted and reserved transactionally in IndexedDB with same-scheme collision checks. Live preview and all three existing PDF layouts show localized labels and grouped values under the existing visibility control. Sequence and document data survive encrypted backup/restore.
 
-Supported reference choices are FI domestic/RF/unstructured for FI, EE domestic/RF/unstructured for EE, and RF/unstructured for DE and NL. Generic profiles retain no-reference, unstructured and RF options. Dutch domestic references, Swedish OCR, payment barcodes and QR codes remain unsupported. No national invoice or universal bank-acceptance claim is made.
+Supported reference choices are FI domestic/RF/unstructured for FI, EE domestic/RF/unstructured for EE, and RF/unstructured for DE and NL. Generic profiles retain no-reference, unstructured and RF options. At the B.2.1 checkpoint, Swedish OCR, payment barcodes and QR codes remained unsupported; Swedish OCR is now implemented in B.2.2 pending full release acceptance. No national invoice or universal bank-acceptance claim is made.
 
 The catalog now contains **787 entries per locale** (20 added in each of 23 locales). Verification passed: **64/64 unit tests**, project syntax checks, B.2.1 browser workflows for all three plans, official vectors, concurrent allocation, issue/duplicate lifecycle, preview and all PDF layouts at eight viewport widths, B.1 browser regression, A.4 PDF, offline/PWA and in-memory regressions. Local browser tests used the `/CompanyTools/InvoicePico/` subpath; live deployment and bank acceptance were not tested. See [`RELEASE_CLOSURE_B_2_1_REPORT.md`](RELEASE_CLOSURE_B_2_1_REPORT.md).
 
 ### Remaining B work
 
-- B.2.2: Swedish OCR generation and validation with authoritative rules and test vectors.
+- B.2.2: finish integrated acceptance, full localization and remaining OCR-mode/browser/PDF/offline coverage.
 - B.3: payment barcode and EPC QR encoding, after standards verification.
 - Add country-specific mandatory-field rules and perform native-speaker review for the 23 interface locales.

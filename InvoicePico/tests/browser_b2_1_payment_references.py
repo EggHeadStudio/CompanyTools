@@ -33,7 +33,8 @@ with sync_playwright() as playwright:
     fi=page.locator('[data-payment-reference-field="value"]').input_value()
     assert len(fi)>=11 and fi.isdigit(),f'Generated FI reference is malformed: {fi}'
     assert 'valid' in page.locator('#payment-reference-status').inner_text().lower(), 'Generated FI reference was not validated'
-    assert fi.replace(' ','') in page.locator('#preview-host').inner_text().replace(' ','')
+    page.wait_for_function("arg => document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)", arg=fi.replace(' ','') )
+    assert fi.replace(' ','') in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ','')
     assert page.locator('.summary-total strong').last.inner_text()==before_total,'Reference generation changed invoice totals'
 
     # Invalid manual entry stays visible and blocks issue.
@@ -74,10 +75,12 @@ with sync_playwright() as playwright:
     page.wait_for_function("() => /^RF/.test(document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value || '')")
     rf=page.locator('[data-payment-reference-field="value"]').input_value()
     assert rf.startswith('RF') and 'valid' in page.locator('#payment-reference-status').inner_text().lower(),f'RF reference did not validate: {rf}'
-    assert rf.replace(' ','') in page.locator('#preview-host').inner_text().replace(' ','')
+    page.wait_for_function("arg => document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)", arg=rf.replace(' ','') )
+    assert rf.replace(' ','') in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ','')
     visibility=page.locator('[data-visibility-field="paymentReference"]')
-    visibility.uncheck();assert rf.replace(' ','') not in page.locator('#preview-host').inner_text().replace(' ',''),'Hidden RF reference remained in the live preview'
-    visibility.check();assert rf.replace(' ','') in page.locator('#preview-host').inner_text().replace(' ','')
+    visibility.uncheck();page.wait_for_function("arg => !document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)",arg=rf.replace(' ',''));assert rf.replace(' ','') not in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ',''),'Hidden RF reference remained in the live preview accessibility text'
+    visibility.check();page.wait_for_function("arg => document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)", arg=rf.replace(' ','') )
+    assert rf.replace(' ','') in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ','')
 
     # Language changes keep the document route, data, and calculations.
     total=page.locator('.summary-total strong').last.inner_text()

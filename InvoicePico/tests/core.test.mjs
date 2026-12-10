@@ -181,12 +181,12 @@ test('B.1 payment profiles derive from the account or seller country, never inte
  assert.equal(resolvePaymentProfile(ws),'FI');ws.org.iban='DE89 3704';assert.equal(resolvePaymentProfile(ws),'DE');
  const doc=makeDocument(ws,'invoice');doc.paymentProfileCountry='NL';assert.equal(resolvePaymentProfile(ws,doc),'NL');
  ws.settings.paymentProfileCountry='SE';doc.paymentProfileCountry='workspace';assert.equal(resolvePaymentProfile(ws,doc),'SE');
- assert.equal(ws.org.iban,'DE89 3704');assert.equal(ws.org.currency,'EUR');assert.deepEqual(SUPPORTED_PAYMENT_REFERENCE_SCHEMES,['none','unstructured','fiDomestic','eeDomestic','iso11649']);
+ assert.equal(ws.org.iban,'DE89 3704');assert.equal(ws.org.currency,'EUR');assert.deepEqual(SUPPORTED_PAYMENT_REFERENCE_SCHEMES,['none','unstructured','fiDomestic','eeDomestic','iso11649','seOcr']);
 });
 test('B.1 reference validation stays explicitly unstructured and preserves unsupported schemes safely',()=>{
  assert.equal(validateUnstructuredPaymentReference('INV REF 123'), 'valid');assert.equal(validateUnstructuredPaymentReference('x'.repeat(141)),'too-long');assert.equal(validateUnstructuredPaymentReference('bad\nref'),'control-character');
  const safe=sanitizePaymentReference({scheme:'rf-standard-not-enabled',value:'RF value 65463'});assert.equal(safe.scheme,'none');assert.equal(safe.unsupportedScheme,'rf-standard-not-enabled');assert.equal(safe.value,'RF value 65463');
- assert.equal(PAYMENT_REFERENCE_SCHEMES.fiDomestic.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.eeDomestic.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.iso11649.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.seOcr.implemented,false);
+ assert.equal(PAYMENT_REFERENCE_SCHEMES.fiDomestic.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.eeDomestic.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.iso11649.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.seOcr.implemented,true);
 });
 test('B.1 visibility, payment references and profile survive encrypted backup restore',async()=>{
  const {ws,d}=sample('invoice');d.reference='PO-2026-7';d.paymentReference={scheme:'unstructured',value:'ACCT MATCH 65463'};d.paymentProfileCountry='DE';d.visibilityDefaultsSnapshot={...DOCUMENT_FIELD_DEFAULTS,customerEmail:false};d.fieldVisibility={notes:false};d.visibilitySnapshot=null;d.additionalInfo='Keep this extra note';ws.settings.documentFieldVisibility={...DOCUMENT_FIELD_DEFAULTS,sellerPhone:false};ws.settings.paymentProfileCountry='FI';ws.documents.push(d);

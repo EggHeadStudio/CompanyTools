@@ -7,6 +7,7 @@ import {A3_1_KEYS,A3_1_TRANSLATIONS} from './i18n-a3-1.js';
 import {A3_2_KEYS,A3_2_TRANSLATIONS} from './i18n-a3-2.js';
 import {B1_KEYS,B1_TRANSLATIONS} from './i18n-b1.js';
 import {B2_1_KEYS,B2_1_TRANSLATIONS} from './i18n-b2-1.js';
+import {B2_2_KEYS,B2_2_TRANSLATIONS} from './i18n-b2-2.js';
 export const LANGUAGES = [
   ['en','English','en-GB'],['fi','Suomi','fi-FI'],['et','Eesti','et-EE'],['sv','Svenska','sv-SE'],['nb','Norsk bokmål','nb-NO'],['da','Dansk','da-DK'],['de','Deutsch','de-DE'],['es','Español','es-ES'],['tr','Türkçe','tr-TR'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['nl','Nederlands','nl-NL'],['pl','Polski','pl-PL'],['pt-PT','Português (Portugal)','pt-PT'],['pt-BR','Português (Brasil)','pt-BR'],['uk','Українська','uk-UA'],['cs','Čeština','cs-CZ'],['sk','Slovenčina','sk-SK'],['hu','Magyar','hu-HU'],['ro','Română','ro-RO'],['el','Ελληνικά','el-GR'],['lt','Lietuvių','lt-LT'],['lv','Latviešu','lv-LV']
 ].map(([code,name,locale])=>({code,name,locale,dir:'ltr'}));
@@ -237,6 +238,8 @@ Object.assign(COMMON.en,Object.fromEntries(B1_KEYS.map(key=>[key,key])));
 for(const [locale,entries] of Object.entries(B1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 Object.assign(COMMON.en,Object.fromEntries(B2_1_KEYS.map(key=>[key,key])));
 for(const [locale,entries] of Object.entries(B2_1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+Object.assign(COMMON.en,Object.fromEntries(B2_2_KEYS.map(key=>[key,key])));
+for(const [locale,entries] of Object.entries(B2_2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 
 export const DEFAULT_LANGUAGE='en';
 export const LANGUAGE_STORAGE_KEY='invoicepico_interface_language';
