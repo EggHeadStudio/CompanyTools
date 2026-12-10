@@ -76,7 +76,7 @@ with sync_playwright() as playwright:
     assert page.locator('[data-doc-field="terms"]').input_value()=='Payment due within 14 days'
     assert page.locator('[data-doc-field="documentLanguage"]').input_value()=='de'
     assert 'PO-12345678' in page.locator('#preview-host').inner_text()
-    assert page.locator('[data-action="generate-payment-reference"]').count()==0, 'Unimplemented reference generator is exposed'
+    assert page.locator('[data-action="generate-payment-reference"]').count()==0, 'A payment-reference generator is exposed for an unstructured value'
     assert not page.locator('.payment-reference-card').get_by_text('Barcode',exact=False).count(), 'Unimplemented payment barcode option is exposed'
 
     pdf=page.evaluate("""async()=>{
@@ -126,10 +126,10 @@ with sync_playwright() as playwright:
         assert abs(float(page.locator('.summary-total strong').last.inner_text().replace('€','').replace(',',''))-125.5)<0.001,f'Language change changed total in {locale}'
     page.locator('[data-interface-language]').first.select_option('en')
 
-    # Duplication makes a new editable draft while keeping both reference concepts distinct.
+    # Duplication makes a new draft and never reuses the original payment reference.
     page.locator('[data-action="duplicate-doc"]').click();page.wait_for_timeout(350)
     assert page.locator('[data-doc-field="reference"]').input_value()=='PO-12345678'
-    assert page.locator('[data-payment-reference-field="value"]').input_value()=='BANK MATCH 65463'
+    assert page.locator('[data-payment-reference-field="value"]').input_value()==''
     assert page.locator('[data-doc-field="terms"]').input_value()=='Payment due within 14 days'
     duplicate_route=page.evaluate('location.hash')
 
@@ -142,7 +142,7 @@ with sync_playwright() as playwright:
     page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
     assert not page.locator('[data-visibility-field="sellerPhone"]').is_checked(), 'New invoice did not inherit seller-phone default'
     assert not page.locator('[data-visibility-field="customerEmail"]').is_checked(), 'New invoice did not inherit customer-email default'
-    assert page.locator('[data-doc-field="paymentProfileCountry"]').input_value()=='workspace', 'New invoice should inherit the workspace profile'
+    assert page.locator('[data-payment-profile-field]').input_value()=='workspace', 'New invoice should inherit the workspace profile'
     profile=page.locator('.payment-reference-card .helptext').first.inner_text()
     assert 'Germany' in profile, f'Automatic payment profile did not follow the saved German account/profile: {profile}'
 

@@ -156,7 +156,7 @@ test('new scan, signature and compact controls use the existing translation and 
 
 test('B.1 reference concepts remain separate and payment terms are initialized without appended data',()=>{
  const {ws,d}=sample('invoice');
- assert.match(d.number,/^INV-\d{4}-\d{4}$/);assert.equal(d.reference,'');assert.deepEqual(d.paymentReference,{scheme:'none',value:''});
+ assert.match(d.number,/^INV-\d{4}-\d{4}$/);assert.equal(d.reference,'');assert.deepEqual(d.paymentReference,{scheme:'none',value:'',unsupportedScheme:''});
  d.reference='PO-12345678';d.paymentReference={scheme:'unstructured',value:'BANK REF 65463'};
  assert.equal(d.reference,'PO-12345678');assert.equal(d.paymentReference.value,'BANK REF 65463');assert.equal(d.terms,'Payment due within 14 days');
  d.documentLanguage='de';assert.equal(d.terms,'Payment due within 14 days','changing document language must not rewrite existing user content');
@@ -181,12 +181,12 @@ test('B.1 payment profiles derive from the account or seller country, never inte
  assert.equal(resolvePaymentProfile(ws),'FI');ws.org.iban='DE89 3704';assert.equal(resolvePaymentProfile(ws),'DE');
  const doc=makeDocument(ws,'invoice');doc.paymentProfileCountry='NL';assert.equal(resolvePaymentProfile(ws,doc),'NL');
  ws.settings.paymentProfileCountry='SE';doc.paymentProfileCountry='workspace';assert.equal(resolvePaymentProfile(ws,doc),'SE');
- assert.equal(ws.org.iban,'DE89 3704');assert.equal(ws.org.currency,'EUR');assert.deepEqual(SUPPORTED_PAYMENT_REFERENCE_SCHEMES,['none','unstructured']);
+ assert.equal(ws.org.iban,'DE89 3704');assert.equal(ws.org.currency,'EUR');assert.deepEqual(SUPPORTED_PAYMENT_REFERENCE_SCHEMES,['none','unstructured','fiDomestic','eeDomestic','iso11649']);
 });
 test('B.1 reference validation stays explicitly unstructured and preserves unsupported schemes safely',()=>{
  assert.equal(validateUnstructuredPaymentReference('INV REF 123'), 'valid');assert.equal(validateUnstructuredPaymentReference('x'.repeat(141)),'too-long');assert.equal(validateUnstructuredPaymentReference('bad\nref'),'control-character');
  const safe=sanitizePaymentReference({scheme:'rf-standard-not-enabled',value:'RF value 65463'});assert.equal(safe.scheme,'none');assert.equal(safe.unsupportedScheme,'rf-standard-not-enabled');assert.equal(safe.value,'RF value 65463');
- assert.equal(PAYMENT_REFERENCE_SCHEMES.fiDomestic.implemented,false);assert.equal(PAYMENT_REFERENCE_SCHEMES.iso11649.implemented,false);assert.equal(PAYMENT_REFERENCE_SCHEMES.seOcr.implemented,false);
+ assert.equal(PAYMENT_REFERENCE_SCHEMES.fiDomestic.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.eeDomestic.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.iso11649.implemented,true);assert.equal(PAYMENT_REFERENCE_SCHEMES.seOcr.implemented,false);
 });
 test('B.1 visibility, payment references and profile survive encrypted backup restore',async()=>{
  const {ws,d}=sample('invoice');d.reference='PO-2026-7';d.paymentReference={scheme:'unstructured',value:'ACCT MATCH 65463'};d.paymentProfileCountry='DE';d.visibilityDefaultsSnapshot={...DOCUMENT_FIELD_DEFAULTS,customerEmail:false};d.fieldVisibility={notes:false};d.visibilitySnapshot=null;d.additionalInfo='Keep this extra note';ws.settings.documentFieldVisibility={...DOCUMENT_FIELD_DEFAULTS,sellerPhone:false};ws.settings.paymentProfileCountry='FI';ws.documents.push(d);

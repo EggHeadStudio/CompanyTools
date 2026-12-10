@@ -1,8 +1,8 @@
-﻿# InvoicePico development status
+# InvoicePico development status
 
-**Status reviewed:** 9 December 2026
+**Status reviewed:** 10 December 2026
 
-**Current translation catalog:** 767 complete entries in each of 23 locales after Release Closure B.1 (747 entries at the A.4 acceptance checkpoint).
+**Current translation catalog:** 787 complete entries in each of 23 locales after Release Closure B.2.1 (767 entries after B.1; 747 entries at the A.4 acceptance checkpoint).
 
 ## Release Closure A.4 — final engineering localization acceptance
 
@@ -24,10 +24,18 @@ No new B/C/D scope was started, no commit or push was made, and no changes were 
 
 The FI/DE/EE/NL/SE payment-profile registry supports account-country and seller-country suggestions plus workspace and per-document choices. Only no-reference and unstructured manual entry are selectable; no national validation, generator, barcode or QR is claimed. New data persists through save/reload, duplication, language switching and encrypted-backup round trip. All three demo tiers keep core invoice fields and visibility controls. The reported payment-terms digit corruption was not reproduced in the focused browser regression.
 
-The catalog now contains 767 entries per locale. Final checks passed: 52/52 unit tests, syntax checks, B.1 browser acceptance across all eight requested widths and 23 locale switches, B.1 Classic/Modern/Compact PDF visibility checks, A.3.2 settings/localization regression, A.4 PDF and offline/PWA regressions, in-memory workflow and `git diff --check`. The complete earlier A.4 7,176-case global matrix was not repeated for this release; its acceptance record is preserved. Details are in [`RELEASE_CLOSURE_B_1_REPORT.md`](RELEASE_CLOSURE_B_1_REPORT.md).
+The catalog contained 767 entries per locale after B.1. Checks passed at that release: 52/52 unit tests, syntax checks, B.1 browser acceptance across all eight requested widths and 23 locale switches, B.1 Classic/Modern/Compact PDF visibility checks, A.3.2 settings/localization regression, A.4 PDF and offline/PWA regressions, in-memory workflow and `git diff --check`. The complete earlier A.4 7,176-case global matrix was not repeated for that release; its acceptance record is preserved. Details are in [`RELEASE_CLOSURE_B_1_REPORT.md`](RELEASE_CLOSURE_B_1_REPORT.md).
 
-### Remaining B.2 work
+## Release Closure B.2.1 — verified payment-reference generation
 
-- Implement and validate national reference standards with authoritative rules and test vectors before exposing them as functional schemes.
-- Add payment-reference generation and supported barcode/QR encoders only after validation.
+**Engineering implementation: COMPLETE.** Finnish domestic 7–3–1, Estonian domestic 7–3–1 and ISO 11649 RF generation and validation are integrated locally with the B.1 payment profiles. The editor now validates manual input inline, blocks issue for invalid scheme values, confirms replacements, freezes issued references and clears payment references on duplicates. Workspace-scoped numeric allocation is persisted and reserved transactionally in IndexedDB with same-scheme collision checks. Live preview and all three existing PDF layouts show localized labels and grouped values under the existing visibility control. Sequence and document data survive encrypted backup/restore.
+
+Supported reference choices are FI domestic/RF/unstructured for FI, EE domestic/RF/unstructured for EE, and RF/unstructured for DE and NL. Generic profiles retain no-reference, unstructured and RF options. Dutch domestic references, Swedish OCR, payment barcodes and QR codes remain unsupported. No national invoice or universal bank-acceptance claim is made.
+
+The catalog now contains **787 entries per locale** (20 added in each of 23 locales). Verification passed: **64/64 unit tests**, project syntax checks, B.2.1 browser workflows for all three plans, official vectors, concurrent allocation, issue/duplicate lifecycle, preview and all PDF layouts at eight viewport widths, B.1 browser regression, A.4 PDF, offline/PWA and in-memory regressions. Local browser tests used the `/CompanyTools/InvoicePico/` subpath; live deployment and bank acceptance were not tested. See [`RELEASE_CLOSURE_B_2_1_REPORT.md`](RELEASE_CLOSURE_B_2_1_REPORT.md).
+
+### Remaining B work
+
+- B.2.2: Swedish OCR generation and validation with authoritative rules and test vectors.
+- B.3: payment barcode and EPC QR encoding, after standards verification.
 - Add country-specific mandatory-field rules and perform native-speaker review for the 23 interface locales.

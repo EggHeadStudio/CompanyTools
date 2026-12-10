@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 LOCALES = ["en", "fi", "et", "sv", "nb", "da", "de", "es", "tr", "fr", "it", "nl", "pl", "pt-PT", "pt-BR", "uk", "cs", "sk", "hu", "ro", "el", "lt", "lv"]
-EXPECTED_MODULES = ["src/i18n.js", "src/i18n-extra.js", "src/i18n-generated.js", "src/i18n-a1-public.js", "src/i18n-a2-editor.js", "src/i18n-a3-1.js", "src/i18n-a3-2.js", "src/i18n-b1.js"]
+EXPECTED_MODULES = ["src/i18n.js", "src/i18n-extra.js", "src/i18n-generated.js", "src/i18n-a1-public.js", "src/i18n-a2-editor.js", "src/i18n-a3-1.js", "src/i18n-a3-2.js", "src/i18n-b1.js", "src/i18n-b2-1.js", "src/payment-reference.js"]
 
 
 def launch_options():
@@ -35,7 +35,7 @@ with sync_playwright() as playwright:
     initial = page.evaluate("""async()=>{
       const registration=await navigator.serviceWorker.ready;
       const keys=await caches.keys();
-      const cache=await caches.open('invoicepico-shell-v0.9.11');
+      const cache=await caches.open('invoicepico-shell-v0.9.12');
       const requests=await cache.keys();
       const urls=requests.map(request=>new URL(request.url).pathname);
       const db=await import('./src/db.js');
@@ -68,7 +68,7 @@ with sync_playwright() as playwright:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector("main#page-content")
     offline = page.evaluate("""async()=>{
-      const i18n=await import('./src/i18n.js'),cache=await caches.open('invoicepico-shell-v0.9.11'),requests=await cache.keys();
+      const i18n=await import('./src/i18n.js'),cache=await caches.open('invoicepico-shell-v0.9.12'),requests=await cache.keys();
       const urls=requests.map(request=>new URL(request.url).pathname);
       return {locales:i18n.LANGUAGES.map(item=>item.code),moduleTranslations:await Promise.all(['Dashboard','Settings','Invoice','Subtotal','Payment reference','Additional information'].map(async key=>[key,i18n.t(key,'fi')])),hash:location.hash,urls};
     }""")

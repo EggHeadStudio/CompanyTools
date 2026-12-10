@@ -1,7 +1,8 @@
 /* Dependency-free, fully on-device A4 PDF exporter. Draws Unicode via Canvas and embeds JPEG pages
    into a valid PDF 1.4 file. Rasterized text is an intentional v0.9 limitation. */
-import {calculateDocument,formatMoney,formatDate,KIND,safeFilePart,planHasCapability,effectiveDocumentFieldVisibility,DOCUMENT_FIELD_DEFAULTS} from './model.js';
+import {calculateDocument,formatMoney,formatDate,KIND,safeFilePart,planHasCapability,effectiveDocumentFieldVisibility,DOCUMENT_FIELD_DEFAULTS,PAYMENT_REFERENCE_SCHEMES} from './model.js';
 import {t} from './i18n.js';
+import {formatPaymentReference} from './payment-reference.js';
 const W=1240,H=1754, PW=595.28,PH=841.89;
 const C={ink:'#222034',muted:'#77758a',border:'#e8e5f1',purple:'#7653ec',light:'#f6f3ff',white:'#ffffff',green:'#26a377'};
 function makeCanvas(){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
@@ -28,7 +29,7 @@ function drawBase(ctx,doc,org,pageIndex,totalPages,plan,companyLogo=null,layout=
  const metaY=partyBoxY+partyBoxHeight+(compact?43:59),primaryFields=[[label(doc,'Issued'),formatDate(doc.issueDate,formatLocale)],[label(doc,'Due date'),formatDate(doc.dueDate,formatLocale)],[label(doc,'Currency'),doc.currency]],colWidth=1072/primaryFields.length;
  primaryFields.forEach(([field,value],i)=>{const x=93+i*colWidth;text(ctx,field.toUpperCase(),x,metaY,compact?14:16,C.muted,'700');text(ctx,String(value),x,metaY+(compact?29:36),compact?19:22,C.ink,'600')});
  let cursorY=metaY+(compact?64:68);
- const refs=[];if(doc.kind!=='payslip'&&visible.customerReference&&doc.reference)refs.push([label(doc,'Customer reference / purchase order'),doc.reference]);if(doc.kind!=='payslip'&&visible.paymentReference&&doc.paymentReference?.scheme==='unstructured'&&doc.paymentReference.value)refs.push([`${label(doc,'Payment reference')}: ${label(doc,'Unstructured / free-text')}`,doc.paymentReference.value]);
+ const refs=[];if(doc.kind!=='payslip'&&visible.customerReference&&doc.reference)refs.push([label(doc,'Customer reference / purchase order'),doc.reference]);if(doc.kind!=='payslip'&&visible.paymentReference&&doc.paymentReference?.scheme&&doc.paymentReference.scheme!=='none'&&doc.paymentReference.value)refs.push([`${label(doc,'Payment reference')}: ${label(doc,PAYMENT_REFERENCE_SCHEMES[doc.paymentReference.scheme]?.label||'Payment reference scheme')}`,formatPaymentReference(doc.paymentReference.scheme,doc.paymentReference.value)]);
  for(const [field,value] of refs){text(ctx,field,93,cursorY,compact?13:14,C.muted,'700');const valueY=cursorY+(compact?18:20),lineHeight=compact?20:22,lines=wrap(ctx,String(value),1040,compact?16:18,'500');lines.forEach((line,index)=>text(ctx,line,93,valueY+index*lineHeight,compact?16:18,C.ink,'500'));cursorY=valueY+Math.max(1,lines.length)*lineHeight+(compact?6:8)}
  const ruleY=Math.max(compact?495:554,cursorY+(refs.length?8:0));rule(ctx,ruleY);rule(ctx,1667);text(ctx,label(doc,'Page {page} of {total}',{page:pageIndex+1,total:totalPages}),1155,1700,17,C.muted,'400','right');if(plan==='simple')text(ctx,label(doc,'Created with InvoicePico'),86,1700,17,C.muted);else text(ctx,label(doc,'Thank you for your business.'),86,1700,17,C.muted);
  return ruleY+(compact?40:49);
