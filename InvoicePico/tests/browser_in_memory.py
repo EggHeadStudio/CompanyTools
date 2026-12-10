@@ -8,13 +8,22 @@ from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n','payment-reference','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
     source=re.sub(r'^import .*?;\s*$', '', source, flags=re.MULTILINE)
     source=re.sub(r'\bexport\s+(?=(?:const|let|var|function|class|async))','',source)
     source=re.sub(r'^export\s+\{[^}]*\};\s*$', '', source, flags=re.MULTILINE)
+    if name=='qrcodegen-nayuki': source=source.replace('export default qrcodegen;','globalThis.qrcodegen=qrcodegen;')
+    if name=='i18n-b3-1':
+        for private_name in ('locales','rows','validStatus','previewHelp'):
+            source=re.sub(rf'\b{private_name}\b',f'b3_1_{private_name}',source)
+    if name=='payment-code-fi': source=re.sub(r'\bfail\b','fiFail',source)
+    if name=='payment-code-epc':
+        source=re.sub(r'\bfail\b','epcFail',source)
+        source=re.sub(r'\bmod97\b','epcMod97',source)
+        source=re.sub(r'\bencoder\b','epcEncoder',source)
     if name=='icons':
         svg=(PROJECT/'assets'/'logo.svg').read_bytes()
         image='data:image/svg+xml;base64,'+base64.b64encode(svg).decode()

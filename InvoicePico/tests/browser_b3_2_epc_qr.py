@@ -1,0 +1,140 @@
+"""B.3.2 browser acceptance: editor QR, persistence, responsiveness, and independent PDF decoding."""
+import base64
+import os
+from pathlib import Path
+from tempfile import gettempdir
+import cv2
+import fitz
+import numpy as np
+from playwright.sync_api import sync_playwright
+
+BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
+EDGE=Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+WIDTHS=[320,375,390,430,768,1024,1440,1920]
+
+with sync_playwright() as playwright:
+    options={'headless':True,'args':['--no-sandbox']}
+    if os.environ.get('INVOICEPICO_BROWSER'): options['executable_path']=os.environ['INVOICEPICO_BROWSER']
+    elif EDGE.exists(): options['executable_path']=str(EDGE)
+    browser=playwright.chromium.launch(**options)
+    context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce',permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
+    page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+    page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
+    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')
+    page.evaluate("location.hash='#/app/documents'")
+    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
+    page.locator('[data-payment-profile-field]').select_option('FI')
+    page.locator('[data-payment-reference-field="scheme"]').select_option('iso11649')
+    page.locator('[data-action="generate-payment-reference"]').click()
+    page.wait_for_function("() => /^RF[0-9]{2}[A-Z0-9]+$/.test(document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value || '')")
+    page.locator('[data-line="0"][data-lfield="price"]').fill('125.50')
+    toggle=page.locator('[data-visibility-field="epcQr"]');toggle.check()
+    page.wait_for_selector('.epc-qr-editor-preview svg')
+    page.wait_for_function("() => document.querySelector('#epc-qr-preview [role=status]')?.textContent.includes('ready')")
+    payload=page.locator('.epc-payload').input_value()
+    assert payload.startswith('BCD\n002\n1\nSCT\n') and 'EUR157.50' in payload
+    message=page.locator('[data-doc-field="sepaPaymentMessage"]')
+    message.fill('This must not mix with an RF reference')
+    assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='This must not mix with an RF reference'
+    assert page.locator('#epc-qr-preview').inner_text().find('Use one valid RF reference')>=0
+    page.locator('[data-doc-field="sepaPaymentMessage"]').fill('')
+    page.wait_for_selector('.epc-qr-editor-preview svg')
+    page.locator('[data-visibility-field="bankBarcode"]').check()
+    page.locator('[data-visibility-field="virtualBankBarcode"]').check()
+    page.wait_for_selector('#virtual-payment-code')
+    assert page.locator('.epc-payload').input_value()==payload
+
+    # Independent decoder reads the actual browser-rendered SVG symbol.
+    qr_path=Path(gettempdir())/'invoicepico-b3-2-qr.png'
+    page.locator('.epc-qr-editor-preview svg').screenshot(path=str(qr_path))
+    image=cv2.imread(str(qr_path));decoded,points,_=cv2.QRCodeDetector().detectAndDecode(image)
+    assert points is not None and decoded==payload, 'Independent OpenCV decoder did not recover the EPC payload from the UI QR.'
+
+    # Render the same saved invoice through the production PDF module, then independently decode its QR page.
+    page.wait_for_timeout(900)
+    pdf_result=page.evaluate("""async () => {
+      const {readWorkspace}=await import('./src/db.js');
+      const {renderDocumentPages,pdfFromCanvases}=await import('./src/pdf.js');
+      const workspace=await readWorkspace(localStorage.getItem('invoicepico_active'));
+      const id=location.hash.split('/').at(-1),document=workspace.documents.find(item=>item.id===id);
+      const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,document.brandingSnapshot?.plan||workspace.plan,null,workspace.settings.locale,workspace.settings);
+      const bytes=new Uint8Array(await pdfFromCanvases(pages).arrayBuffer());let binary='';
+      for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+      return {pageCount:pages.length,pdf:btoa(binary)};
+    }""")
+    assert pdf_result['pageCount']==2
+    pdf_path=Path(gettempdir())/'invoicepico-b3-2.pdf';pdf_path.write_bytes(base64.b64decode(pdf_result['pdf']))
+    document=fitz.open(pdf_path);assert len(document)==2
+    found=[]
+    for pdf_page in document:
+        pix=pdf_page.get_pixmap(matrix=fitz.Matrix(3,3),alpha=False)
+        array=np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.width,pix.n)
+        decoded,points,_=cv2.QRCodeDetector().detectAndDecode(cv2.cvtColor(array,cv2.COLOR_RGB2BGR))
+        if points is not None: found.append(decoded)
+    assert payload in found, 'Independent OpenCV decoder did not recover the EPC payload from the exported PDF.'
+
+    variants=page.evaluate("""async () => {
+      const {readWorkspace}=await import('./src/db.js');
+      const {renderDocumentPages}=await import('./src/pdf.js');
+      const workspace=await readWorkspace(localStorage.getItem('invoicepico_active'));
+      const id=location.hash.split('/').at(-1),source=workspace.documents.find(item=>item.id===id),results=[];
+      for(const plan of ['simple','advanced','entrepreneur'])for(const layout of ['classic','modern','compact']){
+        const document=structuredClone(source);document.brandingSnapshot={...document.brandingSnapshot,plan,layout};
+        const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,plan,null,workspace.settings.locale,workspace.settings);
+        results.push({plan,layout,pages:pages.length,qrModules:pages.reduce((sum,page)=>sum+(page.__vectorQrRects?.length||0),0)});
+      }
+      return results;
+    }""")
+    assert len(variants)==9 and all(item['pages']==2 and item['qrModules']>0 for item in variants)
+
+    # Explicit unstructured mode is saved with the document and occupies its own EPC field.
+    page.locator('[data-visibility-field="bankBarcode"]').uncheck()
+    page.locator('[data-visibility-field="virtualBankBarcode"]').uncheck()
+    page.locator('[data-payment-reference-field="scheme"]').select_option('none')
+    page.locator('[data-doc-field="sepaRemittanceMode"]').select_option('unstructured')
+    page.locator('[data-doc-field="sepaPaymentMessage"]').fill('Invoice INV-2026-7')
+    page.wait_for_selector('.epc-qr-editor-preview svg')
+    free_text_payload=page.locator('.epc-payload').input_value()
+    assert free_text_payload.split('\n')[10]=='Invoice INV-2026-7'
+    assert 'not a structured reference' in page.locator('#epc-qr-preview').inner_text()
+
+    # Workspace defaults, language independence and saved visibility survive reload.
+    page.locator('[data-interface-language]').select_option('fi')
+    page.wait_for_timeout(150)
+    assert page.locator('.epc-payload').input_value()==free_text_payload
+    page.locator('#document-language').select_option('de')
+    assert page.locator('.epc-payload').input_value()==free_text_payload
+    page.reload(wait_until='domcontentloaded');page.wait_for_selector('.epc-qr-card')
+    assert page.locator('[data-visibility-field="epcQr"]').is_checked()
+    assert page.locator('[data-doc-field="sepaRemittanceMode"]').input_value()=='unstructured'
+    assert page.locator('.epc-payload').input_value()==free_text_payload
+
+    # Supported seller profiles and narrow/mobile widths keep the QR controls usable.
+    for profile in ['FI','EE','DE','NL','SE']:
+        page.locator('[data-payment-profile-field]').select_option(profile)
+        page.wait_for_timeout(50)
+        assert page.locator('.epc-qr-editor-preview svg').count()==1
+    for width in WIDTHS:
+        page.set_viewport_size({'width':width,'height':1000})
+        page.wait_for_timeout(40)
+        dimensions=page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,qr:document.querySelector('.epc-qr-editor-preview')?.getBoundingClientRect().width,svg:document.querySelector('.epc-qr-editor-preview svg')?.getBoundingClientRect().width})")
+        assert dimensions['scroll']<=dimensions['client']+1, f'horizontal overflow at {width}px: {dimensions}'
+        assert dimensions['svg']<=dimensions['qr']+1, f'QR preview clipped at {width}px: {dimensions}'
+    page.locator('[data-action="duplicate-doc"]').click();page.wait_for_selector('[data-doc-field="number"]')
+    assert page.locator('[data-doc-field="sepaRemittanceMode"]').input_value()=='unstructured'
+    assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='Invoice INV-2026-7'
+    assert page.locator('[data-visibility-field="epcQr"]').is_checked()
+    page.locator('[data-doc-field="status"]').select_option('sent')
+    assert page.locator('[data-visibility-field="epcQr"]').is_disabled()
+    assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='Invoice INV-2026-7'
+    page.reload(wait_until='domcontentloaded');page.wait_for_selector('.epc-qr-card')
+    assert page.locator('[data-visibility-field="epcQr"]').is_checked()
+    assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='Invoice INV-2026-7'
+    page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#settings-form')
+    default=page.locator('[name="defaultVisibility_epcQr"]');assert not default.is_checked();default.check()
+    page.locator('#settings-form button[type="submit"]').first.click();page.wait_for_timeout(250)
+    page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-visibility-field="epcQr"]')
+    assert page.locator('[data-visibility-field="epcQr"]').is_checked(), 'Workspace EPC QR default did not apply to a new invoice.'
+    assert not errors, errors
+    document.close();browser.close()
+    print('B.3.2 UI/PDF QR decoded independently; explicit remittance, persistence, locales, profiles, and eight responsive widths passed.')

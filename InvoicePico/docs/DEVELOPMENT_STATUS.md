@@ -43,7 +43,7 @@ Acceptance also passed for FI/EE/DE/NL/SE payment-profile transitions, Simple/Ad
 ### Remaining B work
 
 - **B.3.1 — Finnish bank barcode v4/v5:** implementation is in place; engineering release acceptance is **BLOCKED** pending calibrated ISO/IEC 15416 print-quality measurement (minimum 1.5/10/670) and physical reader validation. The PDF code symbol uses vector bars and verified A4 dimensions, but scanning quality is not certified. InvoicePico does not claim the generated invoice page is an official Finance Finland credit-transfer form. The v5 guide example 3 has a documented 52-digit/checksum inconsistency; see [`RELEASE_CLOSURE_B_3_1_REPORT.md`](RELEASE_CLOSURE_B_3_1_REPORT.md).
-- **B.3.2:** not started; awaiting its own implementation prompt. EPC/SEPA QR was explicitly outside B.3.1.
+- **B.3.2 - EPC / SEPA payment QR:** engineering implementation complete. Payload, local QR generation, five payment profiles, document visibility, PDF output, persistence, offline cache, and 23-locale UI are verified. Banking-app acceptance remains externally unverified. See [`RELEASE_CLOSURE_B_3_2_REPORT.md`](RELEASE_CLOSURE_B_3_2_REPORT.md).
 - Add country-specific mandatory-field rules and perform native-speaker review for the 23 interface locales.
 
 ## Release Closure B.3.1 — Finnish bank barcode v4/v5 and virtual barcode
@@ -53,3 +53,11 @@ Acceptance also passed for FI/EE/DE/NL/SE payment-profile transitions, Simple/Ad
 The A4 PDF vector symbol measured 92.7 mm wide by 11.5 mm high with 20 mm side quiet zones. It is not labelled as an official credit-transfer form. A calibrated ISO/IEC 15416 verifier and physical bank reader were not available, so the guide's 1.5/10/670 print-quality grade and scannability remain unverified; no barcode-acceptance claim is made. Full 18-vector table, source conflict, test evidence and limits are in [`RELEASE_CLOSURE_B_3_1_REPORT.md`](RELEASE_CLOSURE_B_3_1_REPORT.md).
 
 Current checks: **72/72 unit tests**, project syntax checks, B.3.1 browser acceptance across all three tiers/layouts and eight widths, B.1/B.2.1/B.2.2 browser regressions, A.4 PDF and offline/PWA regressions pass. The 23-locale global localization browser matrix passed **7,176 combinations** (39 page states × 8 widths × 23 locales), with 838 translation keys in every locale, zero untranslated strings or attributes, zero overflow and zero page errors. No commit or push was performed.
+
+## Release Closure B.3.2 - EPC / SEPA payment QR
+
+**Engineering implementation: COMPLETE.** EPC069-12 v3.1 payload generation and validation, local QR encoding, explicit remittance mode, invoice visibility controls, live A4 preview/PDF rendering, and local persistence are implemented. The encoder uses the seller account and existing invoice totals, blocks invalid or conflicting payment codes, and keeps RF, domestic references, free-text remittance, Bankgirot OCR, and Finnish barcodes distinct.
+
+Acceptance passed: **83/83 Node tests**, syntax checks, independently decoded editor and PDF QR outputs, B.3.2 browser workflows including all five profile selections, all eight viewport widths, three PDF layout/plan variants, save/reload, duplicate, issue snapshot, and encrypted backup/restore. The global 23-locale browser matrix passed **7,176 combinations** with 866 catalog keys per locale, zero untranslated candidates, zero overflow, and zero page errors. B.1, B.2.1, B.2.2, B.3.1, A.4 PDF, offline/PWA, and in-memory browser regressions passed. The new EPC modules are present in the service-worker shell; offline startup and language switching passed under `/CompanyTools/InvoicePico/`.
+
+Real banking-app/PSP acceptance is not established by QR decoding. The B.3.1 physical print-quality blocker remains **BLOCKED**; no physical verifier or bank-reader evidence was added. B.3.3 was not started. No commit or push was performed. See [`RELEASE_CLOSURE_B_3_2_REPORT.md`](RELEASE_CLOSURE_B_3_2_REPORT.md).

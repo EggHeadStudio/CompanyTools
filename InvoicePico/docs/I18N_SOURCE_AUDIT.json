@@ -12,31 +12,31 @@
   ],
   "responsiveMatrixCombinations": 7176,
   "localeCount": 23,
-  "sourceKeyCount": 838,
+  "sourceKeyCount": 866,
   "catalogKeysPerLocale": {
-    "en": 838,
-    "fi": 838,
-    "et": 838,
-    "sv": 838,
-    "nb": 838,
-    "da": 838,
-    "de": 838,
-    "es": 838,
-    "tr": 838,
-    "fr": 838,
-    "it": 838,
-    "nl": 838,
-    "pl": 838,
-    "pt-PT": 838,
-    "pt-BR": 838,
-    "uk": 838,
-    "cs": 838,
-    "sk": 838,
-    "hu": 838,
-    "ro": 838,
-    "el": 838,
-    "lt": 838,
-    "lv": 838
+    "en": 866,
+    "fi": 866,
+    "et": 866,
+    "sv": 866,
+    "nb": 866,
+    "da": 866,
+    "de": 866,
+    "es": 866,
+    "tr": 866,
+    "fr": 866,
+    "it": 866,
+    "nl": 866,
+    "pl": 866,
+    "pt-PT": 866,
+    "pt-BR": 866,
+    "uk": 866,
+    "cs": 866,
+    "sk": 866,
+    "hu": 866,
+    "ro": 866,
+    "el": 866,
+    "lt": 866,
+    "lv": 866
   },
   "missingCatalogKeys": {
     "en": [],
@@ -471,8 +471,8 @@
     },
     "/app/settings": {
       "hash": "#/app/settings",
-      "visibleTextNodes": 110,
-      "uniqueTextNodes": 100
+      "visibleTextNodes": 111,
+      "uniqueTextNodes": 101
     },
     "/app/billing": {
       "hash": "#/app/billing",
@@ -530,27 +530,27 @@
       "uniqueTextNodes": 41
     },
     "/app/doc/invoice": {
-      "hash": "#/app/doc/216efb3b-e5ba-4f25-a191-7cc4a72c0314",
-      "visibleTextNodes": 111,
-      "uniqueTextNodes": 100
+      "hash": "#/app/doc/0a39cd9f-675e-4cfb-9050-8a29ac1366d3",
+      "visibleTextNodes": 118,
+      "uniqueTextNodes": 107
     },
     "/app/doc/quote": {
-      "hash": "#/app/doc/d19954a0-7940-4904-b1c7-08efa14374a9",
-      "visibleTextNodes": 109,
-      "uniqueTextNodes": 98
+      "hash": "#/app/doc/0928e441-9fce-4937-850b-a0754a73b16b",
+      "visibleTextNodes": 107,
+      "uniqueTextNodes": 96
     },
     "/app/doc/receipt": {
-      "hash": "#/app/doc/3a24cae8-5b85-4b77-a813-ade4f53b5e35",
-      "visibleTextNodes": 109,
-      "uniqueTextNodes": 98
+      "hash": "#/app/doc/a0b7556b-624f-4564-b91e-89109d47fe06",
+      "visibleTextNodes": 107,
+      "uniqueTextNodes": 96
     },
     "/app/doc/credit": {
-      "hash": "#/app/doc/e6529dd0-6fb5-47cc-86c1-d45c99e4c6b4",
-      "visibleTextNodes": 110,
-      "uniqueTextNodes": 99
+      "hash": "#/app/doc/727a8a7a-4292-4b00-9fc5-83871c9ccaa6",
+      "visibleTextNodes": 108,
+      "uniqueTextNodes": 97
     },
     "/app/doc/payslip": {
-      "hash": "#/app/doc/9c9fa92a-137c-4c6b-ac86-371186a16a90",
+      "hash": "#/app/doc/3fe7eb0d-8133-4967-baf7-c6bd089d41c0",
       "visibleTextNodes": 63,
       "uniqueTextNodes": 62
     },
