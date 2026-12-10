@@ -173,9 +173,9 @@ function fitA4Preview(viewer){
  const state=previewViewers[viewer],source=state?.pages[state.page],canvas=document.querySelector(`[data-preview-canvas="${viewer}"]`),wrap=document.querySelector(`[data-preview-wrap="${viewer}"]`);
  if(!source||!canvas||!wrap)return;
  const width=wrap.clientWidth,height=wrap.clientHeight;if(!width||!height)return;
- const scale=Math.min(width/source.width,height/source.height),shownWidth=Math.floor(source.width*scale*state.zoom),shownHeight=Math.floor(source.height*scale*state.zoom),maxX=Math.max(0,(shownWidth-width)/2),maxY=Math.max(0,(shownHeight-height)/2);
+ const fitScale=Math.min(width/source.width,height/source.height),pageWidth=Math.floor(source.width*fitScale),pageHeight=Math.floor(source.height*fitScale),shownWidth=pageWidth*state.zoom,shownHeight=pageHeight*state.zoom,maxX=Math.max(0,(shownWidth-width)/2),maxY=Math.max(0,(shownHeight-height)/2);
  state.pan.x=Math.max(-maxX,Math.min(maxX,state.pan.x));state.pan.y=Math.max(-maxY,Math.min(maxY,state.pan.y));
- canvas.width=source.width;canvas.height=source.height;canvas.style.width=`${shownWidth}px`;canvas.style.height=`${shownHeight}px`;canvas.style.transform=`translate(${state.pan.x}px, ${state.pan.y}px)`;
+ canvas.width=source.width;canvas.height=source.height;canvas.style.width=`${pageWidth}px`;canvas.style.height=`${pageHeight}px`;canvas.style.left=`${(width-shownWidth)/2+state.pan.x}px`;canvas.style.top=`${(height-shownHeight)/2+state.pan.y}px`;canvas.style.transform=`scale(${state.zoom})`;
  wrap.dataset.zoomed=String(state.zoom>1);wrap.classList.toggle('is-dragging',!!state.drag);
  canvas.getContext('2d').drawImage(source,0,0);
 }
