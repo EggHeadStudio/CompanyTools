@@ -1,30 +1,42 @@
 {
+  "baseUrl": "http://127.0.0.1:8766/InvoicePico/",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "responsiveMatrixCombinations": 7176,
   "localeCount": 23,
-  "sourceKeyCount": 747,
+  "sourceKeyCount": 838,
   "catalogKeysPerLocale": {
-    "en": 747,
-    "fi": 747,
-    "et": 747,
-    "sv": 747,
-    "nb": 747,
-    "da": 747,
-    "de": 747,
-    "es": 747,
-    "tr": 747,
-    "fr": 747,
-    "it": 747,
-    "nl": 747,
-    "pl": 747,
-    "pt-PT": 747,
-    "pt-BR": 747,
-    "uk": 747,
-    "cs": 747,
-    "sk": 747,
-    "hu": 747,
-    "ro": 747,
-    "el": 747,
-    "lt": 747,
-    "lv": 747
+    "en": 838,
+    "fi": 838,
+    "et": 838,
+    "sv": 838,
+    "nb": 838,
+    "da": 838,
+    "de": 838,
+    "es": 838,
+    "tr": 838,
+    "fr": 838,
+    "it": 838,
+    "nl": 838,
+    "pl": 838,
+    "pt-PT": 838,
+    "pt-BR": 838,
+    "uk": 838,
+    "cs": 838,
+    "sk": 838,
+    "hu": 838,
+    "ro": 838,
+    "el": 838,
+    "lt": 838,
+    "lv": 838
   },
   "missingCatalogKeys": {
     "en": [],
@@ -221,7 +233,8 @@
     "et": [
       "BIC / SWIFT",
       "InvoicePico Violet",
-      "N/A"
+      "N/A",
+      "Bankgiro number"
     ],
     "sv": [
       "Modern",
@@ -458,8 +471,8 @@
     },
     "/app/settings": {
       "hash": "#/app/settings",
-      "visibleTextNodes": 83,
-      "uniqueTextNodes": 78
+      "visibleTextNodes": 110,
+      "uniqueTextNodes": 100
     },
     "/app/billing": {
       "hash": "#/app/billing",
@@ -517,29 +530,29 @@
       "uniqueTextNodes": 41
     },
     "/app/doc/invoice": {
-      "hash": "#/app/doc/b067c9a1-37f5-4fdc-8245-a541193c8490",
-      "visibleTextNodes": 80,
-      "uniqueTextNodes": 79
+      "hash": "#/app/doc/216efb3b-e5ba-4f25-a191-7cc4a72c0314",
+      "visibleTextNodes": 111,
+      "uniqueTextNodes": 100
     },
     "/app/doc/quote": {
-      "hash": "#/app/doc/aa0c20c5-e010-41ac-8fc1-d809c41e8bde",
-      "visibleTextNodes": 80,
-      "uniqueTextNodes": 79
+      "hash": "#/app/doc/d19954a0-7940-4904-b1c7-08efa14374a9",
+      "visibleTextNodes": 109,
+      "uniqueTextNodes": 98
     },
     "/app/doc/receipt": {
-      "hash": "#/app/doc/4d9fc503-acc8-4756-a7ed-9305d264e8db",
-      "visibleTextNodes": 80,
-      "uniqueTextNodes": 79
+      "hash": "#/app/doc/3a24cae8-5b85-4b77-a813-ade4f53b5e35",
+      "visibleTextNodes": 109,
+      "uniqueTextNodes": 98
     },
     "/app/doc/credit": {
-      "hash": "#/app/doc/df1ea221-04c5-45e7-826e-5bbf327cbe3c",
-      "visibleTextNodes": 81,
-      "uniqueTextNodes": 80
+      "hash": "#/app/doc/e6529dd0-6fb5-47cc-86c1-d45c99e4c6b4",
+      "visibleTextNodes": 110,
+      "uniqueTextNodes": 99
     },
     "/app/doc/payslip": {
-      "hash": "#/app/doc/8dacde6f-8781-4f84-b674-d8eaf091bd8f",
-      "visibleTextNodes": 58,
-      "uniqueTextNodes": 57
+      "hash": "#/app/doc/9c9fa92a-137c-4c6b-ac86-371186a16a90",
+      "visibleTextNodes": 63,
+      "uniqueTextNodes": 62
     },
     "/app/clients#new-client-modal": {
       "hash": "#/app/clients",
@@ -571,17 +584,5 @@
     "i18n-visual-checks/dashboard-el-390.png"
   ],
   "unsavedDraftAndFinancialDataPreserved": true,
-  "pageErrors": [],
-  "basePath": "/CompanyTools/InvoicePico/",
-  "widths": [
-    320,
-    375,
-    390,
-    430,
-    768,
-    1024,
-    1440,
-    1920
-  ],
-  "responsiveMatrixCombinations": 7176
+  "pageErrors": []
 }

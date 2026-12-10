@@ -11,7 +11,7 @@ export const PLANS = {
 export const planHasCapability=(plan,capability)=>PLANS[plan]?.capabilities?.[capability]===true;
 export const KIND = {invoice:'Invoice',quote:'Quote',credit:'Credit note',receipt:'Receipt',payslip:'Payroll statement'};
 export const STATUS = ['draft','sent','paid','overdue','cancelled'];
-export const DOCUMENT_FIELD_DEFAULTS=Object.freeze({customerEmail:true,customerPhone:true,sellerEmail:true,sellerPhone:true,sellerWebsite:true,customerReference:true,paymentReference:true,paymentTerms:true,notes:true,additionalInfo:true});
+export const DOCUMENT_FIELD_DEFAULTS=Object.freeze({customerEmail:true,customerPhone:true,sellerEmail:true,sellerPhone:true,sellerWebsite:true,customerReference:true,paymentReference:true,paymentTerms:true,notes:true,additionalInfo:true,bankBarcode:false,virtualBankBarcode:false});
 export const DOCUMENT_FIELD_KEYS=Object.freeze(Object.keys(DOCUMENT_FIELD_DEFAULTS));
 export const PAYMENT_REFERENCE_SCHEMES=Object.freeze({none:{label:'No payment reference',implemented:true},unstructured:{label:'Unstructured / free-text',implemented:true},fiDomestic:{label:'Finnish domestic reference (FI)',implemented:true},eeDomestic:{label:'Estonian domestic reference (EE)',implemented:true},iso11649:{label:'ISO 11649 RF reference',implemented:true},seOcr:{label:'Swedish Bankgirot OCR reference',implemented:true}});
 export const SUPPORTED_PAYMENT_REFERENCE_SCHEMES=Object.freeze(['none','unstructured','fiDomestic','eeDomestic','iso11649','seOcr']);
