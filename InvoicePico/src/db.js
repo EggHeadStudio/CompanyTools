@@ -1,5 +1,5 @@
 /* Small audited IndexedDB adapter: no cloud copies or usage-based storage bills. */
-import {allocateUniquePaymentReference,sanitizePaymentReference,sanitizePaymentReferenceSequence} from './model.js';
+import {allocateUniquePaymentReference,sanitizePaymentReference,sanitizePaymentReferenceSequence,createInvoiceDraftFromQuote,transitionQuoteStatus} from './model.js';
 const DB_NAME='invoicepico-local-v1', VERSION=1, STORE='workspaces';
 let dbPromise;
 export function openDB(){
@@ -38,6 +38,20 @@ export function reservePaymentReference(workspaceId,documentId,scheme){return op
   };
   request.onerror=()=>{failure=request.error||new Error('Could not read the local workspace.');tx.abort()};
   tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(failure||tx.error||new Error('Could not reserve a unique payment reference.'));tx.onabort=()=>reject(failure||tx.error||new Error('Payment-reference reservation was cancelled.'));
+ }catch(error){reject(error)}
+}))}
+export function convertQuoteToInvoice(workspaceId,quoteId){return openDB().then(db=>new Promise((resolve,reject)=>{
+ let tx,result,failure;
+ try{tx=db.transaction(STORE,'readwrite');const store=tx.objectStore(STORE),request=store.get(workspaceId);
+  request.onsuccess=()=>{const workspace=request.result,quote=workspace?.documents?.find(item=>item.id===quoteId&&item.kind==='quote');if(!quote){failure=Object.assign(new Error('Quote unavailable.'),{code:'quote-unavailable'});tx.abort();return}
+   const linked=(quote.convertedInvoiceIds||[]).map(id=>workspace.documents.find(item=>item.id===id&&item.kind==='invoice')).find(Boolean)||workspace.documents.find(item=>item.kind==='invoice'&&item.sourceQuoteId===quote.id);
+   if(linked){quote.convertedInvoiceIds=[...new Set([...(quote.convertedInvoiceIds||[]),linked.id])].slice(-100);if(quote.status!=='converted'){try{transitionQuoteStatus(quote,'converted')}catch{failure=Object.assign(new Error('The quote and its linked invoice have inconsistent statuses. Review the local backup before continuing.'),{code:'conversion-state-mismatch'});tx.abort();return}}store.put(workspace);result={workspace,invoice:linked,alreadyConverted:true};return}
+   if(quote.status==='converted'){failure=Object.assign(new Error('The linked invoice is no longer available. Restore it from a backup before converting again.'),{code:'converted-invoice-missing'});tx.abort();return}
+   try{const invoice=createInvoiceDraftFromQuote(workspace,quote);transitionQuoteStatus(quote,'converted');quote.convertedInvoiceIds=[...new Set([...(quote.convertedInvoiceIds||[]),invoice.id])].slice(-100);workspace.documents.unshift(invoice);workspace.updatedAt=new Date().toISOString();store.put(workspace);result={workspace,invoice,alreadyConverted:false}}
+   catch(error){failure=error;tx.abort()}
+  };
+  request.onerror=()=>{failure=request.error||new Error('Could not read the local workspace.');tx.abort()};
+  tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(failure||tx.error||new Error('Quote conversion failed.'));tx.onabort=()=>reject(failure||tx.error||new Error('Quote conversion was cancelled.'));
  }catch(error){reject(error)}
 }))}
 export const deleteWorkspace=id=>operation('Delete','readwrite',s=>s.delete(id));

@@ -9,7 +9,7 @@ PROJECT=Path(__file__).resolve().parents[1]
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
@@ -20,6 +20,7 @@ for name in JS:
     if name=='i18n-b3-1':
         for private_name in ('locales','rows','validStatus','previewHelp'):
             source=re.sub(rf'\b{private_name}\b',f'b3_1_{private_name}',source)
+    if name=='i18n-b4-1': source=re.sub(r'\bLOCALES\b','b4_1_LOCALES',source)
     if name=='payment-code-fi': source=re.sub(r'\bfail\b','fiFail',source)
     if name=='payment-code-epc':
         source=re.sub(r'\bfail\b','epcFail',source)

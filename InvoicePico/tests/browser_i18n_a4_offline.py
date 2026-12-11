@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 LOCALES = ["en", "fi", "et", "sv", "nb", "da", "de", "es", "tr", "fr", "it", "nl", "pl", "pt-PT", "pt-BR", "uk", "cs", "sk", "hu", "ro", "el", "lt", "lv"]
-EXPECTED_MODULES = ["src/i18n.js", "src/i18n-extra.js", "src/i18n-generated.js", "src/i18n-a1-public.js", "src/i18n-a2-editor.js", "src/i18n-a3-1.js", "src/i18n-a3-2.js", "src/i18n-b1.js", "src/i18n-b2-1.js", "src/i18n-b2-2.js", "src/i18n-b3-2.js", "src/payment-reference.js", "src/payment-code-epc.js", "src/qrcodegen-nayuki.js"]
+EXPECTED_MODULES = ["src/i18n.js", "src/i18n-extra.js", "src/i18n-generated.js", "src/i18n-a1-public.js", "src/i18n-a2-editor.js", "src/i18n-a3-1.js", "src/i18n-a3-2.js", "src/i18n-b1.js", "src/i18n-b2-1.js", "src/i18n-b2-2.js", "src/i18n-b3-2.js", "src/i18n-b4-1.js", "src/payment-reference.js", "src/payment-code-epc.js", "src/qrcodegen-nayuki.js"]
 
 
 def launch_options():

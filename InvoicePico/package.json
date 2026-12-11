@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "python -m http.server 8000 --directory ..",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check src/app.js && node --check src/db.js && node --check src/model.js && node --check src/i18n.js && node --check src/i18n-b1.js && node --check src/i18n-b2-1.js && node --check src/i18n-b2-2.js && node --check src/i18n-b3-1.js && node --check src/i18n-b3-2.js && node --check src/i18n-b3-3-2.js && node --check src/payment-reference.js && node --check src/payment-code-fi.js && node --check src/payment-code-epc.js && node --check src/qrcodegen-nayuki.js && node --check src/legal.js && node --check src/release-readiness.js && node --check src/pdf.js && node --check src/backup.js && node --check src/ocr.js && node --check src/stripe.js && node --check sw.js"
+    "check": "node --check src/app.js && node --check src/db.js && node --check src/model.js && node --check src/i18n.js && node --check src/i18n-b1.js && node --check src/i18n-b2-1.js && node --check src/i18n-b2-2.js && node --check src/i18n-b3-1.js && node --check src/i18n-b3-2.js && node --check src/i18n-b3-3-2.js && node --check src/i18n-b4-1.js && node --check src/payment-reference.js && node --check src/payment-code-fi.js && node --check src/payment-code-epc.js && node --check src/qrcodegen-nayuki.js && node --check src/legal.js && node --check src/release-readiness.js && node --check src/pdf.js && node --check src/backup.js && node --check src/ocr.js && node --check src/stripe.js && node --check sw.js"
   },
   "engines": {
     "node": ">=20"

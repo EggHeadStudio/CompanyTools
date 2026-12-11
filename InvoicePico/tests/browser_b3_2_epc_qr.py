@@ -21,7 +21,7 @@ with sync_playwright() as playwright:
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
     cache_name=page.evaluate("""async()=>{await navigator.serviceWorker.ready;return (await caches.keys()).find(key=>key.startsWith('invoicepico-shell-'))||null}""")
-    assert cache_name=='invoicepico-shell-v0.9.23', f'Updated service-worker shell cache should activate: {cache_name}'
+    assert cache_name=='invoicepico-shell-v0.9.24', f'Updated service-worker shell cache should activate: {cache_name}'
     cached_pdf_assets=page.evaluate("async name=>{const cache=await caches.open(name),urls=(await cache.keys()).map(request=>new URL(request.url).pathname);return ['NotoSans-Regular.ttf','NotoSans-Bold.ttf','pdf-lib-1.17.1.min.js','fontkit-1.1.1.umd.min.js'].map(asset=>[asset,urls.some(url=>url.endsWith('/'+asset))])}",cache_name)
     assert all(present for _,present in cached_pdf_assets), f'Offline PDF dependencies are missing from the shell cache: {cached_pdf_assets}'
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')

@@ -1,8 +1,8 @@
 # InvoicePico development status
 
-**Status reviewed:** 10 December 2026
+**Status reviewed:** 11 December 2026
 
-**Current translation catalog:** 838 entries in each of 23 locales after B.3.1 implementation (812 after B.2.2; 787 after Release Closure B.2.1; 767 after B.1; 747 entries at the A.4 acceptance checkpoint).
+**Current translation catalog:** 931 source keys in each of 23 locales after B.4.1 (897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
 ## Release Closure A.4 — final engineering localization acceptance
 
@@ -79,3 +79,17 @@ B.3.1 calibrated print-quality and physical bank-reader verification remains **B
 Verification: **87/87 unit tests**, project syntax check, B.3.3.2 acceptance for five layouts, short/28-line invoice payment placement, searchable unverified evidence and eight responsive widths. B.3.1 barcode, B.3.2 independently decoded QR/offline PDF, and B.3.3.1 searchable PDF browser regressions pass. Country evidence persistence through encrypted backup/import and 23-locale catalog coverage pass unit tests. The full 7,176-case locale/responsive browser matrix, live GitHub Pages deployment, physical devices, statutory authority workflows and professional legal/native-speaker review were not repeated or claimed. Cache is `v0.9.23`. Source findings and limitations are in [`COUNTRY_INVOICE_REQUIREMENTS_MATRIX.md`](COUNTRY_INVOICE_REQUIREMENTS_MATRIX.md); detailed evidence is in [`RELEASE_CLOSURE_B_3_3_2_REPORT.md`](RELEASE_CLOSURE_B_3_3_2_REPORT.md).
 
 Remaining external gates: calibrated Finnish barcode print-quality and physical bank-reader acceptance (B.3.1), real-bank EPC QR acceptance (B.3.2), and jurisdiction-specific legal, certification and authority integration work are not complete. No commit or push was made.
+
+## Release Closure B.4.1 — quote lifecycle, conversion and receipt payment details
+
+**Engineering implementation: PASS.** Quotes now have a real valid-until date, optional validity notes, date validation, derived expiry, and a local user-declared status history. Status labels distinguish issue/preparation from delivery; accepting a quote is not represented as independently verified customer consent. Quote conversion creates a fresh invoice draft inside one IndexedDB read/write transaction, assigns a new ID and number, copies commercial terms, preserves the source link in both documents, and rejects mismatched totals. Repeat conversion returns the already linked invoice. Payment references, barcodes, QR payloads and paid state are not copied. Duplicated quotes receive fresh draft validity/history and no conversion link.
+
+B.4.1 is locally complete. **B.4.2 payment ledger work has not started.**
+
+Receipts now have a manually selected payment method and optional note/reference, shown in the live preview and searchable PDF when visible. The interface cautions that this is manual, unverified information and forbids card credentials; no payment ledger or processing was introduced. Core quote creation remains available on Simple, Advanced and Entrepreneur.
+
+The B.4.1 catalog adds 36 localized entries across 23 locales (34 new source keys; two existing keys were reused). Current source catalog: **931 keys in each locale**. The full browser localization matrix covered **6,808 locale/state/width combinations** (37 states × 8 widths × 23 locales), with no missing/empty catalog entries, placeholder mismatch, untranslated UI candidates, horizontal overflow, or page errors. Unsaved draft values, route, language-independent document fields and financial totals remained stable during the matrix.
+
+Focused pagination regression generated searchable PDFs with 1, 10, 28, 30 and 100 ordinary invoice lines. They produced 1, 3, 6, 6 and 18 pages respectively. Every unique line appeared once; payment-code labels remained on page 1; totals and page footers were present; no blank continuation pages were produced. The 100-line layout places six rows on most pages, so broader density optimization remains for the later PDF QA track.
+
+See [`RELEASE_CLOSURE_B_4_1_REPORT.md`](RELEASE_CLOSURE_B_4_1_REPORT.md) for the completion matrix, exact regression results and external limitations. No Git commit or push was made.
