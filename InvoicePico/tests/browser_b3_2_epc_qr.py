@@ -21,7 +21,7 @@ with sync_playwright() as playwright:
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
     cache_name=page.evaluate("""async()=>{await navigator.serviceWorker.ready;return (await caches.keys()).find(key=>key.startsWith('invoicepico-shell-'))||null}""")
-    assert cache_name=='invoicepico-shell-v0.9.22', f'Updated service-worker shell cache should activate: {cache_name}'
+    assert cache_name=='invoicepico-shell-v0.9.23', f'Updated service-worker shell cache should activate: {cache_name}'
     cached_pdf_assets=page.evaluate("async name=>{const cache=await caches.open(name),urls=(await cache.keys()).map(request=>new URL(request.url).pathname);return ['NotoSans-Regular.ttf','NotoSans-Bold.ttf','pdf-lib-1.17.1.min.js','fontkit-1.1.1.umd.min.js'].map(asset=>[asset,urls.some(url=>url.endsWith('/'+asset))])}",cache_name)
     assert all(present for _,present in cached_pdf_assets), f'Offline PDF dependencies are missing from the shell cache: {cached_pdf_assets}'
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')
@@ -97,17 +97,17 @@ with sync_playwright() as playwright:
     }""")
     assert len(variants)==9 and all(item['pages']==1 and item['qrModules']>0 for item in variants)
 
-    # Long invoices keep all payment codes readable on a dedicated final page when the invoice page has no safe room.
+    # Long invoices reserve the first-page payment area and paginate overflowing invoice lines.
     fallback=page.evaluate("""async () => {
       const {readWorkspace}=await import('./src/db.js');
       const {renderDocumentPages}=await import('./src/pdf.js');
       const workspace=await readWorkspace(localStorage.getItem('invoicepico_active'));
       const id=location.hash.split('/').at(-1),source=workspace.documents.find(item=>item.id===id),document=structuredClone(source);
       document.lines=Array.from({length:24},(_,index)=>({...source.lines[0],id:`fallback-${index}`,description:`Extended service ${index+1} with detailed scope and supporting work`}));
-      const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,'entrepreneur',null,workspace.settings.locale,workspace.settings);
-      return {pages:pages.length,qrPage:pages.findIndex(item=>(item.__vectorQrRects||[]).length>0),barcodePage:pages.findIndex(item=>(item.__vectorRects||[]).length>0)};
+      const pages=renderDocumentPages(document,document.sellerSnapshot||workspace.org,'entrepreneur',null,workspace.settings.locale,workspace.settings,{pdfTextOnly:true});
+      return {pages:pages.length,qrPage:pages.findIndex(item=>(item.__vectorQrRects||[]).length>0),barcodePage:pages.findIndex(item=>(item.__vectorRects||[]).length>0),firstPageLineCount:pages[0]?.__pdfTextCommands?.filter(command=>command.text.startsWith('Extended service ')).length||0};
     }""")
-    assert fallback['pages']>1 and fallback['qrPage']==fallback['pages']-1 and fallback['barcodePage']==fallback['pages']-1, f'Long invoice fallback should keep payment symbols together on its final page: {fallback}'
+    assert fallback['pages']>1 and fallback['qrPage']==0 and fallback['barcodePage']==0 and fallback['firstPageLineCount']<24, f'Long invoice must reserve first-page payment symbols and continue overflowing lines: {fallback}'
 
     # Explicit unstructured mode is saved with the document and occupies its own EPC field.
     page.locator('[data-visibility-field="bankBarcode"]').uncheck()
