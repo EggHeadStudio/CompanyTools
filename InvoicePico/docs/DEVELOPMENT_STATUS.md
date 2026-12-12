@@ -1,8 +1,8 @@
 # InvoicePico development status
 
-**Status reviewed:** 11 December 2026
+**Status reviewed:** 12 December 2026
 
-**Current translation catalog:** 931 source keys in each of 23 locales after B.4.1 (897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 993 source keys in each of 23 locales after B.4.2 (931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
 ## Release Closure A.4 — final engineering localization acceptance
 
@@ -84,7 +84,7 @@ Remaining external gates: calibrated Finnish barcode print-quality and physical 
 
 **Engineering implementation: PASS.** Quotes now have a real valid-until date, optional validity notes, date validation, derived expiry, and a local user-declared status history. Status labels distinguish issue/preparation from delivery; accepting a quote is not represented as independently verified customer consent. Quote conversion creates a fresh invoice draft inside one IndexedDB read/write transaction, assigns a new ID and number, copies commercial terms, preserves the source link in both documents, and rejects mismatched totals. Repeat conversion returns the already linked invoice. Payment references, barcodes, QR payloads and paid state are not copied. Duplicated quotes receive fresh draft validity/history and no conversion link.
 
-B.4.1 is locally complete. **B.4.2 payment ledger work has not started.**
+B.4.1 is locally complete. B.4.2 payment ledger work is complete as documented below.
 
 Receipts now have a manually selected payment method and optional note/reference, shown in the live preview and searchable PDF when visible. The interface cautions that this is manual, unverified information and forbids card credentials; no payment ledger or processing was introduced. Core quote creation remains available on Simple, Advanced and Entrepreneur.
 
@@ -93,3 +93,42 @@ The B.4.1 catalog adds 36 localized entries across 23 locales (34 new source key
 Focused pagination regression generated searchable PDFs with 1, 10, 28, 30 and 100 ordinary invoice lines. They produced 1, 3, 6, 6 and 18 pages respectively. Every unique line appeared once; payment-code labels remained on page 1; totals and page footers were present; no blank continuation pages were produced. The 100-line layout places six rows on most pages, so broader density optimization remains for the later PDF QA track.
 
 See [`RELEASE_CLOSURE_B_4_1_REPORT.md`](RELEASE_CLOSURE_B_4_1_REPORT.md) for the completion matrix, exact regression results and external limitations. No Git commit or push was made.
+
+## Release Closure B.4.2 — invoice payment tracking and outstanding balances
+
+**Local engineering implementation and acceptance: PASS.** Issued invoices now support multiple manually recorded payments, partial settlement, exact outstanding balances, a compact immutable event history, and explicit reversals with reasons. The invoice's calculated total and its issued snapshot are not rewritten. Settlement (unpaid/partially paid/paid) is derived from effective ledger entries; overdue is derived separately from the due date and outstanding amount. The same summary resolver feeds invoice editor, document list and dashboard metrics.
+
+Each payment stores a unique ID and idempotency operation ID, workspace and invoice IDs, integer amount in currency minor units, invoice currency, payment date, method, optional reference/note, creation/update timestamps and manual source. Reversal is a zero-value audit event referencing the original payment and its full reversed amount; a payment can be reversed only once. IndexedDB read/write transactions validate invoice state and current outstanding amount atomically. Repeated identical submissions return the existing event; operation-ID reuse with different data is rejected. Workspace saves merge append-only payment events to protect them from stale autosave snapshots.
+
+Amounts are parsed using the interface's locale separators and stored as safe integer minor units. Supported minor-unit digits come from `Intl.NumberFormat`; the existing invoice calculation remains unchanged, and a total that cannot be represented in its currency's supported precision is rejected for payment tracking. There is no currency conversion or cross-currency settlement. A EUR 1,250.00 example records EUR 500.00 as paid / EUR 750.00 outstanding; another EUR 750.00 settles it. EUR 750.01 is rejected. Reversing the original EUR 500.00 restores EUR 500.00 outstanding while preserving both events.
+
+Demo invoices have an explicit sample payment event rather than a legacy `paid` status. Imported older invoices marked paid/overdue without ledger history are normalized to issued/sent and retain a legacy-status warning; the importer does not fabricate a payment. Receipts, quotes, credit notes and payslips do not receive invoice payment entries. Quote conversion remains a new unpaid draft; receipt payment details remain separate from the invoice ledger. Dashboard receivable totals exclude drafts and use the shared resolver. The UI states that payments are user-entered and not bank-verified.
+
+All 62 B.4.2 source phrases are localized in all 23 supported interface locales; the merged catalog has **993/993 entries per locale**. Browser localization acceptance covered 39 route/state groups at eight widths, **7,176 combinations**, with zero missing/empty values, placeholder mismatches, untranslated application-owned strings/attributes, overflow or page errors. B.4.2 payment workflows passed for Simple, Advanced and Entrepreneur at 320, 375, 390, 430, 768, 1024, 1440 and 1920 px, including all 23 locale switches. Offline/PWA language switching, shell cache update and local IndexedDB retention passed under the mapped `/CompanyTools/InvoicePico/` deployment subpath. The in-memory browser workflow and A.3.2's 6-route/23-locale responsive run passed.
+
+### B.4.2 acceptance matrix
+
+| Area | Result |
+|---|---|
+| Payment ledger model | PASS |
+| Exact monetary calculation | PASS |
+| Record payment | PASS |
+| Partial payments | PASS |
+| Full settlement | PASS |
+| Outstanding balance | PASS |
+| Overdue indicators | PASS |
+| Payment history | PASS |
+| Correction/reversal | PASS |
+| Duplicate/concurrency prevention | PASS |
+| Document list integration | PASS |
+| Dashboard integration | PASS |
+| Three subscription tiers | PASS |
+| 23-locale UI acceptance | PASS |
+| Encrypted backup/restore | PASS |
+| Offline/PWA | PASS |
+| Responsive acceptance | PASS |
+| Existing regression tests | PASS |
+
+Verification: **104/104 Node tests**, `npm run check`, B.4.2 browser acceptance (three tiers, 23 locales, eight widths, partial/full/reversed flows, overpayment rejection, reload, conflicting concurrent payments, encrypted backup round trip), the 7,176-case localization gate, A.3.2, offline/PWA and in-memory browser workflows, and `git diff --check` passed. B.1, B.2.1, B.2.2, B.3.1, B.3.2, B.3.3.1, B.3.3.2 and B.4.1 regression workflows passed during the implementation run. The service-worker shell is `invoicepico-shell-v0.9.25`.
+
+Known limitations: payment records are manual statements, not evidence of bank settlement or a certified accounting audit trail. Overpayments, unapplied/customer-credit balances, refunds, credit-note offsets, reminders, reconciliation and payment integrations are out of scope. Legacy paid/overdue invoices without ledger history require user review. The follow-up B.4.3 scope includes credit application and correction workflows; B.4.3/B.4.4 were not started. Professional accounting/legal review and live GitHub Pages/physical-device acceptance are not claimed. No Git commit or push was performed. See [`RELEASE_CLOSURE_B_4_2_REPORT.md`](RELEASE_CLOSURE_B_4_2_REPORT.md).

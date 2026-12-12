@@ -9,7 +9,7 @@ PROJECT=Path(__file__).resolve().parents[1]
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')

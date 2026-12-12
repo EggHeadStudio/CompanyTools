@@ -12,31 +12,31 @@
   ],
   "responsiveMatrixCombinations": 7176,
   "localeCount": 23,
-  "sourceKeyCount": 866,
+  "sourceKeyCount": 993,
   "catalogKeysPerLocale": {
-    "en": 866,
-    "fi": 866,
-    "et": 866,
-    "sv": 866,
-    "nb": 866,
-    "da": 866,
-    "de": 866,
-    "es": 866,
-    "tr": 866,
-    "fr": 866,
-    "it": 866,
-    "nl": 866,
-    "pl": 866,
-    "pt-PT": 866,
-    "pt-BR": 866,
-    "uk": 866,
-    "cs": 866,
-    "sk": 866,
-    "hu": 866,
-    "ro": 866,
-    "el": 866,
-    "lt": 866,
-    "lv": 866
+    "en": 993,
+    "fi": 993,
+    "et": 993,
+    "sv": 993,
+    "nb": 993,
+    "da": 993,
+    "de": 993,
+    "es": 993,
+    "tr": 993,
+    "fr": 993,
+    "it": 993,
+    "nl": 993,
+    "pl": 993,
+    "pt-PT": 993,
+    "pt-BR": 993,
+    "uk": 993,
+    "cs": 993,
+    "sk": 993,
+    "hu": 993,
+    "ro": 993,
+    "el": 993,
+    "lt": 993,
+    "lv": 993
   },
   "missingCatalogKeys": {
     "en": [],
@@ -228,13 +228,18 @@
     "fi": [
       "BIC / SWIFT",
       "InvoicePico Violet",
-      "N/A"
+      "N/A",
+      "Chile"
     ],
     "et": [
       "BIC / SWIFT",
       "InvoicePico Violet",
       "N/A",
-      "Bankgiro number"
+      "Bankgiro number",
+      "Argentina",
+      "Colombia",
+      "Portugal",
+      "India"
     ],
     "sv": [
       "Modern",
@@ -242,12 +247,24 @@
       "InvoicePico Violet",
       "N/A",
       "Version",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
       "FAQ"
     ],
     "nb": [
       "BIC / SWIFT",
       "InvoicePico Violet",
       "N/A",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Finland",
       "FAQ"
     ],
     "da": [
@@ -256,6 +273,12 @@
       "InvoicePico Violet",
       "N/A",
       "Version",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
       "FAQ",
       "Brand design workshop"
     ],
@@ -265,12 +288,20 @@
       "InvoicePico Violet",
       "N/A",
       "Version",
+      "Chile",
+      "Portugal",
       "FAQ"
     ],
     "es": [
       "Subtotal",
       "BIC / SWIFT",
-      "N/A"
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Estonia"
     ],
     "tr": [
       "Modern",
@@ -289,6 +320,7 @@
       "Graphite",
       "N/A",
       "Version",
+      "Portugal",
       "FAQ",
       "Client",
       "Actions"
@@ -296,6 +328,10 @@
     "it": [
       "BIC / SWIFT",
       "N/A",
+      "Argentina",
+      "Colombia",
+      "India",
+      "Estonia",
       "Privacy"
     ],
     "nl": [
@@ -305,20 +341,33 @@
       "BIC / SWIFT",
       "N/A",
       "Website",
+      "Mexico",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Finland",
       "Privacy",
       "Product"
     ],
     "pl": [
       "BIC / SWIFT",
-      "N/A"
+      "N/A",
+      "Chile",
+      "Estonia"
     ],
     "pt-PT": [
       "Subtotal",
-      "N/A"
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
     ],
     "pt-BR": [
       "Subtotal",
-      "N/A"
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
     ],
     "uk": [
       "BIC / SWIFT",
@@ -330,6 +379,8 @@
       "BIC / SWIFT",
       "InvoicePico Violet",
       "N/A",
+      "Argentina",
+      "Chile",
       "FAQ"
     ],
     "sk": [
@@ -340,12 +391,15 @@
       "InvoicePico Violet",
       "Local demo review saved. No payment or subscription was started.",
       "N/A",
+      "India",
       "FAQ"
     ],
     "hu": [
       "BIC / SWIFT",
       "InvoicePico Violet",
-      "N/A"
+      "N/A",
+      "Chile",
+      "India"
     ],
     "ro": [
       "Subtotal",
@@ -354,6 +408,11 @@
       "Compact",
       "BIC / SWIFT",
       "N/A",
+      "Argentina",
+      "Chile",
+      "India",
+      "Card",
+      "Estonia",
       "Document",
       "Client"
     ],
@@ -364,7 +423,8 @@
     ],
     "lt": [
       "BIC / SWIFT",
-      "N/A"
+      "N/A",
+      "Argentina"
     ],
     "lv": [
       "BIC / SWIFT",
@@ -441,13 +501,13 @@
     },
     "/app/dashboard": {
       "hash": "#/app/dashboard",
-      "visibleTextNodes": 68,
-      "uniqueTextNodes": 60
+      "visibleTextNodes": 70,
+      "uniqueTextNodes": 61
     },
     "/app/documents": {
       "hash": "#/app/documents",
-      "visibleTextNodes": 54,
-      "uniqueTextNodes": 42
+      "visibleTextNodes": 57,
+      "uniqueTextNodes": 44
     },
     "/app/clients": {
       "hash": "#/app/clients",
@@ -471,8 +531,8 @@
     },
     "/app/settings": {
       "hash": "#/app/settings",
-      "visibleTextNodes": 111,
-      "uniqueTextNodes": 101
+      "visibleTextNodes": 121,
+      "uniqueTextNodes": 111
     },
     "/app/billing": {
       "hash": "#/app/billing",
@@ -530,29 +590,29 @@
       "uniqueTextNodes": 41
     },
     "/app/doc/invoice": {
-      "hash": "#/app/doc/0a39cd9f-675e-4cfb-9050-8a29ac1366d3",
-      "visibleTextNodes": 118,
-      "uniqueTextNodes": 107
+      "hash": "#/app/doc/fdc7adc5-63c5-4a11-b996-d72967cd13c1",
+      "visibleTextNodes": 144,
+      "uniqueTextNodes": 131
     },
     "/app/doc/quote": {
-      "hash": "#/app/doc/0928e441-9fce-4937-850b-a0754a73b16b",
-      "visibleTextNodes": 107,
-      "uniqueTextNodes": 96
+      "hash": "#/app/doc/050e919b-34da-4fe4-8ba8-39ea48686b02",
+      "visibleTextNodes": 117,
+      "uniqueTextNodes": 104
     },
     "/app/doc/receipt": {
-      "hash": "#/app/doc/a0b7556b-624f-4564-b91e-89109d47fe06",
-      "visibleTextNodes": 107,
-      "uniqueTextNodes": 96
+      "hash": "#/app/doc/786adc94-eefd-4156-a944-de6a8605cbdc",
+      "visibleTextNodes": 113,
+      "uniqueTextNodes": 102
     },
     "/app/doc/credit": {
-      "hash": "#/app/doc/727a8a7a-4292-4b00-9fc5-83871c9ccaa6",
-      "visibleTextNodes": 108,
-      "uniqueTextNodes": 97
+      "hash": "#/app/doc/7a12848e-9641-4a89-b983-f9bd6094ec1a",
+      "visibleTextNodes": 109,
+      "uniqueTextNodes": 98
     },
     "/app/doc/payslip": {
-      "hash": "#/app/doc/3fe7eb0d-8133-4967-baf7-c6bd089d41c0",
-      "visibleTextNodes": 63,
-      "uniqueTextNodes": 62
+      "hash": "#/app/doc/d1420015-9867-4fab-a6bb-2ab39a094851",
+      "visibleTextNodes": 64,
+      "uniqueTextNodes": 63
     },
     "/app/clients#new-client-modal": {
       "hash": "#/app/clients",

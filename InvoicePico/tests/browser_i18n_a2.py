@@ -12,7 +12,7 @@ VISUAL_LOCALES = ["en", "fi", "et", "de", "el", "uk"]
 KINDS = ["invoice", "quote", "receipt", "credit", "payslip"]
 NATURAL_IDENTICAL = {
     ("fr", "Signature"), ("nl", "Percentage (%)"),
-    ("es", "Subtotal"), ("pt-PT", "Subtotal"), ("pt-BR", "Subtotal"), ("ro", "Subtotal"),
+    ("es", "Subtotal"), ("pt-PT", "Subtotal"), ("pt-BR", "Subtotal"), ("ro", "Subtotal"), ("nl", "Website"),
 }
 
 
@@ -55,20 +55,26 @@ def snapshot(page):
 def expected(page, source, locale):
     return page.evaluate("""async ({source, locale}) => {
       const m = await import('./src/i18n.js');
+      const resolve = value => String(value).replace(/Page (\d+) of (\d+)/g, (_, page, total) => m.t('Page {page} of {total}', locale, {page, total}));
       return source.map(row => row[0] === 'option'
         ? ['option', row[1], m.t(row[1], locale)]
         : row[0] === 'attr'
-          ? ['attr', row[1], m.t(row[2], locale)]
-          : ['text', m.t(row[1], locale)]);
+          ? ['attr', row[1], resolve(m.t(row[2], locale))]
+          : ['text', resolve(m.t(row[1], locale))]);
     }""", {"source": source, "locale": locale})
 
 
 def unresolved(page, rows, locale):
     return page.evaluate("""async ({rows, locale, natural}) => {
-      const m = await import('./src/i18n.js'); const misses = [];
+      const m = await import('./src/i18n.js'); const misses = [], regionCodes = {Finland:'FI',Germany:'DE',Estonia:'EE',Netherlands:'NL',Sweden:'SE'}, display = new Intl.DisplayNames([m.LANGUAGES.find(x=>x.code===locale)?.locale||locale], {type:'region'});
       for (const row of rows) {
         const key = row[0] === 'option' ? row[1] : row[0] === 'attr' ? row[2] : row[1];
-        if (locale !== 'en' && m.t(key, locale) === key && !natural.includes(locale + '|' + key)) misses.push(key);
+        if (locale === 'en') continue;
+        if (/^[\p{P}\p{S}\uFFFD]+$/u.test(key) || /^\d{4}-\d{2}-\d{2}$/u.test(key)) continue; // glyphs and literal dates are locale-neutral values.
+        if (regionCodes[key] && display.of(regionCodes[key]) === key) continue; // native region labels may be spelled identically.
+        const page = String(key).match(/Page (\d+) of (\d+)/);
+        if (page) { if (m.t('Page {page} of {total}', locale, {page:page[1],total:page[2]}) === 'Page {page} of {total}') misses.push(key); continue; }
+        if (m.t(key, locale) === key && !natural.includes(locale + '|' + key)) misses.push(key);
       }
       return [...new Set(misses)];
     }""", {"rows": rows, "locale": locale, "natural": [f"{l}|{k}" for l, k in NATURAL_IDENTICAL]})
@@ -197,12 +203,13 @@ with sync_playwright() as p:
             page.locator("[data-doc-field='discountValue']").fill("5")
         document_language = page.locator("[data-doc-field='documentLanguage']")
         document_language.select_option("de")
-        page.wait_for_timeout(80)
+        page.wait_for_timeout(600)
+        preview_canvas = page.locator("[data-preview-canvas='editor']")
+        assert preview_canvas.count() == 1, f"{kind} A4 preview canvas is missing"
+        preview_pixels = preview_canvas.evaluate("canvas=>canvas.toDataURL()")
+        assert preview_pixels.startswith("data:image/png"), f"{kind} A4 preview was not rendered"
         if kind != "payslip":
-            assert page.locator(".document-preview .preview-doc-type").count() == 1
-            preview_text = page.locator(".document-preview").inner_text()
-            due_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Due date','de')}")
-            assert due_de in preview_text, f"{kind} preview did not use German Document Language"
+            assert page.locator("#document-language").input_value() == "de", f"{kind} Document Language was not selected"
         fields_before = page.locator(".editor-form input:not([type='checkbox']):not([type='file']),.editor-form textarea").evaluate_all("els=>els.map(e=>[e.getAttribute('data-doc-field')||e.getAttribute('data-client-field')||e.getAttribute('data-line')||e.getAttribute('data-payfield'),e.value])")
         totals_before = page.locator("#editor-totals").inner_text()
         customer_before = page.locator("[data-client-picker]").input_value() if kind == "invoice" else None

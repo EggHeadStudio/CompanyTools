@@ -1,9 +1,7 @@
 # InvoicePico localization source inventory
 
-The full machine-readable inventory is [`I18N_SOURCE_AUDIT.json`](I18N_SOURCE_AUDIT.json). It includes exact missing catalog keys per locale and unchanged English-source candidates grouped by rendered route and locale.
+The full machine-readable inventory is [`I18N_SOURCE_AUDIT.json`](I18N_SOURCE_AUDIT.json). It records catalog coverage, placeholder checks, rendered public/application routes, translated accessibility attributes, responsive overflow and page errors.
 
-The inventory contains 296 source phrases across 23 locale dictionaries. The first 113 are shared across all dictionaries. Finnish contributes 183 additional source entries; the other 22 locales currently lack those 183 values. The audit covers 20 representative public/application screens and states at 320, 375, 390, 430, 768, 1024 and 1440 px.
+Current acceptance covers **993 source keys in each of 23 locales** and 39 route/state groups at eight widths (320, 375, 390, 430, 768, 1024, 1440 and 1920 px): **7,176 combinations**. The latest browser run found no missing or empty catalog values, placeholder mismatches, untranslated application-owned strings or attributes, horizontal overflow, or page errors. Dynamic document canvas labels are intentionally excluded from the interface-language comparison because they follow each document's saved Document Language; user-entered invoice data and legal contract bodies are also excluded.
 
-`untranslatedCandidatesByScreenAndLocale` and `untranslatedAttributesByScreenAndLocale` are source candidates, not an automatic declaration that every value needs translation. They include some generated dates, sample document values and other dynamic strings. User-entered content, document preview content and legal contract body text are excluded. Review each route-specific list before changing a source.
-
-The browser gate currently fails while catalog or runtime candidates remain. Responsive overflow and browser error checks pass. See [`BATCH_004_2_I18N_FINAL_REPORT.md`](BATCH_004_2_I18N_FINAL_REPORT.md) for scope, results and remaining work.
+See [`RELEASE_CLOSURE_B_4_2_REPORT.md`](RELEASE_CLOSURE_B_4_2_REPORT.md) for the latest acceptance evidence and [`BATCH_004_2_I18N_FINAL_REPORT.md`](BATCH_004_2_I18N_FINAL_REPORT.md) for historical localization work.
