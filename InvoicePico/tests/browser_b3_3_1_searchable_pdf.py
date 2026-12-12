@@ -50,7 +50,9 @@ with sync_playwright() as playwright:
         text=' '.join(pdf[0].get_text().split())
         greek=''.join(map(chr,[0x0391,0x03b8,0x03ae,0x03bd,0x03b1]));ukrainian=''.join(map(chr,[0x041a,0x0438,0x0457,0x0432]));turkish=''.join(map(chr,[0x0130,0x0073,0x0074,0x0061,0x006e,0x0062,0x0075,0x006c]));accented=''.join(map(chr,[0x0043,0x0061,0x0066,0x00e9,0x0020,0x00c5,0x006e,0x0067,0x0073,0x0074,0x0072,0x00f6,0x006d]))
         required=[result['number'],'Your Studio Ltd',greek,ukrainian,turkish,accented,result['total']]
-        if result['kind']!='payslip':required.extend(['IBAN: FI21 1234 5600 0007 85','RF09 8685 1625 9619 897','Searchable notes with '+chr(0x20ac)])
+        if result['kind'] not in ('payslip','credit'):required.extend(['IBAN: FI21 1234 5600 0007 85','RF09 8685 1625 9619 897'])
+        if result['kind']!='payslip':required.append('Searchable notes with '+chr(0x20ac))
+        if result['kind']=='credit':assert 'IBAN:' not in text and 'Payment reference:' not in text and 'PAYMENT TERMS' not in text,(result['kind'],'payment instructions present',text)
         for value in required:
             assert value in text,(result['kind'],value,text)
             assert pdf[0].search_for(value),(result['kind'],value,'not searchable')

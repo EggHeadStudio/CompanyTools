@@ -90,7 +90,8 @@ with sync_playwright() as playwright:
         if(!captured.includes(doc.number))errors.push('document number');
         if(!captured.includes('EUR'))errors.push('currency code');
         if(!captured.includes(expectedType.toUpperCase())&&!captured.includes(expectedType))errors.push('document type label');
-        if(kind!=='payslip'&&!captured.some(text=>text.includes(workspace.org.iban)))errors.push('payment details');
+        if(!['payslip','credit'].includes(kind)&&!captured.some(text=>text.includes(workspace.org.iban)))errors.push('payment details');
+        if(kind==='credit'&&captured.some(text=>text.includes(workspace.org.iban)))errors.push('credit note contains payment instructions');
         if(!captured.some(text=>text.includes('Caf\u00e9'))||!captured.some(text=>text.includes('\u00c5ngstr\u00f6m'))||!captured.some(text=>text.includes('\u0391\u03b8\u03ae\u03bd\u03b1'))||!captured.some(text=>text.includes('\u041a\u0438\u0457\u0432')))errors.push('Unicode sample content');
         if([...'\u0104\u0105\u0116\u0117\u0141\u0142\u0143\u0144\u0130\u0131\u011e\u011f\u015e\u015f\u00df\u00d5\u00f5\u0160\u0161\u017d\u017e'].some(character=>!captured.some(text=>text.includes(character))))errors.push('Polish, Lithuanian, Latvian or Turkish glyph coverage');
         if(captured.some(text=>text.includes('\uFFFD')))errors.push('replacement character');
@@ -169,8 +170,10 @@ with sync_playwright() as playwright:
         greek_ukrainian = "".join(map(chr, [0x0391,0x03b8,0x03ae,0x03bd,0x03b1,0x0020,0x041a,0x0438,0x0457,0x0432]))
         accented = "".join(map(chr,[0x0043,0x0061,0x0066,0x00e9,0x0020,0x00c5,0x006e,0x0067,0x0073,0x0074,0x0072,0x00f6,0x006d]))
         required = [row["number"], seller_name, greek_ukrainian, accented, "125,00 " + chr(0x20ac)]
-        if row["kind"] != "payslip":
+        if row["kind"] not in ("payslip", "credit"):
             required.append("IBAN: FI21 1234 5600 0007 85")
+        if row["kind"] == "credit":
+            assert "IBAN:" not in normalized, f"{row['locale']}/credit contains payment instructions"
         extended_chars = ''.join(map(chr, [0x0104,0x0105,0x0116,0x0117,0x0141,0x0142,0x0143,0x0144,0x0130,0x0131,0x011e,0x011f,0x015e,0x015f,0x00df,0x00d5,0x00f5,0x0160,0x0161,0x017d,0x017e]))
         assert all(char in extracted for char in extended_chars), f'{row["locale"]}/{row["kind"]} missing extended Latin glyphs'
         for value in required:

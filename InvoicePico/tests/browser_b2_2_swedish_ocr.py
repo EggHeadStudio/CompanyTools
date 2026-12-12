@@ -111,7 +111,7 @@ with sync_playwright() as p:
     canvas=page.locator('[data-preview-canvas="editor"]')
     page.wait_for_timeout(300)
     label=canvas.get_attribute('aria-label')
-    assert 'invalid check digit' in label,label
+    assert 'The check digit is incorrect.' in label,label
     with page.expect_download() as downloaded:
         page.locator('[data-action="download-pdf"]').last.click()
     pdf=downloaded.value

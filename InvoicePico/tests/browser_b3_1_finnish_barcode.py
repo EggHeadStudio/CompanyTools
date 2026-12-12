@@ -20,6 +20,7 @@ with sync_playwright() as playwright:
     page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')
     page.evaluate("location.hash='#/app/documents'")
     page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
+    page.locator('[data-doc-field="dueDate"]').fill('2026-12-25')
     page.locator('[data-payment-profile-field]').select_option('FI')
     page.locator('[data-payment-reference-field="scheme"]').select_option('fiDomestic')
     reference=page.locator('[data-payment-reference-field="value"]');reference.fill('559582243294671')
@@ -88,6 +89,7 @@ with sync_playwright() as playwright:
 
     # Issuing captures the selected visibility so later workspace defaults do not rewrite it.
     # This second draft inherits both; its barcode data stays unavailable until its own reference is entered.
+    page.locator('[data-doc-field="dueDate"]').fill('2026-12-25')
     page.locator('[data-payment-profile-field]').select_option('FI')
     page.locator('[data-payment-reference-field="scheme"]').select_option('fiDomestic')
     page.locator('[data-payment-reference-field="value"]').fill('559582243294671')
@@ -108,7 +110,7 @@ with sync_playwright() as playwright:
     for plan in ['simple','advanced','entrepreneur']:
         page.evaluate("location.hash='#/app/billing'");page.wait_for_selector(f'[data-action="switch-demo-plan"][data-plan="{plan}"]')
         page.locator(f'[data-action="switch-demo-plan"][data-plan="{plan}"]').click();page.wait_for_timeout(160)
-        page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('.finnish-payment-code-card')
+        page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('.finnish-payment-code-card');page.locator('[data-doc-field="dueDate"]').fill('2026-12-25')
         assert page.locator('[data-visibility-field="bankBarcode"]').count()==1
         assert page.locator('[data-visibility-field="virtualBankBarcode"]').count()==1
         page.locator('[data-payment-profile-field]').select_option('FI')
