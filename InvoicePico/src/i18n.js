@@ -15,6 +15,7 @@ import {B4_1_KEYS,B4_1_TRANSLATIONS} from './i18n-b4-1.js';
 import {B4_2_KEYS,B4_2_TRANSLATIONS} from './i18n-b4-2.js';
 import {B4_3_1_KEYS,B4_3_1_TRANSLATIONS} from './i18n-b4-3-1.js';
 import {B4_3_2_KEYS,B4_3_2_TRANSLATIONS} from './i18n-b4-3-2.js';
+import {B4_4_1_KEYS,B4_4_1_TRANSLATIONS,B4_4_1_EXTRA} from './i18n-b4-4-1.js';
 export const LANGUAGES = [
   ['en','English','en-GB'],['fi','Suomi','fi-FI'],['et','Eesti','et-EE'],['sv','Svenska','sv-SE'],['nb','Norsk bokmål','nb-NO'],['da','Dansk','da-DK'],['de','Deutsch','de-DE'],['es','Español','es-ES'],['tr','Türkçe','tr-TR'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['nl','Nederlands','nl-NL'],['pl','Polski','pl-PL'],['pt-PT','Português (Portugal)','pt-PT'],['pt-BR','Português (Brasil)','pt-BR'],['uk','Українська','uk-UA'],['cs','Čeština','cs-CZ'],['sk','Slovenčina','sk-SK'],['hu','Magyar','hu-HU'],['ro','Română','ro-RO'],['el','Ελληνικά','el-GR'],['lt','Lietuvių','lt-LT'],['lv','Latviešu','lv-LV']
 ].map(([code,name,locale])=>({code,name,locale,dir:'ltr'}));
@@ -264,6 +265,8 @@ Object.assign(COMMON.en,Object.fromEntries(B4_3_1_KEYS.map(key=>[key,key])));
 for(const [locale,entries] of Object.entries(B4_3_1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 Object.assign(COMMON.en,Object.fromEntries(B4_3_2_KEYS.map(key=>[key,key])));
 for(const [locale,entries] of Object.entries(B4_3_2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(B4_4_1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(B4_4_1_EXTRA))Object.assign(COMMON[locale],entries);
 for(const {code} of LANGUAGES)COMMON[code]['Page 1 of 1']=t('Page {page} of {total}',code,{page:1,total:1});
 
 export const DEFAULT_LANGUAGE='en';
