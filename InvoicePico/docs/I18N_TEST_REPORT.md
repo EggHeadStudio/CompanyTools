@@ -1,6 +1,8 @@
 # Internationalization test report
 
-> **Current results:** See [`RELEASE_CLOSURE_A_STATUS.md`](RELEASE_CLOSURE_A_STATUS.md) for updated catalog counts, current browser coverage findings, and test results. The historical status below predates Release Closure A.
+> **Latest browser coverage (B.4.4.2):** The current audit in [`I18N_SOURCE_AUDIT.json`](I18N_SOURCE_AUDIT.json) covers 41 screens/states × 23 locales × eight widths, for 7,544 executed combinations. The recurring-template route and create dialog are included. The gate passed with 1,085 keys in every locale, zero missing/empty values or placeholder mismatches, zero untranslated visible text/attributes, zero horizontal overflow and zero browser page errors. A.4's 7,176-case count below remains its historical checkpoint. Independent native-speaker review remains pending.
+
+The historical status below predates Release Closure A.
 
 **Reviewed:** 8 December 2026
 

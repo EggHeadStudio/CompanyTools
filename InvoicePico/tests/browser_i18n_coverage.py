@@ -50,7 +50,7 @@ with sync_playwright() as p:
     selector.select_option('en');page.wait_for_timeout(20)
 
     legal_slugs=['terms','privacy','data-backups','billing','consumer-rights','cookies-storage','responsible-computing','company']
-    routes=['/','/signin','/withdrawal','/privacy','/legal']+[f'/legal/{slug}' for slug in legal_slugs]+['/app/dashboard','/app/documents','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/billing','/app/help','/app/legal']+[f'/app/legal/{slug}' for slug in legal_slugs]
+    routes=['/','/signin','/withdrawal','/privacy','/legal']+[f'/legal/{slug}' for slug in legal_slugs]+['/app/dashboard','/app/documents','/app/recurring','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/billing','/app/help','/app/legal']+[f'/app/legal/{slug}' for slug in legal_slugs]
     screens={}
     def go(route):
         page.evaluate('(r)=>location.hash="#"+r',route)
@@ -67,6 +67,11 @@ with sync_playwright() as p:
 
     for route in routes:
         go(route);add(route)
+
+    # Include the recurring-template editor in the live route/locale/width matrix.
+    go('/app/recurring');page.locator('[data-action="new-recurring-template"]').first.click()
+    page.wait_for_selector('[data-form="recurring-template"]');add('/app/recurring#new-template-modal')
+    page.locator('[data-action="close-modal"]').first.click();page.wait_for_timeout(40)
 
     for kind in ['invoice','quote','receipt','credit','payslip']:
         go('/app/documents')
@@ -149,6 +154,8 @@ with sync_playwright() as p:
             page.locator('[data-action="open-client"]').first.click();page.wait_for_selector('[data-form="client"]')
         elif route.endswith('#new-item-modal') and not page.locator('[data-form="item"]').is_visible():
             page.locator('[data-action="open-item"]').first.click();page.wait_for_timeout(80)
+        elif route.endswith('#new-template-modal') and not page.locator('[data-form="recurring-template"]').is_visible():
+            page.locator('[data-action="new-recurring-template"]').first.click();page.wait_for_selector('[data-form="recurring-template"]')
         elif route.endswith('#review') and page.locator('#scan-text').count() and not page.locator('[data-form="scanned-contact"]').count():
             page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
             page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60)

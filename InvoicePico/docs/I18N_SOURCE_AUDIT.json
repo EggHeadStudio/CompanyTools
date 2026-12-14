@@ -10,33 +10,33 @@
     1440,
     1920
   ],
-  "responsiveMatrixCombinations": 7176,
+  "responsiveMatrixCombinations": 7544,
   "localeCount": 23,
-  "sourceKeyCount": 993,
+  "sourceKeyCount": 1085,
   "catalogKeysPerLocale": {
-    "en": 993,
-    "fi": 993,
-    "et": 993,
-    "sv": 993,
-    "nb": 993,
-    "da": 993,
-    "de": 993,
-    "es": 993,
-    "tr": 993,
-    "fr": 993,
-    "it": 993,
-    "nl": 993,
-    "pl": 993,
-    "pt-PT": 993,
-    "pt-BR": 993,
-    "uk": 993,
-    "cs": 993,
-    "sk": 993,
-    "hu": 993,
-    "ro": 993,
-    "el": 993,
-    "lt": 993,
-    "lv": 993
+    "en": 1085,
+    "fi": 1085,
+    "et": 1085,
+    "sv": 1085,
+    "nb": 1085,
+    "da": 1085,
+    "de": 1085,
+    "es": 1085,
+    "tr": 1085,
+    "fr": 1085,
+    "it": 1085,
+    "nl": 1085,
+    "pl": 1085,
+    "pt-PT": 1085,
+    "pt-BR": 1085,
+    "uk": 1085,
+    "cs": 1085,
+    "sk": 1085,
+    "hu": 1085,
+    "ro": 1085,
+    "el": 1085,
+    "lt": 1085,
+    "lv": 1085
   },
   "missingCatalogKeys": {
     "en": [],
@@ -239,7 +239,8 @@
       "Argentina",
       "Colombia",
       "Portugal",
-      "India"
+      "India",
+      "Post"
     ],
     "sv": [
       "Modern",
@@ -252,6 +253,7 @@
       "Chile",
       "Portugal",
       "Finland",
+      "Post",
       "FAQ"
     ],
     "nb": [
@@ -265,6 +267,7 @@
       "Portugal",
       "India",
       "Finland",
+      "Post",
       "FAQ"
     ],
     "da": [
@@ -279,6 +282,7 @@
       "Chile",
       "Portugal",
       "Finland",
+      "Post",
       "FAQ",
       "Brand design workshop"
     ],
@@ -290,6 +294,7 @@
       "Version",
       "Chile",
       "Portugal",
+      "Post",
       "FAQ"
     ],
     "es": [
@@ -321,6 +326,7 @@
       "N/A",
       "Version",
       "Portugal",
+      "Active",
       "FAQ",
       "Client",
       "Actions"
@@ -346,6 +352,7 @@
       "Portugal",
       "India",
       "Finland",
+      "Post",
       "Privacy",
       "Product"
     ],
@@ -501,133 +508,143 @@
     },
     "/app/dashboard": {
       "hash": "#/app/dashboard",
-      "visibleTextNodes": 70,
-      "uniqueTextNodes": 61
+      "visibleTextNodes": 75,
+      "uniqueTextNodes": 65
     },
     "/app/documents": {
       "hash": "#/app/documents",
-      "visibleTextNodes": 57,
-      "uniqueTextNodes": 44
+      "visibleTextNodes": 59,
+      "uniqueTextNodes": 45
+    },
+    "/app/recurring": {
+      "hash": "#/app/recurring",
+      "visibleTextNodes": 33,
+      "uniqueTextNodes": 29
     },
     "/app/clients": {
       "hash": "#/app/clients",
-      "visibleTextNodes": 34,
-      "uniqueTextNodes": 30
+      "visibleTextNodes": 35,
+      "uniqueTextNodes": 31
     },
     "/app/catalog": {
       "hash": "#/app/catalog",
-      "visibleTextNodes": 31,
-      "uniqueTextNodes": 27
+      "visibleTextNodes": 32,
+      "uniqueTextNodes": 28
     },
     "/app/scan": {
       "hash": "#/app/scan",
-      "visibleTextNodes": 62,
-      "uniqueTextNodes": 49
+      "visibleTextNodes": 63,
+      "uniqueTextNodes": 50
     },
     "/app/backups": {
       "hash": "#/app/backups",
-      "visibleTextNodes": 50,
-      "uniqueTextNodes": 48
+      "visibleTextNodes": 51,
+      "uniqueTextNodes": 49
     },
     "/app/settings": {
       "hash": "#/app/settings",
-      "visibleTextNodes": 121,
-      "uniqueTextNodes": 111
+      "visibleTextNodes": 122,
+      "uniqueTextNodes": 112
     },
     "/app/billing": {
       "hash": "#/app/billing",
-      "visibleTextNodes": 86,
-      "uniqueTextNodes": 69
+      "visibleTextNodes": 87,
+      "uniqueTextNodes": 70
     },
     "/app/help": {
       "hash": "#/app/help",
-      "visibleTextNodes": 46,
-      "uniqueTextNodes": 43
+      "visibleTextNodes": 47,
+      "uniqueTextNodes": 44
     },
     "/app/legal": {
       "hash": "#/app/legal",
-      "visibleTextNodes": 111,
-      "uniqueTextNodes": 97
+      "visibleTextNodes": 112,
+      "uniqueTextNodes": 98
     },
     "/app/legal/terms": {
       "hash": "#/app/legal/terms",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/privacy": {
       "hash": "#/app/legal/privacy",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/data-backups": {
       "hash": "#/app/legal/data-backups",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/billing": {
       "hash": "#/app/legal/billing",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/consumer-rights": {
       "hash": "#/app/legal/consumer-rights",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/cookies-storage": {
       "hash": "#/app/legal/cookies-storage",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/responsible-computing": {
       "hash": "#/app/legal/responsible-computing",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
     },
     "/app/legal/company": {
       "hash": "#/app/legal/company",
-      "visibleTextNodes": 43,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 44,
+      "uniqueTextNodes": 42
+    },
+    "/app/recurring#new-template-modal": {
+      "hash": "#/app/recurring",
+      "visibleTextNodes": 56,
+      "uniqueTextNodes": 48
     },
     "/app/doc/invoice": {
-      "hash": "#/app/doc/fdc7adc5-63c5-4a11-b996-d72967cd13c1",
-      "visibleTextNodes": 144,
-      "uniqueTextNodes": 131
+      "hash": "#/app/doc/5f3cee0a-8318-40f4-9b34-9bc97bfde713",
+      "visibleTextNodes": 147,
+      "uniqueTextNodes": 134
     },
     "/app/doc/quote": {
-      "hash": "#/app/doc/050e919b-34da-4fe4-8ba8-39ea48686b02",
-      "visibleTextNodes": 117,
-      "uniqueTextNodes": 104
+      "hash": "#/app/doc/4e943382-efb2-463a-9a65-157acb92337e",
+      "visibleTextNodes": 118,
+      "uniqueTextNodes": 105
     },
     "/app/doc/receipt": {
-      "hash": "#/app/doc/786adc94-eefd-4156-a944-de6a8605cbdc",
-      "visibleTextNodes": 113,
-      "uniqueTextNodes": 102
+      "hash": "#/app/doc/89583f60-af7d-475b-990c-74009ff64b10",
+      "visibleTextNodes": 114,
+      "uniqueTextNodes": 103
     },
     "/app/doc/credit": {
-      "hash": "#/app/doc/7a12848e-9641-4a89-b983-f9bd6094ec1a",
-      "visibleTextNodes": 109,
-      "uniqueTextNodes": 98
+      "hash": "#/app/doc/700040e3-5be5-4413-ae4d-c08084cd4a90",
+      "visibleTextNodes": 110,
+      "uniqueTextNodes": 99
     },
     "/app/doc/payslip": {
-      "hash": "#/app/doc/d1420015-9867-4fab-a6bb-2ab39a094851",
-      "visibleTextNodes": 64,
-      "uniqueTextNodes": 63
+      "hash": "#/app/doc/8796d9e6-b168-47c4-a328-d97075f217eb",
+      "visibleTextNodes": 65,
+      "uniqueTextNodes": 64
     },
     "/app/clients#new-client-modal": {
       "hash": "#/app/clients",
-      "visibleTextNodes": 45,
-      "uniqueTextNodes": 41
+      "visibleTextNodes": 46,
+      "uniqueTextNodes": 42
     },
     "/app/catalog#new-item-modal": {
       "hash": "#/app/catalog",
-      "visibleTextNodes": 38,
-      "uniqueTextNodes": 34
+      "visibleTextNodes": 39,
+      "uniqueTextNodes": 35
     },
     "/app/scan#review": {
       "hash": "#/app/scan",
-      "visibleTextNodes": 63,
-      "uniqueTextNodes": 49
+      "visibleTextNodes": 64,
+      "uniqueTextNodes": 50
     }
   },
   "untranslatedCandidatesByScreenAndLocale": {},
