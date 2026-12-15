@@ -1,0 +1,127 @@
+[
+  {
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 39.4
+  },
+  {
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 5.5
+  },
+  {
+    "script": "browser_i18n_a1.py",
+    "exitCode": 0,
+    "seconds": 39.8
+  },
+  {
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 81.5
+  },
+  {
+    "script": "browser_i18n_a3_1.py",
+    "exitCode": 0,
+    "seconds": 26.9
+  },
+  {
+    "script": "browser_i18n_a3_2.py",
+    "exitCode": 0,
+    "seconds": 62.9
+  },
+  {
+    "script": "browser_i18n_a4_pdf.py",
+    "exitCode": 0,
+    "seconds": 39.9
+  },
+  {
+    "script": "browser_b1_invoice_fields.py",
+    "exitCode": 0,
+    "seconds": 23.2
+  },
+  {
+    "script": "browser_b2_1_payment_references.py",
+    "exitCode": 0,
+    "seconds": 13.9
+  },
+  {
+    "script": "browser_b2_2_swedish_ocr.py",
+    "exitCode": 0,
+    "seconds": 49.9
+  },
+  {
+    "script": "browser_b3_1_finnish_barcode.py",
+    "exitCode": 0,
+    "seconds": 21.4
+  },
+  {
+    "script": "browser_b3_2_epc_qr.py",
+    "exitCode": 0,
+    "seconds": 19.2
+  },
+  {
+    "script": "browser_b3_3_1_searchable_pdf.py",
+    "exitCode": 0,
+    "seconds": 16.5
+  },
+  {
+    "script": "browser_b3_3_2_country_regulatory.py",
+    "exitCode": 0,
+    "seconds": 10.2
+  },
+  {
+    "script": "browser_b4_1.py",
+    "exitCode": 0,
+    "seconds": 22.0
+  },
+  {
+    "script": "browser_b4_1_pagination.py",
+    "exitCode": 0,
+    "seconds": 5.7
+  },
+  {
+    "script": "browser_b4_2_payments.py",
+    "exitCode": 0,
+    "seconds": 22.2
+  },
+  {
+    "script": "browser_b4_3_1_credit_notes.py",
+    "exitCode": 0,
+    "seconds": 23.3
+  },
+  {
+    "script": "browser_b4_3_2_reminders.py",
+    "exitCode": 0,
+    "seconds": 40.3
+  },
+  {
+    "script": "browser_b4_4_1_recurring.py",
+    "exitCode": 0,
+    "seconds": 23.7
+  },
+  {
+    "script": "browser_b4_4_2_pdf_layout.py",
+    "exitCode": 0,
+    "seconds": 12.2
+  },
+  {
+    "script": "browser_batch_004_1.py",
+    "exitCode": 0,
+    "seconds": 16.6
+  },
+  {
+    "script": "browser_in_memory.py",
+    "exitCode": 0,
+    "seconds": 29.3
+  },
+  {
+    "script": "browser_smoke.py",
+    "exitCode": 0,
+    "seconds": 17.5
+  },
+  {
+    "script": "run_a4_offline_github_path.py",
+    "exitCode": 0,
+    "seconds": 28.3
+  }
+]

@@ -123,6 +123,8 @@ with sync_playwright() as playwright:
     for name, (route, heading) in ROUTES.items():
         page.evaluate("r=>location.hash='#'+r", route)
         page.wait_for_function("expected=>document.querySelector('main#page-content h1')?.textContent.trim()===expected", arg=heading)
+        if name == "settings":
+            page.wait_for_function("async()=>{const m=await import('./src/storage-health.js');const s=m.storageHealth();return s.readable!==null&&s.persistence!=='unchecked'}")
         if name == "legal-terms":
             canonical_legal_body = page.locator(".legal-clause-content").inner_text()
         rows = snapshot(page, "#page-content")

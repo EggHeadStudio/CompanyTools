@@ -1,0 +1,12 @@
+[
+  {
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 41.1
+  },
+  {
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 4.4
+  }
+]

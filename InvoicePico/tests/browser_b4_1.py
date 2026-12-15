@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 import fitz
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 PLANS=('simple','advanced','entrepreneur')
@@ -31,7 +31,7 @@ with sync_playwright() as p:
         assert page.locator('#document-language').input_value()=='en' and page.locator('[data-doc-field="validUntil"]').input_value()=='2026-12-30',plan
         page.locator('[data-interface-language]').select_option('en')
         page.locator('[data-doc-field="status"]').select_option('sent')
-        assert page.locator('[data-doc-field="validUntil"]').is_disabled(),plan
+        expect(page.locator('[data-doc-field="validUntil"]')).to_be_disabled()
         assert page.locator('[data-doc-field="validityNotes"]').get_attribute('readonly') is not None,plan
         page.locator('[data-doc-field="status"]').select_option('accepted')
         with page.expect_download() as quote_download:

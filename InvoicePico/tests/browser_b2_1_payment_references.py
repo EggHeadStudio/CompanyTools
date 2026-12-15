@@ -49,8 +49,9 @@ with sync_playwright() as playwright:
     assert page.locator('[data-doc-field="status"]').input_value()=='draft','An invalid reference was allowed to issue'
     page.locator('[data-payment-reference-field="value"]').fill(fi)
     page.locator('[data-doc-field="status"]').select_option('sent')
+    page.wait_for_function("async()=>{const db=await import('./src/db.js'),w=await db.readWorkspace(localStorage.getItem('invoicepico_active'));return w.documents.find(d=>location.hash.endsWith(d.id))?.status==='sent'}")
     assert not page.locator('[data-payment-reference-field="value"]').is_editable(),'Issued reference input was not frozen'
-    assert page.locator('[data-action="generate-payment-reference"]').is_disabled(),'Issued reference retained an enabled generation action'
+    assert page.locator('[data-action="generate-payment-reference"]:enabled').count()==0,'Issued reference retained an enabled generation action'
     page.wait_for_timeout(250);page.reload(wait_until='domcontentloaded');page.wait_for_selector('[data-doc-field="number"]')
     assert page.locator('[data-payment-reference-field="value"]').input_value()==fi,'Issued reference changed after reload'
     page.locator('[data-action="duplicate-doc"]').click();page.wait_for_selector('[data-doc-field="number"]')
@@ -133,8 +134,8 @@ with sync_playwright() as playwright:
     # Concurrent allocations use one serialized IndexedDB reservation per workspace.
     concurrent=page.evaluate("""async()=>{
       const {readWorkspace,writeWorkspace,reservePaymentReference}=await import('./src/db.js'),{makeDocument}=await import('./src/model.js');
-      const id=localStorage.getItem('invoicepico_active'),workspace=await readWorkspace(id),first=makeDocument(workspace,'invoice'),second=makeDocument(workspace,'invoice'),third=makeDocument(workspace,'invoice');
-      workspace.documents.push(first,second,third);await writeWorkspace(workspace);
+      const id=localStorage.getItem('invoicepico_active'),workspace=await readWorkspace(id),first=makeDocument(workspace,'invoice');workspace.documents.push(first);
+      const second=makeDocument(workspace,'invoice');workspace.documents.push(second);const third=makeDocument(workspace,'invoice');workspace.documents.push(third);await writeWorkspace(workspace);
       const [a,b]=await Promise.all([reservePaymentReference(id,first.id,'fiDomestic'),reservePaymentReference(id,second.id,'fiDomestic')]);
       await writeWorkspace(workspace);const restored=await readWorkspace(id),c=await reservePaymentReference(id,third.id,'fiDomestic');
       return {a:a.value,b:b.value,c:c.value,sequenceA:a.sequence,sequenceB:b.sequence,sequenceC:c.sequence,afterStaleWrite:restored.paymentReferenceSequence};

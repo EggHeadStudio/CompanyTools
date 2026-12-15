@@ -9,7 +9,7 @@ PROJECT=Path(__file__).resolve().parents[1]
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','i18n-b4-3-1','i18n-b4-3-2','i18n-b4-4-1','payment-reminders','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','recurring-invoices','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['storage-health','i18n-c1','i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','i18n-b4-3-1','i18n-b4-3-2','i18n-b4-4-1','payment-reminders','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','recurring-invoices','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
 parts=[]
 for name in JS:
     source=(PROJECT/'src'/f'{name}.js').read_text(encoding='utf-8')
@@ -37,8 +37,8 @@ polyfill='''
 const memory=new Map();const memoryLocal=new Map();
 document.startViewTransition=undefined;
 Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>memoryLocal.get(k)||null,setItem:(k,v)=>memoryLocal.set(k,String(v)),removeItem:k=>memoryLocal.delete(k)}});
-function requestResult(result,tx){const req={};setTimeout(()=>{req.result=result;req.onsuccess&&req.onsuccess({target:req});setTimeout(()=>tx.oncomplete&&tx.oncomplete(),0)},5);return req}
-const fakeDB={objectStoreNames:{contains:k=>true},createObjectStore(k){},transaction(name,mode){const tx={objectStore(n){return{getAll:()=>requestResult([...memory.values()],tx),get:(id)=>requestResult(memory.get(id),tx),put:(x)=>{memory.set(x.id,x);return requestResult(x.id,tx)},delete:(id)=>{memory.delete(id);return requestResult(undefined,tx)}}}};return tx}};
+function requestResult(result,tx){const req={addEventListener(){}};setTimeout(()=>{req.result=result;req.onsuccess&&req.onsuccess({target:req});setTimeout(()=>{for(const fn of tx._listeners?.complete||[])fn();tx.oncomplete&&tx.oncomplete()},0)},5);return req}
+const fakeDB={objectStoreNames:{contains:k=>true},createObjectStore(k){},transaction(name,mode){const tx={_listeners:{},addEventListener(type,fn){(this._listeners[type]??=[]).push(fn)},objectStore(n){return{getAll:()=>requestResult([...memory.values()],tx),get:(id)=>requestResult(memory.get(id),tx),put:(x)=>{memory.set(x.id,x);return requestResult(x.id,tx)},delete:(id)=>{memory.delete(id);return requestResult(undefined,tx)}}}};return tx}};
 Object.defineProperty(window,'indexedDB',{configurable:true,value:{open:()=>{const req={};setTimeout(()=>{req.result=fakeDB;req.onupgradeneeded?.();req.onsuccess?.()},6);return req}}});
 '''
 html=f'<!doctype html><html lang="en"><head><base href="{BASE}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>{(PROJECT/"styles.css").read_text(encoding="utf-8")}</style></head><body><div id="app"></div></body></html>'

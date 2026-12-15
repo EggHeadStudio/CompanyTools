@@ -26,6 +26,15 @@ def launch_options():
     return options
 
 
+def discard_dirty_modal(page):
+    expected=page.evaluate("async()=> (await import('./src/i18n.js')).t('Leave this page with unsaved changes?',document.documentElement.lang)")
+    messages=[]
+    page.once('dialog',lambda dialog:(messages.append(dialog.message),dialog.accept()))
+    page.locator("[data-action='close-modal']").click()
+    assert messages==[expected], 'Unsaved modal discard confirmation was missing or untranslated'
+    assert page.locator('#modal-root .modal').count()==0
+
+
 def snapshot(page, root):
     return page.evaluate("""rootSelector => {
       const root = document.querySelector(rootSelector);
@@ -142,7 +151,7 @@ with sync_playwright() as playwright:
         assert page.locator("#modal-root .modal").is_visible()
         assert page.locator('[data-form="client"] input, [data-form="client"] textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])") == client_values, f"Client modal values changed in {locale}"
     page.locator("[data-interface-language]").first.select_option("en")
-    page.locator("[data-action='close-modal']").click()
+    discard_dirty_modal(page)
     page.locator("[data-action='edit-client']").first.click()
     edit_rows = snapshot(page, "#modal-root .modal")
     for locale in LOCALES:
@@ -200,7 +209,7 @@ with sync_playwright() as playwright:
         assert_translated(page, item_modal_rows, "#modal-root .modal", locale, "new-item-modal")
         assert page.locator('[data-form="item"] input, [data-form="item"] textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])") == item_values, f"Catalog modal values changed in {locale}"
     page.locator("[data-interface-language]").first.select_option("en")
-    page.locator("[data-action='close-modal']").click()
+    discard_dirty_modal(page)
     page.locator("[data-action='edit-item']").first.click()
     for locale in LOCALES:
         page.locator("[data-interface-language]").first.select_option(locale)
@@ -251,6 +260,11 @@ with sync_playwright() as playwright:
 
     screenshots = Path(tempfile.mkdtemp(prefix="invoicepico-a3-1-visual-"))
     print("A3.1 acceptance: responsive sweep", flush=True)
+    discard_messages=page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.LANGUAGES.map(l=>m.t('Leave this page with unsaved changes?',l.code))}")
+    def accept_review_discard(dialog):
+        assert dialog.message in discard_messages, 'Unexpected confirmation during responsive review'
+        dialog.accept()
+    page.on('dialog',accept_review_discard)
     page.locator(".toast").evaluate_all("els=>els.forEach(el=>el.remove())")
     for route, heading in ROUTES.items():
         page.evaluate("r=>location.hash='#/app/'+r", route)
