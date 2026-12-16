@@ -1,8 +1,8 @@
 # InvoicePico development status
 
-**Status reviewed:** 12 December 2026
+**Status reviewed:** 16 December 2026
 
-**Current translation catalog:** 993 source keys in each of 23 locales after B.4.2 (931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 1,161 source keys in each of 23 locales after C.2 (1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
 ## Release Closure A.4 — final engineering localization acceptance
 
@@ -177,3 +177,15 @@ Commercial launch remains unauthorized. Physical barcode print/bank-reader tests
 Browser persistence returned not granted -> denied in the real isolated test; grant/unsupported/error variants are controlled mocks. Diagnostics are limited logical checks, not a financial audit. Transaction completion, persistence permission and leave-page dialogs cannot guarantee survival after power loss, site-data deletion or device loss. Physical iOS/Android, native-speaker review and live deployment were not performed. C.2 backup redesign, guided recovery and explicit cross-origin migration remain unstarted. No Git commit or push was performed.
 
 See [C.1 completion report](RELEASE_CLOSURE_C_1_REPORT.md), [storage reliability model](LOCAL_STORAGE_RELIABILITY_MODEL.md) and [test evidence](evidence/c1/regression-results.json). The preceding B-phase global matrix remains historical evidence and is not presented as a fresh C.1 global-matrix run.
+
+## Release Closure C.2 - verified encrypted backups and safe restore
+
+**Status: COMPLETE for scoped local engineering acceptance (2026-12-16).** Normal backup creation coordinates pending saves and exports the committed workspace. Separately labelled session recovery warns about excluded unsubmitted forms. File-only verification checks authenticated readability, supported structure and financial relationships without importing or changing preferences. A localized review precedes explicit atomic restoration into a new workspace, with duplicate-file protection, idempotent retries, cancellation and rollback. Existing workspaces, financial histories, issued/reminder snapshots, recurring links and per-document languages are preserved through reload and offline restart.
+
+New exports use v2 with an encrypted manifest, authenticated header, PBKDF2-SHA-256 at 600,000 iterations and AES-256-GCM; original v1 files remain readable with their original profile. No passwords or records are uploaded or persisted outside the existing local database/user-selected encrypted file. IndexedDB schema remains 1; shell cache is v0.9.34. All three tiers support the workflow. The merged catalog contains **1,161 keys in each of 23 locales**, including 37 new C.2 keys.
+
+**Verification:** 156/156 Node tests, static checks, `git diff --check`, all 30 scoped browser suites, final affected reruns, 552 C.2 plan/locale/width cases and 230 localized-state cases passed. Tests include independent Node decryption and a frozen v1 fixture, actual transaction abort/quota failure, concurrent restore/idempotency, exact history preservation, searchable PDF and independently decoded QR, two genuinely different origins with manual encrypted-file transfer, offline restart, and 25/1,000/10,000-record performance measurements. The historical 7,544-case global localization matrix was not repeated for C.2. Controlled error mocks and physical/live/security-review limits are identified in the report.
+
+File verification and successful local restore do not guarantee future retention or physical disk durability. Independent native-speaker/security review, physical-device/live deployment and existing legal/bank-acceptance gates remain outstanding. C.3 and C.4 were not started. No Git commit, push or deployment was performed. The C.1 statement above that C.2 was unstarted describes that earlier checkpoint and is superseded here.
+
+See [C.2 completion report](RELEASE_CLOSURE_C_2_REPORT.md), [encrypted format specification](ENCRYPTED_BACKUP_FORMAT_SPEC.md), [recovery and migration guide](BACKUP_RECOVERY_AND_MIGRATION_GUIDE.md), [security and compatibility](BACKUP_SECURITY_AND_COMPATIBILITY.md) and [browser test results](evidence/c2/regression-results.json).

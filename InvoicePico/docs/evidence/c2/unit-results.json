@@ -1,0 +1,16 @@
+{
+  "command": "npm.cmd test",
+  "exitCode": 0,
+  "seconds": 13.2,
+  "summary": [
+    "✔ B.3.3.1 PDF engine dependencies, Unicode fonts, and offline shell stay locally bundled (33.7763ms)",
+    "ℹ tests 156",
+    "ℹ suites 0",
+    "ℹ pass 156",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 10834.1251"
+  ]
+}

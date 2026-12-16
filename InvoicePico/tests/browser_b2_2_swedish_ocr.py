@@ -278,6 +278,9 @@ with sync_playwright() as p:
     page.wait_for_selector('.toast.error')
     page.locator('#backup-import-password').fill('B22 synthetic backup passphrase')
     page.locator('[data-form="backup-import"] button[type="submit"]').click()
+    page.wait_for_selector('[data-action="confirm-backup-restore"]')
+    if page.locator('#backup-review-ack').count():page.locator('#backup-review-ack').check()
+    page.locator('[data-action="confirm-backup-restore"]').click()
     page.wait_for_function("location.hash==='#/app/dashboard'")
     restored=page.evaluate('''async sourceId=>{
       const db=await import('./src/db.js'),model=await import('./src/model.js');

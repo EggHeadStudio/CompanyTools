@@ -1,0 +1,10 @@
+{
+  "format": "invoicepico.encrypted-backup",
+  "version": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 240000,
+  "cipher": "AES-256-GCM",
+  "salt": "ABEiM0RVZneImaq7zN3u/w==",
+  "iv": "ABEiM0RVZneImaq7",
+  "data": "v1Y7OUz28H5zs0xqp0zKjqwJyLXSULNh+2J9W8kTiTRo2a6Mzpu1+dxIG9Wgo+N7xVsyiO8dGcX0bKBZojdXbxicWjtGPmZym8vcMGldWctVVGM4INIq+HpMlfei/6TqXP5oX/wGyIRfg+WUIpSsscX+kRTxJte7cMA2+mtKLdWuFEGh6aX1jDmkGoEhNhRHce5C2W2EmaLjlvNBb7EUdMBqdAdNvFc2eQ8egonW6R2mY54rCpRbRljMj1YOwuX2phHdaEC+c1PmNDKMiiuoHO07+MQR3vMu5EMAiGMM92Ux5Rr2z7jMOXshUIP6GHfxHU1yso2ioXJ7YRQDmo683puyDJnocFEJo0PNeFOvg+NmETG7A020HKBx1J1r6acRO7oqevDtkcIL/lykPbcCDVk7Sv/4HNBuZMrwQIyirsNrXPsSRDgwWrGtB22dUmdWjujJUBEDIph4x4bZiWUdgfF76DEr4K7fJuZEoXgJRSJxRILpsm3olOhBhKO32x2WhioDpUJ4ulEt+6MOm0hePEq13WIqNzgRVn8eIRSfrziKOXkbx2eHUfas8HO9zp0AX3lpKyxS6ZJ08CWvxf2V16Wfa/6Wet5bHo1iY+2+V2IxlPZZnYGVuFcL0cRuQS283Jv+NgLHzGiLljg0dvsnuLoWJIggGVNm4uI5oA=="
+}

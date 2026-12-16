@@ -204,8 +204,11 @@ with sync_playwright() as playwright:
     page.locator("[data-interface-language]").first.select_option("fi")
     page.locator("#backup-file").set_input_files({"name": "synthetic-a32.ipbackup", "mimeType": "application/json", "buffer": backup_contents.encode("utf-8")})
     page.locator("#backup-import-password").fill("Synthetic-only-a32-passphrase")
-    restore_notice = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Encrypted workspace restored as a new local copy.','fi')}")
+    restore_notice = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Backup restored and reread. Existing workspaces were not changed.','fi')}")
     page.locator('[data-form="backup-import"] button[type="submit"]').click()
+    page.wait_for_selector('[data-action="confirm-backup-restore"]')
+    if page.locator('#backup-review-ack').count():page.locator('#backup-review-ack').check()
+    page.locator('[data-action="confirm-backup-restore"]').click()
     page.wait_for_function("location.hash==='#/app/dashboard'")
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected", arg=restore_notice)
     restored = page.evaluate('''async()=>{

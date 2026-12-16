@@ -1,3 +1,4 @@
+import {C2_TRANSLATIONS} from './i18n-c2.js';
 import {C1_TRANSLATIONS} from './i18n-c1.js';
 /* Local, extensible i18n primitives. English source keys are stable; locale names stay native. */
 import {EXTRA_TRANSLATIONS} from './i18n-extra.js';
@@ -422,6 +423,7 @@ export function translateDom(root,locale){
 }
 export {A1_PUBLIC_KEYS,A2_EDITOR_KEYS,A3_1_KEYS,A3_2_KEYS};
 for(const [locale,entries] of Object.entries(C1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(C2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 export const CORE_TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);
 export const TRANSLATION_SOURCE_KEYS=[...new Set(Object.values(COMMON).flatMap(entries=>Object.keys(entries)))];
 // Locale-only source phrases are canonical English keys, not translations supplied

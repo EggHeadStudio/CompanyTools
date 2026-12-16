@@ -1,0 +1,2 @@
+import {encryptBackup,verifyBackup} from './backup-crypto.js';
+self.onmessage=async({data})=>{try{const result=data.kind==='encrypt'?await encryptBackup(data.workspace,data.password,data.preferences,{...data.options,onTiming:timings=>self.postMessage({timings})}):await verifyBackup(data.text,data.password);self.postMessage({result})}catch(error){self.postMessage({error:{code:error.code||'backup-invalid'}})}finally{self.close()}};

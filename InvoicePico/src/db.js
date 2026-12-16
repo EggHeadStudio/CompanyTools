@@ -2,6 +2,7 @@
 import {allocateUniquePaymentReference,sanitizePaymentReference,sanitizePaymentReferenceSequence,createInvoiceDraftFromQuote,transitionQuoteStatus,createInvoicePaymentEntry,createInvoicePaymentReversal,calculateInvoiceFinancialSummary,creditNoteTotalMinorUnits,creditNoteFinancialSummary,createCreditNoteFromInvoice,validateCreditNoteForIssue,isValidCalendarDate,today} from './model.js';
 import {makePaymentReminderSnapshot,resolvePaymentReminderEligibility} from './payment-reminders.js';
 import {generateRecurringInvoiceDraft,sanitizeRecurringTemplate,recurrencePeriods} from './recurring-invoices.js';
+import {validateBackupWorkspace} from './backup-validation.js';
 import {assertStoredDocumentLinks,trackStorageWrite,storageConnection,storageFailure,mergeStoredWorkspace,normalizeStorageEstimate,requestStoragePersistence,storageHealth,inspectStorage} from './storage-health.js';
 const DB_NAME='invoicepico-local-v1', VERSION=1, STORE='workspaces';
 let dbPromise;
@@ -40,6 +41,18 @@ function operation(kind,mode,fn){return openDB().then(db=>new Promise((resolve,r
 }));}
 export const listWorkspaces=()=>operation('List','readonly',s=>s.getAll());
 export const readWorkspace=id=>operation('Read','readonly',s=>s.get(id));
+export async function restoreBackupWorkspace(candidate,{fingerprint,operationId,allowDuplicate=false,signal}={}){
+ const snapshot=structuredClone(candidate);await validateBackupWorkspace(snapshot);if(signal?.aborted)throw Object.assign(new Error('Cancelled'),{name:'AbortError',code:'backup-cancelled'});if(typeof fingerprint!=='string'||fingerprint.length!==44||typeof operationId!=='string'||!operationId||operationId.length>120||typeof allowDuplicate!=='boolean'||!snapshot.id?.startsWith('local-'))throw Object.assign(new Error('Invalid restore review'),{code:'backup-invalid'});
+ delete snapshot._storageRevision;delete snapshot.__backupPreferences;snapshot._storageRevision=1;snapshot.backupRestore={validatedSchema:2,fingerprint,operationId,requestedAt:new Date().toISOString()};
+ const db=await openDB();if(signal?.aborted)throw Object.assign(new Error('Cancelled'),{name:'AbortError',code:'backup-cancelled'});return new Promise((resolve,reject)=>{let result,failure;const tx=storageTransaction(db,'readwrite'),store=tx.objectStore(STORE),request=store.getAll();
+  const stop=error=>{failure||=error;tx.storageFailure||=error;abortStorageTransaction(tx)};const cancel=()=>stop(Object.assign(new Error('Cancelled'),{name:'AbortError',code:'backup-cancelled'}));signal?.addEventListener('abort',cancel,{once:true});
+  request.onsuccess=()=>{const all=request.result,previous=all.find(w=>w.backupRestore?.operationId===operationId);if(previous){if(previous.backupRestore.fingerprint!==fingerprint){stop(Object.assign(new Error('Restore operation conflict'),{code:'storage-conflict'}));return}result={workspace:previous,idempotent:true};return}
+   if(all.some(w=>w.id===snapshot.id)){stop(Object.assign(new Error('Restore destination changed'),{code:'storage-conflict'}));return}
+   if(!allowDuplicate&&all.some(w=>w.backupRestore?.fingerprint===fingerprint)){stop(Object.assign(new Error('Backup was already restored'),{code:'backup-duplicate'}));return}
+   try{const add=store.add(snapshot);add.onerror=()=>stop(add.error);result={workspace:snapshot,idempotent:false}}catch(error){stop(error)}
+  };request.onerror=()=>stop(request.error);tx.oncomplete=()=>{signal?.removeEventListener('abort',cancel);rememberWorkspace(result.workspace);resolve(result)};tx.onabort=()=>{signal?.removeEventListener('abort',cancel);reject(failure||tx.storageFailure||tx.error||new DOMException('Restore aborted','AbortError'))};tx.onerror=()=>reject(failure||tx.storageFailure||tx.error||new Error('Restore failed'));
+ })
+}
 export function writeWorkspace(workspace){return openDB().then(db=>new Promise((resolve,reject)=>{
  let tx,failure;const snapshot=structuredClone(workspace);
  try{tx=storageTransaction(db,'readwrite');const store=tx.objectStore(STORE),request=store.get(snapshot.id);

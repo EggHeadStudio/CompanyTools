@@ -1,0 +1,14 @@
+{
+  "context": "After the final workspace, organization, locale, date and reversal shape-validation guards",
+  "baseUrl": "http://127.0.0.1:8766/InvoicePico/",
+  "runnerExitCode": 0,
+  "execution": "Sequential PowerShell invocation; stop on first nonzero script exit",
+  "scripts": [
+    {"script": "browser_c2_backup_recovery.py", "exitCode": 0},
+    {"script": "browser_c2_origin_migration.py", "exitCode": 0},
+    {"script": "browser_c2_atomic_performance.py", "exitCode": 0},
+    {"script": "browser_c2_export_safety.py", "exitCode": 0}
+  ],
+  "unitAndStaticEvidence": "unit-static-results.json",
+  "note": "Durations were not separately captured in this last invocation. Each script rewrote its own scoped evidence JSON on success."
+}
