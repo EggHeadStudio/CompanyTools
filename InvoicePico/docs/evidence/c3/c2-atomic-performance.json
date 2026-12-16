@@ -1,0 +1,81 @@
+{
+  "atomic": {
+    "cancelBeforeWrite": true,
+    "cancelDuringWrite": true,
+    "quotaRollback": true,
+    "concurrentIdempotency": true,
+    "duplicateFileBlocked": true,
+    "staleDestinationBlocked": true,
+    "explicitCopy": true,
+    "legacyUiAndReload": true
+  },
+  "performance": [
+    {
+      "records": 25,
+      "preparationMs": 4,
+      "encryptionMs": 426,
+      "fileBytes": 57588,
+      "encryptionPhases": {
+        "validationMs": 5,
+        "derivationMs": 107,
+        "encryptionAndEncodingMs": 2
+      },
+      "decryptionPhases": {
+        "derivationMs": 103,
+        "decryptionMs": 1,
+        "structuralVerificationMs": 8
+      },
+      "verificationIncludingDecryptionMs": 327,
+      "restoreValidationAndTransactionMs": 12,
+      "postRestoreMs": 2,
+      "mainThreadTicks": 47,
+      "maxObservedTickGapMs": 23,
+      "heapBytes": 16100000
+    },
+    {
+      "records": 1000,
+      "preparationMs": 23,
+      "encryptionMs": 392,
+      "fileBytes": 1267725,
+      "encryptionPhases": {
+        "validationMs": 25,
+        "derivationMs": 104,
+        "encryptionAndEncodingMs": 26
+      },
+      "decryptionPhases": {
+        "derivationMs": 140,
+        "decryptionMs": 1,
+        "structuralVerificationMs": 57
+      },
+      "verificationIncludingDecryptionMs": 522,
+      "restoreValidationAndTransactionMs": 52,
+      "postRestoreMs": 22,
+      "mainThreadTicks": 58,
+      "maxObservedTickGapMs": 50,
+      "heapBytes": 16100000
+    },
+    {
+      "records": 10000,
+      "preparationMs": 232,
+      "encryptionMs": 922,
+      "fileBytes": 12487742,
+      "encryptionPhases": {
+        "validationMs": 192,
+        "derivationMs": 112,
+        "encryptionAndEncodingMs": 297
+      },
+      "decryptionPhases": {
+        "derivationMs": 157,
+        "decryptionMs": 12,
+        "structuralVerificationMs": 536
+      },
+      "verificationIncludingDecryptionMs": 2224,
+      "restoreValidationAndTransactionMs": 506,
+      "postRestoreMs": 275,
+      "mainThreadTicks": 204,
+      "maxObservedTickGapMs": 321,
+      "heapBytes": 16100000
+    }
+  ],
+  "memoryCaveat": "Chromium optional heap estimate; no peak-memory or physical-device guarantee"
+}

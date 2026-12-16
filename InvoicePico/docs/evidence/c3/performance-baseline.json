@@ -1,0 +1,41 @@
+{
+  "label": "baseline",
+  "method": "Three fresh isolated profiles, same local server/viewport, no CPU/network throttling; wall clock includes networkidle wait. Heap is optional main-context estimate, not peak.",
+  "samples": [
+    {
+      "coldLandingMs": 1436.7,
+      "settingsNavigationMs": 192.5,
+      "offlineSettingsRestartMs": 947.3,
+      "localization2300LookupsMs": 1.2999999970197678,
+      "storageHealthMs": 6.5,
+      "heapBytes": 13400000
+    },
+    {
+      "coldLandingMs": 1170.4,
+      "settingsNavigationMs": 177.2,
+      "offlineSettingsRestartMs": 1020.7,
+      "localization2300LookupsMs": 1.4000000059604645,
+      "storageHealthMs": 5.4000000059604645,
+      "heapBytes": 11900000
+    },
+    {
+      "coldLandingMs": 1316.5,
+      "settingsNavigationMs": 164.0,
+      "offlineSettingsRestartMs": 936.6,
+      "localization2300LookupsMs": 2.1000000089406967,
+      "storageHealthMs": 5.0999999940395355,
+      "heapBytes": 11900000
+    }
+  ],
+  "medians": {
+    "coldLandingMs": 1316.5,
+    "settingsNavigationMs": 177.2,
+    "offlineSettingsRestartMs": 947.3,
+    "localization2300LookupsMs": 1.4,
+    "storageHealthMs": 5.4,
+    "heapBytes": 11900000
+  },
+  "applicationJsBytes": 4119436,
+  "vendorJsBytes": 1283539,
+  "sharedJsBytes": 0
+}

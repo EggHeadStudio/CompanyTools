@@ -1,3 +1,4 @@
+import {escapeHtml} from '../../CompanyToolsCore/src/v1/ui.js';
 import {startBackupJob} from './backup-jobs.js';
 import {backupReviewMarkup,backupGuidanceMarkup,BACKUP_ERROR_KEYS} from './backup-ui.js';
 import {remapBackupWorkspace,validateBackupWorkspace} from './backup-validation.js';
@@ -30,7 +31,7 @@ let ws=null, workspaces=[], route='', docFilter='all',paymentFilter='all',docSea
 let pendingReminderForm=null,pendingRecurringReview=null;
 const previewViewers={settings:{pages:[],page:0,zoom:1,pan:{x:0,y:0},drag:null,token:0},editor:{pages:[],page:0,zoom:1,pan:{x:0,y:0},drag:null,token:0}};
 let saveTimer=null, writeQueue=Promise.resolve(), savePending=false,toastTimer=null,renderedOnce=false,activeViewTransition=null,activeUserToken='',pendingPaymentForm=null,pendingCreditNoteForm=null,pendingCreditAllocationForm=null;
-const h=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h=escapeHtml;
 const tx=source=>h(t(source,interfaceLanguage));
 const txSpan=source=>`<span data-i18n-key="${h(source)}">${tx(source)}</span>`;
 const val=v=>h(v??'');

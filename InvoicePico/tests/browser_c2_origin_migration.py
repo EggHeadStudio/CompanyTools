@@ -1,5 +1,5 @@
 """Manual encrypted file portability between genuinely different browser origins."""
-import base64,json,shutil,tempfile,threading
+import base64,json,shutil,tempfile,threading,subprocess
 from contextlib import contextmanager
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -15,7 +15,7 @@ def serve(root):
     try:yield f'http://127.0.0.1:{server.server_port}'
     finally:server.shutdown();thread.join(timeout=3);server.server_close()
 with tempfile.TemporaryDirectory(prefix='invoicepico-c2-origin-') as temp:
-    temp=Path(temp);published=temp/'site-b/CompanyTools/InvoicePico';shutil.copytree(ROOT,published,ignore=shutil.ignore_patterns('.git','node_modules','tests','docs','__pycache__'))
+    temp=Path(temp);published=temp/'site-b/CompanyTools/InvoicePico';subprocess.run(['node',str(ROOT.parent/'scripts/build-static.mjs'),str(temp/'site-b/CompanyTools')],check=True)
     with serve(ROOT.parent) as origin_a,serve(temp/'site-b') as origin_b,sync_playwright() as p:
         assert origin_a!=origin_b
         browser=p.chromium.launch(headless=True);context=browser.new_context(accept_downloads=True,reduced_motion='reduce');a=context.new_page();b=context.new_page();errors=[];a.on('pageerror',lambda e:errors.append(str(e)));b.on('pageerror',lambda e:errors.append(str(e)))

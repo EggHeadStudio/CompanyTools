@@ -1,10 +1,11 @@
+import {INVOICEPICO_CONFIG} from './app-config.js';
 /* Small audited IndexedDB adapter: no cloud copies or usage-based storage bills. */
 import {allocateUniquePaymentReference,sanitizePaymentReference,sanitizePaymentReferenceSequence,createInvoiceDraftFromQuote,transitionQuoteStatus,createInvoicePaymentEntry,createInvoicePaymentReversal,calculateInvoiceFinancialSummary,creditNoteTotalMinorUnits,creditNoteFinancialSummary,createCreditNoteFromInvoice,validateCreditNoteForIssue,isValidCalendarDate,today} from './model.js';
 import {makePaymentReminderSnapshot,resolvePaymentReminderEligibility} from './payment-reminders.js';
 import {generateRecurringInvoiceDraft,sanitizeRecurringTemplate,recurrencePeriods} from './recurring-invoices.js';
 import {validateBackupWorkspace} from './backup-validation.js';
 import {assertStoredDocumentLinks,trackStorageWrite,storageConnection,storageFailure,mergeStoredWorkspace,normalizeStorageEstimate,requestStoragePersistence,storageHealth,inspectStorage} from './storage-health.js';
-const DB_NAME='invoicepico-local-v1', VERSION=1, STORE='workspaces';
+const {databaseName:DB_NAME,schemaVersion:VERSION,storeName:STORE}=INVOICEPICO_CONFIG.storage;
 let dbPromise;
 const storageBaselines=new Map();
 function rememberWorkspace(workspace){if(!workspace?.id)return;const key=workspace.id+'@'+(workspace._storageRevision||0);storageBaselines.set(key,structuredClone(workspace));const keys=[...storageBaselines.keys()].filter(item=>item.startsWith(workspace.id+'@'));while(keys.length>4)storageBaselines.delete(keys.shift());if(storageBaselines.size>16)storageBaselines.delete(storageBaselines.keys().next().value)}

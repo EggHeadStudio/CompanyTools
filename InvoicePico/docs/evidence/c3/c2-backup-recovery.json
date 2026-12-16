@@ -1,0 +1,35 @@
+{
+  "plans": [
+    {
+      "plan": "simple",
+      "exactHistory": true,
+      "rollback": true,
+      "fileOnlyNoWrites": true,
+      "searchablePdf": true,
+      "independentQrDecode": true,
+      "offline": true,
+      "pageErrors": []
+    },
+    {
+      "plan": "advanced",
+      "exactHistory": true,
+      "rollback": true,
+      "fileOnlyNoWrites": true,
+      "searchablePdf": true,
+      "independentQrDecode": true,
+      "offline": true,
+      "pageErrors": []
+    },
+    {
+      "plan": "entrepreneur",
+      "exactHistory": true,
+      "rollback": true,
+      "fileOnlyNoWrites": true,
+      "searchablePdf": true,
+      "independentQrDecode": true,
+      "offline": true,
+      "pageErrors": []
+    }
+  ],
+  "uiCases": 552
+}

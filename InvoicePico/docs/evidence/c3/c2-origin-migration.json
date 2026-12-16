@@ -1,0 +1,13 @@
+{
+  "differentOrigins": true,
+  "originAPath": "/InvoicePico/",
+  "originBPath": "/CompanyTools/InvoicePico/",
+  "directDatabaseAccessDenied": true,
+  "fileOnlyNoWrites": true,
+  "explicitRestore": true,
+  "sourcePreserved": true,
+  "outstandingMinorUnits": 65000,
+  "searchablePdf": true,
+  "offlineRestart": true,
+  "pageErrors": []
+}

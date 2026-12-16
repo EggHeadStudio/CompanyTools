@@ -22,16 +22,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Assemble static Company Tools site
-        run: |
-          set -eu
-          mkdir -p publish/InvoicePico
-          cp InvoicePico/index.html InvoicePico/styles.css InvoicePico/sw.js InvoicePico/manifest.webmanifest publish/InvoicePico/
-          cp -R InvoicePico/src InvoicePico/assets publish/InvoicePico/
-          if [ -d InvoicePico/locales ]; then cp -R InvoicePico/locales publish/InvoicePico/; fi
-          cat > publish/index.html <<'HTML'
-          <!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./InvoicePico/"><title>Company Tools</title><a href="./InvoicePico/">Open InvoicePico</a></html>
-          HTML
-          test -f publish/InvoicePico/index.html
+        run: node scripts/build-static.mjs publish
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

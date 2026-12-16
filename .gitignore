@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 node_modules/
 dist/
+/publish/
 coverage/
 *.log
 .env

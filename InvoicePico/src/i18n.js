@@ -1,3 +1,5 @@
+import {INVOICEPICO_CONFIG} from './app-config.js';
+import {languageMetadata,negotiateLanguage,lookupTranslation} from '../../CompanyToolsCore/src/v1/i18n.js';
 import {C2_TRANSLATIONS} from './i18n-c2.js';
 import {C1_TRANSLATIONS} from './i18n-c1.js';
 /* Local, extensible i18n primitives. English source keys are stable; locale names stay native. */
@@ -18,9 +20,7 @@ import {B4_2_KEYS,B4_2_TRANSLATIONS} from './i18n-b4-2.js';
 import {B4_3_1_KEYS,B4_3_1_TRANSLATIONS} from './i18n-b4-3-1.js';
 import {B4_3_2_KEYS,B4_3_2_TRANSLATIONS} from './i18n-b4-3-2.js';
 import {B4_4_1_KEYS,B4_4_1_TRANSLATIONS,B4_4_1_EXTRA} from './i18n-b4-4-1.js';
-export const LANGUAGES = [
-  ['en','English','en-GB'],['fi','Suomi','fi-FI'],['et','Eesti','et-EE'],['sv','Svenska','sv-SE'],['nb','Norsk bokmål','nb-NO'],['da','Dansk','da-DK'],['de','Deutsch','de-DE'],['es','Español','es-ES'],['tr','Türkçe','tr-TR'],['fr','Français','fr-FR'],['it','Italiano','it-IT'],['nl','Nederlands','nl-NL'],['pl','Polski','pl-PL'],['pt-PT','Português (Portugal)','pt-PT'],['pt-BR','Português (Brasil)','pt-BR'],['uk','Українська','uk-UA'],['cs','Čeština','cs-CZ'],['sk','Slovenčina','sk-SK'],['hu','Magyar','hu-HU'],['ro','Română','ro-RO'],['el','Ελληνικά','el-GR'],['lt','Lietuvių','lt-LT'],['lv','Latviešu','lv-LV']
-].map(([code,name,locale])=>({code,name,locale,dir:'ltr'}));
+export const LANGUAGES = INVOICEPICO_CONFIG.languages;
 
 const COMMON = {
   en:{'Interface language':'Interface language','Document language':'Document language','Default document language':'Default document language','Language & Region':'Language & Region','Dashboard':'Dashboard','Documents':'Documents','Clients':'Clients','Items & services':'Items & services','Scan & import':'Scan & import','Backups':'Backups','Settings':'Settings','Plans & billing':'Plans & billing','Help & privacy':'Help & privacy','Home':'Home','Create':'Create','More':'More','Save':'Save','Cancel':'Cancel','Save settings':'Save settings','New invoice':'New invoice','Invoice':'Invoice','Quote':'Quote','Credit note':'Credit note','Receipt':'Receipt','Payroll statement':'Payroll statement','Draft':'Draft','Sent':'Sent','Paid':'Paid','Overdue':'Overdue','Cancelled':'Cancelled','FROM':'FROM','BILL TO':'BILL TO','Issued':'Issued','Due date':'Due date','Reference':'Reference','Currency':'Currency','DESCRIPTION':'DESCRIPTION','QTY':'QTY','UNIT PRICE':'UNIT PRICE','TAX':'TAX','AMOUNT':'AMOUNT','Subtotal':'Subtotal','Line discounts':'Line discounts','Invoice discount':'Invoice discount','Gross pay':'Gross pay','Deductions':'Deductions','NET PAY':'NET PAY','TOTAL DUE':'TOTAL DUE','TOTAL PAID':'TOTAL PAID','QUOTE TOTAL':'QUOTE TOTAL','TOTAL CREDIT':'TOTAL CREDIT','PAYMENT TERMS':'PAYMENT TERMS','PAYMENT DETAILS':'PAYMENT DETAILS','NOTES':'NOTES','Page {page} of {total}':'Page {page} of {total}'},
@@ -271,22 +271,18 @@ for(const [locale,entries] of Object.entries(B4_4_1_TRANSLATIONS))Object.assign(
 for(const [locale,entries] of Object.entries(B4_4_1_EXTRA))Object.assign(COMMON[locale],entries);
 for(const {code} of LANGUAGES)COMMON[code]['Page 1 of 1']=t('Page {page} of {total}',code,{page:1,total:1});
 
-export const DEFAULT_LANGUAGE='en';
+export const DEFAULT_LANGUAGE=INVOICEPICO_CONFIG.defaultLanguage;
 export const LANGUAGE_STORAGE_KEY='invoicepico_interface_language';
-export const languageByCode=code=>LANGUAGES.find(x=>x.code===code)||LANGUAGES[0];
+export const languageByCode=code=>languageMetadata(LANGUAGES,code,DEFAULT_LANGUAGE);
 export function detectLanguage(preferred=globalThis.navigator?.languages||[]){
-  for(const candidate of preferred){const raw=String(candidate).replace('_','-');const exact=LANGUAGES.find(x=>x.code.toLowerCase()===raw.toLowerCase()||x.locale.toLowerCase()===raw.toLowerCase());if(exact)return exact.code;const base=raw.split('-')[0].toLowerCase();if(base==='no')return 'nb';if(base==='pt')return raw.toLowerCase()==='pt-br'?'pt-BR':'pt-PT';const match=LANGUAGES.find(x=>x.code===base);if(match)return match.code}
-  return DEFAULT_LANGUAGE;
+  return negotiateLanguage(preferred,LANGUAGES,DEFAULT_LANGUAGE,{no:'nb',pt:'pt-PT'});
 }
 export function storedInterfaceLanguage(storage=globalThis.localStorage){
   try{const saved=storage?.getItem(LANGUAGE_STORAGE_KEY);if(LANGUAGES.some(x=>x.code===saved))return saved;const detected=detectLanguage();storage?.setItem(LANGUAGE_STORAGE_KEY,detected);return detected}catch{return DEFAULT_LANGUAGE}
 }
 export function saveInterfaceLanguage(code,storage=globalThis.localStorage){const safe=LANGUAGES.some(x=>x.code===code)?code:DEFAULT_LANGUAGE;try{storage?.setItem(LANGUAGE_STORAGE_KEY,safe)}catch{}return safe}
 export function t(source,locale=DEFAULT_LANGUAGE,params={}){
-  const translated=COMMON[locale]?.[source]??COMMON.en[source];
-  if(translated===undefined&&['localhost','127.0.0.1'].includes(globalThis.location?.hostname)){const warning=`Missing i18n key: ${source}`;if(!MISSING_KEYS.has(warning)){MISSING_KEYS.add(warning);console.warn(warning)}}
-  const template=translated??source;
-  return String(template).replace(/\{(\w+)\}/g,(_,key)=>String(params[key]??`{${key}}`));
+  return lookupTranslation(COMMON,source,locale,INVOICEPICO_CONFIG.defaultLanguage,params,key=>{if(['localhost','127.0.0.1'].includes(globalThis.location?.hostname)){const warning=`Missing i18n key: ${key}`;if(!MISSING_KEYS.has(warning)){MISSING_KEYS.add(warning);console.warn(warning)}}});
 }
 export const hasTranslation=(key,locale)=>Object.hasOwn(COMMON[locale]||{},key);
 export function plural(count,forms,locale=DEFAULT_LANGUAGE){const rule=new Intl.PluralRules(languageByCode(locale).locale).select(count);return forms[rule]??forms.other??forms.one??''}

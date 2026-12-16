@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix='invoicepico-pages-offline-') as tempora
     root=Path(temporary)
     published=root/'CompanyTools'/'InvoicePico'
     ignored=shutil.ignore_patterns('.git','node_modules','tests','docs','__pycache__','.pytest_cache')
-    shutil.copytree(PROJECT,published,ignore=ignored)
+    subprocess.run(['node',str(PROJECT.parent/'scripts/build-static.mjs'),str(root/'CompanyTools')],check=True)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
     thread=threading.Thread(target=server.serve_forever,daemon=True)
     thread.start()
