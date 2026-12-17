@@ -1,23 +1,29 @@
 """Actual HTTP-served SW release change, interrupted offline update, retained data and backup."""
-import hashlib,io,json,subprocess,tempfile,threading,zipfile
+import hashlib,io,json,os,re,subprocess,tempfile,threading,zipfile
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/c4';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('INVOICEPICO_UPDATE_OUTPUT',str(ROOT/'docs/evidence/c4')));OUT.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
     root=Path(temp);new_site=root/'new-site';old_site=root/'old-site';historical=root/'historical-source'
     subprocess.run(['node',str(ROOT.parent/'scripts/build-static.mjs'),str(new_site/'CompanyTools')],check=True,capture_output=True)
-    # Serve real committed C.3 code first, not current code with only an old cache label.
-    baseline=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT.parent,text=True).strip()
-    archive=subprocess.run(['git','archive','--format=zip','HEAD','InvoicePico','CompanyToolsCore','scripts/build-static.mjs'],cwd=ROOT.parent,capture_output=True,check=True).stdout
+    # Serve real committed previous-release code first, not current code with only an old cache label.
+    current_version=re.search(r"version:'([^']+)'",(ROOT/'src/app-config.js').read_text(encoding='utf-8')).group(1)
+    candidates=subprocess.check_output(['git','rev-list','-n','12','HEAD','--','InvoicePico/src/app-config.js'],cwd=ROOT.parent,text=True).splitlines()
+    baseline=next(commit for commit in candidates if re.search(r"version:'([^']+)'",subprocess.check_output(['git','show',commit+':InvoicePico/src/app-config.js'],cwd=ROOT.parent,text=True,encoding='utf-8')).group(1)!=current_version)
+    archive=subprocess.run(['git','archive','--format=zip',baseline,'InvoicePico','CompanyToolsCore','scripts','.github/workflows/deploy.yml'],cwd=ROOT.parent,capture_output=True,check=True).stdout
     with zipfile.ZipFile(io.BytesIO(archive)) as files:
         for item in files.infolist():
             parts=Path(item.filename).parts
             if '..' in parts:raise ValueError('Unsafe archive path')
-            take=len(parts)>1 and ((parts[0]=='InvoicePico' and (parts[1] in ('src','assets','locales') or item.filename in ('InvoicePico/index.html','InvoicePico/styles.css','InvoicePico/sw.js','InvoicePico/manifest.webmanifest'))) or (parts[0]=='CompanyToolsCore' and parts[1]=='src') or item.filename=='scripts/build-static.mjs')
+            take=len(parts)>1 and ((parts[0]=='InvoicePico' and (parts[1] in ('src','assets','locales') or item.filename in ('InvoicePico/index.html','InvoicePico/styles.css','InvoicePico/sw.js','InvoicePico/manifest.webmanifest'))) or (parts[0]=='CompanyToolsCore' and parts[1]=='src') or parts[0]=='scripts' or item.filename=='.github/workflows/deploy.yml')
             if take:files.extract(item,historical)
     subprocess.run(['node',str(historical/'scripts/build-static.mjs'),str(old_site/'CompanyTools')],check=True,capture_output=True)
+    old_version=re.search(r"version:'([^']+)'",(historical/'InvoicePico/src/app-config.js').read_text(encoding='utf-8')).group(1)
+    new_version=re.search(r"version:'([^']+)'",(ROOT/'src/app-config.js').read_text(encoding='utf-8')).group(1)
+    assert old_version!=new_version,'Update acceptance requires an actual committed previous release'
+    old_keys=int(subprocess.check_output(['node','--input-type=module','-e',f"import {{TRANSLATION_SOURCE_KEYS}} from '{(historical/'InvoicePico/src/i18n.js').as_uri()}';console.log(TRANSLATION_SOURCE_KEYS.length)"],text=True).strip())
     phase={'old':True,'unavailable':False}
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -40,8 +46,8 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True);context=browser.new_context(reduced_motion='reduce');page=context.new_page();base=f'http://127.0.0.1:{server.server_port}/CompanyTools/InvoicePico/'
-            page.goto(base);page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_url('**/#/app/dashboard');page.wait_for_function('!!navigator.serviceWorker.controller');page.wait_for_function("caches.keys().then(keys=>keys.includes('invoicepico-shell-v0.9.35'))")
-            old_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})");assert old_runtime=={'version':'0.9.35','keys':1161}
+            page.goto(base);page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_url('**/#/app/dashboard');page.wait_for_function('!!navigator.serviceWorker.controller');page.wait_for_function("version=>caches.keys().then(keys=>keys.includes('invoicepico-shell-v'+version))",arg=old_version)
+            old_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})");assert old_runtime=={'version':old_version,'keys':old_keys}
             before=page.evaluate("async()=>{const d=await import('./src/db.js');const w=await d.readWorkspace(localStorage.getItem('invoicepico_active'));return JSON.stringify(w)}")
             backup=page.evaluate("async()=>{const d=await import('./src/db.js'),b=await import('./src/backup.js'),w=await d.readWorkspace(localStorage.getItem('invoicepico_active'));return b.encryptBackup(w,'C4 synthetic update backup only')}")
             phase['old']=False;phase['unavailable']=True;context.set_offline(True)
@@ -54,18 +60,18 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
             while True:
                 try:
                     keys=page.evaluate('()=>caches.keys()')
-                    if 'invoicepico-shell-v0.9.36' in keys and 'invoicepico-shell-v0.9.35' not in keys:break
+                    if f'invoicepico-shell-v{new_version}' in keys and f'invoicepico-shell-v{old_version}' not in keys:break
                 except Exception as error:
                     if 'Execution context was destroyed' not in str(error):raise
                 if time.monotonic()>deadline:raise AssertionError('New cache did not activate')
                 page.wait_for_timeout(100)
             page.wait_for_timeout(500);page.wait_for_selector('main#page-content')
             new_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})")
-            if new_runtime!={'version':'0.9.36','keys':1166}:
-                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':'0.9.36','keys':1166},'result':'FAIL'},indent=2),encoding='utf-8')
-            assert new_runtime=={'version':'0.9.36','keys':1166},new_runtime
+            if new_runtime!={'version':new_version,'keys':1166}:
+                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1166},'result':'FAIL'},indent=2),encoding='utf-8')
+            assert new_runtime=={'version':new_version,'keys':1166},new_runtime
             assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")==before
             verified=page.evaluate("async text=>{const b=await import('./src/backup.js');return (await b.verifyBackup(text,'C4 synthetic update backup only')).version}",backup);assert verified==2
             context.set_offline(True);page.reload();page.wait_for_selector('main#page-content');core=page.evaluate("async()=>(await import('../CompanyToolsCore/src/v1/index.js')).CORE_VERSION");assert core=='1.0.0';context.close();browser.close()
-            (OUT/'service-worker-update.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','freshRuntimeAssets':True,'httpVersions':['0.9.35','0.9.36'],'oldRuntime':old_runtime,'newRuntime':new_runtime,'offlineUpdate':interrupted,'oldCacheRetainsWorkingAppOffline':True,'newReleaseActivates':True,'oldCacheRemoved':True,'exactDatabaseRetained':True,'existingV2FileReadable':True,'coreOffline':core},indent=2),encoding='utf-8');print('PASS actual C.3-to-C.4 interrupted HTTP service-worker update, data/backup retention and final Core offline')
+            (OUT/'service-worker-update.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','freshRuntimeAssets':True,'httpVersions':[old_version,new_version],'oldRuntime':old_runtime,'newRuntime':new_runtime,'offlineUpdate':interrupted,'oldCacheRetainsWorkingAppOffline':True,'newReleaseActivates':True,'oldCacheRemoved':True,'exactDatabaseRetained':True,'existingV2FileReadable':True,'coreOffline':core},indent=2),encoding='utf-8');print('PASS actual committed-to-current interrupted HTTP service-worker update, data/backup retention and final Core offline')
     finally:server.shutdown();thread.join(timeout=3);server.server_close()

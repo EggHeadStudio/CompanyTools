@@ -24,6 +24,10 @@ jobs:
       - name: Assemble static Company Tools site
         run: node scripts/build-static.mjs publish
 
+      # This workflow publishes the DEMO only. It cannot authorize paid launch.
+      - name: Validate demo publication safety
+        run: node scripts/check-commercial-readiness.mjs --demo --artifact publish
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

@@ -2,6 +2,8 @@
 
 **Review date:** 7 December 2026. Findings are based on repository source and public provider documentation, not the live GitHub deployment configuration or provider account.
 
+**D.1 source delta, 17 December 2026:** current PDF generation also loads locally vendored pdf-lib 1.17.1/fontkit 1.1.1 and local Noto fonts; the browser resolves no npm/CDN request for them. The original table predates that PDF-engine change. These static asset requests go to the same host; output stays local. Authentication/payment providers remain inactive and unselected. Current provider comparison and source links are in [security decisions](D_PRODUCTION_SECURITY_DECISIONS.md); no actual provider account, accepted contract, data location, retention or transfer arrangement was verified. Host request metadata remains a separate processing activity.
+
 | Service / component | Current use | Data visible to it | Transfer / open questions | Release action |
 |---|---|---|---|---|
 | GitHub Pages | Public static app delivery at the configured production URL | At least web request/visitor technical data may be processed by host infrastructure; source cannot establish exact deployment logs or configuration | Confirm provider role, data fields, locations, support access, transfer mechanism, subprocessor list and retention from applicable terms/account settings. | Update privacy notice with verified facts and security-header review. |

@@ -1,0 +1,9 @@
+{
+  "suite": 27,
+  "script": "browser_in_memory.py",
+  "result": "FAIL",
+  "observed": "Cannot access 'COMMERCIAL_STATE' before initialization",
+  "scope": "Artificial import-stripping single-script harness only; real native ES module browser runs already pass.",
+  "correction": "Order release-readiness before its new stripe consumer; preserve module-local scopes with the existing IIFE/export wrapper pattern.",
+  "runtimeChanged": false
+}

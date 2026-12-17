@@ -2,6 +2,8 @@
 
 **Not deployed. Not activated. No real subscriptions or email/password accounts exist in v0.9.**
 
+**D.1 decision boundary, 17 December 2026:** the sequence below is a historical scaffold proposal, not an approved provider selection or activation instruction. Use [production architecture](D_PRODUCTION_ARCHITECTURE_FOUNDATION.md), [security decisions](D_PRODUCTION_SECURITY_DECISIONS.md) and [D.2 handoff](D_2_STAGING_IMPLEMENTATION_HANDOFF.md) for the current prerequisites. Firebase, Stripe and Cloudflare services remain unselected/inactive. `COMMERCIAL_STATE` is the authoritative inactive release declaration; `BILLING_CONFIG` is derived and frozen. Changing a client flag cannot activate a reviewed production contract or grant entitlements. A separately reviewed server architecture, service implementation and approval process must precede any future activation.
+
 ## Phase 1 — private local test (now)
 - `src/stripe.js` has `BILLING_CONFIG.enabled=false`; no commercial price is selected or offered and demo profile switching remains local only.
 - GitHub Pages serves a static application; no payment credentials appear in JS.
@@ -20,7 +22,7 @@
 4. Store `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as encrypted Cloudflare secrets, NEVER in the GitHub Pages source. Execute `schema.sql` on D1.
 5. Configure a Stripe webhook URL `https://YOUR_WORKER_DOMAIN/api/stripe/webhook` with `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted` events.
 6. Test failed payments, plan changes, duplicate deliveries, cancellations, refunds, webhook retries, subscription lifecycle, customer portal and browser retries.
-7. Only then change `src/stripe.js` configuration and wire real Firebase-authenticated tokens into checkout/portal UI. **Do not trust client-side plan names or demo workspaces as proof of payment.**
+7. Only after separately approved implementation and evidence review, replace the deliberately inactive D.1 production-adapter contract and wire the chosen server-verified identity into sandbox checkout/portal UI. There is no supported boolean-only activation. **Do not trust client-side plan names or demo workspaces as proof of payment.**
 8. Use `/api/entitlement` from the worker on real identity to gate paid capabilities; no invoice contents need to be sent for entitlement checks.
 9. Enable sufficient logs, cost alerts, backup, D1 rate limits, privacy policies, taxes and legal review before taking any real payments.
 

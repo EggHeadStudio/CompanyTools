@@ -2,6 +2,8 @@
 
 Current local engineering evidence: [C.4](RELEASE_CLOSURE_C_4_REPORT.md) and [C-phase closure](RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md). Production work/order and external blockers are detailed in the [D-phase handoff](D_PHASE_READINESS_HANDOFF.md). Checked local features below do not authorize a paid launch.
 
+**D.1, 17 December 2026:** [commercial decision register](D_COMMERCIAL_DECISION_REGISTER.md) and [D.2 prerequisites](D_2_STAGING_IMPLEMENTATION_HANDOFF.md) now structure the next phase. The centralized release state remains DEMO, commercial approval false, authentication not implemented and billing disabled. `node scripts/check-commercial-readiness.mjs --commercial` intentionally exits 2 / BLOCKED; `--demo --artifact DIRECTORY` separately validates safe inactive demo publication. There is no commercial PASS path in D.1 and none of the unchecked external gates below has been approved.
+
 ## Current readiness
 - [x] Responsive app shell and 23-language public/application interface, with automated catalog/browser coverage; independent linguistic review remains required
 - [x] Local 3-tier demo profiles and create-blank-workspace

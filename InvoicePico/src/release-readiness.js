@@ -1,11 +1,68 @@
+/* Public status only: never put private merchant identification or credentials here.
+ * This declaration is a preflight input, NOT authentication or authorization.
+ * No browser preference, workspace tier or localStorage value is consulted.
+ */
+export const COMMERCIAL_GATE_NAMES = Object.freeze(['productIdentity','trademarkClearance','sellerIdentity','marketScope','dataHandlingReview','legalReview','privacyReview','serverArchitecture','authBackend','billingBackend','productionSecurity','deploymentAcceptance','externalAcceptance']);
+const DECISION_STATUSES = ['CONFIRMED_BY_OWNER','TECHNICALLY_VERIFIED','EXTERNALLY_REVIEWED','PENDING_OWNER_DECISION','PENDING_EXTERNAL_REVIEW','BLOCKED','NOT_APPLICABLE'];
+function exact(value, keys, location) {
+  if (!value || Object.getPrototypeOf(value) !== Object.prototype || Object.keys(value).some(key => !keys.includes(key)) || keys.some(key => !Object.hasOwn(value,key))) throw new TypeError(`Invalid commercial configuration: ${location}`);
+}
+function freeze(value) { for (const child of Object.values(value)) if (child && typeof child === 'object') freeze(child); return Object.freeze(value); }
+export function defineCommercialState(input) {
+  exact(input,['schemaVersion','releaseChannel','commercialReleaseApproved','identity','markets','gates','services','productionActivationImplemented'],'root');
+  if (input.schemaVersion !== 1 || !['DEMO','DEVELOPMENT','STAGING','PRODUCTION'].includes(input.releaseChannel) || typeof input.commercialReleaseApproved !== 'boolean' || input.productionActivationImplemented !== false) throw new TypeError('Invalid commercial configuration: activation');
+  exact(input.identity,['parentBrand','workingProductName','finalProductName','sellerPublicName'],'identity');
+  for (const key of ['parentBrand','workingProductName']) if (typeof input.identity[key] !== 'string' || !input.identity[key].trim()) throw new TypeError('Invalid commercial configuration: brand');
+  for (const key of ['finalProductName','sellerPublicName']) if (input.identity[key] !== null && (typeof input.identity[key] !== 'string' || !input.identity[key].trim())) throw new TypeError('Invalid commercial configuration: identity decision');
+  exact(input.markets,['customerTypes','salesCountries','sellerCountries','buyerCountries','reviewedCountries'],'markets');
+  if (![null,'B2B','B2C','BOTH'].includes(input.markets.customerTypes)) throw new TypeError('Invalid commercial configuration: customer types');
+  for (const key of ['salesCountries','sellerCountries','buyerCountries','reviewedCountries']) if (!Array.isArray(input.markets[key]) || input.markets[key].some(code => typeof code !== 'string' || !/^[A-Z]{2}$/.test(code)) || new Set(input.markets[key]).size !== input.markets[key].length) throw new TypeError('Invalid commercial configuration: countries');
+  exact(input.gates,COMMERCIAL_GATE_NAMES,'gates');
+  for (const gate of Object.values(input.gates)) {
+    exact(gate,['status','evidence'],'gate');
+    if (!DECISION_STATUSES.includes(gate.status) || (gate.evidence !== null && (typeof gate.evidence !== 'string' || !/^approval:[a-z0-9][a-z0-9.-]{1,100}$/.test(gate.evidence)))) throw new TypeError('Invalid commercial configuration: evidence');
+  }
+  exact(input.services,['authentication','billing','entitlements','apiBase','firebaseEnabled'],'services');
+  // There is no implemented production adapter contract in D.1. Reject activation
+  // rather than accepting a URL/flag and suggesting that services exist.
+  if (input.services.authentication !== 'NOT_IMPLEMENTED' || input.services.billing !== 'DISABLED' || input.services.entitlements !== 'DEMO_ONLY' || input.services.apiBase !== '' || input.services.firebaseEnabled !== false) throw new TypeError('Invalid commercial configuration: services remain inactive');
+  return freeze(structuredClone(input));
+}
+export const COMMERCIAL_STATE = defineCommercialState({
+  schemaVersion:1, releaseChannel:'DEMO', commercialReleaseApproved:false,
+  identity:{parentBrand:'EggHeadStudio',workingProductName:'InvoicePico',finalProductName:null,sellerPublicName:null},
+  markets:{customerTypes:null,salesCountries:[],sellerCountries:[],buyerCountries:[],reviewedCountries:[]},
+  gates:Object.fromEntries(COMMERCIAL_GATE_NAMES.map(name => [name,{status:['productIdentity','sellerIdentity','marketScope'].includes(name)?'PENDING_OWNER_DECISION':'PENDING_EXTERNAL_REVIEW',evidence:null}])),
+  services:{authentication:'NOT_IMPLEMENTED',billing:'DISABLED',entitlements:'DEMO_ONLY',apiBase:'',firebaseEnabled:false},
+  productionActivationImplemented:false
+});
+export function commercialStateReadiness(input = COMMERCIAL_STATE) {
+  let state;
+  try { state = defineCommercialState(input); } catch { return {overall:'BLOCKED',demoSafe:false,reasons:['invalid-commercial-configuration']}; }
+  const reasons = [];
+  if (!['DEMO','DEVELOPMENT'].includes(state.releaseChannel)) reasons.push('demo-publication-requires-demo-channel');
+  if (!state.commercialReleaseApproved) reasons.push('owner-commercial-approval-missing');
+  if (!state.identity.finalProductName) reasons.push('final-product-name-unconfirmed');
+  if (!state.identity.sellerPublicName) reasons.push('legal-seller-unconfirmed');
+  if (!state.markets.customerTypes || !state.markets.salesCountries.length || !state.markets.sellerCountries.length || !state.markets.buyerCountries.length) reasons.push('market-scope-unconfirmed');
+  if (state.markets.salesCountries.some(code => !state.markets.reviewedCountries.includes(code))) reasons.push('unreviewed-sales-country');
+  for (const name of COMMERCIAL_GATE_NAMES) {
+    const gate = state.gates[name];
+    // A self-declared status/evidence reference is not approval evidence.
+    if (gate.status !== 'EXTERNALLY_REVIEWED' || !gate.evidence) reasons.push(`gate-unverified:${name}`);
+  }
+  reasons.push('production-activation-not-implemented','server-authorization-not-implemented','live-billing-disabled');
+  return {overall:'BLOCKED',demoSafe:['DEMO','DEVELOPMENT'].includes(state.releaseChannel) && !state.commercialReleaseApproved,reasons};
+}
+
 /*
  * Commercial release gate for the current static validation build.
  * This is a risk checklist, not a legal-compliance certification.
  */
 export const LEGAL_CONFIGURATION = Object.freeze({
-  tradingName: 'InvoicePico',
+  tradingName: COMMERCIAL_STATE.identity.workingProductName,
   productFamily: 'Company Tools',
-  developerBrand: 'EggHeadStudio',
+  developerBrand: COMMERCIAL_STATE.identity.parentBrand,
   legalSellerName: '',
   countryOfEstablishment: '',
   registeredAddress: '',

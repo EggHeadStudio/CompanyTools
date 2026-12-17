@@ -129,7 +129,7 @@ test('static validation build has no app upload, analytics or active billing flo
  const [html,app,ocr,stripe,worker]=await Promise.all(['../index.html','../src/app.js','../src/ocr.js','../src/stripe.js','../sw.js'].map(path=>readFile(new URL(path,import.meta.url),'utf8')));
  assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/fonts\.googleapis|googletagmanager|google-analytics|facebook\.net/i);
  assert.doesNotMatch(app,/\bfetch\s*\(|XMLHttpRequest|sendBeacon/i);assert.doesNotMatch(ocr,/\bfetch\s*\(|XMLHttpRequest|sendBeacon/i);
- assert.match(stripe,/enabled\s*:\s*false/);assert.doesNotMatch(app,/startCheckout\s*\(/);
+ const {BILLING_CONFIG}=await import('../src/stripe.js');assert.equal(BILLING_CONFIG.enabled,false);assert.equal(BILLING_CONFIG.apiBase,'');assert.equal(BILLING_CONFIG.firebaseEnabled,false);assert.ok(Object.isFrozen(BILLING_CONFIG));assert.match(stripe,/COMMERCIAL_STATE/);assert.doesNotMatch(app,/startCheckout\s*\(/);
  assert.match(worker,/url\.origin\s*!==\s*self\.location\.origin/);assert.match(worker,/request\.method\s*!==\s*'GET'/);
  assert.match(worker,/release-readiness\.js/);
  assert.match(app,/function withdrawalPage\(\)/);assert.match(app,/This page does not submit a request or create a receipt/);

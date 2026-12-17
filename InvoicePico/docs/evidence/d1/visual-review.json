@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-17",
+  "sourceFingerprintMatches": 62,
+  "images": [
+    {
+      "file": "demo-help-390.png",
+      "sha256": "7b1b0956347e2083a14b9b818948592455dffb6d9d5e690a9af44eaea88d85f0",
+      "review": "PASS; accurate translated help answer visible, header/content fit; fixed mobile navigation overlays current viewport in full-page capture as expected."
+    },
+    {
+      "file": "demo-help-1440.png",
+      "sha256": "786734c7deecd9a4c1079f1015661b05730db36ec05cdd1613b54e337f48351b",
+      "review": "PASS; accurate translated help answer visible, header/content fit; fixed mobile navigation overlays current viewport in full-page capture as expected."
+    }
+  ]
+}

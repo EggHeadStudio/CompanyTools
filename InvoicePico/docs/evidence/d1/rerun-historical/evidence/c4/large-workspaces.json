@@ -1,0 +1,41 @@
+{
+  "samples": [
+    {
+      "records": 25,
+      "workspaceLoadMs": 3.199999988079071,
+      "storageHealthMs": 9.900000005960464,
+      "integrityScanMs": 1.2000000178813934,
+      "saveCommitMs": 5.5,
+      "pdfMs": 656.7999999821186,
+      "pdfBytes": 103326,
+      "heapBytes": 44700000,
+      "coldLandingMs": 1502.1,
+      "offlineWorkspaceRestartMs": 1111.9
+    },
+    {
+      "records": 1000,
+      "workspaceLoadMs": 6.799999982118607,
+      "storageHealthMs": 10.800000011920929,
+      "integrityScanMs": 1.5999999940395355,
+      "saveCommitMs": 12.599999994039536,
+      "pdfMs": 573.2999999821186,
+      "pdfBytes": 103325,
+      "heapBytes": 35100000,
+      "coldLandingMs": 1395.2,
+      "offlineWorkspaceRestartMs": 1097.4
+    },
+    {
+      "records": 10000,
+      "workspaceLoadMs": 45.39999997615814,
+      "storageHealthMs": 61.60000002384186,
+      "integrityScanMs": 9.199999988079071,
+      "saveCommitMs": 114.19999998807907,
+      "pdfMs": 573.1000000238419,
+      "pdfBytes": 103326,
+      "heapBytes": 53500000,
+      "coldLandingMs": 1543.9,
+      "offlineWorkspaceRestartMs": 1224.8
+    }
+  ],
+  "method": "One local unthrottled Chromium sample per size, isolated profiles. Long-text customers plus complete linked financial fixture. No mobile speed guarantee; optional heap is not peak. Worker crypto/restore phases are in the separately rerun C.2 atomic performance evidence."
+}

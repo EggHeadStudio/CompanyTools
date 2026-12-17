@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "commit": "7883718ddd6bfdabe03abd0dc1776d559460e8fc",
+  "initialWorkingTree": "clean",
+  "applicationTests": 167,
+  "coreTests": 19,
+  "applicationSyntax": "PASS",
+  "coreSyntax": "PASS",
+  "shell": "0.9.36",
+  "coreVersion": "1.0.0",
+  "keysPerLocale": 1166,
+  "locales": 23,
+  "note": "Counts executed before production edits. Historical C.4 browser counts are not new D.1 executions.",
+  "historicalC4EvidenceVerified": {
+    "applicationTests": 167,
+    "coreTests": 19,
+    "browserSuites": 36,
+    "globalCases": 8464,
+    "catalogKeysPerLocale": 1166
+  },
+  "historicalBrowserCountsNotReexecutedAsBaseline": true
+}

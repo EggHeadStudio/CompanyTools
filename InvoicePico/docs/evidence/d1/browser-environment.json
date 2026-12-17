@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-17",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "node": "v24.20.0",
+  "playwrightChromium": "156.0.8078.4",
+  "engines": {
+    "chromium": {
+      "binaryAvailable": true,
+      "executed": "Chromium in current browser runner"
+    },
+    "firefox": {
+      "binaryAvailable": false,
+      "executed": "NOT TESTED"
+    },
+    "webkit": {
+      "binaryAvailable": false,
+      "executed": "NOT TESTED"
+    }
+  },
+  "physicalDevices": "NOT TESTED",
+  "liveProduction": "NOT TESTED"
+}

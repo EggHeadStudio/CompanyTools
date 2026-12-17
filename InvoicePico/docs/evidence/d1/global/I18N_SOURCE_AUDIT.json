@@ -1,0 +1,754 @@
+{
+  "baseUrl": "http://127.0.0.1:8766/InvoicePico/",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "responsiveMatrixCombinations": 8464,
+  "localeCount": 23,
+  "sourceKeyCount": 1166,
+  "catalogKeysPerLocale": {
+    "en": 1166,
+    "fi": 1166,
+    "et": 1166,
+    "sv": 1166,
+    "nb": 1166,
+    "da": 1166,
+    "de": 1166,
+    "es": 1166,
+    "tr": 1166,
+    "fr": 1166,
+    "it": 1166,
+    "nl": 1166,
+    "pl": 1166,
+    "pt-PT": 1166,
+    "pt-BR": 1166,
+    "uk": 1166,
+    "cs": 1166,
+    "sk": 1166,
+    "hu": 1166,
+    "ro": 1166,
+    "el": 1166,
+    "lt": 1166,
+    "lv": 1166
+  },
+  "missingCatalogKeys": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "emptyTranslationKeys": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "pluralCategories": {
+    "en": [
+      "one",
+      "other"
+    ],
+    "fi": [
+      "one",
+      "other"
+    ],
+    "et": [
+      "one",
+      "other"
+    ],
+    "sv": [
+      "one",
+      "other"
+    ],
+    "nb": [
+      "one",
+      "other"
+    ],
+    "da": [
+      "one",
+      "other"
+    ],
+    "de": [
+      "one",
+      "other"
+    ],
+    "es": [
+      "one",
+      "many",
+      "other"
+    ],
+    "tr": [
+      "one",
+      "other"
+    ],
+    "fr": [
+      "one",
+      "many",
+      "other"
+    ],
+    "it": [
+      "one",
+      "many",
+      "other"
+    ],
+    "nl": [
+      "one",
+      "other"
+    ],
+    "pl": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "pt-PT": [
+      "one",
+      "many",
+      "other"
+    ],
+    "pt-BR": [
+      "one",
+      "many",
+      "other"
+    ],
+    "uk": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "cs": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "sk": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "hu": [
+      "one",
+      "other"
+    ],
+    "ro": [
+      "one",
+      "few",
+      "other"
+    ],
+    "el": [
+      "one",
+      "other"
+    ],
+    "lt": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "lv": [
+      "zero",
+      "one",
+      "other"
+    ]
+  },
+  "placeholderMismatches": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "unchangedEnglishCatalogKeys": {
+    "fi": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Chile"
+    ],
+    "et": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Bankgiro number",
+      "Argentina",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Post"
+    ],
+    "sv": [
+      "Modern",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
+      "Post",
+      "FAQ"
+    ],
+    "nb": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Finland",
+      "Post",
+      "FAQ"
+    ],
+    "da": [
+      "Subtotal",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
+      "Post",
+      "FAQ",
+      "Brand design workshop"
+    ],
+    "de": [
+      "Modern",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Chile",
+      "Portugal",
+      "Post",
+      "FAQ"
+    ],
+    "es": [
+      "Subtotal",
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Estonia"
+    ],
+    "tr": [
+      "Modern",
+      "BIC / SWIFT",
+      "N/A"
+    ],
+    "fr": [
+      "Documents",
+      "DESCRIPTION",
+      "NOTES",
+      "IMPORTANT",
+      "Signature",
+      "Compact",
+      "BIC / SWIFT",
+      "Entrepreneur",
+      "Graphite",
+      "N/A",
+      "Version",
+      "Portugal",
+      "Active",
+      "FAQ",
+      "Client",
+      "Actions"
+    ],
+    "it": [
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "India",
+      "Estonia",
+      "Privacy"
+    ],
+    "nl": [
+      "Modern",
+      "Compact",
+      "Percentage (%)",
+      "BIC / SWIFT",
+      "N/A",
+      "Website",
+      "Mexico",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Finland",
+      "Post",
+      "Privacy",
+      "Product"
+    ],
+    "pl": [
+      "BIC / SWIFT",
+      "N/A",
+      "Chile",
+      "Estonia"
+    ],
+    "pt-PT": [
+      "Subtotal",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
+    ],
+    "pt-BR": [
+      "Subtotal",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
+    ],
+    "uk": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "FAQ"
+    ],
+    "cs": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "FAQ"
+    ],
+    "sk": [
+      "BIC / SWIFT",
+      "IndexedDB unavailable. Use a modern browser over HTTPS or localhost.",
+      "Invalid header",
+      "Invalid workspace",
+      "InvoicePico Violet",
+      "Local demo review saved. No payment or subscription was started.",
+      "N/A",
+      "India",
+      "FAQ"
+    ],
+    "hu": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Chile",
+      "India"
+    ],
+    "ro": [
+      "Subtotal",
+      "IMPORTANT",
+      "Modern",
+      "Compact",
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "India",
+      "Card",
+      "Estonia",
+      "Document",
+      "Client"
+    ],
+    "el": [
+      "BIC / SWIFT",
+      "N/A",
+      "FAQ"
+    ],
+    "lt": [
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina"
+    ],
+    "lv": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "FAQ"
+    ]
+  },
+  "screens": {
+    "/": {
+      "hash": "#/",
+      "visibleTextNodes": 123,
+      "uniqueTextNodes": 110
+    },
+    "/signin": {
+      "hash": "#/signin",
+      "visibleTextNodes": 37,
+      "uniqueTextNodes": 29
+    },
+    "/withdrawal": {
+      "hash": "#/withdrawal",
+      "visibleTextNodes": 24,
+      "uniqueTextNodes": 22
+    },
+    "/privacy": {
+      "hash": "#/privacy",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal": {
+      "hash": "#/legal",
+      "visibleTextNodes": 109,
+      "uniqueTextNodes": 90
+    },
+    "/legal/terms": {
+      "hash": "#/legal/terms",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/privacy": {
+      "hash": "#/legal/privacy",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/data-backups": {
+      "hash": "#/legal/data-backups",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 34
+    },
+    "/legal/billing": {
+      "hash": "#/legal/billing",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/consumer-rights": {
+      "hash": "#/legal/consumer-rights",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 34
+    },
+    "/legal/cookies-storage": {
+      "hash": "#/legal/cookies-storage",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 34
+    },
+    "/legal/responsible-computing": {
+      "hash": "#/legal/responsible-computing",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/company": {
+      "hash": "#/legal/company",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/app/dashboard": {
+      "hash": "#/app/dashboard",
+      "visibleTextNodes": 94,
+      "uniqueTextNodes": 73
+    },
+    "/app/documents": {
+      "hash": "#/app/documents",
+      "visibleTextNodes": 75,
+      "uniqueTextNodes": 48
+    },
+    "/app/recurring": {
+      "hash": "#/app/recurring",
+      "visibleTextNodes": 55,
+      "uniqueTextNodes": 39
+    },
+    "/app/clients": {
+      "hash": "#/app/clients",
+      "visibleTextNodes": 35,
+      "uniqueTextNodes": 29
+    },
+    "/app/catalog": {
+      "hash": "#/app/catalog",
+      "visibleTextNodes": 35,
+      "uniqueTextNodes": 29
+    },
+    "/app/scan": {
+      "hash": "#/app/scan",
+      "visibleTextNodes": 64,
+      "uniqueTextNodes": 50
+    },
+    "/app/backups": {
+      "hash": "#/app/backups",
+      "visibleTextNodes": 56,
+      "uniqueTextNodes": 53
+    },
+    "/app/settings": {
+      "hash": "#/app/settings",
+      "visibleTextNodes": 146,
+      "uniqueTextNodes": 134
+    },
+    "/app/billing": {
+      "hash": "#/app/billing",
+      "visibleTextNodes": 88,
+      "uniqueTextNodes": 70
+    },
+    "/app/help": {
+      "hash": "#/app/help",
+      "visibleTextNodes": 48,
+      "uniqueTextNodes": 44
+    },
+    "/app/legal": {
+      "hash": "#/app/legal",
+      "visibleTextNodes": 113,
+      "uniqueTextNodes": 98
+    },
+    "/app/legal/terms": {
+      "hash": "#/app/legal/terms",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/privacy": {
+      "hash": "#/app/legal/privacy",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/data-backups": {
+      "hash": "#/app/legal/data-backups",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/billing": {
+      "hash": "#/app/legal/billing",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/consumer-rights": {
+      "hash": "#/app/legal/consumer-rights",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/cookies-storage": {
+      "hash": "#/app/legal/cookies-storage",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/responsible-computing": {
+      "hash": "#/app/legal/responsible-computing",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/company": {
+      "hash": "#/app/legal/company",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/recurring#new-template-modal": {
+      "hash": "#/app/recurring",
+      "visibleTextNodes": 77,
+      "uniqueTextNodes": 56
+    },
+    "/app/doc/invoice": {
+      "hash": "#/app/doc/8a9cdadb-4d4d-448b-b35e-3ca568d546ac",
+      "visibleTextNodes": 148,
+      "uniqueTextNodes": 133
+    },
+    "/app/doc/quote": {
+      "hash": "#/app/doc/1afa394f-d327-4321-9750-4ef2c8bb3b80",
+      "visibleTextNodes": 119,
+      "uniqueTextNodes": 104
+    },
+    "/app/doc/receipt": {
+      "hash": "#/app/doc/beb1000a-c1a0-4a71-af76-7a694865238f",
+      "visibleTextNodes": 115,
+      "uniqueTextNodes": 102
+    },
+    "/app/doc/credit": {
+      "hash": "#/app/doc/2b7fbd24-4294-4be7-9d0b-76b8e0629680",
+      "visibleTextNodes": 111,
+      "uniqueTextNodes": 98
+    },
+    "/app/doc/payslip": {
+      "hash": "#/app/doc/693f4d0d-9523-40a6-8086-aeaf4e427bd3",
+      "visibleTextNodes": 66,
+      "uniqueTextNodes": 63
+    },
+    "/app/clients#new-client-modal": {
+      "hash": "#/app/clients",
+      "visibleTextNodes": 46,
+      "uniqueTextNodes": 40
+    },
+    "/app/catalog#new-item-modal": {
+      "hash": "#/app/catalog",
+      "visibleTextNodes": 42,
+      "uniqueTextNodes": 35
+    },
+    "/app/scan#review": {
+      "hash": "#/app/scan",
+      "visibleTextNodes": 65,
+      "uniqueTextNodes": 50
+    },
+    "/app/backups#verified-review": {
+      "hash": "#/app/backups",
+      "visibleTextNodes": 84,
+      "uniqueTextNodes": 74
+    },
+    "/app/backups#legacy-review": {
+      "hash": "#/app/backups",
+      "visibleTextNodes": 85,
+      "uniqueTextNodes": 75
+    },
+    "/app/doc/invoice#payment-summary": {
+      "hash": "#/app/doc/invoice-issued",
+      "visibleTextNodes": 174,
+      "uniqueTextNodes": 151
+    },
+    "/app/doc/credit#credit-summary": {
+      "hash": "#/app/doc/credit",
+      "visibleTextNodes": 90,
+      "uniqueTextNodes": 80
+    },
+    "/app/settings#storage-failure": {
+      "hash": "#/app/settings",
+      "visibleTextNodes": 152,
+      "uniqueTextNodes": 139
+    }
+  },
+  "untranslatedCandidatesByScreenAndLocale": {},
+  "untranslatedAttributesByScreenAndLocale": {},
+  "overflow": [],
+  "representativeScreenshots": [
+    "global/dashboard-en-390.png",
+    "global/dashboard-fi-390.png",
+    "global/dashboard-et-390.png",
+    "global/dashboard-de-390.png",
+    "global/dashboard-es-390.png",
+    "global/dashboard-tr-390.png",
+    "global/dashboard-uk-390.png",
+    "global/dashboard-el-390.png",
+    "docs\\evidence\\d1\\global\\app-documents-en-390.png",
+    "docs\\evidence\\d1\\global\\app-documents-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-documents-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-documents-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-settings-en-390.png",
+    "docs\\evidence\\d1\\global\\app-settings-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-settings-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-settings-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-recurring-new-template-modal-en-390.png",
+    "docs\\evidence\\d1\\global\\app-recurring-new-template-modal-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-recurring-new-template-modal-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-recurring-new-template-modal-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-en-390.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-backups-verified-review-en-390.png",
+    "docs\\evidence\\d1\\global\\restore-confirmation-en-390.png",
+    "docs\\evidence\\d1\\global\\app-backups-verified-review-fi-390.png",
+    "docs\\evidence\\d1\\global\\restore-confirmation-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-backups-verified-review-en-1440.png",
+    "docs\\evidence\\d1\\global\\restore-confirmation-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-backups-verified-review-fi-1440.png",
+    "docs\\evidence\\d1\\global\\restore-confirmation-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-backups-legacy-review-en-390.png",
+    "docs\\evidence\\d1\\global\\app-backups-legacy-review-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-backups-legacy-review-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-backups-legacy-review-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-payment-summary-en-390.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-payment-summary-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-payment-summary-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-doc-invoice-payment-summary-fi-1440.png",
+    "docs\\evidence\\d1\\global\\app-doc-credit-credit-summary-en-390.png",
+    "docs\\evidence\\d1\\global\\app-doc-credit-credit-summary-fi-390.png",
+    "docs\\evidence\\d1\\global\\app-doc-credit-credit-summary-en-1440.png",
+    "docs\\evidence\\d1\\global\\app-doc-credit-credit-summary-fi-1440.png"
+  ],
+  "unsavedDraftAndFinancialDataPreserved": true,
+  "pageErrors": [],
+  "layoutCollisions": [],
+  "corruptCatalogValues": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "optionTranslationChecks": 69368,
+  "untranslatedOptionsByScreenAndLocale": {}
+}

@@ -9,7 +9,7 @@ PROJECT=Path(__file__).resolve().parents[1]
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['@core/config','@core/i18n','@core/storage','@core/operations','@core/backup','@core/ui','app-config','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui','storage-health','i18n-c1','i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','i18n-b4-3-1','i18n-b4-3-2','i18n-b4-4-1','payment-reminders','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','recurring-invoices','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','release-readiness','app']
+JS=['@core/config','@core/i18n','@core/storage','@core/operations','@core/backup','@core/ui','app-config','release-readiness','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui','storage-health','i18n-c1','i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','i18n-b4-3-1','i18n-b4-3-2','i18n-b4-4-1','payment-reminders','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','recurring-invoices','i18n','model','db','backup','pdf','ocr','stripe','icons','legal','app']
 parts=[]
 for name in JS:
     source=((PROJECT.parent/'CompanyToolsCore/src/v1'/f'{name[6:]}.js') if name.startswith('@core/') else (PROJECT/'src'/f'{name}.js')).read_text(encoding='utf-8')
@@ -31,7 +31,7 @@ for name in JS:
         svg=(PROJECT/'assets'/'logo.svg').read_bytes()
         image='data:image/svg+xml;base64,'+base64.b64encode(svg).decode()
         source=source.replace('./assets/logo.svg',image)
-    if name.startswith('@core/') or name in ['app-config','backup','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui']:
+    if name.startswith('@core/') or name in ['app-config','release-readiness','stripe','backup','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui']:
         source=source.replace('import.meta.url',repr(BASE+'src/backup-jobs.js'))
         source='(function(){'+source+';Object.assign(globalThis,{'+','.join(exported)+'});})();'
     parts.append(source)

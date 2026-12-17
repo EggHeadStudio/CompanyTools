@@ -1,0 +1,78 @@
+{
+  "commercial": {
+    "exitCode": 2,
+    "result": {
+      "commercialRelease": "BLOCKED",
+      "demoSafety": "PASS",
+      "releaseChannel": "DEMO",
+      "commercialReleaseApproved": false,
+      "productionAuthentication": "NOT_IMPLEMENTED",
+      "liveBilling": "DISABLED",
+      "productionActivationImplemented": false,
+      "reasons": [
+        "owner-commercial-approval-missing",
+        "final-product-name-unconfirmed",
+        "legal-seller-unconfirmed",
+        "market-scope-unconfirmed",
+        "gate-unverified:productIdentity",
+        "gate-unverified:trademarkClearance",
+        "gate-unverified:sellerIdentity",
+        "gate-unverified:marketScope",
+        "gate-unverified:dataHandlingReview",
+        "gate-unverified:legalReview",
+        "gate-unverified:privacyReview",
+        "gate-unverified:serverArchitecture",
+        "gate-unverified:authBackend",
+        "gate-unverified:billingBackend",
+        "gate-unverified:productionSecurity",
+        "gate-unverified:deploymentAcceptance",
+        "gate-unverified:externalAcceptance",
+        "production-activation-not-implemented",
+        "server-authorization-not-implemented",
+        "live-billing-disabled"
+      ],
+      "safetyIssues": [],
+      "prerequisites": [],
+      "scannedFiles": 94,
+      "scope": "Local source/artifact preflight only; no approval authenticity, Git history, live hosting or external service certification."
+    }
+  },
+  "demo": {
+    "exitCode": 0,
+    "result": {
+      "commercialRelease": "BLOCKED",
+      "demoSafety": "PASS",
+      "releaseChannel": "DEMO",
+      "commercialReleaseApproved": false,
+      "productionAuthentication": "NOT_IMPLEMENTED",
+      "liveBilling": "DISABLED",
+      "productionActivationImplemented": false,
+      "reasons": [
+        "owner-commercial-approval-missing",
+        "final-product-name-unconfirmed",
+        "legal-seller-unconfirmed",
+        "market-scope-unconfirmed",
+        "gate-unverified:productIdentity",
+        "gate-unverified:trademarkClearance",
+        "gate-unverified:sellerIdentity",
+        "gate-unverified:marketScope",
+        "gate-unverified:dataHandlingReview",
+        "gate-unverified:legalReview",
+        "gate-unverified:privacyReview",
+        "gate-unverified:serverArchitecture",
+        "gate-unverified:authBackend",
+        "gate-unverified:billingBackend",
+        "gate-unverified:productionSecurity",
+        "gate-unverified:deploymentAcceptance",
+        "gate-unverified:externalAcceptance",
+        "production-activation-not-implemented",
+        "server-authorization-not-implemented",
+        "live-billing-disabled"
+      ],
+      "safetyIssues": [],
+      "prerequisites": [],
+      "scannedFiles": 94,
+      "scope": "Local source/artifact preflight only; no approval authenticity, Git history, live hosting or external service certification."
+    }
+  }
+}

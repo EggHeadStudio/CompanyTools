@@ -1,0 +1,6 @@
+{
+  "cases": 230,
+  "locales": 23,
+  "realEncryptedExports": 23,
+  "workerErrorVariants": "controlled mocks; real authentication/tamper/abort failures tested separately"
+}

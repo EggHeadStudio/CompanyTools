@@ -2,6 +2,8 @@
 
 **Prepared:** 16 December 2026. **Status:** implementation handoff only; D-phase work has not started. Local C-phase acceptance and external commercial gates are separate. See [final acceptance](RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md) and [C.4 evidence](RELEASE_CLOSURE_C_4_REPORT.md).
 
+**D.1 update, 17 December 2026:** [D.1 commercial foundation is complete](RELEASE_CLOSURE_D_1_REPORT.md); [D.2 is not started](D_2_STAGING_IMPLEMENTATION_HANDOFF.md). The original C.4 handoff below retains its checkpoint context. Current shell/config is 0.9.37; stable Core/database/backup contracts remain unchanged. Production auth/billing/hosting and owner/external approvals remain unresolved; commercial launch stays BLOCKED. Use the current [decision register](D_COMMERCIAL_DECISION_REGISTER.md) and D.2 handoff rather than interpreting the original “not started” wording as the latest status.
+
 ## Architecture and invariants to preserve
 
 - Native static ES modules, hash routes, no runtime bundler/framework. Serve the repository root during development; InvoicePico imports sibling `CompanyToolsCore/src/v1/` modules.

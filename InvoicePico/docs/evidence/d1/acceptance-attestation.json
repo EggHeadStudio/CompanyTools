@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-17",
+  "result": "PASS - D.1 local engineering; commercial BLOCKED",
+  "applicationTests": 178,
+  "coreTests": 19,
+  "newD1Tests": 11,
+  "browserSuites": 37,
+  "successfulInvocationRanges": [
+    [
+      1,
+      15
+    ],
+    [
+      16,
+      26
+    ],
+    [
+      27,
+      33
+    ],
+    [
+      34,
+      37
+    ]
+  ],
+  "globalCases": 8464,
+  "optionChecks": 69368,
+  "sourceKeysPerLocale": 1166,
+  "locales": 23,
+  "focusedDemoCases": 736,
+  "focusedTierEnvironmentRuns": 6,
+  "frozenRuntimeBuildFiles": 62,
+  "protectedModulesUnchanged": 26,
+  "commercialRelease": "BLOCKED",
+  "commercialApproval": false,
+  "authentication": "NOT_IMPLEMENTED",
+  "billing": "DISABLED",
+  "D2Started": false,
+  "commitOrPushPerformed": false,
+  "diffCheck": "PASS",
+  "brokenReportLinks": [],
+  "historicalEvidenceRestored": true,
+  "evidenceSha256": {
+    "unit-static-results.json": "168c6a6215d241b725dd64276215b82067f6c7271460150faf78ef9d63267c8f",
+    "regression-results.json": "095e293c4891ee53e05afca5f05c0df62c0f7f774d1dd02cd2332f9896be2228",
+    "global/I18N_SOURCE_AUDIT.json": "38af2f071307d75d12bcbd0fc2bc37342f40d577959bec9b8340d4e30ebd3b4b",
+    "release-gates.json": "34b2a15fd544c78049c8a6002cc3a15d70320ae438858e5fddd5deb79fdfc430",
+    "demo-safety-browser.json": "90ca807c3a6f30e9e9ac0b05e10b5877414ee40f84dbe643e6d6039e4f20296b",
+    "update/service-worker-update.json": "49b582d582f62084e0e411a1cf771eb66a42322c21c8e2827e454eaf06b42fec",
+    "protected-source.json": "162d09043b3066b2646b1e4e2b29f3238626f6e9fb0bc3baf51afe4c95d542d5"
+  }
+}

@@ -27,10 +27,16 @@ def owned(value,new_id):
     if isinstance(value,dict):return {key:new_id if key=='workspaceId' else owned(x,new_id) for key,x in value.items()}
     return value
 def run(browser,base,plan,environment):
-    context=browser.new_context(accept_downloads=True,reduced_motion='reduce',viewport={'width':1440,'height':1000});page=context.new_page();errors=[];uploads=[];logs=[]
+    context=browser.new_context(accept_downloads=True,reduced_motion='reduce',viewport={'width':1440,'height':1000});page=context.new_page();errors=[];uploads=[];logs=[];failed_requests=[]
     page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:uploads.append(r.url) if r.method!='GET' else None);page.on('console',lambda m:logs.append(m.text))
+    page.on('requestfailed',lambda r:failed_requests.append({'url':r.url,'failure':r.failure}))
     page.goto(base);page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click();page.wait_for_url('**/#/app/dashboard')
-    seed=page.evaluate(SEED,plan);page.evaluate("id=>localStorage.setItem('invoicepico_active',id)",seed['workspace']['id']);page.reload();page.wait_for_selector('main#page-content');page.wait_for_function('!!navigator.serviceWorker.controller');page.evaluate('()=>navigator.serviceWorker.ready');context.set_offline(True)
+    seed=page.evaluate(SEED,plan);page.evaluate("id=>localStorage.setItem('invoicepico_active',id)",seed['workspace']['id']);page.reload();page.wait_for_selector('main#page-content')
+    try:page.wait_for_function('!!navigator.serviceWorker.controller')
+    except Exception:
+        diagnostic=page.evaluate("async()=>({url:location.href,controller:!!navigator.serviceWorker.controller,registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state})),caches:await caches.keys()})")
+        print('SW STARTUP DIAGNOSTIC',json.dumps({'environment':environment,'plan':plan,'state':diagnostic,'pageErrors':errors,'console':logs[-12:],'failedRequests':failed_requests[-16:]}),flush=True);raise
+    page.evaluate('()=>navigator.serviceWorker.ready');context.set_offline(True)
     page.evaluate("async()=>{const d=await import('./src/db.js');const w=await d.readWorkspace(localStorage.getItem('invoicepico_active'));await d.recordInvoicePayment(w.id,'c4-invoice',{operationId:'c4-offline-cash',amountMinorUnits:5000,currency:'EUR',paymentDate:'2026-12-16',method:'bankTransfer'})}")
     page.reload();page.wait_for_selector('main#page-content');page.evaluate("location.hash='#/app/backups'");page.wait_for_selector('#backup-export-password');before=page.evaluate(READ);password='C4-synthetic-'+str(uuid.uuid4());page.locator('#backup-export-password').fill(password);page.locator('#backup-export-confirm').fill(password)
     with page.expect_download() as downloaded:page.locator('[data-form="backup-export"] button[value="download"]').click()

@@ -2,6 +2,8 @@
 
 **As of 7 December 2026: BLOCKED.** The status is not a legal-compliance certification. Demo use remains available.
 
+**D.1 update, 17 December 2026:** commercial launch remains BLOCKED. Current identity/market/service decisions and their owners are indexed in [decision register](D_COMMERCIAL_DECISION_REGISTER.md); [market/claims matrix](D_MARKET_SCOPE_AND_CLAIMS_MATRIX.md) supersedes any implication that historical priority markets are approved. Run `node scripts/check-commercial-readiness.mjs --commercial` from the repository root (expected exit 2). The separate `--demo` gate permits safe inactive demo publication; neither is server authorization. See [production security decisions](D_PRODUCTION_SECURITY_DECISIONS.md). No legal review, brand clearance, merchant or market approval has been supplied.
+
 ## Must be resolved before accepting payment
 
 1. Verified seller identity, business/trading-name relationship, establishment, registered address, registration/VAT details as applicable, and monitored legal/support/privacy contacts.

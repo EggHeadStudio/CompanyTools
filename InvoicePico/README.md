@@ -1,6 +1,6 @@
 # InvoicePico — Company Tools by EggHeadStudio
 
-**Validation build / shell:** 0.9.36 (December 2026); private npm development metadata remains 0.9.0.
+**Validation build / shell:** 0.9.37 (December 2026); private npm development metadata remains 0.9.0.
 **Languages:** 23 interface languages; Finnish setup instructions below.
 **Deployment:** static GitHub Pages artifact; no runtime npm installation or active backend. Locally vendored PDF libraries and fonts are included.
 **Data:** local IndexedDB, plus password-encrypted portable `.ipbackup` files.
@@ -112,6 +112,19 @@ The destination must be new or empty; the assembler does not delete an existing 
 
 The existing development URL is `https://eggheadstudio.github.io/CompanyTools/InvoicePico/`. Local artifact acceptance does not mean that live site was tested. The tested artifact excludes documentation, tests, the developer harness, backup fixtures and integration scaffolds. Production hosting/authentication/payments remain separate D-phase work.
 
+D.1 adds an explicit inactive commercial state and a demo-only publication preflight:
+
+```powershell
+node scripts/check-commercial-readiness.mjs --demo --artifact publish
+# Expected: demo safety PASS (exit 0), commercial release still BLOCKED
+node scripts/check-commercial-readiness.mjs --commercial
+# Expected: BLOCKED (exit 2), pending owner/external decisions listed
+```
+
+The assembler and GitHub Pages workflow enforce the demo check. It scans artifact boundaries/credential patterns and compares published bytes with source; it is not legal approval, a complete secret/history audit or server authorization. See [owner decisions](docs/D_OWNER_DECISIONS_REQUIRED.md), [commercial register](docs/D_COMMERCIAL_DECISION_REGISTER.md) and [D.2 handoff](docs/D_2_STAGING_IMPLEMENTATION_HANDOFF.md). No production activation is implemented.
+
+Executed D.1 engineering results and limitations: [D.1 completion report](docs/RELEASE_CLOSURE_D_1_REPORT.md).
+
 ## 6. Integraatiot *seuraavassa* vaiheessa
 
 `integrations/cloudflare-worker/` sisältää palvelinpuolisen Stripe Checkout / Portal / webhook / D1 -adapterin ja Firebase ID-tokenin varmennuksen esimerkkitoteutuksen. Se ei käynnisty GitHub Pagesissa, eikä sitä pidä ottaa tuotantoon ilman alla olevassa dokumentissa kuvattua testausta ja oikeaa Firebase-kirjautumista.
@@ -128,7 +141,7 @@ The existing development URL is `https://eggheadstudio.github.io/CompanyTools/In
 - Ei maakohtaisesti auditoitua lasku-/vero-/palkkalain noudattamista; ei Peppol-, Factur-X-, UBL- eikä verkkolaskujen lähetystä.
 - Ei automaattista pankkimaksujen seurantaa tai oikeaa palkkaverolaskentaa.
 - Ei automaattista iCloud/OneDrive/Google Drive -synkronointia tai ristiriitojen ratkaisua; vain **salattu manuaalinen siirto**.
-- OCR:n automaattinen tunnistus riippuu selaimen natiivista tuesta eikä ole yleisesti toimiva iOS:llä.
+- OCR käyttää paikallista Tesseract-moottoria; tunnistustarkkuus ja kamera-/worker-toiminta on vielä hyväksyttävä oikeilla iOS-/Android-laitteilla. Täydellistä offline-OCR:ää ei luvata.
 - PDF-teksti on valittavaa ja haettavaa, mutta PDF/A-, PDF/UA- tai rakenteisen verkkolaskun vaatimustenmukaisuutta ei väitetä.
 - Selaimen tietokantaan tallennettu työtila ei ole lakisääteinen arkistointipalvelu. Käyttäjä vastaa varmuuskopioistaan.
 

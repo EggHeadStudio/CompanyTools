@@ -1,0 +1,98 @@
+[
+  {
+    "gate": "application unit",
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 24.9,
+    "summary": [
+      "✔ unstructured references remain explicitly unverified (0.9772ms)",
+      "✔ B.3.3.1 PDF engine dependencies, Unicode fonts, and offline shell stay locally bundled (45.1339ms)",
+      "ℹ tests 178",
+      "ℹ suites 0",
+      "ℹ pass 178",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 21972.2467"
+    ]
+  },
+  {
+    "gate": "Core unit",
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 5.7,
+    "summary": [
+      "✔ error classifications never expose exception messages or arbitrary credentials (0.3536ms)",
+      "✔ operation succeeds only after completion, preserves failures and cannot falsely succeed after cancellation (1.7433ms)",
+      "ℹ tests 19",
+      "ℹ suites 0",
+      "ℹ pass 19",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 2027.3114"
+    ]
+  },
+  {
+    "gate": "application static",
+    "command": [
+      "npm.cmd",
+      "run",
+      "check"
+    ],
+    "exitCode": 0,
+    "seconds": 32.1,
+    "summary": [
+      "",
+      "> invoicepico@0.9.0 check",
+      "> node --check ../scripts/commercial-readiness.mjs && node --check ../scripts/check-commercial-readiness.mjs && node --check src/i18n-c4.js && node --check src/app-config.js && node --check ../scripts/build-static.mjs && node --check src/backup-validation.js && node --check src/backup-crypto.js && node --check src/backup-file.js && node --check src/backup-worker.js && node --check src/backup-jobs.js && node --check src/backup-ui.js && node --check src/i18n-c2.js && node --check src/storage-health.js && node --check src/i18n-c1.js && node --check src/app.js && node --check src/db.js && node --check src/model.js && node --check src/recurring-invoices.js && node --check src/i18n-b4-4-1.js && node --check src/i18n.js && node --check src/i18n-b1.js && node --check src/i18n-b2-1.js && node --check src/i18n-b2-2.js && node --check src/i18n-b3-1.js && node --check src/i18n-b3-2.js && node --check src/i18n-b3-3-2.js && node --check src/i18n-b4-1.js && node --check src/i18n-b4-2.js && node --check src/i18n-b4-3-1.js && node --check src/i18n-b4-3-2.js && node --check src/payment-reminders.js && node --check src/payment-reference.js && node --check src/payment-code-fi.js && node --check src/payment-code-epc.js && node --check src/qrcodegen-nayuki.js && node --check src/legal.js && node --check src/release-readiness.js && node --check src/pdf.js && node --check src/backup.js && node --check src/ocr.js && node --check src/stripe.js && node --check sw.js",
+      ""
+    ]
+  },
+  {
+    "gate": "Core static",
+    "command": [
+      "npm.cmd",
+      "run",
+      "check"
+    ],
+    "exitCode": 0,
+    "seconds": 7.3,
+    "summary": [
+      "",
+      "> @eggheadstudio/company-tools-core@1.0.0 check",
+      "> node --check src/v1/index.js && node --check src/v1/config.js && node --check src/v1/i18n.js && node --check src/v1/storage.js && node --check src/v1/operations.js && node --check src/v1/backup.js && node --check src/v1/ui.js",
+      ""
+    ]
+  },
+  {
+    "gate": "diff whitespace",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "seconds": 0.5,
+    "summary": [
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/restore-comparison-debug.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/select-options.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/service-worker-update.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/source-size-normalized.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/unit-static-results.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/update-diagnostic-before-fix.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/docs/evidence/c4/visual-review.json', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/src/release-readiness.js', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/src/stripe.js', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'InvoicePico/tests/core.test.mjs', LF will be replaced by CRLF the next time Git touches it"
+    ]
+  }
+]

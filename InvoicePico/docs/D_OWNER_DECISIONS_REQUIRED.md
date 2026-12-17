@@ -1,0 +1,16 @@
+# D.1 owner decisions required
+
+**17 December 2026. Commercial launch: BLOCKED.** D.1 does not require these answers to keep the demo working. No identity, market, provider or commercial policy has been approved on the owner's behalf.
+
+| Group | Decision to provide | Current status | Next evidence / responsible owner |
+|---|---|---|---|
+| 1. Product and brand | Keep InvoicePico as a candidate or supply a small shortlist; relationship to EggHeadStudio/CompanyTools; logo direction | PENDING_OWNER_DECISION; trademark clearance PENDING_EXTERNAL_REVIEW | Owner selects candidates; qualified adviser reviews actual registry results before final choice. See [name framework](PRODUCT_NAME_CLEARANCE_FRAMEWORK.md) |
+| 2. Legal seller | Actual eligible seller, establishment, registration/tax applicability, business address and monitored support/privacy/consumer channels | PENDING_OWNER_DECISION | Owner supplies through a private channel; counsel verifies disclosures. Do not commit private ID documents, residential details or credentials |
+| 3. Markets and customers | Initial sales countries, seller/buyer document scope, B2B/B2C/both, excluded jurisdictions and claims | PENDING_OWNER_DECISION | Owner selects a narrow scope; local specialists assess obligations. UI languages are not approved sales territories |
+| 4. Commercial policy | Trial/free access, tier capabilities, prices/currencies/taxes, interval, renewal, cancellation, refunds and access/export after expiry | PENDING_OWNER_DECISION | Owner decides; counsel reviews. Existing Simple/Advanced/Entrepreneur are unchanged demo definitions with no sale prices |
+| 5. Hosting and domains | Staging/production hostname, provider/account ownership, budget, staging access and rollback responsibility | PENDING_OWNER_DECISION | Cloudflare is an intended option, not an approved service/domain. Confirm before any external configuration |
+| 6. Authentication | Managed identity versus another OIDC service; login methods, email verification, recovery, devices, logout, shared browser and account deletion policy | PENDING_OWNER_DECISION | Owner and security lead approve an architecture after provider terms/data-location and operational comparison |
+| 7. Payment and merchant model | Direct seller with a processor versus Merchant of Record; provider; responsibility for tax, disputes, refunds and subscriptions | PENDING_OWNER_DECISION | Owner/counsel decide legal role first. Stripe scaffold is not a selection or activation |
+| 8. Privacy, legal and operations | Named decision owners for privacy/legal review, retention, support, DSR/incident response, accessibility/security/device/native-language review | PENDING_OWNER_DECISION | Owner assigns accountable people and review budget; external approval remains separate from intent |
+
+Record answers and evidence references in [decision register](D_COMMERCIAL_DECISION_REGISTER.md). A statement of intent can become CONFIRMED_BY_OWNER, not EXTERNALLY_REVIEWED. Keep sensitive supporting documents outside the public repository. D.2 may proceed only with its specifically authorized scope and the prerequisites in [handoff](D_2_STAGING_IMPLEMENTATION_HANDOFF.md); it does not authorize commercial launch.

@@ -1,0 +1,9 @@
+{
+  "suite": 16,
+  "script": "browser_b3_2_epc_qr.py",
+  "result": "FAIL",
+  "observed": "invoicepico-shell-v0.9.37",
+  "staleExpected": "invoicepico-shell-v0.9.36",
+  "correction": "Compare exact active cache to the current validated app-config version; no QR/PDF/visibility assertion removed.",
+  "runtimeChanged": false
+}

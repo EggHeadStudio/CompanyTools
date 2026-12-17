@@ -2,6 +2,8 @@
 
 **Repository source review:** 7 December 2026. No live production penetration test, GitHub settings audit or legal license opinion was performed.
 
+**Current-source correction, 17 December 2026 (D.1):** the dated findings below preserve their original checkpoint. The current PDF engine produces searchable Unicode PDFs with locally vendored pdf-lib/fontkit and Noto fonts; `package.json` now lists pinned pdf-lib 1.17.1 and @pdf-lib/fontkit 1.1.1. OCR is local Tesseract, not native TextDetector. C.2 v2 backups use PBKDF2-SHA256 600,000 plus AES-GCM header AAD/manifest, while v1 retains 240,000. C.4 covers selected storage/races/backup/browser cases, not independent security approval. D.1 adds centralized inactive state and artifact/source/credential-pattern preflight; it does not scan all Git history, prove absence of all secrets, verify live headers or certify security/licenses. Current unresolved production boundaries are in [D security decisions](D_PRODUCTION_SECURITY_DECISIONS.md) and [architecture](D_PRODUCTION_ARCHITECTURE_FOUNDATION.md). Re-audit actual dependencies, account terms and deployment before commercial activation.
+
 ## Verified from this repository
 
 - `index.html` loads same-origin CSS and one ES module; app modules import local files. No third-party runtime script, analytics tag or remote font was found in the app shell/source review.

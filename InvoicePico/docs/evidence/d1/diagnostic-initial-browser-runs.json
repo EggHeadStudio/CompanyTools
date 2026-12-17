@@ -1,0 +1,21 @@
+{
+  "result": "FAIL - retained setup diagnostics, not counted as acceptance",
+  "runs": [
+    {
+      "route": "/app/billing",
+      "locale": "de",
+      "width": 320,
+      "scrollWidth": 322,
+      "note": "No direct-load reproduction at 320 (actual width 320)."
+    },
+    {
+      "route": "/app/billing",
+      "locale": "uk",
+      "width": 320,
+      "scrollWidth": 323,
+      "offendingElementRectangles": [],
+      "note": "Initial document scroll extent exceeded the viewport while subsequent element rectangles all fit. Root cause was not independently established; viewport/font settlement is the suspected cause."
+    }
+  ],
+  "harnessChange": "Wait for document.fonts.ready and 120ms viewport settlement (same as existing A.3.2), then two frames. Same width threshold, all cases retained. No production/style change."
+}
