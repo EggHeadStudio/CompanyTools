@@ -1,0 +1,24 @@
+{
+  "baselineCommit": "f836c9c1351330fd80abeedeb10a01fbe5d0ae67",
+  "staticHttpCache": "public, max-age=3600; content-based ETags",
+  "freshRuntimeAssets": true,
+  "httpVersions": [
+    "0.9.35",
+    "0.9.36"
+  ],
+  "oldRuntime": {
+    "version": "0.9.35",
+    "keys": 1161
+  },
+  "newRuntime": {
+    "version": "0.9.36",
+    "keys": 1166
+  },
+  "offlineUpdate": "network-unavailable",
+  "oldCacheRetainsWorkingAppOffline": true,
+  "newReleaseActivates": true,
+  "oldCacheRemoved": true,
+  "exactDatabaseRetained": true,
+  "existingV2FileReadable": true,
+  "coreOffline": "1.0.0"
+}

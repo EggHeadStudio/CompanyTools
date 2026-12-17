@@ -1,0 +1,12 @@
+[
+  {
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 86.0
+  },
+  {
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 1,
+    "seconds": 41.6
+  }
+]

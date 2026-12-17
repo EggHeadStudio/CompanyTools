@@ -1,0 +1,44 @@
+{
+  "method": "LF-normalized source bytes remove archive/worktree line-ending differences; raw byte totals remain in the measured performance JSON. No runtime source file was rewritten.",
+  "baseline": {
+    "applicationJsLfBytes": 4113973,
+    "vendorJsLfBytes": 1283539,
+    "sharedJsLfBytes": 12546
+  },
+  "current": {
+    "applicationJsLfBytes": 4148489,
+    "vendorJsLfBytes": 1283539,
+    "sharedJsLfBytes": 12546
+  },
+  "coreFiles": [
+    {
+      "file": "CompanyToolsCore/src/v1/backup.js",
+      "normalizedUnchanged": true
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/config.js",
+      "normalizedUnchanged": true
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/i18n.js",
+      "normalizedUnchanged": true
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/index.js",
+      "normalizedUnchanged": true
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/operations.js",
+      "normalizedUnchanged": true
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/storage.js",
+      "normalizedUnchanged": true
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/ui.js",
+      "normalizedUnchanged": true
+    }
+  ],
+  "vendorFilesUnchanged": true
+}

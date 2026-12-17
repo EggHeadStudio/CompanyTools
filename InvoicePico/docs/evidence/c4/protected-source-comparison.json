@@ -1,0 +1,104 @@
+[
+  {
+    "path": "InvoicePico/src/model.js",
+    "baselineSha256": "74f32c128124251694b9601e7a0035c4adc792c1717e52f46bb5dca599e44798",
+    "currentSha256": "74f32c128124251694b9601e7a0035c4adc792c1717e52f46bb5dca599e44798",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/pdf.js",
+    "baselineSha256": "04240431bb54113ab9a1332fda15f7dfcbf8873111a78bb9ad9a24f298cea0d3",
+    "currentSha256": "04240431bb54113ab9a1332fda15f7dfcbf8873111a78bb9ad9a24f298cea0d3",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/payment-reference.js",
+    "baselineSha256": "35d2a8464f6fc047b85eee4bc69d642f204e701172b7ea7461d7a4633aef1cd1",
+    "currentSha256": "35d2a8464f6fc047b85eee4bc69d642f204e701172b7ea7461d7a4633aef1cd1",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/payment-code-fi.js",
+    "baselineSha256": "eef71114a48a8877a2cd75612b380138877477b05eacf5bb056b10c621143958",
+    "currentSha256": "eef71114a48a8877a2cd75612b380138877477b05eacf5bb056b10c621143958",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/payment-code-epc.js",
+    "baselineSha256": "ac5009667e4848d5689c963e4ca283faf347e9bb5c46a332d0be42cbf514a91f",
+    "currentSha256": "ac5009667e4848d5689c963e4ca283faf347e9bb5c46a332d0be42cbf514a91f",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/recurring-invoices.js",
+    "baselineSha256": "f7df4a0f12af958fdd2637ecba6c2f6c5ce0709fa07b60edb85d32b3ee92df5c",
+    "currentSha256": "f7df4a0f12af958fdd2637ecba6c2f6c5ce0709fa07b60edb85d32b3ee92df5c",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/payment-reminders.js",
+    "baselineSha256": "58523f480262d6efbfd8a5878dd46c5ab31208b4c6599414a79498d2ce852ad6",
+    "currentSha256": "58523f480262d6efbfd8a5878dd46c5ab31208b4c6599414a79498d2ce852ad6",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup.js",
+    "baselineSha256": "f9ee8347d2eed1445b1b8c5d4a8165bfce068292d5a5e8604e86ac6b0971e1d2",
+    "currentSha256": "f9ee8347d2eed1445b1b8c5d4a8165bfce068292d5a5e8604e86ac6b0971e1d2",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup-crypto.js",
+    "baselineSha256": "6e2752edb7718dbac433b70e25d515b2385d2636b3c4ccb792ed74cc23267364",
+    "currentSha256": "6e2752edb7718dbac433b70e25d515b2385d2636b3c4ccb792ed74cc23267364",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup-validation.js",
+    "baselineSha256": "e0c69e2417325a6d015ad5afce232cd6acab28b93545302dc247d21c39793790",
+    "currentSha256": "e0c69e2417325a6d015ad5afce232cd6acab28b93545302dc247d21c39793790",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup-file.js",
+    "baselineSha256": "163fc53549ad557e67cda79086ccad8ca1cc7cd0b731f37f3a1901a82fc719c8",
+    "currentSha256": "163fc53549ad557e67cda79086ccad8ca1cc7cd0b731f37f3a1901a82fc719c8",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup-worker.js",
+    "baselineSha256": "1067304abcb1516a6cad2c08f3a356dca64b3dae18b473700cf87c552284ade3",
+    "currentSha256": "1067304abcb1516a6cad2c08f3a356dca64b3dae18b473700cf87c552284ade3",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup-jobs.js",
+    "baselineSha256": "2cc582a89d470709ef8d7da157eee72c2e6330ea5735d28c4a4c1c46b9608e07",
+    "currentSha256": "2cc582a89d470709ef8d7da157eee72c2e6330ea5735d28c4a4c1c46b9608e07",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/backup-ui.js",
+    "baselineSha256": "204ffadbdeba69e35e48e681f14271b963330e1df07e04dc5c3260d63e080a2f",
+    "currentSha256": "204ffadbdeba69e35e48e681f14271b963330e1df07e04dc5c3260d63e080a2f",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/db.js",
+    "baselineSha256": "a7780896ebbfbc570ff468719e4ba4673c8e0c8ebee4282bf25fc9bc0897571c",
+    "currentSha256": "a7780896ebbfbc570ff468719e4ba4673c8e0c8ebee4282bf25fc9bc0897571c",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/ocr.js",
+    "baselineSha256": "6d4e788e22860e2248755de34cdf9f317887477f7addc4edb3ec488b803b733d",
+    "currentSha256": "6d4e788e22860e2248755de34cdf9f317887477f7addc4edb3ec488b803b733d",
+    "unchanged": true
+  },
+  {
+    "path": "InvoicePico/src/stripe.js",
+    "baselineSha256": "3e906005643a6375849e7850475e3bdb7ae34a5f4b06e27ddc0e3fee2543987a",
+    "currentSha256": "3e906005643a6375849e7850475e3bdb7ae34a5f4b06e27ddc0e3fee2543987a",
+    "unchanged": true
+  }
+]

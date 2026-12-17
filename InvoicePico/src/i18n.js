@@ -1,3 +1,4 @@
+import {C4_TRANSLATIONS} from './i18n-c4.js';
 import {INVOICEPICO_CONFIG} from './app-config.js';
 import {languageMetadata,negotiateLanguage,lookupTranslation} from '../../CompanyToolsCore/src/v1/i18n.js';
 import {C2_TRANSLATIONS} from './i18n-c2.js';
@@ -404,6 +405,9 @@ const A4_STATUS_LABELS={
  lv:{PASS:'IZPILDĪTS',REVIEW:'PĀRBAUDE',BLOCKED:'BLOĶĒTS'}
 };
 for(const [locale,entries] of Object.entries(A4_STATUS_LABELS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(C1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(C2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const {code} of LANGUAGES)Object.assign(COMMON[code],C4_TRANSLATIONS[code]);
 const REVERSE=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(Object.entries(COMMON[code]||{}).map(([source,target])=>[target,source]))]));
 const TEXT_SOURCES=new WeakMap(),ATTRIBUTE_SOURCES=new WeakMap();
 function sourceValue(value,locale){return Object.hasOwn(COMMON.en,value)?value:REVERSE[locale]?.[value]||value}
@@ -418,8 +422,6 @@ export function translateDom(root,locale){
   for(const el of root.querySelectorAll?.('[data-i18n-key]')||[]){if(el.closest('[data-document-content],[data-no-i18n]'))continue;const params={};for(const [dataKey,value] of Object.entries(el.dataset)){if(!dataKey.startsWith('i18nParam')||dataKey.endsWith('Key'))continue;const suffix=dataKey.slice(9),name=suffix.charAt(0).toLowerCase()+suffix.slice(1),sourceKey=el.dataset[`i18nParam${suffix}Key`];params[name]=sourceKey?t(sourceKey,locale):value}const count=el.dataset.i18nCount;if(count!==undefined)params.count=count;const updated=t(el.dataset.i18nKey,locale,params);if(el.textContent!==updated)el.textContent=updated}
 }
 export {A1_PUBLIC_KEYS,A2_EDITOR_KEYS,A3_1_KEYS,A3_2_KEYS};
-for(const [locale,entries] of Object.entries(C1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
-for(const [locale,entries] of Object.entries(C2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 export const CORE_TRANSLATION_SOURCE_KEYS=Object.keys(COMMON.en);
 export const TRANSLATION_SOURCE_KEYS=[...new Set(Object.values(COMMON).flatMap(entries=>Object.keys(entries)))];
 // Locale-only source phrases are canonical English keys, not translations supplied

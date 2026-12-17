@@ -1,0 +1,17 @@
+[
+  {
+    "script": "run_c4_comparison.py",
+    "exitCode": 0,
+    "seconds": 26.6
+  },
+  {
+    "script": "browser_c4_performance.py",
+    "exitCode": 0,
+    "seconds": 10.9
+  },
+  {
+    "script": "browser_c2_atomic_performance.py",
+    "exitCode": 0,
+    "seconds": 12.6
+  }
+]

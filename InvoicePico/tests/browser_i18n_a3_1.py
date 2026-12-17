@@ -273,7 +273,8 @@ with sync_playwright() as playwright:
             page.locator("[data-interface-language]").first.select_option(locale)
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 900 if width >= 768 else 844})
-                page.wait_for_timeout(10)
+                # Allow viewport-dependent CSS/layout to settle across compositor frames.
+                page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
                 width_overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                 if width_overflow:
                     offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,cls:typeof e.className==='string'?e.className:'',text:(e.innerText||'').trim().slice(0,90),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}}).filter(x=>x.right>innerWidth+1&&x.width>0).sort((a,b)=>b.right-a.right).slice(0,10)""")

@@ -1,0 +1,148 @@
+{
+  "races": [
+    {
+      "scenario": "payment-payment",
+      "actualSeparateTabs": true,
+      "bothPendingBehindTransaction": true,
+      "outcomes": [
+        {
+          "status": "fulfilled",
+          "invoiceId": "c4-invoice",
+          "idempotent": false
+        },
+        {
+          "status": "rejected",
+          "code": "overpayment",
+          "message": "Payment exceeds the outstanding balance."
+        }
+      ],
+      "state": {
+        "outstanding": 20000,
+        "integrity": false,
+        "diagnostics": "clean"
+      }
+    },
+    {
+      "scenario": "payment-credit",
+      "actualSeparateTabs": true,
+      "bothPendingBehindTransaction": true,
+      "outcomes": [
+        {
+          "status": "fulfilled",
+          "invoiceId": "c4-invoice",
+          "idempotent": false
+        },
+        {
+          "status": "rejected",
+          "code": "invoice-balance-exceeded",
+          "message": "The amount exceeds the invoice outstanding balance."
+        }
+      ],
+      "state": {
+        "outstanding": 10000,
+        "integrity": false,
+        "diagnostics": "clean"
+      }
+    },
+    {
+      "scenario": "allocation-reversal",
+      "actualSeparateTabs": true,
+      "bothPendingBehindTransaction": true,
+      "outcomes": [
+        {
+          "status": "fulfilled",
+          "invoiceId": "c4-invoice",
+          "idempotent": false
+        },
+        {
+          "status": "fulfilled",
+          "invoiceId": "c4-invoice",
+          "idempotent": false
+        }
+      ],
+      "state": {
+        "outstanding": 60000,
+        "integrity": false,
+        "diagnostics": "clean"
+      }
+    },
+    {
+      "scenario": "reminder-payment",
+      "actualSeparateTabs": true,
+      "bothPendingBehindTransaction": true,
+      "outcomes": [
+        {
+          "status": "fulfilled",
+          "invoiceId": null,
+          "idempotent": false
+        },
+        {
+          "status": "fulfilled",
+          "invoiceId": "c4-invoice",
+          "idempotent": false
+        }
+      ],
+      "state": {
+        "outstanding": 50000,
+        "integrity": false,
+        "diagnostics": "clean"
+      }
+    },
+    {
+      "scenario": "recurring-recurring",
+      "actualSeparateTabs": true,
+      "bothPendingBehindTransaction": true,
+      "outcomes": [
+        {
+          "status": "fulfilled",
+          "invoiceId": "23f8adb7-0beb-49ee-ae5c-53c32884e013",
+          "idempotent": false
+        },
+        {
+          "status": "fulfilled",
+          "invoiceId": "23f8adb7-0beb-49ee-ae5c-53c32884e013",
+          "idempotent": true
+        }
+      ],
+      "state": {
+        "outstanding": 60000,
+        "integrity": false,
+        "diagnostics": "clean"
+      }
+    },
+    {
+      "scenario": "quote-quote",
+      "actualSeparateTabs": true,
+      "bothPendingBehindTransaction": true,
+      "outcomes": [
+        {
+          "status": "fulfilled",
+          "invoiceId": "f5650208-dcee-495d-b9dc-8af50ad5ee9f",
+          "idempotent": null
+        },
+        {
+          "status": "fulfilled",
+          "invoiceId": "f5650208-dcee-495d-b9dc-8af50ad5ee9f",
+          "idempotent": null
+        }
+      ],
+      "state": {
+        "outstanding": 60000,
+        "integrity": false,
+        "diagnostics": "clean"
+      }
+    }
+  ],
+  "tabCloseRetryOneEvent": true,
+  "workerCancellation": {
+    "code": "backup-cancelled",
+    "unchanged": true
+  },
+  "interruptions": {
+    "newEditDuringPendingWrite": true,
+    "savedOnlyAfterCommit": true,
+    "reloadCommittedDataIntact": true,
+    "uncommittedEditSurvived": false
+  },
+  "personalProfileUsed": false
+}

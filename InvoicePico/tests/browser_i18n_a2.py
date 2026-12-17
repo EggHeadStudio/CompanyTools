@@ -11,6 +11,7 @@ LOCALES = ["en", "fi", "et", "sv", "nb", "da", "de", "es", "tr", "fr", "it", "nl
 VISUAL_LOCALES = ["en", "fi", "et", "de", "el", "uk"]
 KINDS = ["invoice", "quote", "receipt", "credit", "payslip"]
 NATURAL_IDENTICAL = {
+    ("ro", "Card"),  # Romanian payment-card noun is also “card”; expected-label checks still apply.
     ("fr", "Signature"), ("nl", "Percentage (%)"),
     ("es", "Subtotal"), ("pt-PT", "Subtotal"), ("pt-BR", "Subtotal"), ("ro", "Subtotal"), ("nl", "Website"),
 }

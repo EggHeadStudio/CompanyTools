@@ -16,6 +16,7 @@ with sync_playwright() as p:
         page.goto(BASE,wait_until='domcontentloaded');page.on('dialog',lambda dialog:dialog.accept());page.evaluate("location.hash='#/signin'")
         page.locator('[data-interface-language]').select_option('en')
         page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click()
+        page.wait_for_url('**/#/app/dashboard');page.wait_for_selector('main#page-content')
         page.evaluate("location.hash='#/app/recurring'");page.wait_for_selector('[data-action="new-recurring-template"]')
         page.locator('[data-action="new-recurring-template"]').first.click();form=page.locator('[data-form="recurring-template"]')
         form.locator('[name="templateName"]').fill('Month-end support')

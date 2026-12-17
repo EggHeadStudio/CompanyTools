@@ -1,5 +1,7 @@
 # CompanyToolsCore architecture — C.3
 
+This inventory records the C.3 extraction. Core's public v1 API remains 1.0.0; C.4 advances the app shell to v0.9.36 and the app catalog to 1,166 keys without moving domain rules into Core. Current integrated acceptance and D-phase boundaries are in [C.4](RELEASE_CLOSURE_C_4_REPORT.md).
+
 ## Baseline and repository structure
 
 InvoicePico is a static native JavaScript ES module application. `index.html` loads `src/app.js` with `type="module"`; app modules use relative imports. The npm scripts run Node tests/syntax checks, not a browser bundler. Locally vendored UMD pdf-lib 1.17.1 and fontkit 1.1.1 are loaded by the PDF subsystem; local Noto Sans fonts support searchable text. OCR's existing optional engine behavior is unchanged. No new framework, runtime package resolver, CDN or crypto dependency is introduced.

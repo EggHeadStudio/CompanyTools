@@ -1,0 +1,128 @@
+[
+  {
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 16.1,
+    "summary": [
+      "✔ B.3.3.1 PDF engine dependencies, Unicode fonts, and offline shell stay locally bundled (39.4022ms)",
+      "ℹ tests 161",
+      "ℹ suites 0",
+      "ℹ pass 161",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 12982.4089"
+    ]
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 4.7,
+    "summary": [
+      "✔ operation succeeds only after completion, preserves failures and cannot falsely succeed after cancellation (1.6261ms)",
+      "ℹ tests 19",
+      "ℹ suites 0",
+      "ℹ pass 19",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1794.0986"
+    ]
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "check"
+    ],
+    "exitCode": 0,
+    "seconds": 22.0,
+    "summary": [
+      "",
+      "> invoicepico@0.9.0 check",
+      "> node --check src/app-config.js && node --check ../scripts/build-static.mjs && node --check src/backup-validation.js && node --check src/backup-crypto.js && node --check src/backup-file.js && node --check src/backup-worker.js && node --check src/backup-jobs.js && node --check src/backup-ui.js && node --check src/i18n-c2.js && node --check src/storage-health.js && node --check src/i18n-c1.js && node --check src/app.js && node --check src/db.js && node --check src/model.js && node --check src/recurring-invoices.js && node --check src/i18n-b4-4-1.js && node --check src/i18n.js && node --check src/i18n-b1.js && node --check src/i18n-b2-1.js && node --check src/i18n-b2-2.js && node --check src/i18n-b3-1.js && node --check src/i18n-b3-2.js && node --check src/i18n-b3-3-2.js && node --check src/i18n-b4-1.js && node --check src/i18n-b4-2.js && node --check src/i18n-b4-3-1.js && node --check src/i18n-b4-3-2.js && node --check src/payment-reminders.js && node --check src/payment-reference.js && node --check src/payment-code-fi.js && node --check src/payment-code-epc.js && node --check src/qrcodegen-nayuki.js && node --check src/legal.js && node --check src/release-readiness.js && node --check src/pdf.js && node --check src/backup.js && node --check src/ocr.js && node --check src/stripe.js && node --check sw.js",
+      ""
+    ]
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "check"
+    ],
+    "exitCode": 0,
+    "seconds": 5.6,
+    "summary": [
+      "",
+      "> @eggheadstudio/company-tools-core@1.0.0 check",
+      "> node --check src/v1/index.js && node --check src/v1/config.js && node --check src/v1/i18n.js && node --check src/v1/storage.js && node --check src/v1/operations.js && node --check src/v1/backup.js && node --check src/v1/ui.js",
+      ""
+    ]
+  },
+  {
+    "command": [
+      "C:\\Program Files\\Python312\\python.exe",
+      "-X",
+      "utf8",
+      "tests/browser_c1_storage_reliability.py"
+    ],
+    "exitCode": 0,
+    "seconds": 42.3,
+    "summary": [
+      "PASS UI: real IndexedDB probe, actual persistence result not-granted -> denied quota/abort retention and retry",
+      "PASS financial failure injection and encrypted backup: {'id': 'local-7af0b6dd-4127-4039-8ba3-11b474a362ad', 'invoiceId': '768eb257-2166-4956-bc7d-850c7d402d5a', 'failedOperations': ['payment', 'reminder', 'recurring', 'conversion', 'credit'], 'backupRecords': 5, 'integrity': 'clean'}",
+      "PASS two-tab conflict rejection and independent metadata/financial-history merge",
+      "PASS deleted workspace cannot be recreated by a stale save",
+      "PASS Data & Storage responsive/locale UI: 552 cases",
+      "PASS localized unsaved/failure/conflict/unavailable states: 92",
+      "PASS small/medium/large synthetic diagnostics: [{'records': 25, 'healthMs': 15, 'integrityMs': 3, 'status': 'clean'}, {'records': 1000, 'healthMs': 68, 'integrityMs': 10, 'status': 'clean'}, {'records': 10000, 'healthMs': 451, 'integrityMs': 193, 'status': 'clean'}]",
+      "PASS offline Settings/IndexedDB, database versionchange closure and VersionError reporting",
+      "PASS blocked-upgrade and closed-connection retry: {'closedConnectionDetected': True, 'reopened': True, 'blockedGuidance': True}"
+    ]
+  },
+  {
+    "command": [
+      "C:\\Program Files\\Python312\\python.exe",
+      "-X",
+      "utf8",
+      "tests/browser_c2_backup_recovery.py"
+    ],
+    "exitCode": 0,
+    "seconds": 67.0,
+    "summary": [
+      "PASS C.2 UI: simple",
+      "PASS C.2 UI: advanced",
+      "PASS C.2 UI: entrepreneur",
+      "C:\\Users\\mfi0alta\\AppData\\Roaming\\Python\\Python312\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.",
+      "  warnings.warn("
+    ]
+  },
+  {
+    "command": [
+      "C:\\Program Files\\Python312\\python.exe",
+      "-X",
+      "utf8",
+      "tests/browser_c3_core_integration.py"
+    ],
+    "exitCode": 0,
+    "seconds": 64.2,
+    "summary": [
+      "PASS C.3 chain development simple",
+      "PASS C.3 chain development advanced",
+      "PASS C.3 chain development entrepreneur",
+      "PASS C.3 chain published simple",
+      "PASS C.3 chain published advanced",
+      "PASS C.3 chain published entrepreneur",
+      "C:\\Users\\mfi0alta\\AppData\\Roaming\\Python\\Python312\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.",
+      "  warnings.warn("
+    ]
+  }
+]

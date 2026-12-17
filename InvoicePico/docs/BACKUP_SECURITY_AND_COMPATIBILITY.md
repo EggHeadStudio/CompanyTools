@@ -1,5 +1,7 @@
 # Backup security and compatibility — C.2
 
+The C.2 cryptographic profiles and validation boundaries below remain in force. C.3/C.4 integration is now implemented; statements about unstarted phases and shell v0.9.34 describe that earlier checkpoint. Current shell v0.9.36, unchanged Core 1.0.0 and integrated evidence are documented in [C.4](RELEASE_CLOSURE_C_4_REPORT.md) and [development status](DEVELOPMENT_STATUS.md). No wire-format change was made.
+
 ## Confirmed baseline findings
 
 The previous `backup.js` encrypted one entire workspace plus optional shared interface language in an explicit v1 JSON container. Business records, organization/settings, documents/snapshots, clients, catalog, payment/credit histories, reminders and recurring-template fields were present because the complete workspace object was included. Camera images, shell caches, connection state and unsubmitted DOM forms were not included.

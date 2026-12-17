@@ -25,7 +25,12 @@ with tempfile.TemporaryDirectory(prefix='invoicepico-c2-origin-') as temp:
         password=a.evaluate("async()=>(await import('./tests/c2_fixture.mjs')).C2_PASSWORD");a.locator('#backup-export-password').fill(password);a.locator('#backup-export-confirm').fill(password)
         with a.expect_download() as downloaded:a.locator('[data-form="backup-export"] button[value="download"]').click()
         file=temp/'manual-transfer.ipbackup';downloaded.value.save_as(str(file));a.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().pendingWrites===0");original=a.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace('c2-fixture'))")
-        b.goto(url_b);b.locator('[data-interface-language]').select_option('en');b.evaluate("location.hash='#/signin'");b.locator('[data-action="open-demo"][data-plan="simple"]').click();b.wait_for_url('**/#/app/dashboard')
+        b.goto(url_b)
+        try:b.locator('[data-interface-language]').select_option('en')
+        except Exception:
+            diagnostic={'originB':url_b,'pageErrors':errors,'body':b.locator('body').inner_text()[:600]}
+            (ROOT/'docs/evidence/c4/origin-migration-startup-diagnostic.json').write_text(json.dumps(diagnostic,indent=2),encoding='utf-8');print(json.dumps(diagnostic),flush=True);raise
+        b.evaluate("location.hash='#/signin'");b.locator('[data-action="open-demo"][data-plan="simple"]').click();b.wait_for_url('**/#/app/dashboard')
         assert b.evaluate("async()=>await (await import('./src/db.js')).readWorkspace('c2-fixture')") is None,'Origin B directly read A workspace'
         assert a.evaluate("async()=>!!await (await import('./src/db.js')).readWorkspace('c2-fixture')")
         before=b.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).listWorkspaces())");active=b.evaluate("localStorage.getItem('invoicepico_active')")

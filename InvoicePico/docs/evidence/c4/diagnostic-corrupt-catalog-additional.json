@@ -1,0 +1,123 @@
+{
+  "en": {},
+  "fi": {
+    "Loading…": "Ladataanko?",
+    "not for sale": "ei myynniss?"
+  },
+  "et": {
+    "Loading…": "Laadimine?"
+  },
+  "sv": {
+    "Loading…": "Laddar?",
+    "Source invoice item descriptions, prices, discounts and tax rates cannot be changed.": "Originalfakturans artikelbeskrivningar, priser, rabatter och skattesatser kan inte ?ndras."
+  },
+  "nb": {
+    "Loading…": "Laster inn?",
+    "Correction reason": "?rsak til korrigering",
+    "Apply credit to invoice": "Anvend kredit p? faktura",
+    "Credit applied to invoice.": "Kredit anvendt p? faktura.",
+    "Credits applied to invoices": "Kreditter anvendt p? fakturaer"
+  },
+  "da": {
+    "Loading…": "Indlæser?",
+    "Correction reason": "?rsag til korrektion",
+    "Apply credit to invoice": "Anvend kredit p? faktura",
+    "Credit applied to invoice.": "Kredit anvendt p? faktura.",
+    "Credits applied to invoices": "Kreditter anvendt p? fakturaer",
+    "Source invoice item descriptions, prices, discounts and tax rates cannot be changed.": "Varebeskrivelser, priser, rabatter og skattesatser fra den oprindelige faktura kan ikke ?ndres."
+  },
+  "de": {
+    "Loading…": "Laden?"
+  },
+  "es": {
+    "Loading…": "¿Cargando?"
+  },
+  "tr": {
+    "Loading…": "Yükleniyor mu?",
+    "How personal information is handled in the current static, local-first validation build.": "Mevcut statik, öncelikli yerel doğrulama yapısında kişisel bilgiler nasıl işlenir?",
+    "Credited quantity": "Alacak miktar?",
+    "Credit note total": "Alacak dekontu toplam?",
+    "Credit amount to apply": "Uygulanacak alacak tutar?",
+    "Credit applied to invoice.": "Alacak faturaya uyguland?.",
+    "Reverse application": "Uygulamay? geri al"
+  },
+  "fr": {
+    "Loading…": "Chargement ?",
+    "not for sale": "non disponible ? la vente",
+    "Available quantity": "Quantit? disponible",
+    "Applied credit": "Avoir appliqu?",
+    "Unapplied credit": "Avoir non appliqu?",
+    "Credit applied to invoice.": "Avoir appliqu? ? la facture.",
+    "Settled by credit": "Sold? par avoir",
+    "Credit note issued.": "Avoir ?mis."
+  },
+  "it": {
+    "Loading…": "Caricamento in corso?",
+    "Available quantity": "Quantit? disponibile",
+    "Credited quantity": "Quantit? da accreditare",
+    "Credits are applied separately from cash payments. Unapplied credit is not a refund.": "I crediti sono applicati separatamente dai pagamenti ricevuti. Il credito non applicato non ? un rimborso.",
+    "The balance changed after this reminder was prepared. Cancel it and create a new reminder.": "Il saldo ? cambiato dopo la preparazione del promemoria. Annullalo e creane uno nuovo."
+  },
+  "nl": {
+    "Loading…": "Laden?"
+  },
+  "pl": {
+    "Loading…": "Ładowanie?",
+    "not for sale": "nie na sprzeda?",
+    "Issue credit note": "Wystaw not? kredytow?",
+    "Credit note draft created.": "Utworzono wersj? robocz? noty kredytowej.",
+    "Credit application history": "Historia zastosowa? kredytu"
+  },
+  "pt-PT": {
+    "Loading…": "Carregando?"
+  },
+  "pt-BR": {
+    "Loading…": "Carregando?",
+    "The issued invoice remains unchanged. No refund or cash payment is recorded.": "A fatura emitida permanece inalterada. Nenhum reembolso ou pagamento em dinheiro ? registrado."
+  },
+  "uk": {
+    "Loading…": "Завантаження?"
+  },
+  "cs": {
+    "Loading…": "Načítání?",
+    "not for sale": "nen? na prodej",
+    "demo only, no purchase price": "pouze demo, bez prodejn? ceny"
+  },
+  "sk": {
+    "Loading…": "Načítava sa?",
+    "Create credit note": "Vytvori? dobropis",
+    "Applied credit": "Uplatnen? dobropis",
+    "Unapplied credit": "Neuplatnen? dobropis",
+    "Issue credit note": "Vystavi? dobropis",
+    "Settled by credit": "Vyrovnan? dobropisom",
+    "Settled by payment and credit": "Zaplaten? a vyrovnan? dobropisom",
+    "Credit note issued.": "Dobropis vystaven?."
+  },
+  "hu": {
+    "Loading…": "Betöltés?",
+    "not for sale": "nem elad?"
+  },
+  "ro": {
+    "Loading…": "Se încarcă?",
+    "Create credit note": "Creeaz? not? de credit",
+    "Available quantity": "Cantitate disponibil?",
+    "Credit note total": "Total not? de credit",
+    "Apply credit to invoice": "Aplic? creditul la factur?",
+    "Credit applied to invoice.": "Credit aplicat la factur?.",
+    "Reverse credit application": "Anuleaz? aplicarea creditului",
+    "Credit application reversed.": "Aplicarea creditului a fost anulat?.",
+    "Settled by credit": "Achitat? prin credit",
+    "Credit note issued.": "Nota de credit a fost emis?.",
+    "Credit note draft created.": "Ciorn? de not? de credit creat?.",
+    "Reverse application": "Anuleaz? aplicarea"
+  },
+  "el": {},
+  "lt": {
+    "Loading…": "Įkeliama?",
+    "Credit application history": "Kredito pritaikym? istorija",
+    "demo only, no purchase price": "tik demonstracin? versija, be pirkimo kainos"
+  },
+  "lv": {
+    "Loading…": "Vai tiek ielādēts?"
+  }
+}

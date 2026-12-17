@@ -1,0 +1,23 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "node": "v24.20.0",
+  "engines": {
+    "chromium": {
+      "available": true,
+      "version": "156.0.8078.4"
+    },
+    "firefox": {
+      "available": false,
+      "result": "NOT TESTED"
+    },
+    "webkit": {
+      "available": false,
+      "result": "NOT TESTED"
+    }
+  },
+  "globalAuditChromium": {
+    "browser": "Microsoft Edge",
+    "version": "159.0.4402.55"
+  }
+}

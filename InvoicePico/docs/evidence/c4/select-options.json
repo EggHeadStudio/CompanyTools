@@ -1,0 +1,24 @@
+{
+  "states": [
+    "documents",
+    "settings",
+    "doc/invoice-issued",
+    "doc/credit",
+    "doc/quote",
+    "doc/c4-options-receipt",
+    "doc/c4-options-payslip",
+    "doc/c4-options-invoice",
+    "scan",
+    "scan-review",
+    "recurring-template",
+    "manual-reminder-send"
+  ],
+  "locales": 23,
+  "optionChecks": 7521,
+  "creditResponsiveCases": 184,
+  "headerResponsiveCases": 184,
+  "selectedValuesPreserved": true,
+  "unsavedTemplatePreserved": true,
+  "pageErrors": [],
+  "result": "PASS"
+}

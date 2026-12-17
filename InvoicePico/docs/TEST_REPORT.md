@@ -1,5 +1,7 @@
 # InvoicePico 0.9.0 test report — 2026-12-03
 
+Historical checkpoint evidence, preserved as originally measured. Current engineering acceptance: [C.4](RELEASE_CLOSURE_C_4_REPORT.md) and [C-phase closure](RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md). The old test counts, raster-PDF observations and browser limits below do not describe the current release.
+
 ## Performed
 - Node.js native unit tests: **22/22 passed**, covering tier previews, decimal/tax calculation, global discounts, taxes per row, payroll sums, ID numbering, error validation, encrypted backup roundtrip and OCR text parsing.
 - JavaScript syntax checked for all frontend core modules and Stripe Worker scaffold.

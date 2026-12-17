@@ -1,5 +1,7 @@
 # InvoicePico local storage reliability model — C.1
 
+This document records the C.1 design checkpoint. Its deferred C.2 paragraphs are historical: C.2/C.3 are implemented. Current integrated results and remaining limits are in [C.4](RELEASE_CLOSURE_C_4_REPORT.md) and [C-phase acceptance](RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md); the detailed format is in [the backup specification](ENCRYPTED_BACKUP_FORMAT_SPEC.md). Database identity/schema remain unchanged.
+
 InvoicePico stores business records in the current browser profile. C.1 adds visibility and write protection to the existing storage adapter. It does not provide external backup, remote synchronization or a certified accounting audit.
 
 ## Data locations and baseline risks

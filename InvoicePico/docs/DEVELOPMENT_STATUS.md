@@ -1,8 +1,14 @@
 # InvoicePico development status
 
-**Status reviewed:** 16 December 2026
+**Status reviewed:** 17 December 2026
 
-**Current translation catalog:** 1,161 source keys in each of 23 locales after C.2 (1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 1,166 source keys in each of 23 locales in C.4 (1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+
+## Current C.4 acceptance
+
+**C-phase local engineering acceptance COMPLETE; external commercial gates remain open.** Final-source checks passed: 167 application / 19 Core tests, both syntax gates, all 36 browser suites across documented resumptions, 8,464 global cases with 69,368 option checks, 7,521 focused option checks and 184 credit/header geometry cases. Catalog repairs corrected 449 existing values, alongside five new keys per locale. Real C.3-to-C.4 HTTP-cache update, six separate-tab races, six offline recovery chains and quiet 25/1,000/10,000-record measurements passed. See [C.4 report](RELEASE_CLOSURE_C_4_REPORT.md), [C-final matrix](RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md) and [D handoff](D_PHASE_READINESS_HANDOFF.md). Current runtime: Core **1.0.0**, shell **v0.9.36**, IndexedDB `invoicepico-local-v1` schema **1**, unchanged v1/v2 encrypted profiles. No D implementation or commercial services have been activated.
+
+The sections below preserve chronological checkpoint results. Historical wording such as “current”, prior counts, “not started”, and their old deployment/device limits belongs to that checkpoint; it does not replace the current acceptance documents above. Local C engineering closure and commercial production approval are separate tracks.
 
 ## Release Closure A.4 — final engineering localization acceptance
 

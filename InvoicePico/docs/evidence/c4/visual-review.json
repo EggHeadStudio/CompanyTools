@@ -1,0 +1,108 @@
+{
+  "reviewer": "assistant visual inspection",
+  "images": [
+    {
+      "screen": "invoice-editor",
+      "file": "global/app-doc-invoice-fi-390.png",
+      "sha256": "12cbf771d7b939bf5f6f6d4faa4758a7765a86f964f7410ff9771da2400be459",
+      "result": "PASS"
+    },
+    {
+      "screen": "invoice-editor",
+      "file": "global/app-doc-invoice-en-1440.png",
+      "sha256": "5b1c56533004ad0e0f3a5efaf2562160d1495da325ae0cf4fa0deff033d1dd5d",
+      "result": "PASS"
+    },
+    {
+      "screen": "documents",
+      "file": "global/app-documents-fi-390.png",
+      "sha256": "9fe6f2cd9a12e92091412903dac5412df90074906197c13908f7383a29a01be3",
+      "result": "PASS"
+    },
+    {
+      "screen": "documents",
+      "file": "global/app-documents-en-1440.png",
+      "sha256": "b09b5dce77c2c7a797ebe309638dad8e240ee57aa22c6f1ad226d46ddaa1cf67",
+      "result": "PASS"
+    },
+    {
+      "screen": "data-storage",
+      "file": "global/app-settings-fi-390.png",
+      "sha256": "d318f442feabbc6ce625137f3cd573efc8f58f1e9ac8338bcf1029f76f9a9313",
+      "result": "PASS"
+    },
+    {
+      "screen": "data-storage",
+      "file": "global/app-settings-en-1440.png",
+      "sha256": "992da6438564de3bae5988487e3d5ef3997ad60786cb007a26b881d31671902c",
+      "result": "PASS"
+    },
+    {
+      "screen": "backup-verification",
+      "file": "global/app-backups-verified-review-en-390.png",
+      "sha256": "880a77db984b4b99f795857e4d7a12942ecbdf4728e3c654aa564ed98fa7e849",
+      "result": "PASS"
+    },
+    {
+      "screen": "backup-verification",
+      "file": "global/app-backups-verified-review-en-1440.png",
+      "sha256": "a3ebb8a92fea3fea4728f7f36c930e2401403d7cf19ebbe5f028fc0a189dc8e5",
+      "result": "PASS"
+    },
+    {
+      "screen": "restore-confirmation",
+      "file": "global/restore-confirmation-fi-390.png",
+      "sha256": "0edeb5de3e551edcddaf86435f841023564cfe6e9596e7dc3b1e467cd5030a8c",
+      "result": "PASS"
+    },
+    {
+      "screen": "restore-confirmation",
+      "file": "global/restore-confirmation-en-1440.png",
+      "sha256": "963191d6bc08859b99765bf174929d525c3a0de6c75c81928e639a6cfe3db94f",
+      "result": "PASS"
+    },
+    {
+      "screen": "recurring-template",
+      "file": "global/app-recurring-new-template-modal-fi-390.png",
+      "sha256": "2bfce30f35efdad0913e1c5f3d2cf6806a12dc6bda20d5ebb0c57d9f88a1fd41",
+      "result": "PASS"
+    },
+    {
+      "screen": "recurring-template",
+      "file": "global/app-recurring-new-template-modal-en-1440.png",
+      "sha256": "1cbbbd1364fb626307fecb1b1629c1d8d6c7879d4b4c332d89a4b0b9f5b1b36c",
+      "result": "PASS"
+    },
+    {
+      "screen": "payment-summary",
+      "file": "global/app-doc-invoice-payment-summary-fi-390.png",
+      "sha256": "30efb076236c346ce3e1949c6f84c795a4338d93065d80c416b748033796a6ac",
+      "result": "PASS"
+    },
+    {
+      "screen": "payment-summary",
+      "file": "global/app-doc-invoice-payment-summary-en-1440.png",
+      "sha256": "1315fc73480d28aa0a138b9ad6c1c42ca163d12ae4c80dc28977631e99e4b3d6",
+      "result": "PASS"
+    },
+    {
+      "screen": "credit-summary",
+      "file": "global/app-doc-credit-credit-summary-fi-390.png",
+      "sha256": "901ecd915ddc22715d89baee0735b44d369c029f796081765b9624419cae48f1",
+      "result": "PASS"
+    },
+    {
+      "screen": "credit-summary",
+      "file": "global/app-doc-credit-credit-summary-en-1440.png",
+      "sha256": "b5daff95acb9ef1b3f7941c2ca4b7a5943da42d6f4f272974c1d049835ccd885",
+      "result": "PASS"
+    }
+  ],
+  "observations": [
+    "No observed overlapping input/action controls or horizontal clipping in reviewed layouts.",
+    "Long dialogs/pages scroll; restore acknowledgement and confirmation are visible in scrolled captures.",
+    "Credit amounts/dates now use separated balance/history presentation.",
+    "English browser-native file picker labels, user text and independent date/document-language content are intentional."
+  ],
+  "limits": "Captured Chromium-family viewports only; not physical-device, native-speaker or assistive-technology certification."
+}

@@ -1,10 +1,12 @@
 # InvoicePico — Company Tools by EggHeadStudio
 
-**Version:** 0.9.0 — premium validation build (December 2026)  
-**Language:** English UI; Finnish setup instructions.  
-**Deployment:** GitHub Pages; no npm installation, third-party JavaScript or backend required.  
-**Data:** local IndexedDB, plus password-encrypted portable `.ipbackup` files.  
+**Validation build / shell:** 0.9.36 (December 2026); private npm development metadata remains 0.9.0.
+**Languages:** 23 interface languages; Finnish setup instructions below.
+**Deployment:** static GitHub Pages artifact; no runtime npm installation or active backend. Locally vendored PDF libraries and fonts are included.
+**Data:** local IndexedDB, plus password-encrypted portable `.ipbackup` files.
 **License:** all rights reserved; see LICENSE.
+
+Current acceptance and external release gates: [C-phase final acceptance](docs/RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md), [C.4 report](docs/RELEASE_CLOSURE_C_4_REPORT.md) and [D-phase handoff](docs/D_PHASE_READINESS_HANDOFF.md). Local engineering acceptance does not authorize commercial launch.
 
 ## 1. Käynnistä Windows-koneellasi
 
@@ -15,6 +17,9 @@ Desktop/
   EggHeadStudio_CompanyTools/
     START_INVOICEPICO_WINDOWS.bat
     .github/workflows/deploy.yml
+    CompanyToolsCore/
+      src/v1/
+    scripts/build-static.mjs
     InvoicePico/
       index.html
       styles.css
@@ -43,7 +48,9 @@ python -m http.server 8000
 
 Avaa sitten osoite `http://localhost:8000/InvoicePico/`. **Älä avaa `index.html`-tiedostoa suoraan `file://`-osoitteesta:** ES-moduulit ja tietokannan turvallisuusvaatimukset edellyttävät localhostia tai HTTPS:ää.
 
-Internet-yhteyttä ei tarvita paikallisen sovelluksen toimintaan eikä PDF:n vientiin. Asenna PWA selaimen valikosta, kun sovellus on julkaistu HTTPS-palvelimella.
+**Palvele repositorion juurta myös VS Code Live Serverillä.** Pelkän `InvoicePico/`-kansion palveleminen ei riitä, koska sovellus tuo moduuleja viereisestä `CompanyToolsCore/`-kansiosta. `npm run dev` toimii InvoicePico-kansiosta ja palvelee sen yläkansiota.
+
+Ensimmäisen latauksen jälkeen offline-välimuisti tukee asiakirjoja, taloustapahtumia, PDF-vientiä ja salattuja varmuuskopioita. Valinnaisia OCR-moottorin binaareja ei esiladata: täydellistä offline-OCR:ää ei luvata. PWA-asennus tehdään selaimen valikosta; fyysisten laitteiden asennuskäyttäytyminen vaatii erillisen hyväksynnän.
 
 ## 2. Kolme valmista testikäyttäjäprofiilia
 
@@ -51,7 +58,7 @@ Avaa landing-pagelta **Open demos** ja valitse:
 
 | Demo | Suunniteltu hinta | Käytössä |
 |---|---:|---|
-| **Simple test workspace** | €2.99/kk | laskut, kuitit, PDF, asiakkaat ja tuoterekisteri |
+| **Simple test workspace** | €2.99/kk | laskut, tarjoukset, hyvityslaskut, kuitit, PDF, asiakkaat ja tuoterekisteri |
 | **Advanced test workspace** | €4.99/kk | edellisen lisäksi tarjoukset, hyvityslaskut, alennukset |
 | **Entrepreneur test workspace** | €9.99/kk | edellisten lisäksi manuaaliset palkkalaskelmapohjat |
 
@@ -63,19 +70,19 @@ Voit tehdä myös **blank local workspace** -työtilan. Myöhemmin tuotannossa k
 
 ## 3. Nykyiset toimivat ominaisuudet
 
-- Premium landing page, englanninkielinen sovellus, mobiiliin mukautuva navigaatio.
+- Premium landing page, 23 käyttöliittymäkieltä ja mobiiliin mukautuva navigaatio.
 - Spaattinen zoom-siirtymä näkymien välillä, `prefers-reduced-motion`-tuki.
 - Dashboard, paikalliset KPI:t ja maksettujen laskujen kuukausikuvaaja.
 - Lasku, tarjous, kuitti, hyvityslasku ja manuaalinen palkkalaskelmapohja.
 - Asiakaskortit, valittavat vastaanottajat, säädettävät laskurivit.
 - Rivikohtaiset alennukset, asiakirjakohtaiset %- tai euromääräiset alennukset, veroprosentit riveittäin, kulut, viitteet ja maksuehdot.
 - Asiakirjojen tilat, kopiointi, poisto, haku, automaattinen numerointi.
-- A4-PDF selaimessa ilman ulkoista palvelua; automaattinen sivutus ja kansainväliset merkit (rasteroitu teksti).
+- A4-PDF selaimessa ilman ulkoista palvelua; automaattinen sivutus sekä valittava ja haettava Unicode-teksti paikallisilla fonteilla.
 - Omat yritystiedot, IBAN, BIC ja ladattava yrityslogo (logo pienennetään paikallisesti).
 - IndexedDB-autotallennus, tumma/vaalea tila.
 - Salattu `.ipbackup`-vienti ja tiedostosta palautus toiseen selaimeen/laitteeseen.
 - Chromiumissa tiedoston tallennus järjestelmän `Save file` -valitsimella; muissa selaimissa tavallinen lataus.
-- Kameran kuvatuonti ja selaimen natiivin `TextDetector`-OCR:n käyttö, kun selain tarjoaa ominaisuuden; muulloin tekstin liittäminen OS:n Live Text / Lens -ominaisuudesta.
+- Kameran kuvatuonti ja paikallinen, saman verkko-osoitteen Tesseract-OCR sekä tulosten tarkistus ennen käyttöä. Moottorin binaarit eivät kuulu offline-esilataukseen; tekstiä voi myös liittää käsin.
 - PWA-manifesti, oman alkuperän offline-sovelluskuoren Service Worker.
 - Ei analytiikkapikseleitä, mainosverkkoyhteyksiä tai käyttäjän asiakirjasisältöä käsittelevää backendia.
 
@@ -91,28 +98,19 @@ Voit tehdä myös **blank local workspace** -työtilan. Myöhemmin tuotannossa k
 8. Testaa iPhonella Safarissa ja työpöydällä Edge/Chrome/Firefox.
 9. Testaa tumma teema sekä PWA:n offline-toiminta julkaistulta HTTPS-domainilta.
 
-## 5. GitHub Pages -julkaisu
+## 5. GitHub Pages publication (user managed)
 
-Luo GitHubiin uusi repo **`EggHeadStudio_CompanyTools`**, jonka juureen nämä ZIP-kansion tiedostot tulevat sellaisenaan. Älä siirrä `.github/workflows/deploy.yml`-tiedostoa InvoicePico-kansion sisään, sillä GitHub Actions lukee workflowt REPO-juuresta.
+The existing repository is `EggHeadStudio/CompanyTools`. Do not reinitialize it or replace its remote. The user reviews changes and controls commits, pushes and publication.
 
-VS Code -terminaalissa hakemistossa `EggHeadStudio_CompanyTools`:
+From the repository root, an optional local artifact check is:
 
-```bash
-git init
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/EggHeadStudio_CompanyTools.git
-git add .
-git commit -m "InvoicePico premium validation build"
-git push -u origin main
+```powershell
+node scripts/build-static.mjs publish
 ```
 
-Jos projektilla on jo git-repo ja `origin`, **älä tee** `git init` tai `git remote add origin` uudestaan; riittää tavalliset `git add .`, `git commit -m "..."`, `git push origin main`.
+The destination must be new or empty; the assembler does not delete an existing artifact. The workflow at `.github/workflows/deploy.yml` calls this same assembler. Pages uses GitHub Actions and serves `/CompanyTools/InvoicePico/` beside `/CompanyTools/CompanyToolsCore/src/v1/`.
 
-GitHubin repoasetuksissa `Settings → Pages → Build and deployment → Source = GitHub Actions`. Workflow julkaisee `InvoicePico`-kansion ja juureen yhden uudelleenohjaussivun. Odotettu URL, kun repo on nimellä `EggHeadStudio_CompanyTools`:
-
-`https://YOUR_USERNAME.github.io/EggHeadStudio_CompanyTools/InvoicePico/`
-
-Workflow ei koskaan julkaise `integrations/`, `.ipbackup`-tiedostoja, testausskriptejä eikä paikallisia tunnisteita. Se ei sisällä mitään oikeita maksupalvelun avaimia.
+The existing development URL is `https://eggheadstudio.github.io/CompanyTools/InvoicePico/`. Local artifact acceptance does not mean that live site was tested. The tested artifact excludes documentation, tests, the developer harness, backup fixtures and integration scaffolds. Production hosting/authentication/payments remain separate D-phase work.
 
 ## 6. Integraatiot *seuraavassa* vaiheessa
 
@@ -131,7 +129,7 @@ Workflow ei koskaan julkaise `integrations/`, `.ipbackup`-tiedostoja, testausskr
 - Ei automaattista pankkimaksujen seurantaa tai oikeaa palkkaverolaskentaa.
 - Ei automaattista iCloud/OneDrive/Google Drive -synkronointia tai ristiriitojen ratkaisua; vain **salattu manuaalinen siirto**.
 - OCR:n automaattinen tunnistus riippuu selaimen natiivista tuesta eikä ole yleisesti toimiva iOS:llä.
-- PDF on rasteroitu eikä siinä ole valittavaa tekstiä tai koneluettavaa verkkolaskudataa.
+- PDF-teksti on valittavaa ja haettavaa, mutta PDF/A-, PDF/UA- tai rakenteisen verkkolaskun vaatimustenmukaisuutta ei väitetä.
 - Selaimen tietokantaan tallennettu työtila ei ole lakisääteinen arkistointipalvelu. Käyttäjä vastaa varmuuskopioistaan.
 
 **Tuotteen nykytila:** laaja käytännössä toimiva testiversio; ei vielä valmis rahastettavaksi tai väitettäväksi globaalisti lainmukaiseksi.

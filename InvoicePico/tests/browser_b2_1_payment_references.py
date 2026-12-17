@@ -117,6 +117,7 @@ with sync_playwright() as playwright:
     overflow=[]
     for width in WIDTHS:
         page.set_viewport_size({'width':width,'height':950})
+        page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
         result=page.evaluate('({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,card:document.querySelector(".payment-reference-card")?.getBoundingClientRect().width})')
         if result['scroll']>result['client']+1:overflow.append((width,result))
         assert result['card'] and result['card']<=width+1,f'Payment-reference card clipped at {width}px: {result}'

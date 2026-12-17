@@ -18,6 +18,9 @@ ROUTES = {
     "legal-terms": ("/app/legal/terms", "Terms of Service"),
 }
 NATURAL_IDENTICAL_PAIRS = {("da", "Version"), ("de", "Version"), ("fr", "Version"), ("sv", "Version"), ("fr", "Compact"), ("nl", "Compact"), ("ro", "Compact"), ("de", "Modern"), ("nl", "Modern"), ("ro", "Modern"), ("sv", "Modern"), ("tr", "Modern"), ("fr", "Graphite"), ("nl", "Website"), ("et", "Bankgiro number")}
+# Correct country names exposed by newly live-translated payment-profile options.
+# This remains limited to the exact locale/name pairs; expected labels are still checked.
+NATURAL_IDENTICAL_PAIRS.update({('da','Finland'),('nb','Finland'),('nl','Finland'),('sv','Finland'),('es','Estonia'),('it','Estonia'),('pl','Estonia'),('ro','Estonia')})
 NATURAL_IDENTICAL = {
     "InvoicePico", "EggHeadStudio", "GitHub Pages", "Stripe", "Firebase", "Cloudflare",
     "IndexedDB", "PBKDF2-SHA256", "AES-256-GCM", "iCloud Drive, OneDrive or Google Drive",

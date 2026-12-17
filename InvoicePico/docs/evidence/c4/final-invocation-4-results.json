@@ -1,0 +1,122 @@
+[
+  {
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 86.0
+  },
+  {
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 0,
+    "seconds": 15.3
+  },
+  {
+    "script": "browser_c2_atomic_performance.py",
+    "exitCode": 0,
+    "seconds": 19.1
+  },
+  {
+    "script": "browser_c2_localized_states.py",
+    "exitCode": 0,
+    "seconds": 109.1
+  },
+  {
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 51.9
+  },
+  {
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 5.9
+  },
+  {
+    "script": "browser_i18n_a1.py",
+    "exitCode": 0,
+    "seconds": 43.6
+  },
+  {
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 77.0
+  },
+  {
+    "script": "browser_i18n_a3_1.py",
+    "exitCode": 0,
+    "seconds": 30.8
+  },
+  {
+    "script": "browser_i18n_a3_2.py",
+    "exitCode": 0,
+    "seconds": 66.0
+  },
+  {
+    "script": "browser_i18n_a4_pdf.py",
+    "exitCode": 0,
+    "seconds": 32.1
+  },
+  {
+    "script": "browser_b1_invoice_fields.py",
+    "exitCode": 0,
+    "seconds": 18.1
+  },
+  {
+    "script": "browser_b2_1_payment_references.py",
+    "exitCode": 0,
+    "seconds": 15.0
+  },
+  {
+    "script": "browser_b2_2_swedish_ocr.py",
+    "exitCode": 0,
+    "seconds": 48.2
+  },
+  {
+    "script": "browser_b3_1_finnish_barcode.py",
+    "exitCode": 0,
+    "seconds": 18.3
+  },
+  {
+    "script": "browser_b3_2_epc_qr.py",
+    "exitCode": 0,
+    "seconds": 17.0
+  },
+  {
+    "script": "browser_b3_3_1_searchable_pdf.py",
+    "exitCode": 0,
+    "seconds": 14.7
+  },
+  {
+    "script": "browser_b3_3_2_country_regulatory.py",
+    "exitCode": 0,
+    "seconds": 11.1
+  },
+  {
+    "script": "browser_b4_1.py",
+    "exitCode": 0,
+    "seconds": 24.8
+  },
+  {
+    "script": "browser_b4_1_pagination.py",
+    "exitCode": 0,
+    "seconds": 5.7
+  },
+  {
+    "script": "browser_b4_2_payments.py",
+    "exitCode": 0,
+    "seconds": 23.6
+  },
+  {
+    "script": "browser_b4_3_1_credit_notes.py",
+    "exitCode": 0,
+    "seconds": 24.9
+  },
+  {
+    "script": "browser_b4_3_2_reminders.py",
+    "exitCode": 0,
+    "seconds": 38.8
+  },
+  {
+    "script": "browser_b4_4_1_recurring.py",
+    "exitCode": 1,
+    "seconds": 44.6
+  }
+]

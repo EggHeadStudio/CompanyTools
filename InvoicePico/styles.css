@@ -159,3 +159,11 @@
 .backup-review,.backup-guidance{margin-top:20px;min-width:0}.backup-review h3{font-size:15px}.backup-review time{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.backup-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12px}.backup-counts div{min-width:0}.backup-counts dd{margin:4px 0;font-weight:700}.backup-review pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:240px;overflow:auto}.backup-review .btn,.backup-grid .btn{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}.backup-review-ack{display:flex;align-items:flex-start;gap:8px;font-size:12px;margin:12px 0}.backup-review-ack input{flex-shrink:0}.backup-guidance p{font-size:13px;line-height:1.6}.backup-completion{display:flex;gap:12px;flex-direction:column;margin-bottom:18px}[data-backup-status]:empty{display:none}[data-backup-status]{margin-top:14px;overflow-wrap:anywhere}
 
 .backup-review [hidden]{display:none!important}
+.credit-note-card .editor-card-head{flex-wrap:wrap}.credit-note-card .editor-card-head>div{min-width:0;overflow-wrap:anywhere}.credit-note-card .editor-card-head>.status{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+.credit-allocation-history li>div>strong{overflow-wrap:anywhere}
+
+.credit-note-summary-grid>div>span{min-width:0;overflow-wrap:anywhere}
+.app-topbar .topbar-left{min-width:0}.app-topbar .topbar-breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app-topbar .topbar-right{flex-shrink:0}
+@media(max-width:700px){.app-topbar{gap:8px;padding-inline:12px}.app-topbar .topbar-left{flex:1;min-width:31px}.mobile-topbrand{min-width:0;max-width:100%}.mobile-topbrand img,.mobile-topbrand svg{flex-shrink:0}.mobile-topbrand>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app-topbar .topbar-right{gap:6px}}
+@media(max-width:1100px){.app-topbar .privacy-pill{display:none}.app-topbar .interface-language-select{max-width:112px}}

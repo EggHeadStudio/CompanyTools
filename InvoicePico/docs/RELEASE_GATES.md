@@ -1,7 +1,9 @@
 # Required gates before claiming a global paid production launch
 
+Current local engineering evidence: [C.4](RELEASE_CLOSURE_C_4_REPORT.md) and [C-phase closure](RELEASE_CLOSURE_C_FINAL_ACCEPTANCE.md). Production work/order and external blockers are detailed in the [D-phase handoff](D_PHASE_READINESS_HANDOFF.md). Checked local features below do not authorize a paid launch.
+
 ## Current readiness
-- [x] Responsive app shell and English marketing landing page
+- [x] Responsive app shell and 23-language public/application interface, with automated catalog/browser coverage; independent linguistic review remains required
 - [x] Local 3-tier demo profiles and create-blank-workspace
 - [x] Draft invoices, quotes, receipts and credit notes
 - [x] Simple manual payroll statement preview, explicitly not a payroll engine
@@ -18,13 +20,14 @@
 - [ ] Country-specific legal review of invoice fields, invoice issuance and retention; country pack versioning
 - [ ] GDPR privacy notice, business terms, cookie declaration as appropriate, security and incident response
 - [ ] Correct currency minor units (e.g. JPY) and tax-rounding vectors for target countries
-- [ ] Selectable, accessible Unicode PDF and certified structured e-invoice formats where required
-- [ ] Real OCR for supported mobile devices with private offline models and accuracy evaluation (currently native browser feature only)
-- [ ] Immutable issued-document history and credit note audit linking
-- [ ] Safe local migrations, huge dataset stress tests and multi-tab conflict policy
+- [x] Locally generated selectable/searchable Unicode PDF with scoped layout/pagination tests
+- [ ] Independent PDF accessibility/PDF-standard certification and structured e-invoice formats where required
+- [ ] Physical-device OCR accuracy and complete offline-model acceptance (same-origin Tesseract is implemented; optional engine binaries are not precached)
+- [x] Scoped issued snapshots, linked credit notes and append-only financial history with restore tests; not fiscal certification
+- [x] Local save/conflict/failure/10,000-record acceptance and unchanged schema 1; future migrations need separate tests
 - [ ] External/mobile device acceptance (iOS Safari, Android, Edge, Chrome, Firefox)
 - [ ] Independent accessibility and usability testing, automatic visual regression screenshots
-- [ ] Automated backup reminders and recovery education (preferably optional user-managed folder sync)
+- [x] Manual encrypted export, file verification, reviewed atomic restore and recovery/migration guidance
 - [ ] Validate domain name and trademark (InvoicePico is a working brand, not legally cleared)
 - [ ] Real operating company merchant details, tax registrations or Merchant of Record decision
 

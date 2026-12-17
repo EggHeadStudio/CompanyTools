@@ -1,0 +1,133 @@
+{
+  "engines": {
+    "chromium": {
+      "available": true,
+      "result": "PASS"
+    },
+    "firefox": {
+      "available": false,
+      "result": "NOT TESTED"
+    },
+    "webkit": {
+      "available": false,
+      "result": "NOT TESTED"
+    }
+  },
+  "workflows": [
+    {
+      "environment": "development",
+      "plan": "simple",
+      "independentNodeDecryption": true,
+      "exactHistory": true,
+      "fileOnlyNoWrites": true,
+      "offlinePaymentExportVerifyRestorePdfHealth": true,
+      "noPasswordOrBusinessCache": true,
+      "state": {
+        "total": 100000,
+        "paid": 35000,
+        "credit": 10000,
+        "outstanding": 55000,
+        "reminder": 65000,
+        "generated": 1,
+        "converted": 1
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "development",
+      "plan": "advanced",
+      "independentNodeDecryption": true,
+      "exactHistory": true,
+      "fileOnlyNoWrites": true,
+      "offlinePaymentExportVerifyRestorePdfHealth": true,
+      "noPasswordOrBusinessCache": true,
+      "state": {
+        "total": 100000,
+        "paid": 35000,
+        "credit": 10000,
+        "outstanding": 55000,
+        "reminder": 65000,
+        "generated": 1,
+        "converted": 1
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "development",
+      "plan": "entrepreneur",
+      "independentNodeDecryption": true,
+      "exactHistory": true,
+      "fileOnlyNoWrites": true,
+      "offlinePaymentExportVerifyRestorePdfHealth": true,
+      "noPasswordOrBusinessCache": true,
+      "state": {
+        "total": 100000,
+        "paid": 35000,
+        "credit": 10000,
+        "outstanding": 55000,
+        "reminder": 65000,
+        "generated": 1,
+        "converted": 1
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "published",
+      "plan": "simple",
+      "independentNodeDecryption": true,
+      "exactHistory": true,
+      "fileOnlyNoWrites": true,
+      "offlinePaymentExportVerifyRestorePdfHealth": true,
+      "noPasswordOrBusinessCache": true,
+      "state": {
+        "total": 100000,
+        "paid": 35000,
+        "credit": 10000,
+        "outstanding": 55000,
+        "reminder": 65000,
+        "generated": 1,
+        "converted": 1
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "published",
+      "plan": "advanced",
+      "independentNodeDecryption": true,
+      "exactHistory": true,
+      "fileOnlyNoWrites": true,
+      "offlinePaymentExportVerifyRestorePdfHealth": true,
+      "noPasswordOrBusinessCache": true,
+      "state": {
+        "total": 100000,
+        "paid": 35000,
+        "credit": 10000,
+        "outstanding": 55000,
+        "reminder": 65000,
+        "generated": 1,
+        "converted": 1
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "published",
+      "plan": "entrepreneur",
+      "independentNodeDecryption": true,
+      "exactHistory": true,
+      "fileOnlyNoWrites": true,
+      "offlinePaymentExportVerifyRestorePdfHealth": true,
+      "noPasswordOrBusinessCache": true,
+      "state": {
+        "total": 100000,
+        "paid": 35000,
+        "credit": 10000,
+        "outstanding": 55000,
+        "reminder": 65000,
+        "generated": 1,
+        "converted": 1
+      },
+      "pageErrors": []
+    }
+  ],
+  "physicalDeviceTesting": false
+}

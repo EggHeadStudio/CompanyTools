@@ -1,0 +1,76 @@
+{
+  "checkedAtUtc": "2026-12-16T23:29:55.715869+00:00",
+  "baselineCommit": "f836c9c1351330fd80abeedeb10a01fbe5d0ae67",
+  "result": "PASS - scoped local engineering",
+  "applicationTests": 167,
+  "coreTests": 19,
+  "browserSuites": 36,
+  "finalSourceInvocationRanges": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      13,
+      23
+    ],
+    [
+      24,
+      28
+    ],
+    [
+      29,
+      35
+    ],
+    [
+      36,
+      36
+    ]
+  ],
+  "globalCases": 8464,
+  "optionChecks": 69368,
+  "catalogKeysPerLocale": 1166,
+  "catalogValuesRepaired": 449,
+  "focusedOptionChecks": 7521,
+  "creditHeaderGeometryCases": 184,
+  "visualImages": 16,
+  "runtimeFingerprintsUnchanged": 60,
+  "protectedModulesUnchanged": 17,
+  "uncommittedEditSurvivedInReloadTest": false,
+  "engines": {
+    "chromium": {
+      "available": true,
+      "result": "PASS"
+    },
+    "firefox": {
+      "available": false,
+      "result": "NOT TESTED"
+    },
+    "webkit": {
+      "available": false,
+      "result": "NOT TESTED"
+    }
+  },
+  "commitOrPushPerformed": false,
+  "externalCommercialApproval": false,
+  "evidenceSha256": {
+    "unit-static-results.json": "cc1e54092eb9c76e341f7b2323d3cb7d3b18a5d058fc0c3ce5ea868db29f071b",
+    "regression-results.json": "c0a9a9b27be7d523488b97b6ff5e5c9f154d95589c611b2f41e71f77a68ca902",
+    "global/I18N_SOURCE_AUDIT.json": "9068178ca7441d95ae2d48db644f06ed8e9baad5e8c30b0dc7e78d7ddce40712",
+    "full-recovery.json": "94587ebb2239cecf109c63bdd5b310c00f3a6fd516fb5ac6e219838d8a3f99e3",
+    "reliability-races.json": "624477721bd384116a1cc065180d2118eec03f9cdd625bd2f95e5ae64544c577",
+    "service-worker-update.json": "31649abb72705fdac373590e38595c4306773a4e698bb7aebc754bd36bc59633",
+    "select-options.json": "1ab2de9d4f62e4a40f9bff0f4b6d9bec7e22af633f3833b15c1bc4c401ee8cb4",
+    "quiet-measurement-results.json": "d66f5c3b90d0e2686d4da21b0db095c8030605e69d7c9b0c0a47e190df515d40",
+    "visual-review.json": "1a7d8401bb056142595a9bccee76fc47e30ce9cae8c4665ecdb0a6fd18fe094e",
+    "final-source.json": "e4e3b4d496a6ab39e33c53ab8c5fac05d1f0a1e91152cc14d6ba0c0d5a717201"
+  }
+}

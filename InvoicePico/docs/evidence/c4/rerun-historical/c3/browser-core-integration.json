@@ -1,0 +1,137 @@
+{
+  "workflows": [
+    {
+      "environment": "development",
+      "plan": "simple",
+      "uiPaymentCreditBackupRestore": true,
+      "exactIssuedHistory": true,
+      "independentSearchablePdf": true,
+      "reloadOffline": true,
+      "state": {
+        "total": 125000,
+        "paid": 50000,
+        "credit": 30000,
+        "outstanding": 45000,
+        "language": "fi",
+        "currency": "EUR"
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "development",
+      "plan": "advanced",
+      "uiPaymentCreditBackupRestore": true,
+      "exactIssuedHistory": true,
+      "independentSearchablePdf": true,
+      "reloadOffline": true,
+      "state": {
+        "total": 125000,
+        "paid": 50000,
+        "credit": 30000,
+        "outstanding": 45000,
+        "language": "fi",
+        "currency": "EUR"
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "development",
+      "plan": "entrepreneur",
+      "uiPaymentCreditBackupRestore": true,
+      "exactIssuedHistory": true,
+      "independentSearchablePdf": true,
+      "reloadOffline": true,
+      "state": {
+        "total": 125000,
+        "paid": 50000,
+        "credit": 30000,
+        "outstanding": 45000,
+        "language": "fi",
+        "currency": "EUR"
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "published",
+      "plan": "simple",
+      "uiPaymentCreditBackupRestore": true,
+      "exactIssuedHistory": true,
+      "independentSearchablePdf": true,
+      "reloadOffline": true,
+      "state": {
+        "total": 125000,
+        "paid": 50000,
+        "credit": 30000,
+        "outstanding": 45000,
+        "language": "fi",
+        "currency": "EUR"
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "published",
+      "plan": "advanced",
+      "uiPaymentCreditBackupRestore": true,
+      "exactIssuedHistory": true,
+      "independentSearchablePdf": true,
+      "reloadOffline": true,
+      "state": {
+        "total": 125000,
+        "paid": 50000,
+        "credit": 30000,
+        "outstanding": 45000,
+        "language": "fi",
+        "currency": "EUR"
+      },
+      "pageErrors": []
+    },
+    {
+      "environment": "published",
+      "plan": "entrepreneur",
+      "uiPaymentCreditBackupRestore": true,
+      "exactIssuedHistory": true,
+      "independentSearchablePdf": true,
+      "reloadOffline": true,
+      "state": {
+        "total": 125000,
+        "paid": 50000,
+        "credit": 30000,
+        "outstanding": 45000,
+        "language": "fi",
+        "currency": "EUR"
+      },
+      "pageErrors": []
+    }
+  ],
+  "harness": {
+    "appId": "core-harness",
+    "databaseName": "companytools-core-harness-test",
+    "translated": "Hei \u00c4\u00e4",
+    "currency": "12,50\u00a0\u20ac",
+    "date": "16.12.2026",
+    "capabilities": {
+      "indexedDB": true,
+      "storageApi": true,
+      "canEstimate": true,
+      "canCheckPersistence": true,
+      "canRequestPersistence": true
+    },
+    "estimate": {
+      "usage": 10,
+      "quota": 100,
+      "percentage": 10
+    },
+    "operationState": "succeeded",
+    "checked": {
+      "synthetic": true,
+      "count": 2
+    },
+    "unrelatedRejected": true,
+    "safeError": {
+      "name": "Error",
+      "code": "operation-failed"
+    }
+  },
+  "harnessNoProductImports": true,
+  "harnessNoDatabase": true
+}

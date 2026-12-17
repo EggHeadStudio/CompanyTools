@@ -2,7 +2,7 @@
 import json,os,statistics,time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/c3';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('C3_MEASURE_OUTPUT',str(ROOT/'docs/evidence/c3')));OUT.mkdir(parents=True,exist_ok=True)
 SOURCE=Path(os.environ.get('C3_MEASURE_SOURCE',str(ROOT)))
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 LABEL=os.environ.get('C3_MEASURE_LABEL','baseline')

@@ -1,0 +1,52 @@
+[
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/b4_4_2_pdf/long-content-contact-sheet.jpg",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/b4_4_2_pdf/long-content-contact-sheet.jpg",
+    "sha256": "4d183d03da8794563ab1d20a46fe007fbddda931079e4a06ba421daaa2834aa8"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/b4_4_2_pdf/pagination-metrics.json",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/b4_4_2_pdf/pagination-metrics.json",
+    "sha256": "2e88f680963cd318142a370c03767041f4ea1b544dc56818204625ba38c96bdb"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c1/browser-acceptance.json",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c1/browser-acceptance.json",
+    "sha256": "7cb787ebe936b0025f30ba0668ebeec9fefc262cb8c1811d20c429eafaa03294"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c2/atomic-performance.json",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c2/atomic-performance.json",
+    "sha256": "6b603f7b7d75df3b516dd020741cb2542f7422dd574829d7ff27c27f8e5a1c14"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c2/backup-mobile-fi.png",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c2/backup-mobile-fi.png",
+    "sha256": "90ab189c4b12703309314b71c5d63a26dff8fe06f2148fdadf09dcd934e9379c"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c2/browser-backup-recovery.json",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c2/browser-backup-recovery.json",
+    "sha256": "3c24aecff8e4f8e6f46aefa6077bcdb10b9a19bc67fbe32c8aa1252829c2ed0d"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c2/restore-review-desktop-fi.png",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c2/restore-review-desktop-fi.png",
+    "sha256": "c2865096443e3eed14114804560b96eb9c9a77f804b77adb0aee225dd9e7fb0a"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c2/restore-review-mobile-fi.png",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c2/restore-review-mobile-fi.png",
+    "sha256": "2facc53c8dfa9f52c16361b35197e576ec04e58f0c367f12e529c9cc6794f8dc"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c3/browser-core-integration.json",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c3/browser-core-integration.json",
+    "sha256": "cff59a2106fb5a631c0fa18afaebe41ecd61c3b0137dee769b9147ad0b19311f"
+  },
+  {
+    "rerunOutput": "InvoicePico/docs/evidence/c3/core-mobile-fi.png",
+    "retainedCopy": "docs/evidence/c4/rerun-historical/c3/core-mobile-fi.png",
+    "sha256": "8c060362672609ae7d99fe9a5699fa9c0bd78bcd614adaa79b5fb293154a113c"
+  }
+]

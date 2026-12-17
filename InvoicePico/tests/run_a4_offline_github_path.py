@@ -11,12 +11,16 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 
 PROJECT=Path(__file__).resolve().parents[1]
+class ArtifactHandler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+class ArtifactServer(ThreadingHTTPServer):
+    request_queue_size=128
 with tempfile.TemporaryDirectory(prefix='invoicepico-pages-offline-') as temporary:
     root=Path(temporary)
     published=root/'CompanyTools'/'InvoicePico'
     ignored=shutil.ignore_patterns('.git','node_modules','tests','docs','__pycache__','.pytest_cache')
     subprocess.run(['node',str(PROJECT.parent/'scripts/build-static.mjs'),str(root/'CompanyTools')],check=True)
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+    server=ArtifactServer(('127.0.0.1',0),partial(ArtifactHandler,directory=str(root)))
     thread=threading.Thread(target=server.serve_forever,daemon=True)
     thread.start()
     env=os.environ.copy()
