@@ -1,0 +1,162 @@
+{
+  "fixtures": [
+    {
+      "count": 1,
+      "codes": false,
+      "layout": "classic",
+      "country": "standard",
+      "size": 49999,
+      "exportMs": 436,
+      "pages": 1,
+      "rowsPerPage": [
+        1
+      ]
+    },
+    {
+      "count": 10,
+      "codes": false,
+      "layout": "classic",
+      "country": "standard",
+      "size": 60858,
+      "exportMs": 427.10000002384186,
+      "pages": 1,
+      "rowsPerPage": [
+        10
+      ]
+    },
+    {
+      "count": 28,
+      "codes": false,
+      "layout": "classic",
+      "country": "standard",
+      "size": 107576,
+      "exportMs": 617.6000000238419,
+      "pages": 2,
+      "rowsPerPage": [
+        14,
+        14
+      ]
+    },
+    {
+      "count": 30,
+      "codes": false,
+      "layout": "classic",
+      "country": "standard",
+      "size": 110867,
+      "exportMs": 645.9000000059605,
+      "pages": 2,
+      "rowsPerPage": [
+        15,
+        15
+      ]
+    },
+    {
+      "count": 100,
+      "codes": false,
+      "layout": "classic",
+      "country": "standard",
+      "size": 275406,
+      "exportMs": 1020.9000000059605,
+      "pages": 5,
+      "rowsPerPage": [
+        17,
+        21,
+        21,
+        21,
+        20
+      ]
+    },
+    {
+      "count": 10,
+      "codes": true,
+      "layout": "classic",
+      "country": "standard",
+      "size": 121678,
+      "exportMs": 527.3000000119209,
+      "pages": 2,
+      "rowsPerPage": [
+        5,
+        5
+      ]
+    },
+    {
+      "count": 30,
+      "codes": true,
+      "layout": "classic",
+      "country": "standard",
+      "size": 145832,
+      "exportMs": 562.6999999880791,
+      "pages": 2,
+      "rowsPerPage": [
+        12,
+        18
+      ]
+    },
+    {
+      "count": 100,
+      "codes": true,
+      "layout": "classic",
+      "country": "standard",
+      "size": 312333,
+      "exportMs": 974.0999999940395,
+      "pages": 5,
+      "rowsPerPage": [
+        12,
+        23,
+        23,
+        22,
+        20
+      ]
+    }
+  ],
+  "styleCountryCombinations": [
+    {
+      "plan": "simple",
+      "layout": "classic",
+      "country": "standard",
+      "pages": 2,
+      "rows": 30
+    },
+    {
+      "plan": "advanced",
+      "layout": "classic",
+      "country": "fi",
+      "pages": 2,
+      "rows": 30
+    },
+    {
+      "plan": "entrepreneur",
+      "layout": "modern",
+      "country": "de",
+      "pages": 2,
+      "rows": 30
+    },
+    {
+      "plan": "entrepreneur",
+      "layout": "modern",
+      "country": "nl",
+      "pages": 2,
+      "rows": 30
+    },
+    {
+      "plan": "entrepreneur",
+      "layout": "compact",
+      "country": "se",
+      "pages": 2,
+      "rows": 30
+    },
+    {
+      "plan": "entrepreneur",
+      "layout": "classic",
+      "country": "ee",
+      "pages": 2,
+      "rows": 30
+    }
+  ],
+  "longContentPages": 4,
+  "qrPayloadDecoded": "BCD\n002\n1\nSCT\nNDEAFIHH\nNorthline Services Oy\nFI2112345600000785\nEUR69.05\n\nRF09868516259619897",
+  "finnishBarcodeSymbolMm": {
+    "width": 92.77326702541774,
+    "height": 11.514262729220919
+  }
+}

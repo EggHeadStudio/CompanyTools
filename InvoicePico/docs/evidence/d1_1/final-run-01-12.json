@@ -1,0 +1,67 @@
+[
+  {
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 138.1
+  },
+  {
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 0,
+    "seconds": 21.2
+  },
+  {
+    "script": "browser_c2_atomic_performance.py",
+    "exitCode": 0,
+    "seconds": 18.9
+  },
+  {
+    "script": "browser_c2_localized_states.py",
+    "exitCode": 0,
+    "seconds": 125.7
+  },
+  {
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 98.0
+  },
+  {
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 9.1
+  },
+  {
+    "script": "browser_i18n_a1.py",
+    "exitCode": 0,
+    "seconds": 67.9
+  },
+  {
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 107.5
+  },
+  {
+    "script": "browser_i18n_a3_1.py",
+    "exitCode": 0,
+    "seconds": 64.9
+  },
+  {
+    "script": "browser_i18n_a3_2.py",
+    "exitCode": 0,
+    "seconds": 78.2
+  },
+  {
+    "script": "browser_i18n_a4_pdf.py",
+    "exitCode": 0,
+    "seconds": 36.7
+  },
+  {
+    "script": "browser_b1_invoice_fields.py",
+    "exitCode": 0,
+    "seconds": 20.1
+  },
+  {
+    "script": "browser_b2_1_payment_references.py",
+    "exitCode": 1,
+    "seconds": 12.8
+  }
+]

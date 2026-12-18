@@ -1,10 +1,16 @@
 # InvoicePico development status
 
-**Status reviewed:** 17 December 2026
+**Status reviewed:** 18 December 2026
 
-**Current translation catalog:** 1,166 source keys in each of 23 locales in C.4 (1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 1,167 source keys in each of 23 locales in D.1.1 (1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
-## Current D.1 acceptance
+## Current D.1.1 acceptance
+
+**D.1.1 local engineering acceptance COMPLETE; commercial launch BLOCKED.** D.1.1 corrects reproduced malformed catalog prefixes, false Print popup errors, modal keyboard/title/return focus, unnamed Settings/OCR fields and missing mobile Catalog access. Clear pilot terminology is repaired; native OCR confirmation and unavailable-tier explanation are localized. Open financial/recurring dialog language bindings and the lost storage-recovery click are also corrected. Existing catalog repairs total 462 values, plus one actual new source key in all 23 locales. Current shell/config **0.9.38**, Core **1.0.0**, unchanged storage/schema and v1/v2 identities.
+
+Fresh final-source checks pass **181 application / 19 Core**, both syntax gates, **37 existing browser suites**, **7 focused suites**, and **9,200 accepted localization combinations / 104,144 option checks**. A stricter active-storage-failure recheck adds 184 executed cases and 12,880 option checks, superseding that initial variant restoration. All seven confirmed P1 defects are fixed; lower-priority UX/terminology/presentation work remains explicitly open. See [D.1.1 report](RELEASE_CLOSURE_D_1_1_REPORT.md), [quality backlog](D_PRODUCT_QUALITY_BACKLOG.md) and [D.1.2](D_1_2_UX_SIMPLIFICATION_HANDOFF.md), [D.1.3](D_1_3_LOCALIZATION_QA_HANDOFF.md), [D.1.4](D_1_4_COMMERCIAL_UX_HANDOFF.md) handoffs. Broader UX restructuring and commercial/provider activation have not started. No Git commit or push.
+
+## D.1 acceptance checkpoint
 
 **D.1 commercial foundation COMPLETE; commercial launch BLOCKED.** Final-source checks passed **178 application / 19 Core tests**, both syntax gates, **37 browser suites** across documented resumptions, and a freshly executed **8,464-case global matrix / 69,368 option checks**. The D.1 safety browser also passed six environment/tier runs and 736 route/locale/width cases. All 23 catalogs retain 1,166 keys; one help answer reuses existing translations. Shell/config is now **0.9.37**; Core **1.0.0**, database/schema and v1/v2 backup identities are unchanged.
 

@@ -1,0 +1,80 @@
+[
+  {
+    "gate": "application unit",
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 38.5,
+    "summary": [
+      "✔ encrypted backup round trip preserves scheme, value, sequence, and issued lock (1053.9156ms)",
+      "✔ new interface strings exist for all supported locales with no missing values (5.9556ms)",
+      "✔ unstructured references remain explicitly unverified (0.7828ms)",
+      "✔ B.3.3.1 PDF engine dependencies, Unicode fonts, and offline shell stay locally bundled (82.2907ms)",
+      "ℹ tests 181",
+      "ℹ suites 0",
+      "ℹ pass 181",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 32370.0131"
+    ]
+  },
+  {
+    "gate": "application syntax",
+    "command": [
+      "npm.cmd",
+      "run",
+      "check"
+    ],
+    "exitCode": 0,
+    "seconds": 60.8,
+    "summary": [
+      "",
+      "> invoicepico@0.9.0 check",
+      "> node --check ../scripts/commercial-readiness.mjs && node --check ../scripts/check-commercial-readiness.mjs && node --check src/i18n-c4.js && node --check src/app-config.js && node --check ../scripts/build-static.mjs && node --check src/backup-validation.js && node --check src/backup-crypto.js && node --check src/backup-file.js && node --check src/backup-worker.js && node --check src/backup-jobs.js && node --check src/backup-ui.js && node --check src/i18n-c2.js && node --check src/storage-health.js && node --check src/i18n-c1.js && node --check src/app.js && node --check src/db.js && node --check src/model.js && node --check src/recurring-invoices.js && node --check src/i18n-b4-4-1.js && node --check src/i18n.js && node --check src/i18n-b1.js && node --check src/i18n-b2-1.js && node --check src/i18n-b2-2.js && node --check src/i18n-b3-1.js && node --check src/i18n-b3-2.js && node --check src/i18n-b3-3-2.js && node --check src/i18n-b4-1.js && node --check src/i18n-b4-2.js && node --check src/i18n-b4-3-1.js && node --check src/i18n-b4-3-2.js && node --check src/payment-reminders.js && node --check src/payment-reference.js && node --check src/payment-code-fi.js && node --check src/payment-code-epc.js && node --check src/qrcodegen-nayuki.js && node --check src/legal.js && node --check src/release-readiness.js && node --check src/pdf.js && node --check src/backup.js && node --check src/ocr.js && node --check src/stripe.js && node --check sw.js",
+      ""
+    ]
+  },
+  {
+    "gate": "Core unit",
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 9.3,
+    "summary": [
+      "✔ quota estimates reject nonfinite/negative/string values and clamp percentage (2.4471ms)",
+      "✔ persistence requests are explicit and unsupported/error handling is normalized (1.4327ms)",
+      "✔ error classifications never expose exception messages or arbitrary credentials (1.2518ms)",
+      "✔ operation succeeds only after completion, preserves failures and cannot falsely succeed after cancellation (5.4257ms)",
+      "ℹ tests 19",
+      "ℹ suites 0",
+      "ℹ pass 19",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 3513.8251"
+    ]
+  },
+  {
+    "gate": "Core syntax",
+    "command": [
+      "npm.cmd",
+      "run",
+      "check"
+    ],
+    "exitCode": 0,
+    "seconds": 14.2,
+    "summary": [
+      "",
+      "> @eggheadstudio/company-tools-core@1.0.0 check",
+      "> node --check src/v1/index.js && node --check src/v1/config.js && node --check src/v1/i18n.js && node --check src/v1/storage.js && node --check src/v1/operations.js && node --check src/v1/backup.js && node --check src/v1/ui.js",
+      ""
+    ]
+  }
+]

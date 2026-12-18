@@ -1,0 +1,2311 @@
+{
+  "rawRenderedOccurrences": 10773,
+  "renderedTierStateWidths": 272,
+  "distinctRenderedStates": 46,
+  "sourceActionHandlers": [
+    "add-line",
+    "add-payline",
+    "apply-scan-to-document",
+    "archive-recurring-template",
+    "cancel-backup-operation",
+    "cancel-reminder",
+    "capture-camera",
+    "check-storage-health",
+    "check-storage-integrity",
+    "close-modal",
+    "confirm-backup-restore",
+    "confirm-recurring-generation",
+    "convert-quote",
+    "copy-epc-payment-payload",
+    "copy-virtual-payment-code",
+    "create-credit-note",
+    "create-payment-reminder",
+    "delete-client",
+    "delete-doc",
+    "delete-item",
+    "delete-workspace",
+    "dismiss-modal",
+    "download-pdf",
+    "download-reminder-pdf",
+    "duplicate-doc",
+    "edit-client",
+    "edit-item",
+    "edit-recurring-template",
+    "export-session-backup",
+    "filter-documents",
+    "generate-payment-reference",
+    "go-backups",
+    "go-recurring",
+    "go-scan",
+    "issue-credit-note",
+    "mark-reminder-sent",
+    "new-doc",
+    "new-for-client",
+    "new-recurring-template",
+    "open-backup-create",
+    "open-backup-verify",
+    "open-client",
+    "open-credit-allocation",
+    "open-demo",
+    "open-item",
+    "open-payment",
+    "parse-scan",
+    "pause-recurring-template",
+    "persistent-storage",
+    "preview-page",
+    "preview-zoom",
+    "print-doc",
+    "print-legal",
+    "record-local-ack",
+    "refresh-reminder-balance",
+    "refresh-storage",
+    "reload-stored-workspace",
+    "remove-company-logo",
+    "remove-line",
+    "remove-payline",
+    "reparse-scan-party",
+    "repeat-backup-restore",
+    "request-storage-persistence",
+    "reset-payment-settings",
+    "resume-recurring-template",
+    "retake-scan",
+    "retry-local-save",
+    "retry-ocr",
+    "retry-storage-startup",
+    "return-to-document",
+    "reverse-credit-allocation",
+    "reverse-payment",
+    "review-recurring-invoice",
+    "rotate-scan",
+    "save-doc",
+    "save-doc-as-recurring",
+    "save-settings",
+    "scan-apply-blank",
+    "scan-cancel-apply",
+    "scan-replace-reviewed",
+    "scroll",
+    "show-overdue-invoices",
+    "signature-clear",
+    "signature-reset-size",
+    "signature-undo",
+    "signout",
+    "skip-content",
+    "start-camera",
+    "start-demo",
+    "stop-camera",
+    "switch-demo-plan",
+    "toggle-preview",
+    "toggle-theme",
+    "tour",
+    "update-scan-contact",
+    "verify-restored-records"
+  ],
+  "handlerCoverage": [
+    {
+      "action": "add-line",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "add line",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "add-payline",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "add payline",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "apply-scan-to-document",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "apply scan to document",
+      "evidence": [
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "archive-recurring-template",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "archive recurring template",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "cancel-backup-operation",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "cancel backup operation",
+      "evidence": [
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "cancel-reminder",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "cancel reminder",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!40640-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "capture-camera",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "capture camera",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "check-storage-health",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "check storage health",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "check-storage-integrity",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "check storage integrity",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "close-modal",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "close modal",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": [
+        "browser_d1_1_product_audit.py",
+        "Seven dialogs, keyboard cycles/Escape/return focus; no accidental operation"
+      ]
+    },
+    {
+      "action": "confirm-backup-restore",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "confirm backup restore",
+      "evidence": [
+        {
+          "suite": "browser_c4_full_recovery.py",
+          "trace": "control-traces-final.zip!33140-001.json"
+        },
+        {
+          "suite": "browser_c4_full_recovery.py",
+          "trace": "control-traces-final.zip!33140-001.json"
+        },
+        {
+          "suite": "browser_c4_full_recovery.py",
+          "trace": "control-traces-final.zip!33140-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "confirm-recurring-generation",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "confirm recurring generation",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "convert-quote",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "convert quote",
+      "evidence": [
+        {
+          "suite": "browser_b4_1.py",
+          "trace": "control-traces-final.zip!22700-001.json"
+        },
+        {
+          "suite": "browser_b4_1.py",
+          "trace": "control-traces-final.zip!22700-001.json"
+        },
+        {
+          "suite": "browser_b4_1.py",
+          "trace": "control-traces-final.zip!22700-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "copy-epc-payment-payload",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "copy epc payment payload",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "copy-virtual-payment-code",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "copy virtual payment code",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "create-credit-note",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "create credit note",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "create-payment-reminder",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "create payment reminder",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "delete-client",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "delete client",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "delete-doc",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "delete doc",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "delete-item",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "delete item",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "delete-workspace",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "delete workspace",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_2.py",
+          "trace": "control-traces-final.zip!45920-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_2.py",
+          "trace": "control-traces-final.zip!45920-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_2.py",
+          "trace": "control-traces-final.zip!45920-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "dismiss-modal",
+      "rendered": false,
+      "result": "ASSERTED by named real-browser suite",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "dismiss modal",
+      "evidence": [],
+      "assertionScope": [
+        "browser_i18n_a3_1.py",
+        "Backdrop activation closes the actual customer/item dialog"
+      ]
+    },
+    {
+      "action": "download-pdf",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "download pdf",
+      "evidence": [
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        },
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        },
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "download-reminder-pdf",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "download reminder pdf",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "duplicate-doc",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "duplicate doc",
+      "evidence": [
+        {
+          "suite": "browser_b3_2_epc_qr.py",
+          "trace": "control-traces-final.zip!16980-001.json"
+        },
+        {
+          "suite": "browser_b3_2_epc_qr.py",
+          "trace": "control-traces-final.zip!16980-001.json"
+        },
+        {
+          "suite": "browser_b4_1.py",
+          "trace": "control-traces-final.zip!22700-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "edit-client",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "edit client",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "edit-item",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "edit item",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "edit-recurring-template",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "edit recurring template",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "export-session-backup",
+      "rendered": true,
+      "result": "ASSERTED by named real-browser suite",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "export session backup",
+      "evidence": [],
+      "assertionScope": [
+        "browser_c2_export_safety.py",
+        "Actual downloaded/decrypted session recovery has the correct scope and excludes unsubmitted form fields"
+      ]
+    },
+    {
+      "action": "filter-documents",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "filter documents",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "generate-payment-reference",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "generate payment reference",
+      "evidence": [
+        {
+          "suite": "browser_b3_2_epc_qr.py",
+          "trace": "control-traces-final.zip!16980-001.json"
+        },
+        {
+          "suite": "browser_b3_2_epc_qr.py",
+          "trace": "control-traces-final.zip!16980-001.json"
+        },
+        {
+          "suite": "browser_b2_2_swedish_ocr.py",
+          "trace": "control-traces-final.zip!37972-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "go-backups",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "go backups",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "go-recurring",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "go recurring",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "go-scan",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "go scan",
+      "evidence": [
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "issue-credit-note",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "issue credit note",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "mark-reminder-sent",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "mark reminder sent",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "new-doc",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "new doc",
+      "evidence": [
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        },
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        },
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "new-for-client",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "new for client",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "new-recurring-template",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "new recurring template",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-backup-create",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open backup create",
+      "evidence": [
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-backup-verify",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open backup verify",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-client",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open client",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-credit-allocation",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open credit allocation",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-demo",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open demo",
+      "evidence": [
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        },
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        },
+        {
+          "suite": "browser_b3_3_1_searchable_pdf.py",
+          "trace": "control-traces-final.zip!15356-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-item",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open item",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "open-payment",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "open payment",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "parse-scan",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "parse scan",
+      "evidence": [
+        {
+          "suite": "browser_smoke.py",
+          "trace": "control-traces-final.zip!42848-002.json"
+        },
+        {
+          "suite": "browser_smoke.py",
+          "trace": "control-traces-final.zip!42848-002.json"
+        },
+        {
+          "suite": "browser_smoke.py",
+          "trace": "control-traces-final.zip!42848-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "pause-recurring-template",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "pause recurring template",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "persistent-storage",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "persistent storage",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "preview-page",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "preview page",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "preview-zoom",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "preview zoom",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "print-doc",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "print doc",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_product_audit.py",
+          "trace": "focused-traces-final.zip!32692-001.json"
+        },
+        {
+          "suite": "browser_d1_1_product_audit.py",
+          "trace": "focused-traces-final.zip!32692-001.json"
+        },
+        {
+          "suite": "browser_d1_1_product_audit.py",
+          "trace": "focused-traces-final.zip!32692-001.json"
+        }
+      ],
+      "assertionScope": [
+        "browser_d1_1_product_audit.py",
+        "Actual PDF popup request/document ID; true/false blocked branch"
+      ]
+    },
+    {
+      "action": "print-legal",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "print legal",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "record-local-ack",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "record local ack",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "refresh-reminder-balance",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "refresh reminder balance",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "refresh-storage",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "refresh storage",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "reload-stored-workspace",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "reload stored workspace",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "remove-company-logo",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "remove company logo",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "remove-line",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "remove line",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "remove-payline",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "remove payline",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "reparse-scan-party",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "reparse scan party",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        },
+        {
+          "suite": "browser_i18n_a3_1.py",
+          "trace": "control-traces-final.zip!45080-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "repeat-backup-restore",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "repeat backup restore",
+      "evidence": [
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "request-storage-persistence",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "request storage persistence",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "reset-payment-settings",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "reset payment settings",
+      "evidence": [
+        {
+          "suite": "browser_b2_2_swedish_ocr.py",
+          "trace": "control-traces-final.zip!37972-001.json"
+        },
+        {
+          "suite": "browser_b2_2_swedish_ocr.py",
+          "trace": "control-traces-final.zip!37972-001.json"
+        },
+        {
+          "suite": "browser_b2_2_swedish_ocr.py",
+          "trace": "control-traces-final.zip!37972-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "resume-recurring-template",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "resume recurring template",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "retake-scan",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "retake scan",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "retry-local-save",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "retry local save",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "retry-ocr",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "retry ocr",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "retry-storage-startup",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "retry storage startup",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-003.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-003.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-003.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "return-to-document",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "return to document",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!40640-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "reverse-credit-allocation",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "reverse credit allocation",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_1_credit_notes.py",
+          "trace": "control-traces-final.zip!42468-001.json"
+        },
+        {
+          "suite": "browser_b4_3_1_credit_notes.py",
+          "trace": "control-traces-final.zip!42468-001.json"
+        },
+        {
+          "suite": "browser_b4_3_1_credit_notes.py",
+          "trace": "control-traces-final.zip!42468-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "reverse-payment",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "reverse payment",
+      "evidence": [
+        {
+          "suite": "browser_b4_2_payments.py",
+          "trace": "control-traces-final.zip!43820-001.json"
+        },
+        {
+          "suite": "browser_b4_2_payments.py",
+          "trace": "control-traces-final.zip!43820-001.json"
+        },
+        {
+          "suite": "browser_b4_2_payments.py",
+          "trace": "control-traces-final.zip!43820-002.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "review-recurring-invoice",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "review recurring invoice",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "rotate-scan",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "rotate scan",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "save-doc",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "save doc",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_user_journeys.py",
+          "trace": "focused-traces-final.zip!39848-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "save-doc-as-recurring",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "save doc as recurring",
+      "evidence": [
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        },
+        {
+          "suite": "browser_b4_4_1_recurring.py",
+          "trace": "control-traces-final.zip!42196-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "save-settings",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "save settings",
+      "evidence": [
+        {
+          "suite": "browser_b1_invoice_fields.py",
+          "trace": "control-traces-final.zip!43936-001.json"
+        },
+        {
+          "suite": "browser_b1_invoice_fields.py",
+          "trace": "control-traces-final.zip!43936-001.json"
+        },
+        {
+          "suite": "browser_b1_invoice_fields.py",
+          "trace": "control-traces-final.zip!43936-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "scan-apply-blank",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "scan apply blank",
+      "evidence": [
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "scan-cancel-apply",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "scan cancel apply",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!40640-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "scan-replace-reviewed",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "scan replace reviewed",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!32044-001.json"
+        },
+        {
+          "suite": "browser_d1_1_conditional_actions.py",
+          "trace": "focused-traces-final.zip!40640-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "scroll",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "scroll",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "show-overdue-invoices",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "show overdue invoices",
+      "evidence": [
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        },
+        {
+          "suite": "browser_b4_3_2_reminders.py",
+          "trace": "control-traces-final.zip!33868-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "signature-clear",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "signature clear",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "signature-reset-size",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "signature reset size",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "signature-undo",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "signature undo",
+      "evidence": [
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_batch_004_1.py",
+          "trace": "control-traces-final.zip!6956-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "signout",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "signout",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "skip-content",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "skip content",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "start-camera",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "start camera",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "start-demo",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "start demo",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "stop-camera",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "stop camera",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        },
+        {
+          "suite": "browser_d1_1_ocr_image.py",
+          "trace": "focused-traces-final.zip!33516-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "switch-demo-plan",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "switch demo plan",
+      "evidence": [
+        {
+          "suite": "browser_d1_demo_safety.py",
+          "trace": "control-traces-final.zip!19452-001.json"
+        },
+        {
+          "suite": "browser_d1_demo_safety.py",
+          "trace": "control-traces-final.zip!19452-001.json"
+        },
+        {
+          "suite": "browser_d1_demo_safety.py",
+          "trace": "control-traces-final.zip!19452-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "toggle-preview",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "toggle preview",
+      "evidence": [
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        },
+        {
+          "suite": "browser_i18n_a2.py",
+          "trace": "control-traces-final.zip!40716-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "toggle-theme",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "toggle theme",
+      "evidence": [
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_c1_storage_reliability.py",
+          "trace": "control-traces-final.zip!40608-002.json"
+        },
+        {
+          "suite": "browser_d1_1_visual_review.py",
+          "trace": "focused-traces-final.zip!31524-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "tour",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "tour",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "update-scan-contact",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "update scan contact",
+      "evidence": [
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        },
+        {
+          "suite": "browser_d1_1_control_actions.py",
+          "trace": "focused-traces-final.zip!45400-001.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    },
+    {
+      "action": "verify-restored-records",
+      "rendered": true,
+      "result": "ACTIVATED; independent outcome assertions required",
+      "prerequisite": "Existing tier/status, valid form, available API or conditional recovery state",
+      "intent": "verify restored records",
+      "evidence": [
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-001.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-002.json"
+        },
+        {
+          "suite": "browser_c2_backup_recovery.py",
+          "trace": "control-traces-final.zip!39884-003.json"
+        }
+      ],
+      "assertionScope": "Consult the named passing functional suite; event alone is not PASS"
+    }
+  ],
+  "activatedActionKinds": [
+    "add-line",
+    "add-payline",
+    "apply-scan-to-document",
+    "archive-recurring-template",
+    "cancel-backup-operation",
+    "cancel-reminder",
+    "capture-camera",
+    "check-storage-health",
+    "check-storage-integrity",
+    "close-modal",
+    "confirm-backup-restore",
+    "confirm-recurring-generation",
+    "convert-quote",
+    "copy-epc-payment-payload",
+    "copy-virtual-payment-code",
+    "create-credit-note",
+    "create-payment-reminder",
+    "delete-client",
+    "delete-doc",
+    "delete-item",
+    "delete-workspace",
+    "download-pdf",
+    "download-reminder-pdf",
+    "duplicate-doc",
+    "edit-client",
+    "edit-item",
+    "edit-recurring-template",
+    "filter-documents",
+    "generate-payment-reference",
+    "go-backups",
+    "go-recurring",
+    "go-scan",
+    "issue-credit-note",
+    "mark-reminder-sent",
+    "new-doc",
+    "new-for-client",
+    "new-recurring-template",
+    "open-backup-create",
+    "open-backup-verify",
+    "open-client",
+    "open-credit-allocation",
+    "open-demo",
+    "open-item",
+    "open-payment",
+    "parse-scan",
+    "pause-recurring-template",
+    "persistent-storage",
+    "preview-page",
+    "preview-zoom",
+    "print-doc",
+    "print-legal",
+    "record-local-ack",
+    "refresh-reminder-balance",
+    "refresh-storage",
+    "reload-stored-workspace",
+    "remove-company-logo",
+    "remove-line",
+    "remove-payline",
+    "reparse-scan-party",
+    "repeat-backup-restore",
+    "request-storage-persistence",
+    "reset-payment-settings",
+    "resume-recurring-template",
+    "retake-scan",
+    "retry-local-save",
+    "retry-ocr",
+    "retry-storage-startup",
+    "return-to-document",
+    "reverse-credit-allocation",
+    "reverse-payment",
+    "review-recurring-invoice",
+    "rotate-scan",
+    "save-doc",
+    "save-doc-as-recurring",
+    "save-settings",
+    "scan-apply-blank",
+    "scan-cancel-apply",
+    "scan-replace-reviewed",
+    "scroll",
+    "show-overdue-invoices",
+    "signature-clear",
+    "signature-reset-size",
+    "signature-undo",
+    "signout",
+    "skip-content",
+    "start-camera",
+    "start-demo",
+    "stop-camera",
+    "switch-demo-plan",
+    "toggle-preview",
+    "toggle-theme",
+    "tour",
+    "update-scan-contact",
+    "verify-restored-records"
+  ],
+  "unactivatedHandlers": [
+    "dismiss-modal",
+    "export-session-backup"
+  ],
+  "rawEventObservations": 16777,
+  "eventCountScope": "Includes buffered outcome and close snapshots; not a unique user-action count",
+  "additionalDynamicDescriptors": 22963,
+  "runtime": {
+    "app.js": "2f6d3431ffc9b6668cb7bc4a101d8f30605d0f469375ead6120a3af2eea771a3",
+    "i18n.js": "0b451913f0eb12bbf70d3fae3a31d52e1f02549b0b92c5dc6ad97bd1161ee22c",
+    "i18n-a3-2.js": "8306b963a23f3babff5a397c67312eb89cb3f5c72d3a4cbd9b2a6bace16b5195"
+  },
+  "excludedActivationProvenance": [
+    "older-build update context",
+    "concatenated in-memory harness",
+    "independent Core consumer"
+  ],
+  "outcomeBoundary": "Activation is not functional PASS. Observations may include preliminary attempts on identical runtime. Verify named successful suite assertions and focused behavior reports. Disabled/hardware/external/per-occurrence gaps remain explicit.",
+  "statusCounts": {
+    "ACTIVATED; see outcome assertions": 5823,
+    "NOT TESTED per occurrence": 4614,
+    "NOT TESTED external destination": 42,
+    "NOT TESTED in this state": 294
+  }
+}

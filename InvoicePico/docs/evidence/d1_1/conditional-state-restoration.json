@@ -1,0 +1,13 @@
+{
+  "route": "/app/settings#storage-failure",
+  "report": "../global-storage-active/I18N_SOURCE_AUDIT.json",
+  "result": "PASS",
+  "exitCode": 0,
+  "combinations": 184,
+  "optionChecks": 12880,
+  "harnessSha256": "33443cb2cfd0a3fe677cc7bdf75b64a7d804a4ec373f2c39df9a0d99dcba404e",
+  "reason": "Explicitly recreate the synthetic failure on every restored width; navigation can clear initial health state. This supersedes the initial failure-variant restoration, without changing detection or any production file.",
+  "nativeOptionsUnchangedByFailureInjection": true,
+  "acceptedDistinctCombinations": 9200,
+  "executedIncludingSupersededVariant": 9384
+}

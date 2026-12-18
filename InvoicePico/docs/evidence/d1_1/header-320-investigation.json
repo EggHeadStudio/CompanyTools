@@ -1,0 +1,784 @@
+[
+  {
+    "locale": "en",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 62.828125,
+          "right": 74.828125
+        },
+        {
+          "c": "topbar-right",
+          "w": 225.171875,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 144.828125
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 186.828125
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 115.171875,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "fi",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 73.6875,
+          "right": 85.6875
+        },
+        {
+          "c": "topbar-right",
+          "w": 214.3125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 155.6875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 197.6875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 104.3125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "et",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 80.96875,
+          "right": 92.96875
+        },
+        {
+          "c": "topbar-right",
+          "w": 207.03125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 162.96875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 204.96875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 97.03125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "sv",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 70.890625,
+          "right": 82.890625
+        },
+        {
+          "c": "topbar-right",
+          "w": 217.109375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 152.890625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 194.890625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 107.109375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "nb",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 70.890625,
+          "right": 82.890625
+        },
+        {
+          "c": "topbar-right",
+          "w": 217.109375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 152.890625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 194.890625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 107.109375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "da",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 70.890625,
+          "right": 82.890625
+        },
+        {
+          "c": "topbar-right",
+          "w": 217.109375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 152.890625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 194.890625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 107.109375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "de",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 44.171875,
+          "right": 56.171875
+        },
+        {
+          "c": "topbar-right",
+          "w": 243.828125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 126.171875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 168.171875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 133.828125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "es",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 53.296875,
+          "right": 65.296875
+        },
+        {
+          "c": "topbar-right",
+          "w": 234.703125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 135.296875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 177.296875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 124.703125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "tr",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 70.171875,
+          "right": 82.171875
+        },
+        {
+          "c": "topbar-right",
+          "w": 217.828125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 152.171875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 194.171875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 107.828125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "fr",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 40.25,
+          "right": 52.25
+        },
+        {
+          "c": "topbar-right",
+          "w": 247.75,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 122.25
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 164.25
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 137.75,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "it",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 53.53125,
+          "right": 65.53125
+        },
+        {
+          "c": "topbar-right",
+          "w": 234.46875,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 135.53125
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 177.53125
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 124.46875,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "nl",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 46.484375,
+          "right": 58.484375
+        },
+        {
+          "c": "topbar-right",
+          "w": 241.515625,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 128.484375
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 170.484375
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 131.515625,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "pl",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 55.40625,
+          "right": 67.40625
+        },
+        {
+          "c": "topbar-right",
+          "w": 232.59375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 137.40625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 179.40625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 122.59375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "pt-PT",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 64.46875,
+          "right": 76.46875
+        },
+        {
+          "c": "topbar-right",
+          "w": 223.53125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 146.46875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 188.46875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 113.53125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "pt-BR",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 64.46875,
+          "right": 76.46875
+        },
+        {
+          "c": "topbar-right",
+          "w": 223.53125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 146.46875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 188.46875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 113.53125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "uk",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 43.390625,
+          "right": 55.390625
+        },
+        {
+          "c": "topbar-right",
+          "w": 244.609375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 125.390625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 167.390625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 134.609375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "cs",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 58.375,
+          "right": 70.375
+        },
+        {
+          "c": "topbar-right",
+          "w": 229.625,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 140.375
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 182.375
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 119.625,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "sk",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 58.375,
+          "right": 70.375
+        },
+        {
+          "c": "topbar-right",
+          "w": 229.625,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 140.375
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 182.375
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 119.625,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "hu",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 76.734375,
+          "right": 88.734375
+        },
+        {
+          "c": "topbar-right",
+          "w": 211.265625,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 158.734375
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 200.734375
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 101.265625,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "ro",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 59.1875,
+          "right": 71.1875
+        },
+        {
+          "c": "topbar-right",
+          "w": 228.8125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 141.1875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 183.1875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 118.8125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "el",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 50,
+          "right": 62
+        },
+        {
+          "c": "topbar-right",
+          "w": 238,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 132
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 174
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 128,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "lt",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 51.65625,
+          "right": 63.65625
+        },
+        {
+          "c": "topbar-right",
+          "w": 236.34375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 133.65625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 175.65625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 126.34375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "lv",
+    "twoFrames": 320,
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 63.109375,
+          "right": 75.109375
+        },
+        {
+          "c": "topbar-right",
+          "w": 224.890625,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 145.109375
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 187.109375
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 114.890625,
+          "right": 308
+        }
+      ]
+    }
+  }
+]

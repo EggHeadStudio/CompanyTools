@@ -5,7 +5,18 @@ from playwright.sync_api import sync_playwright
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True);page=browser.new_page(viewport={'width':390,'height':1000},accept_downloads=True);page.goto(BASE);page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator('[data-action="open-demo"][data-plan="simple"]').click();page.wait_for_url('**/#/app/dashboard');page.evaluate("location.hash='#/app/backups'");page.wait_for_selector('#backup-file')
+    browser=p.chromium.launch(headless=True);page=browser.new_page(viewport={'width':390,'height':1000},accept_downloads=True)
+    startup_errors=[];failed_requests=[]
+    page.on('pageerror',lambda e:startup_errors.append(str(e)))
+    page.on('requestfailed',lambda r:failed_requests.append({'url':r.url,'failure':r.failure}))
+    try:
+        page.goto(BASE);page.locator('[data-interface-language]').select_option('en')
+    except Exception:
+        diagnostics=ROOT/'docs/evidence/d1_1';diagnostics.mkdir(parents=True,exist_ok=True)
+        page.screenshot(path=str(diagnostics/'c2-startup-failure.png'),full_page=True)
+        (diagnostics/'c2-startup-failure.json').write_text(json.dumps({'url':page.url,'errors':startup_errors,'failedRequests':failed_requests,'body':page.locator('body').inner_text()},indent=2),encoding='utf-8')
+        raise
+    page.evaluate("location.hash='#/signin'");page.locator('[data-action="open-demo"][data-plan="simple"]').click();page.wait_for_url('**/#/app/dashboard');page.evaluate("location.hash='#/app/backups'");page.wait_for_selector('#backup-file')
     locales=page.evaluate("async()=>(await import('./src/i18n.js')).LANGUAGES.map(l=>l.code)");cases=0
     translate=lambda key,locale:page.evaluate("async x=>(await import('./src/i18n.js')).t(x.key,x.locale)",{'key':key,'locale':locale})
     for locale in locales:

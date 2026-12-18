@@ -67,9 +67,9 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
                 page.wait_for_timeout(100)
             page.wait_for_timeout(500);page.wait_for_selector('main#page-content')
             new_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})")
-            if new_runtime!={'version':new_version,'keys':1166}:
-                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1166},'result':'FAIL'},indent=2),encoding='utf-8')
-            assert new_runtime=={'version':new_version,'keys':1166},new_runtime
+            if new_runtime!={'version':new_version,'keys':1167}:
+                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1167},'result':'FAIL'},indent=2),encoding='utf-8')
+            assert new_runtime=={'version':new_version,'keys':1167},new_runtime
             assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")==before
             verified=page.evaluate("async text=>{const b=await import('./src/backup.js');return (await b.verifyBackup(text,'C4 synthetic update backup only')).version}",backup);assert verified==2
             context.set_offline(True);page.reload();page.wait_for_selector('main#page-content');core=page.evaluate("async()=>(await import('../CompanyToolsCore/src/v1/index.js')).CORE_VERSION");assert core=='1.0.0';context.close();browser.close()

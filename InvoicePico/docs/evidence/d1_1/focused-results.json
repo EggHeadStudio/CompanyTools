@@ -1,0 +1,37 @@
+[
+  {
+    "script": "browser_d1_1_product_audit.py",
+    "exitCode": 0,
+    "seconds": 226.1
+  },
+  {
+    "script": "browser_d1_1_user_journeys.py",
+    "exitCode": 0,
+    "seconds": 164.9
+  },
+  {
+    "script": "browser_d1_1_i18n_rendering.py",
+    "exitCode": 0,
+    "seconds": 68.3
+  },
+  {
+    "script": "browser_d1_1_control_actions.py",
+    "exitCode": 0,
+    "seconds": 34.3
+  },
+  {
+    "script": "browser_d1_1_visual_review.py",
+    "exitCode": 0,
+    "seconds": 12.6
+  },
+  {
+    "script": "browser_d1_1_conditional_actions.py",
+    "exitCode": 0,
+    "seconds": 28.4
+  },
+  {
+    "script": "browser_d1_1_ocr_image.py",
+    "exitCode": 0,
+    "seconds": 8.1
+  }
+]

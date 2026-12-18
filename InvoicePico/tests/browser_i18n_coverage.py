@@ -162,16 +162,47 @@ with sync_playwright() as p:
     open_backup_review(True);add('/app/backups#legacy-review')
     go('/app/doc/invoice-issued');page.wait_for_selector('.invoice-payment-card');add('/app/doc/invoice#payment-summary')
     go('/app/doc/credit');page.wait_for_selector('.credit-note-card');add('/app/doc/credit#credit-summary')
+    # D.1.1: actual financial dialogs were absent from the previous global matrix.
+    financial_dialogs={
+        '/app/doc/invoice#payment-modal':('open-payment','invoice-payment'),
+        '/app/doc/invoice#credit-note-modal':('create-credit-note','create-credit-note'),
+        '/app/doc/invoice#reminder-modal':('create-payment-reminder','payment-reminder'),
+        '/app/doc/invoice#payment-reversal-modal':('reverse-payment','payment-reversal'),
+    }
+    for name,(action,form) in financial_dialogs.items():
+        go('/app/doc/invoice-issued');page.locator(f'[data-action="{action}"]').first.click()
+        page.wait_for_selector(f'[data-form="{form}"]');add(name)
+        page.locator('[data-action="close-modal"]').click()
     go('/app/settings');page.evaluate("async()=>(await import('./src/storage-health.js')).storageFailure(new DOMException('Synthetic quota failure','QuotaExceededError'))");add('/app/settings#storage-failure')
 
     # Dictionary keys are loaded from the same shipped module used by the app.
     catalog=page.evaluate('''async()=>{const m=await import('./src/i18n.js'),q=await import('./tests/i18n_catalog_quality.mjs');const locales=m.LANGUAGES.map(x=>x.code),keys=m.TRANSLATION_SOURCE_KEYS,vars=s=>[...String(s).matchAll(/\\{(\\w+)\\}/g)].map(x=>x[1]).sort().join(',');return {locales,keys,encodingFindings:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>q.catalogEncodingProblem(key,m.t(key,locale),locale))])),keyCounts:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>m.hasTranslation(key,locale)).length])),missing:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>!m.hasTranslation(key,locale))])),empty:m.EMPTY_TRANSLATION_KEYS,placeholderMismatches:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>vars(m.t(key,'en'))!==vars(m.t(key,locale)))])),pluralCategories:Object.fromEntries(locales.map(locale=>{const rule=new Intl.PluralRules(m.documentLocale(locale));return [locale,rule.resolvedOptions().pluralCategories]})),unchangedEnglishCatalogKeys:Object.fromEntries(locales.filter(locale=>locale!=='en').map(locale=>[locale,keys.filter(key=>m.t(key,'en')===m.t(key,locale))]))}}''')
     source_keys=catalog['keys']
+    # Optional orchestration discovery only. Acceptance still runs every discovered
+    # state through this same unchanged locale/width/detection loop in disjoint groups.
+    if os.environ.get('INVOICEPICO_I18N_ROUTE_LIST'):
+        Path(os.environ['INVOICEPICO_I18N_ROUTE_LIST']).write_text(json.dumps(list(screens)),encoding='utf-8')
+        context.close();browser.close();raise SystemExit(0)
     untranslated={}; untranslated_attributes={}; untranslated_options={}; option_checks=0; layout_collisions=[]; overflow=[]; screenshot_paths=[]
+    storage_failure_restorations=0
     def restore_state(route):
+        global storage_failure_restorations
+        if page.locator('#modal-root .modal').count():
+            page.locator('[data-action="close-modal"]').first.click()
         if route in ('/app/backups#verified-review','/app/backups#legacy-review'):
             open_backup_review(route.endswith('legacy-review'));return
         go_hash(screens[route]['hash'])
+        if route=='/app/settings#storage-failure':
+            # Navigation can clear the synthetic health failure. Recreate it for
+            # every measured width, rather than auditing ordinary Settings twice.
+            options_before=page.locator('select option').all_text_contents()
+            page.evaluate("async()=>(await import('./src/storage-health.js')).storageFailure(new DOMException('Synthetic quota failure','QuotaExceededError'))")
+            page.wait_for_selector('[data-storage-failure] [data-action="reload-stored-workspace"]')
+            assert page.locator('select option').all_text_contents()==options_before
+            storage_failure_restorations+=1
+        if route in financial_dialogs:
+            action,form=financial_dialogs[route]
+            page.locator(f'[data-action="{action}"]').first.click();page.wait_for_selector(f'[data-form="{form}"]')
         if route.startswith('/app/doc/') and not page.locator('.editor-form').count():
             kind=route.split('/')[-1]
             go('/app/documents')
@@ -250,6 +281,7 @@ with sync_playwright() as p:
     result['corruptCatalogValues']=catalog['encodingFindings']
     result['optionTranslationChecks']=option_checks
     result['untranslatedOptionsByScreenAndLocale']=untranslated_options
+    result['activeStorageFailureRestorations']=storage_failure_restorations
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'locales':result['localeCount'],'sourceKeys':result['sourceKeyCount'],'catalogKeysPerLocale':catalog['keyCounts'],'screens':result['screens'],'untranslatedScreenCount':len(untranslated),'overflowCount':len(overflow),'screenshots':screenshot_paths,'unsavedDraftAndFinancialDataPreserved':True,'pageErrors':errors,'report':str(report)},ensure_ascii=False,indent=2))
     # This gate intentionally fails while any catalog key, rendered string, responsive

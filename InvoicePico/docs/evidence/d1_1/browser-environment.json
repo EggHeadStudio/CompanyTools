@@ -1,0 +1,21 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "node": "v24.20.0",
+  "engines": {
+    "chromium": {
+      "binaryExists": true,
+      "version": "156.0.8078.4"
+    },
+    "firefox": {
+      "binaryExists": false
+    },
+    "webkit": {
+      "binaryExists": false
+    }
+  },
+  "edgeInstalled": true,
+  "edgeVersion": "159.0.4402.55",
+  "physicalDevices": "NOT TESTED",
+  "nativeScreenReader": "NOT TESTED"
+}

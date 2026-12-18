@@ -1,0 +1,12 @@
+{
+  "initialWorkspaceClean": true,
+  "restoredOnlyHistoricalGeneratedFiles": [
+    "InvoicePico/docs/evidence/c1/browser-acceptance.json",
+    "InvoicePico/docs/evidence/c2/backup-mobile-fi.png",
+    "InvoicePico/docs/evidence/c2/restore-review-desktop-fi.png",
+    "InvoicePico/docs/evidence/c2/restore-review-mobile-fi.png"
+  ],
+  "freshFinalEvidence": "rerun-historical/",
+  "preRestorationBytes": "historical-pre-restoration/",
+  "sourceOrUserEditsRestored": false
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "file": "InvoicePico/src/model.js",
+    "unchanged": true,
+    "sha256Normalized": "74f32c128124251694b9601e7a0035c4adc792c1717e52f46bb5dca599e44798",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/db.js",
+    "unchanged": true,
+    "sha256Normalized": "a7780896ebbfbc570ff468719e4ba4673c8e0c8ebee4282bf25fc9bc0897571c",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/pdf.js",
+    "unchanged": true,
+    "sha256Normalized": "04240431bb54113ab9a1332fda15f7dfcbf8873111a78bb9ad9a24f298cea0d3",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/ocr.js",
+    "unchanged": true,
+    "sha256Normalized": "6d4e788e22860e2248755de34cdf9f317887477f7addc4edb3ec488b803b733d",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/payment-reference.js",
+    "unchanged": true,
+    "sha256Normalized": "35d2a8464f6fc047b85eee4bc69d642f204e701172b7ea7461d7a4633aef1cd1",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/payment-code-fi.js",
+    "unchanged": true,
+    "sha256Normalized": "eef71114a48a8877a2cd75612b380138877477b05eacf5bb056b10c621143958",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/payment-code-epc.js",
+    "unchanged": true,
+    "sha256Normalized": "ac5009667e4848d5689c963e4ca283faf347e9bb5c46a332d0be42cbf514a91f",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/recurring-invoices.js",
+    "unchanged": true,
+    "sha256Normalized": "f7df4a0f12af958fdd2637ecba6c2f6c5ce0709fa07b60edb85d32b3ee92df5c",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/payment-reminders.js",
+    "unchanged": true,
+    "sha256Normalized": "58523f480262d6efbfd8a5878dd46c5ab31208b4c6599414a79498d2ce852ad6",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup.js",
+    "unchanged": true,
+    "sha256Normalized": "f9ee8347d2eed1445b1b8c5d4a8165bfce068292d5a5e8604e86ac6b0971e1d2",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup-crypto.js",
+    "unchanged": true,
+    "sha256Normalized": "6e2752edb7718dbac433b70e25d515b2385d2636b3c4ccb792ed74cc23267364",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup-validation.js",
+    "unchanged": true,
+    "sha256Normalized": "e0c69e2417325a6d015ad5afce232cd6acab28b93545302dc247d21c39793790",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup-file.js",
+    "unchanged": true,
+    "sha256Normalized": "163fc53549ad557e67cda79086ccad8ca1cc7cd0b731f37f3a1901a82fc719c8",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup-worker.js",
+    "unchanged": true,
+    "sha256Normalized": "1067304abcb1516a6cad2c08f3a356dca64b3dae18b473700cf87c552284ade3",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup-jobs.js",
+    "unchanged": true,
+    "sha256Normalized": "2cc582a89d470709ef8d7da157eee72c2e6330ea5735d28c4a4c1c46b9608e07",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/backup-ui.js",
+    "unchanged": true,
+    "sha256Normalized": "204ffadbdeba69e35e48e681f14271b963330e1df07e04dc5c3260d63e080a2f",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/legal.js",
+    "unchanged": true,
+    "sha256Normalized": "706f8186e051762f1148619b4089fd2303f384c1381c79bb6df760156bddf9f4",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/release-readiness.js",
+    "unchanged": true,
+    "sha256Normalized": "46f4910662b26c476d52b5786c6b39c1433a0c0eaba811f177108c6328ce1887",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/src/stripe.js",
+    "unchanged": true,
+    "sha256Normalized": "7b86ac7839e6027ed6ab12d7f511ec808fd9f51f48b601f6b3c663abe8689a39",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/backup.js",
+    "unchanged": true,
+    "sha256Normalized": "62ee1a5eb14ece93abaa3fbe77d4cffc776548086e688a741e6a2dc44e3e4c05",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/config.js",
+    "unchanged": true,
+    "sha256Normalized": "ed37e1d2ef09229fed5264a53e2696f4cd7ff4f007c55b13efe2c23eccda2e02",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/i18n.js",
+    "unchanged": true,
+    "sha256Normalized": "7e81e6ecc7b17fe3f4e5c16eec0c77053edf3153eccb39946ee9cbaa042301e8",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/index.js",
+    "unchanged": true,
+    "sha256Normalized": "2b88aa52dc809d66f452d2183eb433b4a7f860dac4ee9e57ad10976eaba49c91",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/operations.js",
+    "unchanged": true,
+    "sha256Normalized": "7ba407147b30581e1d4c18ed9e77f131767da555f9f36812a76bb3392ef7b7f1",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/storage.js",
+    "unchanged": true,
+    "sha256Normalized": "7016a58e392fc0f0b1c8d0f908c5bf7a27589e71ddb62fe134f7ea68b89742ce",
+    "binary": false
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/ui.js",
+    "unchanged": true,
+    "sha256Normalized": "f2dd660c2f4077e03c8204e22fb30783f0b2e239a262e144903eda518fbb0013",
+    "binary": false
+  },
+  {
+    "file": "InvoicePico/assets/bg_desktop.webp",
+    "unchanged": true,
+    "sha256Normalized": "6b969bee7e3c4bff4bed6bb3ce28f6fa28684a46957e12ca4201e7a851544367",
+    "binary": true
+  },
+  {
+    "file": "InvoicePico/assets/bg_mobile.webp",
+    "unchanged": true,
+    "sha256Normalized": "1fa12cdbb4c9b3d61713ea5869ea9b2e23d96f2dbe159a554a5752374984e7db",
+    "binary": true
+  }
+]

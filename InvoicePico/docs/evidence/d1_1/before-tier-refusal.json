@@ -1,0 +1,8 @@
+{
+  "commit": "3f6188c1aacfbfbb0283e9577436082c5787a237",
+  "exactArchivedRuntime": true,
+  "uiLanguage": "fi",
+  "actualToast": "Payroll statement is available in a higher preview plan. Open Plans & billing to explore it.",
+  "applicationKeyCount": 1166,
+  "route": "#/app/documents"
+}

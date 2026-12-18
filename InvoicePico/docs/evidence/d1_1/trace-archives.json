@@ -1,0 +1,42 @@
+[
+  {
+    "archive": "control-traces.zip",
+    "entries": 46,
+    "originalBytes": 57956048,
+    "archiveBytes": 3130009,
+    "sha256": "7928423c58030098ff2ba311058839326803e5cec116c7562b727f2808e32d71",
+    "roundTripVerified": true
+  },
+  {
+    "archive": "control-traces-final.zip",
+    "entries": 137,
+    "originalBytes": 121428547,
+    "archiveBytes": 6813833,
+    "sha256": "04d1c60222daefdf9aee567a0981bcdc15f815e44b8042f7a802f69e226a0da8",
+    "roundTripVerified": true
+  },
+  {
+    "archive": "journey-traces.zip",
+    "entries": 18,
+    "originalBytes": 8290522,
+    "archiveBytes": 474414,
+    "sha256": "852e3b0769bccd26ab031253ebdbaae1119b159c07195f8ff59de7a53bc42e1b",
+    "roundTripVerified": true
+  },
+  {
+    "archive": "control-actions-traces.zip",
+    "entries": 4,
+    "originalBytes": 1917869,
+    "archiveBytes": 106645,
+    "sha256": "e0e8f089cdbc7a1ab2bf5c05d27e51dac859326d24533fa6e9c623f744efaa17",
+    "roundTripVerified": true
+  },
+  {
+    "archive": "focused-traces-final.zip",
+    "entries": 33,
+    "originalBytes": 38160114,
+    "archiveBytes": 2059236,
+    "sha256": "0cb0f70e3a17bea0545b880293d9d021d594a4a1733a56f178c74bc3ac7e16b8",
+    "roundTripVerified": true
+  }
+]

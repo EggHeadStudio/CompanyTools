@@ -1,0 +1,167 @@
+{
+  "plans": {
+    "simple": {
+      "label": "Simple",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt"
+      ],
+      "maxProfiles": 1,
+      "capabilities": {
+        "document.branding": false,
+        "document.customLogo": false,
+        "document.accentColor": false,
+        "document.logoSizing": false,
+        "document.layoutPresets": false,
+        "document.signature": false,
+        "workspace.branding": false
+      }
+    },
+    "advanced": {
+      "label": "Advanced",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt"
+      ],
+      "maxProfiles": 2,
+      "capabilities": {
+        "document.branding": true,
+        "document.customLogo": true,
+        "document.accentColor": true,
+        "document.logoSizing": false,
+        "document.layoutPresets": false,
+        "document.signature": false,
+        "workspace.branding": false
+      }
+    },
+    "entrepreneur": {
+      "label": "Entrepreneur",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt",
+        "payslip"
+      ],
+      "maxProfiles": 10,
+      "capabilities": {
+        "document.branding": true,
+        "document.customLogo": true,
+        "document.accentColor": true,
+        "document.logoSizing": true,
+        "document.layoutPresets": true,
+        "document.signature": true,
+        "workspace.branding": true
+      }
+    }
+  },
+  "paymentProfiles": {
+    "FI": {
+      "code": "FI",
+      "country": "Finland",
+      "countryNames": [
+        "finland",
+        "suomi",
+        "soome"
+      ],
+      "implemented": true
+    },
+    "DE": {
+      "code": "DE",
+      "country": "Germany",
+      "countryNames": [
+        "germany",
+        "deutschland",
+        "saksa"
+      ],
+      "implemented": true
+    },
+    "EE": {
+      "code": "EE",
+      "country": "Estonia",
+      "countryNames": [
+        "estonia",
+        "eesti",
+        "estland"
+      ],
+      "implemented": true
+    },
+    "NL": {
+      "code": "NL",
+      "country": "Netherlands",
+      "countryNames": [
+        "netherlands",
+        "nederland",
+        "holland",
+        "alankomaat"
+      ],
+      "implemented": true
+    },
+    "SE": {
+      "code": "SE",
+      "country": "Sweden",
+      "countryNames": [
+        "sweden",
+        "sverige",
+        "ruotsi"
+      ],
+      "implemented": true
+    }
+  },
+  "layouts": {
+    "standard": {
+      "country": "Standard",
+      "jurisdiction": ""
+    },
+    "fi": {
+      "country": "Finland",
+      "jurisdiction": "FI"
+    },
+    "ee": {
+      "country": "Estonia",
+      "jurisdiction": "EE"
+    },
+    "de": {
+      "country": "Germany",
+      "jurisdiction": "DE"
+    },
+    "nl": {
+      "country": "Netherlands",
+      "jurisdiction": "NL"
+    },
+    "se": {
+      "country": "Sweden",
+      "jurisdiction": "SE"
+    }
+  },
+  "commercial": {
+    "overall": "BLOCKED",
+    "demoSafe": true,
+    "reasons": [
+      "owner-commercial-approval-missing",
+      "final-product-name-unconfirmed",
+      "legal-seller-unconfirmed",
+      "market-scope-unconfirmed",
+      "gate-unverified:productIdentity",
+      "gate-unverified:trademarkClearance",
+      "gate-unverified:sellerIdentity",
+      "gate-unverified:marketScope",
+      "gate-unverified:dataHandlingReview",
+      "gate-unverified:legalReview",
+      "gate-unverified:privacyReview",
+      "gate-unverified:serverArchitecture",
+      "gate-unverified:authBackend",
+      "gate-unverified:billingBackend",
+      "gate-unverified:productionSecurity",
+      "gate-unverified:deploymentAcceptance",
+      "gate-unverified:externalAcceptance",
+      "production-activation-not-implemented",
+      "server-authorization-not-implemented",
+      "live-billing-disabled"
+    ]
+  }
+}

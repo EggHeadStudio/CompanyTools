@@ -1,0 +1,484 @@
+{
+  "baseUrl": "http://127.0.0.1:8766/InvoicePico/",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "responsiveMatrixCombinations": 184,
+  "localeCount": 23,
+  "sourceKeyCount": 1167,
+  "catalogKeysPerLocale": {
+    "en": 1167,
+    "fi": 1167,
+    "et": 1167,
+    "sv": 1167,
+    "nb": 1167,
+    "da": 1167,
+    "de": 1167,
+    "es": 1167,
+    "tr": 1167,
+    "fr": 1167,
+    "it": 1167,
+    "nl": 1167,
+    "pl": 1167,
+    "pt-PT": 1167,
+    "pt-BR": 1167,
+    "uk": 1167,
+    "cs": 1167,
+    "sk": 1167,
+    "hu": 1167,
+    "ro": 1167,
+    "el": 1167,
+    "lt": 1167,
+    "lv": 1167
+  },
+  "missingCatalogKeys": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "emptyTranslationKeys": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "pluralCategories": {
+    "en": [
+      "one",
+      "other"
+    ],
+    "fi": [
+      "one",
+      "other"
+    ],
+    "et": [
+      "one",
+      "other"
+    ],
+    "sv": [
+      "one",
+      "other"
+    ],
+    "nb": [
+      "one",
+      "other"
+    ],
+    "da": [
+      "one",
+      "other"
+    ],
+    "de": [
+      "one",
+      "other"
+    ],
+    "es": [
+      "one",
+      "many",
+      "other"
+    ],
+    "tr": [
+      "one",
+      "other"
+    ],
+    "fr": [
+      "one",
+      "many",
+      "other"
+    ],
+    "it": [
+      "one",
+      "many",
+      "other"
+    ],
+    "nl": [
+      "one",
+      "other"
+    ],
+    "pl": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "pt-PT": [
+      "one",
+      "many",
+      "other"
+    ],
+    "pt-BR": [
+      "one",
+      "many",
+      "other"
+    ],
+    "uk": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "cs": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "sk": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "hu": [
+      "one",
+      "other"
+    ],
+    "ro": [
+      "one",
+      "few",
+      "other"
+    ],
+    "el": [
+      "one",
+      "other"
+    ],
+    "lt": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "lv": [
+      "zero",
+      "one",
+      "other"
+    ]
+  },
+  "placeholderMismatches": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "unchangedEnglishCatalogKeys": {
+    "fi": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Chile"
+    ],
+    "et": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Bankgiro number",
+      "Argentina",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Post"
+    ],
+    "sv": [
+      "Modern",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
+      "Post",
+      "FAQ"
+    ],
+    "nb": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Finland",
+      "Post",
+      "FAQ"
+    ],
+    "da": [
+      "Subtotal",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
+      "Post",
+      "FAQ",
+      "Brand design workshop"
+    ],
+    "de": [
+      "Modern",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Chile",
+      "Portugal",
+      "Post",
+      "FAQ"
+    ],
+    "es": [
+      "Subtotal",
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Estonia"
+    ],
+    "tr": [
+      "Modern",
+      "BIC / SWIFT",
+      "N/A"
+    ],
+    "fr": [
+      "Documents",
+      "DESCRIPTION",
+      "NOTES",
+      "IMPORTANT",
+      "Signature",
+      "Compact",
+      "BIC / SWIFT",
+      "Entrepreneur",
+      "Graphite",
+      "N/A",
+      "Version",
+      "Portugal",
+      "Active",
+      "FAQ",
+      "Client",
+      "Actions"
+    ],
+    "it": [
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "India",
+      "Estonia",
+      "Privacy"
+    ],
+    "nl": [
+      "Modern",
+      "Compact",
+      "Percentage (%)",
+      "BIC / SWIFT",
+      "N/A",
+      "Website",
+      "Mexico",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Finland",
+      "Post",
+      "Privacy",
+      "Product"
+    ],
+    "pl": [
+      "BIC / SWIFT",
+      "N/A",
+      "Chile",
+      "Estonia"
+    ],
+    "pt-PT": [
+      "Subtotal",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
+    ],
+    "pt-BR": [
+      "Subtotal",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
+    ],
+    "uk": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "FAQ"
+    ],
+    "cs": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "FAQ"
+    ],
+    "sk": [
+      "BIC / SWIFT",
+      "IndexedDB unavailable. Use a modern browser over HTTPS or localhost.",
+      "Invalid header",
+      "Invalid workspace",
+      "InvoicePico Violet",
+      "Local demo review saved. No payment or subscription was started.",
+      "N/A",
+      "India",
+      "FAQ"
+    ],
+    "hu": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Chile",
+      "India"
+    ],
+    "ro": [
+      "Subtotal",
+      "IMPORTANT",
+      "Modern",
+      "Compact",
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "India",
+      "Card",
+      "Estonia",
+      "Document",
+      "Client"
+    ],
+    "el": [
+      "BIC / SWIFT",
+      "N/A",
+      "FAQ"
+    ],
+    "lt": [
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina"
+    ],
+    "lv": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "FAQ"
+    ]
+  },
+  "screens": {
+    "/app/settings#storage-failure": {
+      "hash": "#/app/settings",
+      "visibleTextNodes": 151,
+      "uniqueTextNodes": 138
+    }
+  },
+  "untranslatedCandidatesByScreenAndLocale": {},
+  "untranslatedAttributesByScreenAndLocale": {},
+  "overflow": [],
+  "representativeScreenshots": [],
+  "unsavedDraftAndFinancialDataPreserved": true,
+  "pageErrors": [],
+  "layoutCollisions": [],
+  "corruptCatalogValues": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "optionTranslationChecks": 12880,
+  "untranslatedOptionsByScreenAndLocale": {}
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 86.4
+  },
+  {
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 0,
+    "seconds": 18.7
+  },
+  {
+    "script": "browser_c2_atomic_performance.py",
+    "exitCode": 0,
+    "seconds": 25.2
+  },
+  {
+    "script": "browser_c2_localized_states.py",
+    "exitCode": 0,
+    "seconds": 131.4
+  },
+  {
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 64.9
+  },
+  {
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 8.6
+  },
+  {
+    "script": "browser_i18n_a1.py",
+    "exitCode": 0,
+    "seconds": 51.9
+  },
+  {
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 98.8
+  },
+  {
+    "script": "browser_i18n_a3_1.py",
+    "exitCode": 1,
+    "seconds": 5.5
+  }
+]

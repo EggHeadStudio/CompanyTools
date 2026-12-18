@@ -1,0 +1,266 @@
+[
+  {
+    "locale": "en",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 62.828125,
+          "right": 74.828125
+        },
+        {
+          "c": "topbar-right",
+          "w": 225.171875,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 144.828125
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 186.828125
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 115.171875,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "fi",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 73.6875,
+          "right": 85.6875
+        },
+        {
+          "c": "topbar-right",
+          "w": 214.3125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 155.6875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 197.6875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 104.3125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "de",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 44.171875,
+          "right": 56.171875
+        },
+        {
+          "c": "topbar-right",
+          "w": 243.828125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 126.171875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 168.171875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 133.828125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "sv",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 70.890625,
+          "right": 82.890625
+        },
+        {
+          "c": "topbar-right",
+          "w": 217.109375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 152.890625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 194.890625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 107.109375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "el",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 50,
+          "right": 62
+        },
+        {
+          "c": "topbar-right",
+          "w": 238,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 132
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 174
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 128,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "uk",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 43.390625,
+          "right": 55.390625
+        },
+        {
+          "c": "topbar-right",
+          "w": 244.609375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 125.390625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 167.390625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 134.609375,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "pt-PT",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 64.46875,
+          "right": 76.46875
+        },
+        {
+          "c": "topbar-right",
+          "w": 223.53125,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 146.46875
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 188.46875
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 113.53125,
+          "right": 308
+        }
+      ]
+    }
+  },
+  {
+    "locale": "lt",
+    "settled": {
+      "width": 320,
+      "boxes": [
+        {
+          "c": "topbar-left",
+          "w": 51.65625,
+          "right": 63.65625
+        },
+        {
+          "c": "topbar-right",
+          "w": 236.34375,
+          "right": 308
+        },
+        {
+          "c": "interface-language-select",
+          "w": 62,
+          "right": 133.65625
+        },
+        {
+          "c": "btn-icon",
+          "w": 36,
+          "right": 175.65625
+        },
+        {
+          "c": "btn btn-primary btn-small",
+          "w": 126.34375,
+          "right": 308
+        }
+      ]
+    }
+  }
+]

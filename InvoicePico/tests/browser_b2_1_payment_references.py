@@ -117,6 +117,10 @@ with sync_playwright() as playwright:
     overflow=[]
     for width in WIDTHS:
         page.set_viewport_size({'width':width,'height':950})
+        # Measure settled font/native-control layout, as in the visual matrix.
+        # Preserve the original viewport/card bounds and one-pixel tolerance.
+        page.evaluate('()=>document.fonts.ready')
+        page.wait_for_timeout(120)
         page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
         result=page.evaluate('({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,card:document.querySelector(".payment-reference-card")?.getBoundingClientRect().width})')
         if result['scroll']>result['client']+1:overflow.append((width,result))

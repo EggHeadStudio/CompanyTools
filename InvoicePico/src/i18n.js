@@ -408,6 +408,95 @@ for(const [locale,entries] of Object.entries(A4_STATUS_LABELS))Object.assign(COM
 for(const [locale,entries] of Object.entries(C1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(C2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const {code} of LANGUAGES)Object.assign(COMMON[code],C4_TRANSLATIONS[code]);
+// D.1.1 contextual pilot review. These are interface labels, not contract clauses.
+const D11_PILOT_REVIEW={
+ fi:{
+  'Company / business name':'Yrityksen nimi',
+  'Resized on-device to fit your workspace. Up to 3 MB.':'Kuvan koko sovitetaan työtilaan tällä laitteella. Enintään 3 Mt.',
+  'Postal code':'Postinumero',
+  'Document accent color':'Asiakirjan korostusväri',
+  'Document label text color':'Asiakirjan otsakkeiden tekstiväri',
+  'Everything in Simple':'Kaikki Perus-paketin ominaisuudet',
+  'Everything in Advanced':'Kaikki Laaja-paketin ominaisuudet',
+  '{count} saved contacts':'Tallennettuja yhteystietoja: {count}',
+  '{count} catalog entries':'Tuotteita ja palveluita: {count}',
+  'Clarity is a feature. Here is what the product can — and cannot — do.':'Selkeät toimintarajat. Näin tuote toimii ja nämä ovat sen rajoitukset.',
+  'Finnish (Finland)':'Suomi (Suomi)',
+  'German (Germany)':'Saksa (Saksa)',
+  'Employee / staff ID':'Työntekijän tunnus',
+  'Enter an issue date.':'Anna päiväys.',
+  'Choose a backup passphrase (10+ characters)':'Valitse varmuuskopion salasana (vähintään 10 merkkiä)',
+  'Backup passphrase':'Varmuuskopion salasana',
+  'Request protected storage':'Pyydä pysyvää tallennustilaa',
+ },
+ et:{
+  'Company / business name':'Ettevõtte nimi',
+  'Resized on-device to fit your workspace. Up to 3 MB.':'Pildi suurust kohandatakse selles seadmes tööruumile sobivaks. Kuni 3 MB.',
+  'Clarity is a feature. Here is what the product can — and cannot — do.':'Selged võimalused ja piirangud. Siit leiad, mida tootega teha saab ja mida mitte.',
+  'Everything in Simple':'Kõik paketi Lihtne võimalused',
+  'Everything in Advanced':'Kõik Täiustatud paketi võimalused',
+  '{count} catalog entries':'Tooteid ja teenuseid: {count}',
+  'Employee / staff ID':'Töötaja tunnus',
+  'Choose a backup passphrase (10+ characters)':'Vali varukoopia parool (vähemalt 10 märki)',
+  'Backup passphrase':'Varukoopia parool',
+  'Request protected storage':'Taotle püsivat salvestusruumi',
+ },
+ sv:{
+  'New quote':'Ny offert',
+  'Add client':'Lägg till kund',
+  'Less clicking. More doing.':'Färre klick. Mer gjort.',
+  'Paid invoices · last seven months · EUR':'Betalda fakturor · de senaste sju månaderna · EUR',
+  'Company / business name':'Företagsnamn',
+  'Resized on-device to fit your workspace. Up to 3 MB.':'Bildens storlek anpassas på enheten för din arbetsyta. Högst 3 MB.',
+  'Website':'Webbplats',
+  'Business email':'Företagets e-postadress',
+  'Document accent color':'Dokumentets accentfärg',
+  'Custom / selected':'Anpassad / vald',
+  'Workspace actions':'Åtgärder för arbetsytan',
+  'The document preview follows Document Language. Interface Language changes only these controls.':'Förhandsvisningen använder dokumentets språk. Gränssnittsspråket ändrar bara dessa kontroller.',
+  'Everything in Simple':'Allt i Enkel-paketet',
+  'Everything in Advanced':'Allt i Avancerad-paketet',
+  'Clarity is a feature. Here is what the product can — and cannot — do.':'Tydliga möjligheter och begränsningar. Här ser du vad produkten kan och inte kan göra.',
+  'Large':'Stor',
+  'Finnish (Finland)':'Finska (Finland)',
+  'German (Germany)':'Tyska (Tyskland)',
+  'French (France)':'Franska (Frankrike)',
+  'Swedish (Sweden)':'Svenska (Sverige)',
+  'Employee / staff ID':'Anställningsnummer',
+  'Status':'Dokumentstatus',
+  'Preview':'Förhandsvisning',
+  'Choose a backup passphrase (10+ characters)':'Välj lösenfras för säkerhetskopian (minst 10 tecken)',
+  'Backup passphrase':'Säkerhetskopians lösenfras',
+  'Request protected storage':'Begär beständig lagring',
+ }
+};
+for(const [locale,entries] of Object.entries(D11_PILOT_REVIEW))Object.assign(COMMON[locale],entries);
+const D11_PLAN_REQUIREMENT={
+ en:'{document} requires the {plan} demo plan.',
+ fi:'{document} edellyttää demotasoa {plan}.',
+ et:'{document} nõuab demopaketti {plan}.',
+ sv:'{document} kräver demoplanen {plan}.',
+ nb:'{document} krever demoplanen {plan}.',
+ da:'{document} kræver demoplanen {plan}.',
+ de:'{document} erfordert den Demo-Tarif {plan}.',
+ es:'{document} requiere el plan de demostración {plan}.',
+ tr:'{document} için {plan} demo planı gerekir.',
+ fr:'{document} nécessite l’offre de démonstration {plan}.',
+ it:'{document} richiede il piano dimostrativo {plan}.',
+ nl:'{document} vereist het demopakket {plan}.',
+ pl:'{document} wymaga planu demonstracyjnego {plan}.',
+ 'pt-PT':'{document} requer o plano de demonstração {plan}.',
+ 'pt-BR':'{document} requer o plano de demonstração {plan}.',
+ uk:'{document} потребує демонстраційного плану {plan}.',
+ cs:'{document} vyžaduje ukázkový tarif {plan}.',
+ sk:'{document} vyžaduje ukážkový program {plan}.',
+ hu:'A(z) {document} használatához a(z) {plan} bemutatócsomag szükséges.',
+ ro:'{document} necesită planul demonstrativ {plan}.',
+ el:'{document}: απαιτείται το δοκιμαστικό πρόγραμμα {plan}.',
+ lt:'{document}: reikalingas demonstracinis planas „{plan}“.',
+ lv:'{document}: nepieciešams demonstrācijas plāns {plan}.'
+};
+for(const [locale,value] of Object.entries(D11_PLAN_REQUIREMENT))COMMON[locale]['{document} requires the {plan} demo plan.']=value;
 const REVERSE=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(Object.entries(COMMON[code]||{}).map(([source,target])=>[target,source]))]));
 const TEXT_SOURCES=new WeakMap(),ATTRIBUTE_SOURCES=new WeakMap();
 function sourceValue(value,locale){return Object.hasOwn(COMMON.en,value)?value:REVERSE[locale]?.[value]||value}

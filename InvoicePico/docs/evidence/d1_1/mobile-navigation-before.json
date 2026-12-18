@@ -1,0 +1,206 @@
+[
+  {
+    "route": "dashboard",
+    "links": [
+      {
+        "label": "Skip to content",
+        "href": "#page-content"
+      },
+      {
+        "label": "InvoicePico",
+        "href": "#/"
+      },
+      {
+        "label": "View all",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "INV-2026-0002",
+        "href": "#/app/doc/demo-entrepreneur-d2"
+      },
+      {
+        "label": "",
+        "href": "#/app/doc/demo-entrepreneur-d2"
+      },
+      {
+        "label": "INV-2026-0001",
+        "href": "#/app/doc/demo-entrepreneur-d1"
+      },
+      {
+        "label": "",
+        "href": "#/app/doc/demo-entrepreneur-d1"
+      },
+      {
+        "label": "QTE-2026-0001",
+        "href": "#/app/doc/demo-entrepreneur-d3"
+      },
+      {
+        "label": "",
+        "href": "#/app/doc/demo-entrepreneur-d3"
+      },
+      {
+        "label": "Home",
+        "href": "#/app/dashboard"
+      },
+      {
+        "label": "Documents",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Create",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Clients",
+        "href": "#/app/clients"
+      },
+      {
+        "label": "More",
+        "href": "#/app/settings"
+      }
+    ]
+  },
+  {
+    "route": "documents",
+    "links": [
+      {
+        "label": "Skip to content",
+        "href": "#page-content"
+      },
+      {
+        "label": "InvoicePico",
+        "href": "#/"
+      },
+      {
+        "label": "INV-2026-0002",
+        "href": "#/app/doc/demo-entrepreneur-d2"
+      },
+      {
+        "label": "",
+        "href": "#/app/doc/demo-entrepreneur-d2"
+      },
+      {
+        "label": "INV-2026-0001",
+        "href": "#/app/doc/demo-entrepreneur-d1"
+      },
+      {
+        "label": "",
+        "href": "#/app/doc/demo-entrepreneur-d1"
+      },
+      {
+        "label": "QTE-2026-0001",
+        "href": "#/app/doc/demo-entrepreneur-d3"
+      },
+      {
+        "label": "",
+        "href": "#/app/doc/demo-entrepreneur-d3"
+      },
+      {
+        "label": "Home",
+        "href": "#/app/dashboard"
+      },
+      {
+        "label": "Documents",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Create",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Clients",
+        "href": "#/app/clients"
+      },
+      {
+        "label": "More",
+        "href": "#/app/settings"
+      }
+    ]
+  },
+  {
+    "route": "clients",
+    "links": [
+      {
+        "label": "Skip to content",
+        "href": "#page-content"
+      },
+      {
+        "label": "InvoicePico",
+        "href": "#/"
+      },
+      {
+        "label": "Home",
+        "href": "#/app/dashboard"
+      },
+      {
+        "label": "Documents",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Create",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Clients",
+        "href": "#/app/clients"
+      },
+      {
+        "label": "More",
+        "href": "#/app/settings"
+      }
+    ]
+  },
+  {
+    "route": "settings",
+    "links": [
+      {
+        "label": "Skip to content",
+        "href": "#page-content"
+      },
+      {
+        "label": "InvoicePico",
+        "href": "#/"
+      },
+      {
+        "label": "Export or restore data",
+        "href": "#/app/backups"
+      },
+      {
+        "label": "Plans & billing",
+        "href": "#/app/billing"
+      },
+      {
+        "label": "Legal & Privacy",
+        "href": "#/app/legal"
+      },
+      {
+        "label": "Help & limitations",
+        "href": "#/app/help"
+      },
+      {
+        "label": "Open encrypted backups",
+        "href": "#/app/backups"
+      },
+      {
+        "label": "Home",
+        "href": "#/app/dashboard"
+      },
+      {
+        "label": "Documents",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Create",
+        "href": "#/app/documents"
+      },
+      {
+        "label": "Clients",
+        "href": "#/app/clients"
+      },
+      {
+        "label": "More",
+        "href": "#/app/settings"
+      }
+    ]
+  }
+]

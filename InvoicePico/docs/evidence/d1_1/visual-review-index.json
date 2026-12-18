@@ -1,0 +1,48 @@
+{
+  "reviewedAtUtc": "2026-12-17T23:11:53.592745+00:00",
+  "method": "Actual visual inspection of readable tool-rendered browser crops and current exported PDF pages; technical assertions are separate",
+  "images": [
+    {
+      "file": "review-en-1440.png",
+      "sha256": "89d36169d503b12d9c1a430a0d3ee71cc202d1d8433dc49b844f5a556623832b"
+    },
+    {
+      "file": "review-fi-390.png",
+      "sha256": "47f6448f130bb7f83c5dab66ede9f1789c5a18ffac8d0195efb53410ec574d1b"
+    },
+    {
+      "file": "review-sv-390.png",
+      "sha256": "bfd9ed96e3502f816d8316e42d85f95d890f0d0e05c254cab6e7c76a36fd4215"
+    },
+    {
+      "file": "review-el-320.png",
+      "sha256": "b1fa402b042cd21074643e90d4c4a622488933881d75adc3cf39c7c9193e352e"
+    },
+    {
+      "file": "review-mobile-settings-dark.png",
+      "sha256": "a3239c50722b7a88b30b94d3f58b3ef9fb3b03d6d3d662a1d5f2de71be173cd5"
+    },
+    {
+      "file": "review-de-1024.png",
+      "sha256": "c275d77ed5a859ec9f89dedb1018ce4fbff1a020371d40b82c251f9984bb6fd9"
+    },
+    {
+      "file": "review-pdf-simple-desktop-first.png",
+      "sha256": "edfcc28ee6431991b5f8d69df53578b79f42c46ecb89b4b6f570ad602507acb6"
+    },
+    {
+      "file": "review-pdf-entrepreneur-touch-german.png",
+      "sha256": "57c8573fb74387a25959777d8d6742e8298425f8119c3408f60bbacf7f4906e3"
+    }
+  ],
+  "observations": [
+    "FI backup prefixes removed; labels and buttons fit the mobile panel",
+    "SV essential workspace destinations are readable and localized",
+    "Greek 320px customer view contains controls; saved names/country data intentionally preserved",
+    "Dark mobile Settings text/controls readable; English native file-picker labels follow browser locale",
+    "German A4 preview contains complete footer and bounded full page",
+    "Fresh FI/DE PDF pages contain complete A4 contents without overlap; independent language and user-entered Finnish terms retained",
+    "Visible question-mark payment-detail separator recorded as open cosmetic D11-019"
+  ],
+  "scope": "Engineering visual review, not native linguistic, screen-reader, bank or physical-device certification"
+}

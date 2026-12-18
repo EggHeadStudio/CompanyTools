@@ -1,0 +1,1251 @@
+{
+  "engine": "156.0.8078.4",
+  "checks": [
+    {
+      "tier": "simple",
+      "kind": "payslip",
+      "result": "NOT AVAILABLE",
+      "reason": "Existing plan definition excludes this kind"
+    },
+    {
+      "tier": "simple",
+      "dialog": "client",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "dialog": "item",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "dialog": "recurring-template",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "dialog": "invoice-payment",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "dialog": "create-credit-note",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "dialog": "payment-reminder",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "dialog": "payment-reversal",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "simple",
+      "printActualBlobPopup": true,
+      "openerIsNull": true,
+      "noFalseBlockedMessage": true,
+      "actualBlockedMessage": true
+    },
+    {
+      "tier": "simple",
+      "pageErrors": []
+    },
+    {
+      "tier": "advanced",
+      "kind": "payslip",
+      "result": "NOT AVAILABLE",
+      "reason": "Existing plan definition excludes this kind"
+    },
+    {
+      "tier": "advanced",
+      "dialog": "client",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "dialog": "item",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "dialog": "recurring-template",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "dialog": "invoice-payment",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "dialog": "create-credit-note",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "dialog": "payment-reminder",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "dialog": "payment-reversal",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "advanced",
+      "printActualBlobPopup": true,
+      "openerIsNull": true,
+      "noFalseBlockedMessage": true,
+      "actualBlockedMessage": true
+    },
+    {
+      "tier": "advanced",
+      "pageErrors": []
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "client",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "item",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "recurring-template",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "invoice-payment",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "create-credit-note",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "payment-reminder",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "dialog": "payment-reversal",
+      "tabCycleBothDirections": true,
+      "accessibleTitle": true,
+      "escape": true,
+      "returnFocus": true
+    },
+    {
+      "tier": "entrepreneur",
+      "printActualBlobPopup": true,
+      "openerIsNull": true,
+      "noFalseBlockedMessage": true,
+      "actualBlockedMessage": true
+    },
+    {
+      "tier": "entrepreneur",
+      "pageErrors": []
+    }
+  ],
+  "geometries": [
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/settings",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/draft",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/documents",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/backups",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "simple",
+      "route": "/app/recurring",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/settings",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/draft",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/documents",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/backups",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "advanced",
+      "route": "/app/recurring",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/settings",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/draft",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/documents",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/backups",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 320,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 375,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 390,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 430,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 768,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 1024,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 1440,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "tier": "entrepreneur",
+      "route": "/app/recurring",
+      "width": 1920,
+      "containedFields": true,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "accessibility": [
+    {
+      "tier": "simple",
+      "unassociatedFields": [],
+      "unnamedButtons": [],
+      "statusRoles": 2,
+      "reducedMotion": true
+    },
+    {
+      "tier": "advanced",
+      "unassociatedFields": [],
+      "unnamedButtons": [],
+      "statusRoles": 4,
+      "reducedMotion": true
+    },
+    {
+      "tier": "entrepreneur",
+      "unassociatedFields": [],
+      "unnamedButtons": [],
+      "statusRoles": 5,
+      "reducedMotion": true
+    }
+  ]
+}

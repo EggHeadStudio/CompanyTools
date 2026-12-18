@@ -1,0 +1,9 @@
+{
+  "modalInitialFocus": "<input id=\"name\" name=\"name\" type=\"text\" value=\"\" required=\"\" maxlength=\"180\">",
+  "focusEscapesModal": true,
+  "focusRestoredToOpener": false,
+  "printPopupCount": 1,
+  "printToasts": [
+    "Popup blocked; use Download PDF instead."
+  ]
+}

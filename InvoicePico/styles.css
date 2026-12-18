@@ -167,3 +167,7 @@
 .app-topbar .topbar-left{min-width:0}.app-topbar .topbar-breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app-topbar .topbar-right{flex-shrink:0}
 @media(max-width:700px){.app-topbar{gap:8px;padding-inline:12px}.app-topbar .topbar-left{flex:1;min-width:31px}.mobile-topbrand{min-width:0;max-width:100%}.mobile-topbrand img,.mobile-topbrand svg{flex-shrink:0}.mobile-topbrand>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app-topbar .topbar-right{gap:6px}}
 @media(max-width:1100px){.app-topbar .privacy-pill{display:none}.app-topbar .interface-language-select{max-width:112px}}
+
+/* D.1.1: preserve access to sidebar destinations through mobile More/Settings. */
+.mobile-workspace-links{display:none}
+@media(max-width:700px){.mobile-workspace-links{display:grid;gap:8px;margin:0}}

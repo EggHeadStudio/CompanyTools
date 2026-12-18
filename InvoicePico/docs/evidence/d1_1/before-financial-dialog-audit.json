@@ -1,0 +1,1309 @@
+{
+  "baseUrl": "http://127.0.0.1:8766/InvoicePico/",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "responsiveMatrixCombinations": 9200,
+  "localeCount": 23,
+  "sourceKeyCount": 1167,
+  "catalogKeysPerLocale": {
+    "en": 1167,
+    "fi": 1167,
+    "et": 1167,
+    "sv": 1167,
+    "nb": 1167,
+    "da": 1167,
+    "de": 1167,
+    "es": 1167,
+    "tr": 1167,
+    "fr": 1167,
+    "it": 1167,
+    "nl": 1167,
+    "pl": 1167,
+    "pt-PT": 1167,
+    "pt-BR": 1167,
+    "uk": 1167,
+    "cs": 1167,
+    "sk": 1167,
+    "hu": 1167,
+    "ro": 1167,
+    "el": 1167,
+    "lt": 1167,
+    "lv": 1167
+  },
+  "missingCatalogKeys": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "emptyTranslationKeys": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "pluralCategories": {
+    "en": [
+      "one",
+      "other"
+    ],
+    "fi": [
+      "one",
+      "other"
+    ],
+    "et": [
+      "one",
+      "other"
+    ],
+    "sv": [
+      "one",
+      "other"
+    ],
+    "nb": [
+      "one",
+      "other"
+    ],
+    "da": [
+      "one",
+      "other"
+    ],
+    "de": [
+      "one",
+      "other"
+    ],
+    "es": [
+      "one",
+      "many",
+      "other"
+    ],
+    "tr": [
+      "one",
+      "other"
+    ],
+    "fr": [
+      "one",
+      "many",
+      "other"
+    ],
+    "it": [
+      "one",
+      "many",
+      "other"
+    ],
+    "nl": [
+      "one",
+      "other"
+    ],
+    "pl": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "pt-PT": [
+      "one",
+      "many",
+      "other"
+    ],
+    "pt-BR": [
+      "one",
+      "many",
+      "other"
+    ],
+    "uk": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "cs": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "sk": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "hu": [
+      "one",
+      "other"
+    ],
+    "ro": [
+      "one",
+      "few",
+      "other"
+    ],
+    "el": [
+      "one",
+      "other"
+    ],
+    "lt": [
+      "one",
+      "few",
+      "many",
+      "other"
+    ],
+    "lv": [
+      "zero",
+      "one",
+      "other"
+    ]
+  },
+  "placeholderMismatches": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "unchangedEnglishCatalogKeys": {
+    "fi": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Chile"
+    ],
+    "et": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Bankgiro number",
+      "Argentina",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Post"
+    ],
+    "sv": [
+      "Modern",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
+      "Post",
+      "FAQ"
+    ],
+    "nb": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Finland",
+      "Post",
+      "FAQ"
+    ],
+    "da": [
+      "Subtotal",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Mexico",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "Finland",
+      "Post",
+      "FAQ",
+      "Brand design workshop"
+    ],
+    "de": [
+      "Modern",
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Version",
+      "Chile",
+      "Portugal",
+      "Post",
+      "FAQ"
+    ],
+    "es": [
+      "Subtotal",
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "Chile",
+      "Portugal",
+      "India",
+      "Estonia"
+    ],
+    "tr": [
+      "Modern",
+      "BIC / SWIFT",
+      "N/A"
+    ],
+    "fr": [
+      "Documents",
+      "DESCRIPTION",
+      "NOTES",
+      "IMPORTANT",
+      "Signature",
+      "Compact",
+      "BIC / SWIFT",
+      "Entrepreneur",
+      "Graphite",
+      "N/A",
+      "Version",
+      "Portugal",
+      "Active",
+      "FAQ",
+      "Client",
+      "Actions"
+    ],
+    "it": [
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Colombia",
+      "India",
+      "Estonia",
+      "Privacy"
+    ],
+    "nl": [
+      "Modern",
+      "Compact",
+      "Percentage (%)",
+      "BIC / SWIFT",
+      "N/A",
+      "Website",
+      "Mexico",
+      "Colombia",
+      "Portugal",
+      "India",
+      "Finland",
+      "Post",
+      "Privacy",
+      "Product"
+    ],
+    "pl": [
+      "BIC / SWIFT",
+      "N/A",
+      "Chile",
+      "Estonia"
+    ],
+    "pt-PT": [
+      "Subtotal",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
+    ],
+    "pt-BR": [
+      "Subtotal",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "Portugal"
+    ],
+    "uk": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "FAQ"
+    ],
+    "cs": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "FAQ"
+    ],
+    "sk": [
+      "BIC / SWIFT",
+      "IndexedDB unavailable. Use a modern browser over HTTPS or localhost.",
+      "Invalid header",
+      "Invalid workspace",
+      "InvoicePico Violet",
+      "Local demo review saved. No payment or subscription was started.",
+      "N/A",
+      "India",
+      "FAQ"
+    ],
+    "hu": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "Chile",
+      "India"
+    ],
+    "ro": [
+      "Subtotal",
+      "IMPORTANT",
+      "Modern",
+      "Compact",
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina",
+      "Chile",
+      "India",
+      "Card",
+      "Estonia",
+      "Document",
+      "Client"
+    ],
+    "el": [
+      "BIC / SWIFT",
+      "N/A",
+      "FAQ"
+    ],
+    "lt": [
+      "BIC / SWIFT",
+      "N/A",
+      "Argentina"
+    ],
+    "lv": [
+      "BIC / SWIFT",
+      "InvoicePico Violet",
+      "N/A",
+      "FAQ"
+    ]
+  },
+  "screens": {
+    "/": {
+      "hash": "#/",
+      "visibleTextNodes": 123,
+      "uniqueTextNodes": 110
+    },
+    "/signin": {
+      "hash": "#/signin",
+      "visibleTextNodes": 37,
+      "uniqueTextNodes": 29
+    },
+    "/withdrawal": {
+      "hash": "#/withdrawal",
+      "visibleTextNodes": 24,
+      "uniqueTextNodes": 22
+    },
+    "/privacy": {
+      "hash": "#/privacy",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal": {
+      "hash": "#/legal",
+      "visibleTextNodes": 109,
+      "uniqueTextNodes": 90
+    },
+    "/legal/terms": {
+      "hash": "#/legal/terms",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/privacy": {
+      "hash": "#/legal/privacy",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/data-backups": {
+      "hash": "#/legal/data-backups",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 34
+    },
+    "/legal/billing": {
+      "hash": "#/legal/billing",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/consumer-rights": {
+      "hash": "#/legal/consumer-rights",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 34
+    },
+    "/legal/cookies-storage": {
+      "hash": "#/legal/cookies-storage",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 34
+    },
+    "/legal/responsible-computing": {
+      "hash": "#/legal/responsible-computing",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/legal/company": {
+      "hash": "#/legal/company",
+      "visibleTextNodes": 40,
+      "uniqueTextNodes": 35
+    },
+    "/app/dashboard": {
+      "hash": "#/app/dashboard",
+      "visibleTextNodes": 94,
+      "uniqueTextNodes": 73
+    },
+    "/app/documents": {
+      "hash": "#/app/documents",
+      "visibleTextNodes": 75,
+      "uniqueTextNodes": 48
+    },
+    "/app/recurring": {
+      "hash": "#/app/recurring",
+      "visibleTextNodes": 55,
+      "uniqueTextNodes": 39
+    },
+    "/app/clients": {
+      "hash": "#/app/clients",
+      "visibleTextNodes": 35,
+      "uniqueTextNodes": 29
+    },
+    "/app/catalog": {
+      "hash": "#/app/catalog",
+      "visibleTextNodes": 35,
+      "uniqueTextNodes": 29
+    },
+    "/app/scan": {
+      "hash": "#/app/scan",
+      "visibleTextNodes": 64,
+      "uniqueTextNodes": 50
+    },
+    "/app/backups": {
+      "hash": "#/app/backups",
+      "visibleTextNodes": 56,
+      "uniqueTextNodes": 53
+    },
+    "/app/settings": {
+      "hash": "#/app/settings",
+      "visibleTextNodes": 146,
+      "uniqueTextNodes": 134
+    },
+    "/app/billing": {
+      "hash": "#/app/billing",
+      "visibleTextNodes": 88,
+      "uniqueTextNodes": 70
+    },
+    "/app/help": {
+      "hash": "#/app/help",
+      "visibleTextNodes": 48,
+      "uniqueTextNodes": 44
+    },
+    "/app/legal": {
+      "hash": "#/app/legal",
+      "visibleTextNodes": 113,
+      "uniqueTextNodes": 98
+    },
+    "/app/legal/terms": {
+      "hash": "#/app/legal/terms",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/privacy": {
+      "hash": "#/app/legal/privacy",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/data-backups": {
+      "hash": "#/app/legal/data-backups",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/billing": {
+      "hash": "#/app/legal/billing",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/consumer-rights": {
+      "hash": "#/app/legal/consumer-rights",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/cookies-storage": {
+      "hash": "#/app/legal/cookies-storage",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/responsible-computing": {
+      "hash": "#/app/legal/responsible-computing",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/legal/company": {
+      "hash": "#/app/legal/company",
+      "visibleTextNodes": 45,
+      "uniqueTextNodes": 42
+    },
+    "/app/recurring#new-template-modal": {
+      "hash": "#/app/recurring",
+      "visibleTextNodes": 77,
+      "uniqueTextNodes": 56
+    },
+    "/app/doc/invoice": {
+      "hash": "#/app/doc/7258962d-2ab6-484a-b823-b6ee8f738cd9",
+      "visibleTextNodes": 148,
+      "uniqueTextNodes": 133
+    },
+    "/app/doc/quote": {
+      "hash": "#/app/doc/3d3d035f-4203-4c6c-8620-71611011e588",
+      "visibleTextNodes": 119,
+      "uniqueTextNodes": 104
+    },
+    "/app/doc/receipt": {
+      "hash": "#/app/doc/c6fdc123-25f9-499d-9f98-96b4bb629896",
+      "visibleTextNodes": 115,
+      "uniqueTextNodes": 102
+    },
+    "/app/doc/credit": {
+      "hash": "#/app/doc/008a5609-d040-4df2-b1ad-305c4d5e502d",
+      "visibleTextNodes": 111,
+      "uniqueTextNodes": 98
+    },
+    "/app/doc/payslip": {
+      "hash": "#/app/doc/52db6524-eee6-48d3-9790-cadd96914b4c",
+      "visibleTextNodes": 66,
+      "uniqueTextNodes": 63
+    },
+    "/app/clients#new-client-modal": {
+      "hash": "#/app/clients",
+      "visibleTextNodes": 46,
+      "uniqueTextNodes": 40
+    },
+    "/app/catalog#new-item-modal": {
+      "hash": "#/app/catalog",
+      "visibleTextNodes": 42,
+      "uniqueTextNodes": 35
+    },
+    "/app/scan#review": {
+      "hash": "#/app/scan",
+      "visibleTextNodes": 65,
+      "uniqueTextNodes": 50
+    },
+    "/app/backups#verified-review": {
+      "hash": "#/app/backups",
+      "visibleTextNodes": 83,
+      "uniqueTextNodes": 73
+    },
+    "/app/backups#legacy-review": {
+      "hash": "#/app/backups",
+      "visibleTextNodes": 84,
+      "uniqueTextNodes": 74
+    },
+    "/app/doc/invoice#payment-summary": {
+      "hash": "#/app/doc/invoice-issued",
+      "visibleTextNodes": 173,
+      "uniqueTextNodes": 150
+    },
+    "/app/doc/credit#credit-summary": {
+      "hash": "#/app/doc/credit",
+      "visibleTextNodes": 89,
+      "uniqueTextNodes": 79
+    },
+    "/app/doc/invoice#payment-modal": {
+      "hash": "#/app/doc/invoice-issued",
+      "visibleTextNodes": 183,
+      "uniqueTextNodes": 158
+    },
+    "/app/doc/invoice#credit-note-modal": {
+      "hash": "#/app/doc/invoice-issued",
+      "visibleTextNodes": 181,
+      "uniqueTextNodes": 156
+    },
+    "/app/doc/invoice#reminder-modal": {
+      "hash": "#/app/doc/invoice-issued",
+      "visibleTextNodes": 192,
+      "uniqueTextNodes": 167
+    },
+    "/app/doc/invoice#payment-reversal-modal": {
+      "hash": "#/app/doc/invoice-issued",
+      "visibleTextNodes": 177,
+      "uniqueTextNodes": 152
+    },
+    "/app/settings#storage-failure": {
+      "hash": "#/app/settings",
+      "visibleTextNodes": 151,
+      "uniqueTextNodes": 138
+    }
+  },
+  "untranslatedCandidatesByScreenAndLocale": {
+    "/app/doc/invoice#payment-modal": {
+      "fi": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "et": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "sv": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "nb": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "da": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "de": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "es": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "tr": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "fr": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "it": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "nl": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "pl": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "pt-PT": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "pt-BR": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "uk": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "cs": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "sk": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "hu": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "ro": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "el": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "lt": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ],
+      "lv": [
+        "Atlikus\u012b summa:",
+        "Naudokite s\u0105skaitos valiut\u0105:"
+      ]
+    },
+    "/app/doc/invoice#credit-note-modal": {
+      "fi": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "et": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "sv": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "nb": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "da": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "de": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "es": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "tr": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "fr": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "it": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "nl": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "pl": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "pt-PT": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "pt-BR": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "uk": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "cs": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "sk": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "hu": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "ro": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "el": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "lt": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ],
+      "lv": [
+        "? R\u0113\u0137ina kopsumma:",
+        "Pieejamais daudzums: 0.9 ? \u20ac1,000.00 / pcs ? Nodok\u013ca % 0%",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00c5rsservice"
+      ]
+    },
+    "/app/doc/invoice#reminder-modal": {
+      "fi": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "et": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "sv": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "nb": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "da": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "de": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "es": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "tr": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "fr": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "it": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "nl": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "pl": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "pt-PT": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "pt-BR": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "uk": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "cs": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "sk": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "hu": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "ro": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "el": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "lt": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ],
+      "lv": [
+        "? Apmaksas termi\u0146\u0161:",
+        "? Izdo\u0161anas datums:",
+        "? Val\u016bta:",
+        "Klients:",
+        "MAKS\u0100JUMA INFORM\u0100CIJA:",
+        "Neapmaks\u0101tais atlikums:",
+        "R\u0113\u0137ina kopsumma:",
+        "S\u0101kotn\u0113j\u0101 r\u0113\u0137ina atsauce:",
+        "\u00b7 Atg\u0101din\u0101juma datums:",
+        "\u00b7 Ieskait\u012bt\u0101 kred\u012btr\u0113\u0137ina summa:",
+        "\u00b7 Maks\u0101juma atsauce:",
+        "\u00b7 Re\u0123istr\u0113tie maks\u0101jumi:"
+      ]
+    }
+  },
+  "untranslatedAttributesByScreenAndLocale": {},
+  "overflow": [],
+  "representativeScreenshots": [
+    "global/dashboard-en-390.png",
+    "global/dashboard-fi-390.png",
+    "global/dashboard-et-390.png",
+    "global/dashboard-de-390.png",
+    "global/dashboard-es-390.png",
+    "global/dashboard-tr-390.png",
+    "global/dashboard-uk-390.png",
+    "global/dashboard-el-390.png",
+    "docs\\evidence\\d1_1\\global\\app-documents-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-documents-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-documents-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-documents-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-settings-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-settings-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-settings-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-settings-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-recurring-new-template-modal-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-recurring-new-template-modal-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-recurring-new-template-modal-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-recurring-new-template-modal-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-verified-review-en-390.png",
+    "docs\\evidence\\d1_1\\global\\restore-confirmation-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-verified-review-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\restore-confirmation-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-verified-review-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\restore-confirmation-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-verified-review-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\restore-confirmation-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-legacy-review-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-legacy-review-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-legacy-review-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-backups-legacy-review-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-payment-summary-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-payment-summary-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-payment-summary-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-invoice-payment-summary-fi-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-credit-credit-summary-en-390.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-credit-credit-summary-fi-390.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-credit-credit-summary-en-1440.png",
+    "docs\\evidence\\d1_1\\global\\app-doc-credit-credit-summary-fi-1440.png"
+  ],
+  "unsavedDraftAndFinancialDataPreserved": true,
+  "pageErrors": [],
+  "layoutCollisions": [],
+  "corruptCatalogValues": {
+    "en": [],
+    "fi": [],
+    "et": [],
+    "sv": [],
+    "nb": [],
+    "da": [],
+    "de": [],
+    "es": [],
+    "tr": [],
+    "fr": [],
+    "it": [],
+    "nl": [],
+    "pl": [],
+    "pt-PT": [],
+    "pt-BR": [],
+    "uk": [],
+    "cs": [],
+    "sk": [],
+    "hu": [],
+    "ro": [],
+    "el": [],
+    "lt": [],
+    "lv": []
+  },
+  "optionTranslationChecks": 104144,
+  "untranslatedOptionsByScreenAndLocale": {}
+}

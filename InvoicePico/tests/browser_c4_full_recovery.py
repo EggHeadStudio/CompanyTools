@@ -12,6 +12,9 @@ source=(ROOT/'tests/c4_scenario.mjs').read_text(encoding='utf-8');source=re.sub(
 SEED="async plan=>{const db=await import('./src/db.js');const {createWorkspace,makeDocument,transitionQuoteStatus,calculateInvoiceFinancialSummary,calculateDocument}=await import('./src/model.js');const {createRecurringTemplate}=await import('./src/recurring-invoices.js');"+source+";return createC4Scenario(db,plan)}"
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
+# Native modules and SW precaching issue concurrent cold connections; the test
+# fixture should accept the same queue as the repository-root test server.
+ThreadingHTTPServer.request_queue_size=128
 @contextmanager
 def published_site():
     with tempfile.TemporaryDirectory(prefix='c4-published-') as temp:
@@ -30,7 +33,13 @@ def run(browser,base,plan,environment):
     context=browser.new_context(accept_downloads=True,reduced_motion='reduce',viewport={'width':1440,'height':1000});page=context.new_page();errors=[];uploads=[];logs=[];failed_requests=[]
     page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:uploads.append(r.url) if r.method!='GET' else None);page.on('console',lambda m:logs.append(m.text))
     page.on('requestfailed',lambda r:failed_requests.append({'url':r.url,'failure':r.failure}))
-    page.goto(base);page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click();page.wait_for_url('**/#/app/dashboard')
+    try:
+        page.goto(base);page.locator('[data-interface-language]').select_option('en')
+    except Exception:
+        diagnostic={'environment':environment,'plan':plan,'url':page.url,'pageErrors':errors,'console':logs[-12:],'failedRequests':failed_requests[-16:],'body':page.locator('body').inner_text()}
+        print('INITIAL STARTUP DIAGNOSTIC',json.dumps(diagnostic),flush=True)
+        raise
+    page.evaluate("location.hash='#/signin'");page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click();page.wait_for_url('**/#/app/dashboard')
     seed=page.evaluate(SEED,plan);page.evaluate("id=>localStorage.setItem('invoicepico_active',id)",seed['workspace']['id']);page.reload();page.wait_for_selector('main#page-content')
     try:page.wait_for_function('!!navigator.serviceWorker.controller')
     except Exception:

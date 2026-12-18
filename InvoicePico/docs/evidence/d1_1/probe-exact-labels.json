@@ -1,0 +1,447 @@
+{
+  "mismatches": [
+    {
+      "route": "/app/clients",
+      "locale": "en",
+      "key": "{count} saved contacts",
+      "actual": "2 saved contacts",
+      "expected": "{count} saved contacts",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "fi",
+      "key": "{count} saved contacts",
+      "actual": "2 tallennettuja yhteystietoja",
+      "expected": "{count} tallennettuja yhteystietoja",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "et",
+      "key": "{count} saved contacts",
+      "actual": "2 salvestatud kontakti",
+      "expected": "{count} salvestatud kontakti",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "sv",
+      "key": "{count} saved contacts",
+      "actual": "2 sparade kontakter",
+      "expected": "{count} sparade kontakter",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "de",
+      "key": "{count} saved contacts",
+      "actual": "2 hat Kontakte gespeichert",
+      "expected": "{count} hat Kontakte gespeichert",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "el",
+      "key": "{count} saved contacts",
+      "actual": "2 αποθηκευμένες επαφές",
+      "expected": "{count} αποθηκευμένες επαφές",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "uk",
+      "key": "{count} saved contacts",
+      "actual": "2 збережених контактів",
+      "expected": "{count} збережених контактів",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "en",
+      "key": "{count} saved contacts",
+      "actual": "2 saved contacts",
+      "expected": "{count} saved contacts",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "fi",
+      "key": "{count} saved contacts",
+      "actual": "2 tallennettuja yhteystietoja",
+      "expected": "{count} tallennettuja yhteystietoja",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "sv",
+      "key": "{count} saved contacts",
+      "actual": "2 sparade kontakter",
+      "expected": "{count} sparade kontakter",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/clients",
+      "locale": "en",
+      "key": "{count} saved contacts",
+      "actual": "2 saved contacts",
+      "expected": "{count} saved contacts",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "en",
+      "key": "{count} catalog entries",
+      "actual": "2 catalog entries",
+      "expected": "{count} catalog entries",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "fi",
+      "key": "{count} catalog entries",
+      "actual": "2 luettelomerkintöjä",
+      "expected": "{count} luettelomerkintöjä",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "et",
+      "key": "{count} catalog entries",
+      "actual": "2 kataloogikirjeid",
+      "expected": "{count} kataloogikirjeid",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "sv",
+      "key": "{count} catalog entries",
+      "actual": "2 katalogposter",
+      "expected": "{count} katalogposter",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "de",
+      "key": "{count} catalog entries",
+      "actual": "2-Katalogeinträge",
+      "expected": "{count}-Katalogeinträge",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "el",
+      "key": "{count} catalog entries",
+      "actual": "2 καταχωρήσεις καταλόγου",
+      "expected": "{count} καταχωρήσεις καταλόγου",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "uk",
+      "key": "{count} catalog entries",
+      "actual": "Записи каталогу 2",
+      "expected": "Записи каталогу {count}",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "en",
+      "key": "{count} catalog entries",
+      "actual": "2 catalog entries",
+      "expected": "{count} catalog entries",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "fi",
+      "key": "{count} catalog entries",
+      "actual": "2 luettelomerkintöjä",
+      "expected": "{count} luettelomerkintöjä",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "sv",
+      "key": "{count} catalog entries",
+      "actual": "2 katalogposter",
+      "expected": "{count} katalogposter",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/catalog",
+      "locale": "en",
+      "key": "{count} catalog entries",
+      "actual": "2 catalog entries",
+      "expected": "{count} catalog entries",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "en",
+      "key": "{used} used",
+      "actual": "7.31 MB used",
+      "expected": "{used} used",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "en",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB estimated quota",
+      "expected": "{quota} estimated quota",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "fi",
+      "key": "{used} used",
+      "actual": "7.31 MB käytetty",
+      "expected": "{used} käytetty",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "fi",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB arvioitu kiintiö",
+      "expected": "{quota} arvioitu kiintiö",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "et",
+      "key": "{used} used",
+      "actual": "7.31 MB kasutatud",
+      "expected": "{used} kasutatud",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "et",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB hinnanguline kvoot",
+      "expected": "{quota} hinnanguline kvoot",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "sv",
+      "key": "{used} used",
+      "actual": "7.31 MB används",
+      "expected": "{used} används",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "sv",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB uppskattad kvot",
+      "expected": "{quota} uppskattad kvot",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "de",
+      "key": "{used} used",
+      "actual": "7.31 MB verwendet",
+      "expected": "{used} verwendet",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "de",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB geschätztes Kontingent",
+      "expected": "{quota} geschätztes Kontingent",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "el",
+      "key": "{used} used",
+      "actual": "7.31 MB",
+      "expected": "{used}",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "el",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB εκτιμώμενο όριο\nΧρησιμοποιείται",
+      "expected": "{quota} εκτιμώμενο όριο\nΧρησιμοποιείται",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "uk",
+      "key": "{used} used",
+      "actual": "7.31 MB використано",
+      "expected": "{used} використано",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "uk",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB приблизна квота",
+      "expected": "{quota} приблизна квота",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "en",
+      "key": "{used} used",
+      "actual": "7.31 MB used",
+      "expected": "{used} used",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "en",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB estimated quota",
+      "expected": "{quota} estimated quota",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "fi",
+      "key": "{used} used",
+      "actual": "7.31 MB käytetty",
+      "expected": "{used} käytetty",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "fi",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB arvioitu kiintiö",
+      "expected": "{quota} arvioitu kiintiö",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "sv",
+      "key": "{used} used",
+      "actual": "7.31 MB används",
+      "expected": "{used} används",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "sv",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB uppskattad kvot",
+      "expected": "{quota} uppskattad kvot",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "en",
+      "key": "{used} used",
+      "actual": "7.31 MB used",
+      "expected": "{used} used",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "route": "/app/backups",
+      "locale": "en",
+      "key": "{quota} estimated quota",
+      "actual": "10.0 GB estimated quota",
+      "expected": "{quota} estimated quota",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    }
+  ],
+  "pageErrors": [],
+  "engine": "156.0.8078.4",
+  "interpretation": "Exploratory probe did not resolve data-i18n-param-* bindings. Its parameter-only mismatches are instrumentation false positives, not product defects. Final exact rendering/global placeholder tests supersede this probe."
+}

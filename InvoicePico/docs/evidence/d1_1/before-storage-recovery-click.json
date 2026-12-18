@@ -1,0 +1,17 @@
+{
+  "ui": "Unsaved city",
+  "stored": "New stored city",
+  "events": [
+    {
+      "kind": "pointerdown",
+      "action": "reload-stored-workspace"
+    },
+    {
+      "kind": "change",
+      "originalButtonConnected": false
+    }
+  ],
+  "commit": "3f6188c1aacfbfbb0283e9577436082c5787a237",
+  "exactArchivedRuntime": true,
+  "dialogs": []
+}

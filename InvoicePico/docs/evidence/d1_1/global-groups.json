@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "group": 1,
+      "routes": [
+        "/",
+        "/withdrawal",
+        "/legal",
+        "/legal/privacy",
+        "/legal/billing",
+        "/legal/cookies-storage",
+        "/legal/company",
+        "/app/documents",
+        "/app/clients",
+        "/app/scan",
+        "/app/settings",
+        "/app/help",
+        "/app/legal/terms",
+        "/app/legal/data-backups",
+        "/app/legal/consumer-rights",
+        "/app/legal/responsible-computing",
+        "/app/recurring#new-template-modal",
+        "/app/doc/quote",
+        "/app/doc/credit",
+        "/app/clients#new-client-modal",
+        "/app/scan#review",
+        "/app/backups#legacy-review",
+        "/app/doc/credit#credit-summary",
+        "/app/doc/invoice#credit-note-modal",
+        "/app/doc/invoice#payment-reversal-modal"
+      ],
+      "exitCode": 0,
+      "seconds": 994.3
+    },
+    {
+      "group": 2,
+      "routes": [
+        "/signin",
+        "/privacy",
+        "/legal/terms",
+        "/legal/data-backups",
+        "/legal/consumer-rights",
+        "/legal/responsible-computing",
+        "/app/dashboard",
+        "/app/recurring",
+        "/app/catalog",
+        "/app/backups",
+        "/app/billing",
+        "/app/legal",
+        "/app/legal/privacy",
+        "/app/legal/billing",
+        "/app/legal/cookies-storage",
+        "/app/legal/company",
+        "/app/doc/invoice",
+        "/app/doc/receipt",
+        "/app/doc/payslip",
+        "/app/catalog#new-item-modal",
+        "/app/backups#verified-review",
+        "/app/doc/invoice#payment-summary",
+        "/app/doc/invoice#payment-modal",
+        "/app/doc/invoice#reminder-modal",
+        "/app/settings#storage-failure"
+      ],
+      "exitCode": 0,
+      "seconds": 1124.4
+    }
+  ],
+  "runtimeUnchanged": true,
+  "coverageHarnessSha256": "a08b62a5d74bc5dc9e016b851c1017be75203fbbcb313848ea949b332c666fc3"
+}

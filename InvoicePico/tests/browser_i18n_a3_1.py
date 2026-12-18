@@ -273,7 +273,11 @@ with sync_playwright() as playwright:
             page.locator("[data-interface-language]").first.select_option(locale)
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 900 if width >= 768 else 844})
-                # Allow viewport-dependent CSS/layout to settle across compositor frames.
+                # Match the existing D.1 visual harness: wait for font and native
+                # control layout settlement before measuring the final viewport.
+                # Keep the original one-pixel overflow assertion unchanged.
+                page.evaluate("()=>document.fonts.ready")
+                page.wait_for_timeout(120)
                 page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
                 width_overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                 if width_overflow:
