@@ -2,9 +2,23 @@
 
 **Status reviewed:** 18 December 2026
 
-**Current translation catalog:** 1,168 source keys in each of 23 locales after the focused invoice/payment UX correction (1,167 after D.1.1; 1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 1,171 source keys in each of 23 locales after D.1.2 (three new section headings /69 translations; 1,168 after the focused invoice/payment UX correction) (1,167 after D.1.1; 1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
-## Current unified invoice status correction
+## Current status-selector clarification — 0.9.42
+
+The owner's later clarification is implemented: manual Draft/Sent/Cancelled only; calculated Paid/Overdue/partial/credit states use a separate colored badge. Duplicate lifecycle badges and the Payment Tracking subtitle are removed. Financial resolver, ledgers, snapshots, database, backups, PDF and Core are unchanged from D.1.2. **209 app /19 Core tests, both syntax gates, 10 targeted browser suites, 78 status cases in six tier/device contexts, all 23 locales/eight widths, and four light/dark visual checks PASS.** The full 50-suite/10,120-case run below belongs to 0.9.41; it was not rerun as a global matrix for this narrow clarification. Commercial launch remains BLOCKED; no commit/push/deploy.
+
+[Clarification report](INVOICE_LIFECYCLE_SELECTOR_CLARIFICATION.md), [current scoped acceptance](evidence/status-dropdown-clarification/acceptance.json).
+
+## D.1.2 full regression checkpoint — 0.9.41
+
+**Scoped engineering acceptance COMPLETE; commercial launch BLOCKED.** Contextual company/customer creation, exact untouched-row replacement, cleaner Create/Save/PDF hierarchy, native optional editor/Settings disclosures, shared interface-language preference, one Settings diagnostics owner and a real mobile More index are implemented. Preview controls have 44×44 targets with the existing A4 fit/zoom/pan/pages. The bank-details separator is corrected by one presentation-only expression. Both prior payment/status hotfixes, issued snapshots, financial algorithms, storage identity/schema, backup v1/v2, tiers and Core APIs are retained.
+
+Shell/cache **0.9.41**, Core **1.0.0**, **1,171 keys ×23 locales**. Fresh final-source acceptance: **209 app /19 Core tests**, both syntax gates, **50 browser suites**, and the complete current **55×23×8 =10,120** technical localization/responsive matrix PASS. Returning customer/catalog workflow is measured at **7→6 deliberate actions** in four contexts. Actual confirmed payment/Paid/green Documents/reload/reversal passes in six tier/device contexts. **27 protected files unchanged**, with the remaining PDF file differing only by the permitted separator; demo and the **98-file** artifact pass, commercial preflight remains expected BLOCKED/2. Offline, published-path, real cache update, failure/conflict/recovery, encrypted backups and the independent Core harness pass.
+
+[D.1.2 report](RELEASE_CLOSURE_D_1_2_REPORT.md), [UX matrix](D_1_2_UX_ACCEPTANCE_MATRIX.md), [workflow evidence](D_1_2_BEFORE_AFTER_WORKFLOWS.md), [independent final attestation](evidence/d1_2/final/acceptance.json). Physical devices/native OS UI and professional semantic language review remain outside this engineering acceptance. Next: **D.1.3 native/specialist localization QA**, with D.1.4/commercial prerequisites retained. No D.1.3/D.1.4 implementation, commit, push or publication.
+
+## Unified invoice status checkpoint (retained)
 
 **Focused engineering acceptance COMPLETE; commercial launch BLOCKED.** The same authoritative status now drives the actual editor dropdown, Payment Tracking, Documents/mobile cards and dashboard Recent documents. Paid and Overdue are present as automatic disabled options; fully paid invoices show a green Paid badge. Dashboard aggregation includes linked credits and excludes drafts/cancellations from receivables; cash, credit and mixed settlement filters stay distinct. Scoped mobile fixes keep the selected caption readable and invoice cards within narrow screens.
 

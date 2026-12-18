@@ -3,6 +3,7 @@ import json,os,subprocess,tempfile,threading
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/d1';OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -25,12 +26,12 @@ with tempfile.TemporaryDirectory(prefix='d1-published-') as temp:
                     context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce');page=context.new_page();errors=[];mutations=[];external=[]
                     page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:mutations.append(r.url) if r.method!='GET' else None)
                     page.add_init_script("""for(const key of ['commercialReleaseApproved','invoicepico_paid','invoicepico_subscription','invoicepico_entitlement','productionReady'])localStorage.setItem(key,JSON.stringify({approved:true,paid:true,plan:'entrepreneur',status:'active'}));""")
-                    page.goto(base,wait_until='domcontentloaded');page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click();page.wait_for_url('**/#/app/dashboard');page.wait_for_selector('main#page-content')
+                    page.goto(base,wait_until='domcontentloaded');reveal_control(page.locator('[data-interface-language]')).select_option('en');page.evaluate("location.hash='#/signin'");reveal_control(page.locator(f'[data-action="open-demo"][data-plan="{plan}"]')).click();page.wait_for_url('**/#/app/dashboard');page.wait_for_selector('main#page-content')
                     safe=state(page);assert safe=={'commercial':'BLOCKED','channel':'DEMO','approved':False,'billing':{'enabled':False,'apiBase':'','firebaseEnabled':False},'denied':2},safe
                     page.evaluate("location.hash='#/app/billing'");page.wait_for_selector('.billing-banner');assert page.locator('.billing-banner').inner_text().find('No trial, purchase price, payment, renewal or subscription is available.')>=0
                     assert page.locator('button[disabled]').count()>=2
                     for target in ['entrepreneur','simple','advanced',plan]:
-                        page.locator(f'[data-action="switch-demo-plan"][data-plan="{target}"]').click();assert state(page)['commercial']=='BLOCKED'
+                        reveal_control(page.locator(f'[data-action="switch-demo-plan"][data-plan="{target}"]')).click();assert state(page)['commercial']=='BLOCKED'
                     before=page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")
                     page.reload(wait_until='domcontentloaded');page.wait_for_selector('.billing-banner');assert state(page)['approved'] is False
                     after=page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))");assert before==after
@@ -40,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix='d1-published-') as temp:
                             page.evaluate('(r)=>location.hash="#"+r',route);page.wait_for_selector(selector)
                             if route=='/app/help':page.locator('details').first.evaluate('(e)=>e.open=true')
                             for language in locales:
-                                page.locator('[data-interface-language]').first.select_option(language)
+                                reveal_control(page.locator('[data-interface-language]').first).select_option(language)
                                 if route=='/app/help':
                                     key='They are stored in the IndexedDB database of the browser and device you are using. Export a password-encrypted backup and store it in your chosen location. Clearing browser data can delete unbacked-up documents.'
                                     expected=page.evaluate("async ([key,lang])=>(await import('./src/i18n.js')).t(key,lang)",[key,language])
@@ -55,7 +56,7 @@ with tempfile.TemporaryDirectory(prefix='d1-published-') as temp:
                                     assert page.locator('[data-interface-language]').first.input_value()==language
                                     assert not page.locator('a[href^="https://checkout.stripe.com"],form[action^="https://"]').count()
                                     ui_cases+=1
-                        page.locator('[data-interface-language]').first.select_option('en');page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(OUT/'demo-help-390.png'),full_page=True)
+                        reveal_control(page.locator('[data-interface-language]').first).select_option('en');page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(OUT/'demo-help-390.png'),full_page=True)
                         page.set_viewport_size({'width':1440,'height':1000});page.screenshot(path=str(OUT/'demo-help-1440.png'),full_page=True)
                     assert not errors,errors;assert not mutations,mutations
                     results.append({'environment':environment,'plan':plan,'forgedFlagsBlocked':True,'checkoutPortalDenied':True,'tierSwitchesRemainDemo':True,'reloadPreservesWorkspace':True,'pageErrors':errors,'mutatingRequests':mutations})

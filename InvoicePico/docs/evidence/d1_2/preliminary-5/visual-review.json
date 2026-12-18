@@ -1,0 +1,20 @@
+[
+  {
+    "file": "matrix/group-1/app-doc-invoice-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "8bbce65597cbd24be58a487660e98368487a389a11414da99e57228f13cd4c5b"
+  },
+  {
+    "file": "matrix/group-2/app-documents-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "060632f31f61edfed1ecdb24fa4f8d63fe1e5b65905427c8ade2615a01eccb12"
+  },
+  {
+    "file": "matrix/group-2/app-settings-fi-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "ffc1bab63b312d207846ab66e32e0e956e4d6af0decb28fbecd7e918916b00fb"
+  }
+]

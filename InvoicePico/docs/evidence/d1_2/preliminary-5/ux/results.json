@@ -1,0 +1,14 @@
+[
+  {
+    "touch": false,
+    "width": 1440,
+    "screenshots": true,
+    "pageErrors": []
+  },
+  {
+    "touch": true,
+    "width": 390,
+    "screenshots": true,
+    "pageErrors": []
+  }
+]

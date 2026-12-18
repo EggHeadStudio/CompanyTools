@@ -171,7 +171,7 @@
 /* D.1.1: preserve access to sidebar destinations through mobile More/Settings. */
 .mobile-workspace-links{display:none}
 @media(max-width:700px){.mobile-workspace-links{display:grid;gap:8px;margin:0}}
-.invoice-status-controls{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:65%;min-width:0}
+.invoice-status-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:65%;min-width:0}
 .invoice-effective-status{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:100%}
 .invoice-effective-status .status{white-space:normal;overflow-wrap:anywhere;line-height:1.4;text-transform:none}
 .invoice-effective-status .status-paid{color:#126b4f}
@@ -181,10 +181,10 @@
 .invoice-effective-status .status [data-i18n-key]{color:inherit;font-size:inherit}
 .status[data-effective-status-key]{text-transform:none;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
 .status[data-effective-status-key] [data-i18n-key]{color:inherit;font-size:inherit}
-.status-paid[data-effective-status-key],.status-select[data-effective-tone="paid"]{color:#126b4f;background:#e8f8f0}
-.status-overdue[data-effective-status-key],.status-cancelled[data-effective-status-key],.status-select[data-effective-tone="overdue"],.status-select[data-effective-tone="cancelled"]{color:#9b2940;background:#fcebf0}
-.status-sent[data-effective-status-key],.status-select[data-effective-tone="sent"]{color:#275084;background:#eaf1ff}
-.status-draft[data-effective-status-key],.status-select[data-effective-tone="draft"]{color:#554d68;background:#f0edf5}
+.status-paid[data-effective-status-key]{color:#126b4f;background:#e8f8f0}
+.status-overdue[data-effective-status-key],.status-cancelled[data-effective-status-key]{color:#9b2940;background:#fcebf0}
+.status-sent[data-effective-status-key]{color:#275084;background:#eaf1ff}
+.status-draft[data-effective-status-key]{color:#554d68;background:#f0edf5}
 .invoice-lifecycle-control{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:100%;min-width:0}
 .invoice-lifecycle-control .status-select{width:auto;min-width:8rem;max-width:100%;flex:0 1 auto}
 .mobile-document.invoice-status-document,.invoice-status-document .mobile-document-bottom>div:first-child{min-width:0}
@@ -198,3 +198,29 @@
 .payment-outstanding{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .invoice-payment-form .field,.invoice-payment-form input,.invoice-payment-form select,.invoice-payment-form textarea{min-width:0;max-width:100%}
 @media(max-width:520px){.invoice-status-controls{max-width:62%}.invoice-lifecycle-control{align-items:flex-end;flex-direction:column}.invoice-payment-form .form-grid,.payment-invoice-context{grid-template-columns:minmax(0,1fr)}}
+
+/* D.1.2: native disclosures retain their original fields and form ownership. */
+.ux-disclosure{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:14px}
+.ux-disclosure>summary{min-height:48px;display:list-item;padding:15px 20px;cursor:pointer;font-size:14px;font-weight:750;overflow-wrap:anywhere;list-style-position:inside}
+.ux-disclosure>summary:focus-visible{outline:2px solid var(--workspace-accent,var(--accent,#7653ec));outline-offset:3px;border-radius:12px}
+.ux-disclosure-body{padding:4px 20px 20px;min-width:0}.ux-disclosure:not([open])>.ux-disclosure-body{display:none}
+.ux-disclosure-body>.editor-card{box-shadow:none;padding:12px 0;border:0;margin:0}.ux-disclosure-body>.field{min-width:0}
+.ux-disclosure .ux-disclosure{grid-column:1/-1}.ux-disclosure-body>.document-field-visibility{grid-column:1/-1}
+#settings-form>.form-footer{position:sticky;bottom:12px;padding:12px 0;background:var(--panel);z-index:2;margin-top:12px!important}
+.settings-interface-language .interface-language-select{max-width:100%;width:100%}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.more-grid .panel{min-width:0}.more-grid h2{font-size:17px;margin:0 0 18px}.more-grid a{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.customer-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;min-width:0}.customer-actions .btn{white-space:normal}
+.company-guidance{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;overflow-wrap:anywhere}
+.document-actions-menu{margin:0;position:relative}.document-actions-menu>summary{padding:12px 18px;min-height:44px}.document-actions-menu>.ux-disclosure-body{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;width:max-content;max-width:min(360px,calc(100vw - 48px));z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px;display:grid;gap:8px}.document-actions-menu:not([open])>.ux-disclosure-body{display:none}.document-actions-menu .btn{white-space:normal;text-align:start}
+.settings-preview-toolbar{height:44px;min-height:44px;grid-template-columns:44px minmax(0,1fr) 44px;gap:0}.settings-preview-pager{gap:2px;min-width:0}.settings-preview-page-button{width:44px;height:44px;min-width:44px;min-height:44px}.settings-preview-page-count{min-width:0;text-align:center;overflow-wrap:anywhere;font-size:11px}
+.table-action .btn-icon,.modal-head .btn-icon,.line-remove,.editor-form .btn-small,.editor-form select,.editor-form input:not([type=checkbox]),.mobile-nav a{min-height:44px}.table-action .btn-icon,.modal-head .btn-icon,.line-remove{min-width:44px}
+@media(max-width:700px){.more-grid{grid-template-columns:minmax(0,1fr)}#settings-form>.form-footer{bottom:76px}.customer-actions{justify-content:flex-start}.document-actions-menu>.ux-disclosure-body{left:0;right:auto}.ux-disclosure>summary{padding-inline:16px}.ux-disclosure-body{padding-inline:16px}.settings-preview-page-count{font-size:10px}.settings-preview-pager{gap:0}}
+@media(prefers-reduced-motion:reduce){.ux-disclosure,.document-actions-menu{scroll-behavior:auto}}
+
+@media(min-width:701px){.line-table-head,.line-editor-row{grid-template-columns:minmax(0,2fr) minmax(0,.55fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.55fr) 44px}}
+
+.ux-disclosure-body .btn,.ux-disclosure-body .btn-small{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}.ux-disclosure-body .field input,.ux-disclosure-body .field select{min-width:0;max-width:100%}
+.ux-disclosure-body label,.ux-disclosure-body .helptext{overflow-wrap:anywhere}.ux-disclosure-body.form-grid>.full{grid-column:1/-1}
+@media(max-width:700px){.mobile-document-top{flex-wrap:wrap}.mobile-document-top>div:first-child{min-width:0;flex:1 1 40%}.mobile-document-top>.status{max-width:60%}.mobile-document-top>.payment-state{flex:1 0 100%;max-width:100%;margin-top:0}.mobile-document-bottom>div:first-child{min-width:0}.mobile-document-bottom strong{max-width:100%}}
+
+.invoice-status-controls>.invoice-effective-status:empty{display:none}

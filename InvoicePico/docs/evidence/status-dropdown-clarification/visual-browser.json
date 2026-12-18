@@ -1,0 +1,46 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "manualChoicesOnly": true,
+    "oneEffectiveHeaderBadge": true,
+    "greenPaid": true,
+    "duplicateSubtitleRemoved": true,
+    "paidCancellationRejected": true,
+    "recordsUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "manualChoicesOnly": true,
+    "oneEffectiveHeaderBadge": true,
+    "greenPaid": true,
+    "duplicateSubtitleRemoved": true,
+    "paidCancellationRejected": true,
+    "recordsUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "manualChoicesOnly": true,
+    "oneEffectiveHeaderBadge": true,
+    "greenPaid": true,
+    "duplicateSubtitleRemoved": true,
+    "paidCancellationRejected": true,
+    "recordsUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "manualChoicesOnly": true,
+    "oneEffectiveHeaderBadge": true,
+    "greenPaid": true,
+    "duplicateSubtitleRemoved": true,
+    "paidCancellationRejected": true,
+    "recordsUnchanged": true,
+    "pageErrors": []
+  }
+]

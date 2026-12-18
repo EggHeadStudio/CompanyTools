@@ -1,0 +1,29 @@
+[
+  {
+    "index": 2,
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 0,
+    "seconds": 26.6,
+    "sourceFingerprint": "final-source.json",
+    "testSha256": "f1581b7c810c95b8b69b40991ca90f27eb0625b25f1a5f9a2351e39f477f48eb",
+    "helperSha256": "734bf541d5166a5ba6c6628d9baad7e554f22f2c1252ccc836850508c161a3a8"
+  },
+  {
+    "index": 4,
+    "script": "browser_c2_localized_states.py",
+    "exitCode": 0,
+    "seconds": 113.4,
+    "sourceFingerprint": "final-source.json",
+    "testSha256": "ca38b06dfcb44226337474d6316f179e54d54aa3e6f17784e4d975ec225ffb4f",
+    "helperSha256": "734bf541d5166a5ba6c6628d9baad7e554f22f2c1252ccc836850508c161a3a8"
+  },
+  {
+    "index": 6,
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 10.5,
+    "sourceFingerprint": "final-source.json",
+    "testSha256": "aa1dd27a9da99c7186168535b09939b577045b6cecfcc3011de01b57fc466c46",
+    "helperSha256": "734bf541d5166a5ba6c6628d9baad7e554f22f2c1252ccc836850508c161a3a8"
+  }
+]

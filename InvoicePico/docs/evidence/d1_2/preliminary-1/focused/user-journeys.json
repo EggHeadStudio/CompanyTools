@@ -1,0 +1,434 @@
+[
+  {
+    "case": "simple-desktop",
+    "A": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 45875
+    },
+    "B": {
+      "actions": 6,
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 45813
+      }
+    },
+    "C": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 46774
+    },
+    "D": {
+      "summary": {
+        "invoiceId": "c0e28fae-fb45-4195-bc22-5b86a604d14f",
+        "totalMinorUnits": 25100,
+        "paidMinorUnits": 10000,
+        "outstandingMinorUnits": 12590,
+        "paymentStatus": "partiallyPaid",
+        "isOverdue": true,
+        "isIssued": true,
+        "dueDateValid": true,
+        "integrityError": false,
+        "effectivePayments": [
+          {
+            "id": "07c6a99b-b85b-4cf5-8a46-af2f18734c11",
+            "operationId": "3f845be4-c2b3-415e-8207-04219a66c8e1",
+            "workspaceId": "local-39ee3d06-5484-49e7-b3de-be551362f44a",
+            "invoiceId": "c0e28fae-fb45-4195-bc22-5b86a604d14f",
+            "type": "payment",
+            "amountMinorUnits": 10000,
+            "currency": "EUR",
+            "paymentDate": "2026-01-10",
+            "method": "bankTransfer",
+            "transactionReference": "",
+            "note": "",
+            "createdAt": "2026-12-18T13:16:31.570Z",
+            "updatedAt": "2026-12-18T13:16:31.570Z",
+            "source": "user-recorded"
+          }
+        ],
+        "creditAppliedMinorUnits": 2510,
+        "coveredMinorUnits": 12510,
+        "settlementStatus": "partiallyCovered",
+        "effectiveCreditAllocations": [
+          {
+            "id": "7be41e23-3bfb-44c8-9f6c-945cc6416d75",
+            "operationId": "b50a756b-884f-4e6a-a463-cd8e28c1f3bc",
+            "workspaceId": "local-39ee3d06-5484-49e7-b3de-be551362f44a",
+            "invoiceId": "c0e28fae-fb45-4195-bc22-5b86a604d14f",
+            "creditNoteId": "34c012f8-d891-4bfc-80d6-22ced43864cf",
+            "type": "allocation",
+            "amountMinorUnits": 2510,
+            "currency": "EUR",
+            "allocationDate": "2026-12-18",
+            "createdAt": "2026-12-18T13:16:34.032Z",
+            "updatedAt": "2026-12-18T13:16:34.033Z",
+            "source": "user-recorded"
+          }
+        ]
+      },
+      "historyPersisted": true,
+      "credit": "34c012f8-d891-4bfc-80d6-22ced43864cf"
+    },
+    "E": {
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 46282
+      },
+      "retry": {
+        "same": true,
+        "idempotent": true
+      }
+    },
+    "F": {
+      "verifiedWithoutWrites": true,
+      "newWorkspace": true,
+      "exactRecordsAfterDocumentedRemap": true,
+      "offlineRestart": true,
+      "visibleVerifyRecordsActionChecked": true
+    },
+    "G": {
+      "touchEmulation": false,
+      "physicalDevice": false
+    },
+    "timingsMs": {
+      "startupMs": 1375.3,
+      "createDraftMs": 692.7,
+      "saveMs": 133.9,
+      "firstPdfMs": 2616.6,
+      "languageSwitchMs": 48.8,
+      "returningNewDraftMs": 408.5
+    },
+    "errors": []
+  },
+  {
+    "case": "advanced-desktop",
+    "A": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 49436
+    },
+    "B": {
+      "actions": 6,
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 49326
+      }
+    },
+    "C": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 50375
+    },
+    "D": {
+      "summary": {
+        "invoiceId": "78f61cb2-58b5-444e-bff9-954b501637be",
+        "totalMinorUnits": 25100,
+        "paidMinorUnits": 10000,
+        "outstandingMinorUnits": 12590,
+        "paymentStatus": "partiallyPaid",
+        "isOverdue": true,
+        "isIssued": true,
+        "dueDateValid": true,
+        "integrityError": false,
+        "effectivePayments": [
+          {
+            "id": "037fbff8-0c1c-404c-bdb0-b47eecdde9f3",
+            "operationId": "ebb89afa-1fa0-4048-a5db-8063d27a08ef",
+            "workspaceId": "local-8ffb22f4-d12c-4d51-b28f-3d9b3584db49",
+            "invoiceId": "78f61cb2-58b5-444e-bff9-954b501637be",
+            "type": "payment",
+            "amountMinorUnits": 10000,
+            "currency": "EUR",
+            "paymentDate": "2026-01-10",
+            "method": "bankTransfer",
+            "transactionReference": "",
+            "note": "",
+            "createdAt": "2026-12-18T13:17:10.536Z",
+            "updatedAt": "2026-12-18T13:17:10.536Z",
+            "source": "user-recorded"
+          }
+        ],
+        "creditAppliedMinorUnits": 2510,
+        "coveredMinorUnits": 12510,
+        "settlementStatus": "partiallyCovered",
+        "effectiveCreditAllocations": [
+          {
+            "id": "3a298856-98b4-4286-be2c-16bfc4c835bc",
+            "operationId": "a2c1cfde-c8aa-4c12-b301-34738329e613",
+            "workspaceId": "local-8ffb22f4-d12c-4d51-b28f-3d9b3584db49",
+            "invoiceId": "78f61cb2-58b5-444e-bff9-954b501637be",
+            "creditNoteId": "d2671060-dc8d-46d2-b0b3-23b6ef1c7d68",
+            "type": "allocation",
+            "amountMinorUnits": 2510,
+            "currency": "EUR",
+            "allocationDate": "2026-12-18",
+            "createdAt": "2026-12-18T13:17:13.012Z",
+            "updatedAt": "2026-12-18T13:17:13.012Z",
+            "source": "user-recorded"
+          }
+        ]
+      },
+      "historyPersisted": true,
+      "credit": "d2671060-dc8d-46d2-b0b3-23b6ef1c7d68"
+    },
+    "E": {
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 49821
+      },
+      "retry": {
+        "same": true,
+        "idempotent": true
+      }
+    },
+    "F": {
+      "verifiedWithoutWrites": true,
+      "newWorkspace": true,
+      "exactRecordsAfterDocumentedRemap": true,
+      "offlineRestart": true,
+      "visibleVerifyRecordsActionChecked": true
+    },
+    "G": {
+      "touchEmulation": false,
+      "physicalDevice": false
+    },
+    "timingsMs": {
+      "startupMs": 1288.5,
+      "createDraftMs": 665.2,
+      "saveMs": 315.6,
+      "firstPdfMs": 2032.2,
+      "languageSwitchMs": 55.2,
+      "returningNewDraftMs": 486.8
+    },
+    "errors": []
+  },
+  {
+    "case": "entrepreneur-desktop",
+    "A": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 49436
+    },
+    "B": {
+      "actions": 6,
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 49326
+      }
+    },
+    "C": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 50375
+    },
+    "D": {
+      "summary": {
+        "invoiceId": "840c98dc-5bc9-4dd1-83a3-0ab30b549862",
+        "totalMinorUnits": 25100,
+        "paidMinorUnits": 10000,
+        "outstandingMinorUnits": 12590,
+        "paymentStatus": "partiallyPaid",
+        "isOverdue": true,
+        "isIssued": true,
+        "dueDateValid": true,
+        "integrityError": false,
+        "effectivePayments": [
+          {
+            "id": "7e3fb29b-58c9-45c1-91f0-bb4c6dd0602b",
+            "operationId": "2c87bbee-bc2d-4934-add9-04164617908a",
+            "workspaceId": "local-a87cf2c8-57ac-42e4-8e19-e7b310e6b71a",
+            "invoiceId": "840c98dc-5bc9-4dd1-83a3-0ab30b549862",
+            "type": "payment",
+            "amountMinorUnits": 10000,
+            "currency": "EUR",
+            "paymentDate": "2026-01-10",
+            "method": "bankTransfer",
+            "transactionReference": "",
+            "note": "",
+            "createdAt": "2026-12-18T13:17:46.168Z",
+            "updatedAt": "2026-12-18T13:17:46.168Z",
+            "source": "user-recorded"
+          }
+        ],
+        "creditAppliedMinorUnits": 2510,
+        "coveredMinorUnits": 12510,
+        "settlementStatus": "partiallyCovered",
+        "effectiveCreditAllocations": [
+          {
+            "id": "d584d5da-7eb3-4803-8427-281b29523670",
+            "operationId": "05891606-39e6-4483-a0f7-aaedf3461f5a",
+            "workspaceId": "local-a87cf2c8-57ac-42e4-8e19-e7b310e6b71a",
+            "invoiceId": "840c98dc-5bc9-4dd1-83a3-0ab30b549862",
+            "creditNoteId": "b4d3e2bb-7ad0-4106-bfbc-ad76973dda0a",
+            "type": "allocation",
+            "amountMinorUnits": 2510,
+            "currency": "EUR",
+            "allocationDate": "2026-12-18",
+            "createdAt": "2026-12-18T13:17:47.869Z",
+            "updatedAt": "2026-12-18T13:17:47.869Z",
+            "source": "user-recorded"
+          }
+        ]
+      },
+      "historyPersisted": true,
+      "credit": "b4d3e2bb-7ad0-4106-bfbc-ad76973dda0a"
+    },
+    "E": {
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 49821
+      },
+      "retry": {
+        "same": true,
+        "idempotent": true
+      }
+    },
+    "F": {
+      "verifiedWithoutWrites": true,
+      "newWorkspace": true,
+      "exactRecordsAfterDocumentedRemap": true,
+      "offlineRestart": true,
+      "visibleVerifyRecordsActionChecked": true
+    },
+    "G": {
+      "touchEmulation": false,
+      "physicalDevice": false
+    },
+    "timingsMs": {
+      "startupMs": 1052.1,
+      "createDraftMs": 647.6,
+      "saveMs": 202.7,
+      "firstPdfMs": 1127.1,
+      "languageSwitchMs": 87.1,
+      "returningNewDraftMs": 449.4
+    },
+    "errors": []
+  },
+  {
+    "case": "entrepreneur-touch",
+    "A": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 49436
+    },
+    "B": {
+      "actions": 6,
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 49325
+      }
+    },
+    "C": {
+      "pages": 1,
+      "searchable": true,
+      "A4": true,
+      "bytes": 50375
+    },
+    "D": {
+      "summary": {
+        "invoiceId": "ca3edcf8-b65e-4db3-ab94-3dcdb3c4ed59",
+        "totalMinorUnits": 25100,
+        "paidMinorUnits": 10000,
+        "outstandingMinorUnits": 12590,
+        "paymentStatus": "partiallyPaid",
+        "isOverdue": true,
+        "isIssued": true,
+        "dueDateValid": true,
+        "integrityError": false,
+        "effectivePayments": [
+          {
+            "id": "3d7eb6ad-2c37-4b6a-a251-0e5222c8e502",
+            "operationId": "910671ad-f9eb-44d7-a472-1107a5ae07f1",
+            "workspaceId": "local-49ede5c5-5d40-4ecd-b29c-00cf817e3b53",
+            "invoiceId": "ca3edcf8-b65e-4db3-ab94-3dcdb3c4ed59",
+            "type": "payment",
+            "amountMinorUnits": 10000,
+            "currency": "EUR",
+            "paymentDate": "2026-01-10",
+            "method": "bankTransfer",
+            "transactionReference": "",
+            "note": "",
+            "createdAt": "2026-12-18T13:18:20.163Z",
+            "updatedAt": "2026-12-18T13:18:20.163Z",
+            "source": "user-recorded"
+          }
+        ],
+        "creditAppliedMinorUnits": 2510,
+        "coveredMinorUnits": 12510,
+        "settlementStatus": "partiallyCovered",
+        "effectiveCreditAllocations": [
+          {
+            "id": "30ae22cd-4964-4a63-9b0d-0d851a8bd148",
+            "operationId": "b5dfe259-357d-4ad7-aa61-aa5bcd7d6fa7",
+            "workspaceId": "local-49ede5c5-5d40-4ecd-b29c-00cf817e3b53",
+            "invoiceId": "ca3edcf8-b65e-4db3-ab94-3dcdb3c4ed59",
+            "creditNoteId": "76f357c3-ae8a-457b-a165-44d69757ca6f",
+            "type": "allocation",
+            "amountMinorUnits": 2510,
+            "currency": "EUR",
+            "allocationDate": "2026-12-18",
+            "createdAt": "2026-12-18T13:18:21.397Z",
+            "updatedAt": "2026-12-18T13:18:21.397Z",
+            "source": "user-recorded"
+          }
+        ]
+      },
+      "historyPersisted": true,
+      "credit": "76f357c3-ae8a-457b-a165-44d69757ca6f"
+    },
+    "E": {
+      "pdf": {
+        "pages": 1,
+        "searchable": true,
+        "A4": true,
+        "bytes": 49821
+      },
+      "retry": {
+        "same": true,
+        "idempotent": true
+      }
+    },
+    "F": {
+      "verifiedWithoutWrites": true,
+      "newWorkspace": true,
+      "exactRecordsAfterDocumentedRemap": true,
+      "offlineRestart": true,
+      "visibleVerifyRecordsActionChecked": true
+    },
+    "G": {
+      "touchEmulation": true,
+      "physicalDevice": false
+    },
+    "timingsMs": {
+      "startupMs": 1612.1,
+      "createDraftMs": 404.1,
+      "saveMs": 126.9,
+      "firstPdfMs": 1627.6,
+      "languageSwitchMs": 66.1,
+      "returningNewDraftMs": 327.0
+    },
+    "errors": []
+  }
+]

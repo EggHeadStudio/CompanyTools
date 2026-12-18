@@ -1,0 +1,43 @@
+[
+  {
+    "touch": false,
+    "previewPages": 4,
+    "fitUnclipped": true,
+    "zoom1to3Bounded": true,
+    "panOrTouchChangesPosition": true,
+    "resetReturnsExactFit": true,
+    "everyPageReachable": true
+  },
+  {
+    "scanCancelPreservedDocument": true,
+    "returnRetainedDraft": true,
+    "replaceReviewedChangedOnlyReviewedContact": true
+  },
+  {
+    "cancelReminder": true,
+    "financialEventsUnchanged": true
+  },
+  {
+    "touch": false,
+    "reloadStoredWorkspace": true,
+    "explicitlyDiscardedOnlyUnsavedForm": true
+  },
+  {
+    "touch": true,
+    "previewPages": 4,
+    "fitUnclipped": true,
+    "zoom1to3Bounded": true,
+    "panOrTouchChangesPosition": true,
+    "resetReturnsExactFit": true,
+    "everyPageReachable": true
+  },
+  {
+    "touch": true,
+    "reloadStoredWorkspace": true,
+    "explicitlyDiscardedOnlyUnsavedForm": true
+  },
+  {
+    "retryStorageStartup": true,
+    "nativeIndexedDbRestored": true
+  }
+]

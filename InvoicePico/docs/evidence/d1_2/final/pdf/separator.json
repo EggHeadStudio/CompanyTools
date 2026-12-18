@@ -1,0 +1,71 @@
+{
+  "before": [
+    {
+      "text": "Controlled Bank Studio",
+      "x": 170,
+      "y": 110,
+      "size": 33,
+      "color": "#222034",
+      "weight": "700",
+      "align": "left"
+    },
+    {
+      "text": "Controlled Bank Studio",
+      "x": 114,
+      "y": 298,
+      "size": 20,
+      "color": "#222034",
+      "weight": "700",
+      "align": "left"
+    },
+    {
+      "text": "Controlled Bank ? IBAN: FI2112345600000785 ? BIC:",
+      "x": 635,
+      "y": 1088,
+      "size": 19,
+      "color": "#77758a",
+      "weight": "400",
+      "align": "left"
+    }
+  ],
+  "after": [
+    {
+      "text": "Controlled Bank Studio",
+      "x": 170,
+      "y": 110,
+      "size": 33,
+      "color": "#222034",
+      "weight": "700",
+      "align": "left"
+    },
+    {
+      "text": "Controlled Bank Studio",
+      "x": 114,
+      "y": 298,
+      "size": 20,
+      "color": "#222034",
+      "weight": "700",
+      "align": "left"
+    },
+    {
+      "text": "Controlled Bank · IBAN: FI2112345600000785 · BIC:",
+      "x": 635,
+      "y": 1088,
+      "size": 19,
+      "color": "#77758a",
+      "weight": "400",
+      "align": "left"
+    }
+  ],
+  "beforePages": 1,
+  "afterPages": 1,
+  "canvas": {
+    "width": 1240,
+    "height": 1754
+  },
+  "invoiceUnchanged": true,
+  "pdfSearchable": true,
+  "exactIbanAndBic": true,
+  "A4": true,
+  "sourceChange": "Exactly one join separator; no algorithm changes"
+}

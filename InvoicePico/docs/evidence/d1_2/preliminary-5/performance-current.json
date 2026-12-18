@@ -1,0 +1,45 @@
+{
+  "label": "current",
+  "method": "Three fresh isolated profiles, same local server/viewport, no CPU/network throttling; wall clock includes networkidle wait. Fresh-module worker import includes module fetch/parse/evaluation with browser caches warm, not pure catalog evaluation. Heap is optional main-context estimate, not peak.",
+  "samples": [
+    {
+      "coldLandingMs": 1583.3,
+      "settingsNavigationMs": 209.6,
+      "offlineSettingsRestartMs": 1017.8,
+      "localization2300LookupsMs": 2,
+      "storageHealthMs": 7.200000017881393,
+      "heapBytes": 12700000,
+      "localizationFreshModuleImportMs": 273.19999998807907
+    },
+    {
+      "coldLandingMs": 1273.9,
+      "settingsNavigationMs": 253.5,
+      "offlineSettingsRestartMs": 1090.0,
+      "localization2300LookupsMs": 3.100000023841858,
+      "storageHealthMs": 10,
+      "heapBytes": 12700000,
+      "localizationFreshModuleImportMs": 378.59999999403954
+    },
+    {
+      "coldLandingMs": 1370.2,
+      "settingsNavigationMs": 176.6,
+      "offlineSettingsRestartMs": 1096.0,
+      "localization2300LookupsMs": 4.0999999940395355,
+      "storageHealthMs": 26.30000001192093,
+      "heapBytes": 12700000,
+      "localizationFreshModuleImportMs": 316.39999997615814
+    }
+  ],
+  "medians": {
+    "coldLandingMs": 1370.2,
+    "settingsNavigationMs": 209.6,
+    "offlineSettingsRestartMs": 1090.0,
+    "localization2300LookupsMs": 3.1,
+    "storageHealthMs": 10,
+    "heapBytes": 12700000,
+    "localizationFreshModuleImportMs": 316.4
+  },
+  "applicationJsBytes": 4263577,
+  "vendorJsBytes": 1283539,
+  "sharedJsBytes": 12546
+}

@@ -1,0 +1,48 @@
+{
+  "uiCases": 552,
+  "localizedStateCases": 92,
+  "performance": [
+    {
+      "records": 25,
+      "healthMs": 40,
+      "integrityMs": 11,
+      "status": "clean"
+    },
+    {
+      "records": 1000,
+      "healthMs": 133,
+      "integrityMs": 25,
+      "status": "clean"
+    },
+    {
+      "records": 10000,
+      "healthMs": 1275,
+      "integrityMs": 229,
+      "status": "clean"
+    }
+  ],
+  "persistenceBefore": "not-granted",
+  "persistenceAfter": "denied",
+  "financialFailureInjection": {
+    "id": "local-2b9483c8-d4fa-4ba6-9a67-5964c3c83a12",
+    "invoiceId": "b6f5dc4d-e14a-4724-95c5-7b0a910a5331",
+    "failedOperations": [
+      "payment",
+      "reminder",
+      "recurring",
+      "conversion",
+      "credit"
+    ],
+    "backupRecords": 5,
+    "integrity": "clean"
+  },
+  "twoTabConflict": true,
+  "offline": true,
+  "versionchange": true,
+  "lifecycle": {
+    "closedConnectionDetected": true,
+    "reopened": true,
+    "blockedGuidance": true
+  },
+  "pageErrors": []
+}

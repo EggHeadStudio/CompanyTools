@@ -5,6 +5,7 @@ from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 import fitz
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/c4';OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -34,12 +35,12 @@ def run(browser,base,plan,environment):
     page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:uploads.append(r.url) if r.method!='GET' else None);page.on('console',lambda m:logs.append(m.text))
     page.on('requestfailed',lambda r:failed_requests.append({'url':r.url,'failure':r.failure}))
     try:
-        page.goto(base);page.locator('[data-interface-language]').select_option('en')
+        page.goto(base);reveal_control(page.locator('[data-interface-language]')).select_option('en')
     except Exception:
         diagnostic={'environment':environment,'plan':plan,'url':page.url,'pageErrors':errors,'console':logs[-12:],'failedRequests':failed_requests[-16:],'body':page.locator('body').inner_text()}
         print('INITIAL STARTUP DIAGNOSTIC',json.dumps(diagnostic),flush=True)
         raise
-    page.evaluate("location.hash='#/signin'");page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click();page.wait_for_url('**/#/app/dashboard')
+    page.evaluate("location.hash='#/signin'");reveal_control(page.locator(f'[data-action="open-demo"][data-plan="{plan}"]')).click();page.wait_for_url('**/#/app/dashboard')
     seed=page.evaluate(SEED,plan);page.evaluate("id=>localStorage.setItem('invoicepico_active',id)",seed['workspace']['id']);page.reload();page.wait_for_selector('main#page-content')
     try:page.wait_for_function('!!navigator.serviceWorker.controller')
     except Exception:
@@ -47,16 +48,16 @@ def run(browser,base,plan,environment):
         print('SW STARTUP DIAGNOSTIC',json.dumps({'environment':environment,'plan':plan,'state':diagnostic,'pageErrors':errors,'console':logs[-12:],'failedRequests':failed_requests[-16:]}),flush=True);raise
     page.evaluate('()=>navigator.serviceWorker.ready');context.set_offline(True)
     page.evaluate("async()=>{const d=await import('./src/db.js');const w=await d.readWorkspace(localStorage.getItem('invoicepico_active'));await d.recordInvoicePayment(w.id,'c4-invoice',{operationId:'c4-offline-cash',amountMinorUnits:5000,currency:'EUR',paymentDate:'2026-12-16',method:'bankTransfer'})}")
-    page.reload();page.wait_for_selector('main#page-content');page.evaluate("location.hash='#/app/backups'");page.wait_for_selector('#backup-export-password');before=page.evaluate(READ);password='C4-synthetic-'+str(uuid.uuid4());page.locator('#backup-export-password').fill(password);page.locator('#backup-export-confirm').fill(password)
-    with page.expect_download() as downloaded:page.locator('[data-form="backup-export"] button[value="download"]').click()
+    page.reload();page.wait_for_selector('main#page-content');page.evaluate("location.hash='#/app/backups'");page.wait_for_selector('#backup-export-password');before=page.evaluate(READ);password='C4-synthetic-'+str(uuid.uuid4());reveal_control(page.locator('#backup-export-password')).fill(password);reveal_control(page.locator('#backup-export-confirm')).fill(password)
+    with page.expect_download() as downloaded:reveal_control(page.locator('[data-form="backup-export"] button[value="download"]')).click()
     with tempfile.TemporaryDirectory(prefix='c4-file-') as temp:
         file=Path(temp)/'synthetic.ipbackup';downloaded.value.save_as(str(file));env=os.environ.copy();env['C4_SYNTHETIC_PASSWORD']=password
         independent=json.loads(subprocess.run(['node',str(ROOT/'tests/c4_independent_decrypt.mjs'),str(file)],env=env,capture_output=True,text=True,check=True).stdout)
         assert independent['counts']['payments']==5 and independent['counts']['credits']==3 and independent['counts']['generated']==1
         page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().pendingWrites===0");db_before=page.evaluate(ALL);prefs_before=page.evaluate('JSON.stringify(localStorage)')
-        page.locator('#backup-file').set_input_files(str(file));page.locator('#backup-import-password').fill(password);page.locator('[data-form="backup-import"] button[type="submit"]').click();page.wait_for_selector('[data-action="confirm-backup-restore"]')
+        reveal_control(page.locator('#backup-file')).set_input_files(str(file));reveal_control(page.locator('#backup-import-password')).fill(password);reveal_control(page.locator('[data-form="backup-import"] button[type="submit"]')).click();page.wait_for_selector('[data-action="confirm-backup-restore"]')
         assert page.evaluate(ALL)==db_before and page.evaluate('JSON.stringify(localStorage)')==prefs_before
-        page.locator('[data-action="confirm-backup-restore"]').click();page.wait_for_url('**/#/app/dashboard');after=page.evaluate(READ);assert after['id']!=before['id']
+        reveal_control(page.locator('[data-action="confirm-backup-restore"]')).click();page.wait_for_url('**/#/app/dashboard');after=page.evaluate(READ);assert after['id']!=before['id']
         for field in ['documents','paymentLedger','creditAllocations','paymentReminders','recurringTemplates','clients','catalog']:
             if after[field]!=owned(before[field],after['id']):
                 (OUT/'restore-comparison-debug.json').write_text(json.dumps({'field':field,'before':owned(before[field],after['id']),'after':after[field]},indent=2),encoding='utf-8');raise AssertionError(field)

@@ -2,6 +2,7 @@
 import os
 import tempfile
 from pathlib import Path
+from ux_controls import reveal_control, wait_for_control
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
@@ -80,6 +81,8 @@ def check_localized(page, rows, root, locale, where, untranslated):
         return ['text',m.t(r[1],locale)];
       });
     }""", {"rows": rows, "locale": locale})
+    if len(actual)!=len(expected):
+        print({'snapshotMismatch':where,'locale':locale,'actualCount':len(actual),'expectedCount':len(expected),'actualOnly':[r for r in actual if r not in expected],'expectedOnly':[r for r in expected if r not in actual]},flush=True)
     assert len(actual) == len(expected), f"{where}/{locale}: rendered snapshot row count changed"
     differences = [(a, e) for a, e in zip(actual, expected) if a != e]
     assert not differences, f"{where}/{locale}: rendered text mismatch: {differences[:6]}"
@@ -114,10 +117,10 @@ with sync_playwright() as playwright:
     page.wait_for_selector(".landing h1")
     page.evaluate("location.hash='#/signin'")
     page.wait_for_selector("[data-action='open-demo'][data-plan='entrepreneur']")
-    page.locator("[data-action='open-demo'][data-plan='entrepreneur']").click(no_wait_after=True)
+    reveal_control(page.locator("[data-action='open-demo'][data-plan='entrepreneur']")).click(no_wait_after=True)
     page.wait_for_function("location.hash.startsWith('#/app/')")
     page.wait_for_selector("main#page-content")
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
     assert page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.LANGUAGES.map(x=>x.code)}") == LOCALES
 
     # Actual screen text and accessible names are checked in every supported locale.
@@ -127,19 +130,21 @@ with sync_playwright() as playwright:
         page.evaluate("r=>location.hash='#'+r", route)
         page.wait_for_function("expected=>document.querySelector('main#page-content h1')?.textContent.trim()===expected", arg=heading)
         if name == "settings":
+            page.evaluate("async()=>(await import('./src/db.js')).checkStorageHealth()")
             page.wait_for_function("async()=>{const m=await import('./src/storage-health.js');const s=m.storageHealth();return s.readable!==null&&s.persistence!=='unchecked'}")
         if name == "legal-terms":
             canonical_legal_body = page.locator(".legal-clause-content").inner_text()
+        page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
         rows = snapshot(page, "#page-content")
         assert rows, f"{name}: no rendered application UI captured"
         source_by_route[name] = rows
         for locale in LOCALES:
-            page.locator("[data-interface-language]").first.select_option(locale)
+            reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
             assert page.evaluate("location.hash") == "#" + route, f"{name}/{locale}: route changed"
             check_localized(page, rows, "#page-content", locale, name, untranslated)
             if name == "legal-terms":
                 assert page.locator(".legal-clause-content").inner_text() == canonical_legal_body, f"Canonical legal text changed in {locale}"
-        page.locator("[data-interface-language]").first.select_option("en")
+        reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     if os.environ.get("A3_2_SCOPE_ONLY") == "1":
         assert not untranslated, f"Untranslated application-owned strings: {sorted(set(untranslated))}"
@@ -150,42 +155,42 @@ with sync_playwright() as playwright:
     # Unsaved Settings values and the German document preview survive the requested language cycle.
     page.evaluate("location.hash='#/app/settings'")
     page.wait_for_selector("#settings-form")
-    page.locator('#settings-form [name="name"]').fill("A3.2 Synthetic Studio")
-    page.locator('#settings-form [name="email"]').fill("a32@example.test")
-    page.locator('#settings-form [name="currency"]').select_option("USD")
-    page.locator('#settings-form [name="locale"]').select_option("de-DE")
-    page.locator('#settings-form [name="defaultDocumentLanguage"]').select_option("de")
-    page.locator('#settings-form [name="documentAccent"]').fill("#a04837")
-    page.locator('#settings-form [name="documentLayout"]').select_option("modern")
+    reveal_control(page.locator('#settings-form [name="name"]')).fill("A3.2 Synthetic Studio")
+    reveal_control(page.locator('#settings-form [name="email"]')).fill("a32@example.test")
+    reveal_control(page.locator('#settings-form [name="currency"]')).select_option("USD")
+    reveal_control(page.locator('#settings-form [name="locale"]')).select_option("de-DE")
+    reveal_control(page.locator('#settings-form [name="defaultDocumentLanguage"]')).select_option("de")
+    reveal_control(page.locator('#settings-form [name="documentAccent"]')).fill("#a04837")
+    reveal_control(page.locator('#settings-form [name="documentLayout"]')).select_option("modern")
     if page.locator('#settings-form [name="workspaceAccent"]').count():
-        page.locator('#settings-form [name="workspaceAccent"]').fill("#244da0")
+        reveal_control(page.locator('#settings-form [name="workspaceAccent"]')).fill("#244da0")
     preview_before = page.locator('[data-preview-canvas="settings"]').get_attribute("aria-label")
     assert preview_before and "INV-" in preview_before, "Live settings preview did not expose the current A4 document"
-    saved_values = page.locator("#settings-form input:not([type=file]),#settings-form select").evaluate_all("es=>es.map(e=>[e.name,e.value])")
+    saved_values = page.locator("#settings-form input:not([type=file]),#settings-form select:not([data-settings-interface-language])").evaluate_all("es=>es.map(e=>[e.name,e.value])")
     for locale in ["fi", "et", "de", "uk", "en"]:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert page.evaluate("location.hash") == "#/app/settings"
-        assert page.locator("#settings-form input:not([type=file]),#settings-form select").evaluate_all("es=>es.map(e=>[e.name,e.value])") == saved_values, f"Unsaved settings changed in {locale}"
+        assert page.locator("#settings-form input:not([type=file]),#settings-form select:not([data-settings-interface-language])").evaluate_all("es=>es.map(e=>[e.name,e.value])") == saved_values, f"Unsaved settings changed in {locale}"
         assert page.locator('[data-preview-canvas="settings"]').get_attribute("aria-label") == preview_before, f"Document preview language/content changed in {locale}"
-    page.locator("[data-interface-language]").first.select_option("en")
-    page.locator('#settings-form [name="name"]').fill("")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
+    reveal_control(page.locator('#settings-form [name="name"]')).fill("")
     invalid_notice=page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Company name is required.','en')}")
-    page.locator('[data-action="save-settings"]').click()
+    reveal_control(page.locator('#settings-form button[type="submit"]')).click()
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected",arg=invalid_notice)
     assert page.locator('#settings-form [name="name"]').input_value()=="", "Invalid form changed the unsaved company name"
-    page.locator('#settings-form [name="name"]').fill("A3.2 Synthetic Studio")
+    reveal_control(page.locator('#settings-form [name="name"]')).fill("A3.2 Synthetic Studio")
     save_notice=page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Workspace and document settings saved. Issued documents keep their captured details.','en')}")
-    page.locator('[data-action="save-settings"]').click()
+    reveal_control(page.locator('#settings-form button[type="submit"]')).click()
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected",arg=save_notice)
     assert "A3.2 Synthetic Studio" in page.locator("#settings-form [name=name]").input_value()
 
     # Backup file and passphrase controls retain their values when the interface changes.
     page.evaluate("location.hash='#/app/backups'")
     page.wait_for_selector('[data-form="backup-import"]')
-    page.locator('#backup-import-password').fill("Synthetic-only-a32-passphrase")
-    page.locator('#backup-file').set_input_files({"name": "synthetic-test.ipbackup", "mimeType": "application/json", "buffer": b"{}"})
+    reveal_control(page.locator('#backup-import-password')).fill("Synthetic-only-a32-passphrase")
+    reveal_control(page.locator('#backup-file')).set_input_files({"name": "synthetic-test.ipbackup", "mimeType": "application/json", "buffer": b"{}"})
     for locale in ["fi", "et", "de", "uk", "en"]:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert page.locator("#backup-import-password").input_value() == "Synthetic-only-a32-passphrase"
         assert page.locator("#backup-file").evaluate("e=>e.files[0]?.name") == "synthetic-test.ipbackup"
 
@@ -204,14 +209,14 @@ with sync_playwright() as playwright:
       doc.brandingSnapshot={...doc.brandingSnapshot,accent:'#244da0',layout:'compact'};workspace.documents.push(doc);
       return backup.encryptBackup(workspace,'Synthetic-only-a32-passphrase',{interfaceLanguage:'fi'});
     }''')
-    page.locator("[data-interface-language]").first.select_option("fi")
-    page.locator("#backup-file").set_input_files({"name": "synthetic-a32.ipbackup", "mimeType": "application/json", "buffer": backup_contents.encode("utf-8")})
-    page.locator("#backup-import-password").fill("Synthetic-only-a32-passphrase")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("fi")
+    reveal_control(page.locator("#backup-file")).set_input_files({"name": "synthetic-a32.ipbackup", "mimeType": "application/json", "buffer": backup_contents.encode("utf-8")})
+    reveal_control(page.locator("#backup-import-password")).fill("Synthetic-only-a32-passphrase")
     restore_notice = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Backup restored and reread. Existing workspaces were not changed.','fi')}")
-    page.locator('[data-form="backup-import"] button[type="submit"]').click()
+    reveal_control(page.locator('[data-form="backup-import"] button[type="submit"]')).click()
     page.wait_for_selector('[data-action="confirm-backup-restore"]')
-    if page.locator('#backup-review-ack').count():page.locator('#backup-review-ack').check()
-    page.locator('[data-action="confirm-backup-restore"]').click()
+    if page.locator('#backup-review-ack').count():reveal_control(page.locator('#backup-review-ack')).check()
+    reveal_control(page.locator('[data-action="confirm-backup-restore"]')).click()
     page.wait_for_function("location.hash==='#/app/dashboard'")
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected", arg=restore_notice)
     restored = page.evaluate('''async()=>{
@@ -223,13 +228,13 @@ with sync_playwright() as playwright:
 
     # A delete confirmation is localized and dismissed; the workspace remains present.
     page.evaluate("location.hash='#/app/settings'")
-    page.wait_for_selector('[data-action="delete-workspace"]')
+    wait_for_control(page,'[data-action="delete-workspace"]')
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         expected = page.evaluate("async l=>{const m=await import('./src/i18n.js');return m.t('Delete this workspace and every document in it from this device? This cannot be undone.',l)}", locale)
         messages = []
         page.once("dialog", lambda dialog, messages=messages: (messages.append(dialog.message), dialog.dismiss()))
-        page.locator('[data-action="delete-workspace"]').click()
+        reveal_control(page.locator('[data-action="delete-workspace"]')).click()
         assert messages == [expected], f"Delete confirmation not localized in {locale}: expected={expected!r}, got={messages!r}"
     assert page.locator("#settings-form").count() == 1, "Dismissed confirmation deleted the workspace"
 
@@ -239,7 +244,7 @@ with sync_playwright() as playwright:
     overflow = []
     visual_routes = ["settings", "backups", "billing", "help", "legal"]
     for locale in VISUAL_LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         for name in visual_routes:
             route, heading = ROUTES[name]
             page.evaluate("r=>location.hash='#'+r", route)

@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "shellVersion": "0.9.42",
+  "appUnitTests": 209,
+  "coreUnitTests": 19,
+  "targetedBrowserSuites": 10,
+  "statusCases": 78,
+  "tierDeviceContexts": 6,
+  "locales": 23,
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "lightDarkVisualCases": 4,
+  "changedRuntimeFiles": [
+    "InvoicePico/src/app-config.js",
+    "InvoicePico/src/app.js",
+    "InvoicePico/src/invoice-payment-ui.js",
+    "InvoicePico/styles.css",
+    "InvoicePico/sw.js"
+  ],
+  "otherD12RuntimeFilesUnchanged": true,
+  "financialRegressionAssertionsRetained": true,
+  "gitDiffCheck": "PASS",
+  "fullD12Matrix": "Historical 0.9.41 checkpoint; not rerun for this narrow clarification",
+  "physicalDevices": "NOT TESTED",
+  "commitPushDeploy": "NONE"
+}

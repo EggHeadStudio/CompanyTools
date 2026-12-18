@@ -1,8 +1,9 @@
-﻿"""B.1 browser acceptance for references, visibility, profiles and PDF layouts."""
+"""B.1 browser acceptance for references, visibility, profiles and PDF layouts."""
 import base64
 import os
 from pathlib import Path
 from tempfile import gettempdir
+from ux_controls import reveal_control, wait_for_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -22,31 +23,31 @@ with sync_playwright() as playwright:
     context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce')
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click()
     page.wait_for_selector('main#page-content')
     page.evaluate("location.hash='#/app/documents'")
-    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
+    reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click()
     page.wait_for_selector('[data-doc-field="number"]')
     route=page.evaluate('location.hash')
-    page.locator('[data-client-field="name"]').fill('B1 Client Ltd')
-    page.locator('[data-client-field="email"]').fill('customer@example.test')
-    page.locator('[data-client-field="phone"]').fill('+358401234567')
-    page.locator('[data-doc-field="reference"]').fill('PO-12345678')
-    page.locator('[data-doc-field="terms"]').fill('Payment due within 14 days')
-    page.locator('[data-doc-field="notes"]').fill('Visible delivery note')
-    page.locator('[data-doc-field="additionalInfo"]').fill('Additional B1 detail')
-    page.locator('[data-payment-reference-field="scheme"]').select_option('unstructured')
-    page.locator('[data-payment-reference-field="value"]').fill('BANK MATCH 65463')
-    page.locator('[data-doc-field="documentLanguage"]').select_option('de')
-    page.locator('[data-line="0"][data-lfield="description"]').fill('B1 professional service')
-    page.locator('[data-line="0"][data-lfield="quantity"]').fill('1')
-    page.locator('[data-line="0"][data-lfield="price"]').fill('100')
-    page.locator('[data-line="0"][data-lfield="taxRate"]').fill('25.5')
-    page.locator('[data-visibility-field="sellerPhone"]').uncheck()
-    page.locator('[data-visibility-field="sellerEmail"]').uncheck()
-    page.locator('[data-visibility-field="customerEmail"]').uncheck()
-    page.locator('[data-visibility-field="customerPhone"]').uncheck()
-    page.locator('[data-visibility-field="notes"]').uncheck()
+    reveal_control(page.locator('[data-client-field="name"]')).fill('B1 Client Ltd')
+    reveal_control(page.locator('[data-client-field="email"]')).fill('customer@example.test')
+    reveal_control(page.locator('[data-client-field="phone"]')).fill('+358401234567')
+    reveal_control(page.locator('[data-doc-field="reference"]')).fill('PO-12345678')
+    reveal_control(page.locator('[data-doc-field="terms"]')).fill('Payment due within 14 days')
+    reveal_control(page.locator('[data-doc-field="notes"]')).fill('Visible delivery note')
+    reveal_control(page.locator('[data-doc-field="additionalInfo"]')).fill('Additional B1 detail')
+    reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('unstructured')
+    reveal_control(page.locator('[data-payment-reference-field="value"]')).fill('BANK MATCH 65463')
+    reveal_control(page.locator('[data-doc-field="documentLanguage"]')).select_option('de')
+    reveal_control(page.locator('[data-line="0"][data-lfield="description"]')).fill('B1 professional service')
+    reveal_control(page.locator('[data-line="0"][data-lfield="quantity"]')).fill('1')
+    reveal_control(page.locator('[data-line="0"][data-lfield="price"]')).fill('100')
+    reveal_control(page.locator('[data-line="0"][data-lfield="taxRate"]')).fill('25.5')
+    reveal_control(page.locator('[data-visibility-field="sellerPhone"]')).uncheck()
+    reveal_control(page.locator('[data-visibility-field="sellerEmail"]')).uncheck()
+    reveal_control(page.locator('[data-visibility-field="customerEmail"]')).uncheck()
+    reveal_control(page.locator('[data-visibility-field="customerPhone"]')).uncheck()
+    reveal_control(page.locator('[data-visibility-field="notes"]')).uncheck()
     page.wait_for_timeout(650)
 
     preview=page.locator('[data-preview-canvas="editor"]')
@@ -54,13 +55,13 @@ with sync_playwright() as playwright:
     assert 'PO-12345678' in preview_label, 'Customer reference / purchase order is missing in live preview accessibility text'
     assert 'BANK MATCH 65463' in preview_label, 'Payment reference is missing in live preview accessibility text'
     assert page.locator('[data-doc-field="terms"]').input_value()=='Payment due within 14 days', 'Payment terms acquired unwanted appended text'
-    page.locator('[data-visibility-field="customerReference"]').uncheck()
+    reveal_control(page.locator('[data-visibility-field="customerReference"]')).uncheck()
     assert 'PO-12345678' not in preview.get_attribute('aria-label'), 'Hidden customer reference remains in preview accessibility text'
-    page.locator('[data-visibility-field="customerReference"]').check()
-    page.locator('[data-visibility-field="paymentReference"]').uncheck()
+    reveal_control(page.locator('[data-visibility-field="customerReference"]')).check()
+    reveal_control(page.locator('[data-visibility-field="paymentReference"]')).uncheck()
     assert 'BANK MATCH 65463' not in preview.get_attribute('aria-label'), 'Hidden payment reference remains in preview accessibility text'
-    page.locator('[data-visibility-field="paymentReference"]').check()
-    page.locator('[data-doc-field="status"]').select_option('sent')
+    reveal_control(page.locator('[data-visibility-field="paymentReference"]')).check()
+    reveal_control(page.locator('[data-doc-field="status"]')).select_option('sent')
     page.wait_for_timeout(250)
     assert page.locator('[data-visibility-field="sellerPhone"]').is_disabled(), 'Issued document visibility settings are not locked'
     assert page.evaluate('location.hash')==route, 'Editing unexpectedly changed the route'
@@ -111,7 +112,7 @@ with sync_playwright() as playwright:
     # Interface language changes must leave the current document route and data intact.
     selector=page.locator('[data-interface-language]').first
     for locale in LOCALES:
-        selector.select_option(locale)
+        reveal_control(selector).select_option(locale)
         assert page.evaluate('location.hash')==route,f'Language change navigated away in {locale}'
         assert page.locator('[data-doc-field="reference"]').input_value()=='PO-12345678'
         assert page.locator('[data-payment-reference-field="value"]').input_value()=='BANK MATCH 65463',f'Language change lost payment reference in {locale}'
@@ -119,26 +120,26 @@ with sync_playwright() as playwright:
         assert page.locator('[data-doc-field="documentLanguage"]').input_value()=='de',f'Language change reset Document Language in {locale}'
         assert not page.locator('[data-visibility-field="sellerPhone"]').is_checked(),f'Language change reset field visibility in {locale}'
         assert abs(float(page.locator('.summary-total strong').last.inner_text().replace('€','').replace(',',''))-125.5)<0.001,f'Language change changed total in {locale}'
-    page.locator('[data-interface-language]').first.select_option('en')
+    reveal_control(page.locator('[data-interface-language]').first).select_option('en')
 
     # Duplication makes a new draft and never reuses the original payment reference.
-    page.locator('[data-action="duplicate-doc"]').click();page.wait_for_timeout(350)
+    reveal_control(page.locator('[data-action="duplicate-doc"]')).click();page.wait_for_timeout(350)
     assert page.locator('[data-doc-field="reference"]').input_value()=='PO-12345678'
     assert page.locator('[data-payment-reference-field="value"]').input_value()==''
     assert page.locator('[data-doc-field="terms"]').input_value()=='Payment due within 14 days'
     duplicate_route=page.evaluate('location.hash')
 
     # Workspace defaults are for new documents; the issued invoice keeps its captured appearance.
-    page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('[name="defaultVisibility_sellerPhone"]')
-    page.locator('[name="defaultVisibility_sellerPhone"]').uncheck()
-    page.locator('[name="defaultVisibility_customerEmail"]').uncheck()
-    page.locator('[name="paymentProfileCountry"]').select_option('DE')
-    page.locator('[data-action="save-settings"]').click();page.wait_for_timeout(350)
-    page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
+    page.evaluate("location.hash='#/app/settings'");wait_for_control(page,'[name="defaultVisibility_sellerPhone"]')
+    reveal_control(page.locator('[name="defaultVisibility_sellerPhone"]')).uncheck()
+    reveal_control(page.locator('[name="defaultVisibility_customerEmail"]')).uncheck()
+    reveal_control(page.locator('[name="paymentProfileCountry"]')).select_option('DE')
+    reveal_control(page.locator('#settings-form button[type="submit"]')).click();page.wait_for_timeout(350)
+    page.evaluate("location.hash='#/app/documents'");reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();page.wait_for_selector('[data-doc-field="number"]')
     assert not page.locator('[data-visibility-field="sellerPhone"]').is_checked(), 'New invoice did not inherit seller-phone default'
     assert not page.locator('[data-visibility-field="customerEmail"]').is_checked(), 'New invoice did not inherit customer-email default'
     assert page.locator('[data-payment-profile-field]').input_value()=='workspace', 'New invoice should inherit the workspace profile'
-    profile=page.locator('.payment-reference-card .helptext').first.inner_text()
+    profile=reveal_control(page.locator('.payment-reference-card .helptext').first).inner_text()
     assert 'Germany' in profile, f'Automatic payment profile did not follow the saved German account/profile: {profile}'
 
     # Restore a workspace default and confirm the earlier issued invoice remains locked and unchanged.

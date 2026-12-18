@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "baselineCommit": "465a9f968c8c8c0f8f8f17b0e9e42d8b57d2cef3",
+  "appTests": 209,
+  "coreTests": 19,
+  "browserSuites": 50,
+  "matrixStates": 55,
+  "locales": 23,
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "matrixCombinations": 10120,
+  "optionTranslationChecks": 54096,
+  "protectedUnchanged": 27,
+  "exactPresentationOnlyPdfChange": true,
+  "returningActionsBefore": 7,
+  "returningActionsAfter": 6,
+  "visualArtifactsReviewed": 17,
+  "commercial": "BLOCKED (expected exit 2)",
+  "artifactFiles": 98,
+  "gitDiffCheck": "PASS",
+  "pythonSyntax": "PASS",
+  "physicalDevices": "NOT TESTED",
+  "commitPushPublication": "NONE"
+}

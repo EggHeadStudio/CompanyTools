@@ -4,12 +4,13 @@ This verifies UI and calculation but NOT actual IndexedDB persistence or GitHub 
 from pathlib import Path
 import base64, re
 import os, shutil, tempfile
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 PROJECT=Path(__file__).resolve().parents[1]
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 OUT=Path(tempfile.gettempdir())
 CHROMIUM=os.environ.get('PLAYWRIGHT_CHROMIUM') or shutil.which('chromium') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-JS=['@core/config','@core/i18n','@core/storage','@core/operations','@core/backup','@core/ui','app-config','release-readiness','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui','storage-health','i18n-c1','i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','i18n-b4-3-1','i18n-b4-3-2','i18n-b4-4-1','payment-reminders','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','recurring-invoices','i18n-payment-ux','i18n','model','invoice-payment-ui','db','backup','pdf','ocr','stripe','icons','legal','app']
+JS=['@core/config','@core/i18n','@core/storage','@core/operations','@core/backup','@core/ui','app-config','release-readiness','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui','storage-health','i18n-c1','i18n-extra','i18n-generated','i18n-a1-public','i18n-a2-editor','i18n-a3-1','i18n-a3-2','i18n-b1','i18n-b2-1','i18n-b2-2','i18n-b3-1','i18n-b3-2','i18n-b3-3-2','i18n-b4-1','i18n-b4-2','i18n-b4-3-1','i18n-b4-3-2','i18n-b4-4-1','payment-reminders','qrcodegen-nayuki','payment-reference','payment-code-fi','payment-code-epc','recurring-invoices','i18n-payment-ux','i18n-d1-2','i18n','model','invoice-payment-ui','workspace-ux','db','backup','pdf','ocr','stripe','icons','legal','app']
 parts=[]
 for name in JS:
     source=((PROJECT.parent/'CompanyToolsCore/src/v1'/f'{name[6:]}.js') if name.startswith('@core/') else (PROJECT/'src'/f'{name}.js')).read_text(encoding='utf-8')
@@ -31,7 +32,7 @@ for name in JS:
         svg=(PROJECT/'assets'/'logo.svg').read_bytes()
         image='data:image/svg+xml;base64,'+base64.b64encode(svg).decode()
         source=source.replace('./assets/logo.svg',image)
-    if name.startswith('@core/') or name in ['i18n-payment-ux','app-config','release-readiness','stripe','backup','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui']:
+    if name.startswith('@core/') or name in ['workspace-ux','i18n-d1-2','i18n-payment-ux','app-config','release-readiness','stripe','backup','i18n-c4','i18n-c2','backup-validation','backup-crypto','backup-file','backup-jobs','backup-ui']:
         source=source.replace('import.meta.url',repr(BASE+'src/backup-jobs.js'))
         source='(function(){'+source+';Object.assign(globalThis,{'+','.join(exported)+'});})();'
     parts.append(source)
@@ -66,7 +67,7 @@ with sync_playwright() as p:
     if page.locator('.boot h1').count():
         print('INITIALIZATION ERROR',page.locator('.boot').inner_text(),errors)
         b.close();raise SystemExit(1)
-    page.locator('[data-interface-language]').select_option('fi')
+    reveal_control(page.locator('[data-interface-language]')).select_option('fi')
     assert page.locator('html').get_attribute('lang')=='fi'
     assert page.evaluate("localStorage.getItem('invoicepico_interface_language')")=='fi'
     assert page.locator('a[href="#/legal/terms"]').count()==1
@@ -78,7 +79,7 @@ with sync_playwright() as p:
         assert source_label in page.locator('.legal-meta').inner_text()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Legal desktop page overflows: {slug}'
         if slug=='privacy': page.screenshot(path=str(OUT/'invoicepico_legal_desktop.png'),full_page=True)
-    page.locator('.legal-footer a[data-action="scroll"][data-target="pricing"]').click()
+    reveal_control(page.locator('.legal-footer a[data-action="scroll"][data-target="pricing"]')).click()
     page.wait_for_timeout(250)
     assert page.locator('#pricing').count()==1, 'Legal footer pricing link did not return to landing section'
     page.evaluate("() => goto('/privacy')")
@@ -101,7 +102,7 @@ with sync_playwright() as p:
     print('SIGN IN',page.get_by_text('Welcome to InvoicePico.').count(),page.url)
     assert page.locator('html').get_attribute('lang')=='fi'
     assert page.evaluate("localStorage.getItem('invoicepico_interface_language')")=='fi'
-    page.locator('[data-action="open-demo"][data-plan="advanced"]').click()
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="advanced"]')).click()
     page.wait_for_timeout(650)
     print('DASHBOARD',page.get_by_text('Good to see you.').count(),page.url)
     assert page.locator('[data-interface-language]').input_value()=='fi'
@@ -110,37 +111,37 @@ with sync_playwright() as p:
     assert page.locator('[name="documentAccent"]').count()==1
     assert page.locator('[name="workspaceAccent"]').count()==0
     page.evaluate("() => goto('/app/billing')");page.wait_for_timeout(150)
-    page.locator('[data-action="switch-demo-plan"][data-plan="simple"]').click();page.wait_for_timeout(150)
+    reveal_control(page.locator('[data-action="switch-demo-plan"][data-plan="simple"]')).click();page.wait_for_timeout(150)
     page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(150)
     assert page.locator('[data-company-logo]').count()==0
     assert page.locator('[name="documentAccent"]').count()==0
     page.evaluate("() => goto('/app/billing')");page.wait_for_timeout(150)
-    page.locator('[data-action="switch-demo-plan"][data-plan="entrepreneur"]').click();page.wait_for_timeout(150)
+    reveal_control(page.locator('[data-action="switch-demo-plan"][data-plan="entrepreneur"]')).click();page.wait_for_timeout(150)
     page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(150)
     assert page.locator('[data-company-logo]').count()==1
     assert page.locator('[name="logoSize"]').count()==1
     assert page.locator('[name="workspaceAccent"]').count()==1
     page.evaluate("() => goto('/app/billing')");page.wait_for_timeout(150)
-    page.locator('[data-action="switch-demo-plan"][data-plan="advanced"]').click();page.wait_for_timeout(150)
+    reveal_control(page.locator('[data-action="switch-demo-plan"][data-plan="advanced"]')).click();page.wait_for_timeout(150)
     page.evaluate("() => goto('/app/legal')");page.wait_for_timeout(200)
     assert page.locator('.release-readiness').count()==1
     release_label=page.evaluate("t('Commercial release: {status}','fi',{status:t('BLOCKED','fi')})")
     assert page.get_by_text(release_label).count()==1
     page.evaluate("() => goto('/app/dashboard')");page.wait_for_timeout(200)
     page.screenshot(path=str(OUT/'invoicepico_dashboard.png'),full_page=True)
-    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click()
+    reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click()
     page.wait_for_timeout(500)
     print('EDITOR',page.get_by_text('Document details').count(),page.url)
     assert page.evaluate('currentDoc().brandingSnapshot.plan')=='advanced'
-    page.locator('[data-doc-field="documentLanguage"]').select_option('de')
+    reveal_control(page.locator('[data-doc-field="documentLanguage"]')).select_option('de')
     assert page.evaluate('currentDoc().documentLanguage')=='de'
-    page.locator('[data-interface-language]').select_option('en')
+    reveal_control(page.locator('[data-interface-language]')).select_option('en')
     assert page.evaluate('currentDoc().documentLanguage')=='de'
-    page.locator('[data-client-picker]').select_option('demo-advanced-c2')
+    reveal_control(page.locator('[data-client-picker]')).select_option('demo-advanced-c2')
     page.wait_for_timeout(300)
-    page.locator('[data-line="0"][data-lfield="description"]').fill('Premium consulting service')
-    page.locator('[data-line="0"][data-lfield="price"]').fill('123.45')
-    page.locator('[data-line="0"][data-lfield="taxRate"]').fill('25.5')
+    reveal_control(page.locator('[data-line="0"][data-lfield="description"]')).fill('Premium consulting service')
+    reveal_control(page.locator('[data-line="0"][data-lfield="price"]')).fill('123.45')
+    reveal_control(page.locator('[data-line="0"][data-lfield="taxRate"]')).fill('25.5')
     page.wait_for_timeout(800)
     print('TOTAL',page.locator('#editor-totals').inner_text()[:100])
     page.screenshot(path=str(OUT/'invoicepico_editor.png'),full_page=True)
@@ -154,8 +155,8 @@ with sync_playwright() as p:
     print('LONG PDF bytes',len(long_pdf))
     page.evaluate("() => goto('/app/scan')")
     page.wait_for_timeout(300)
-    page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT GB123456789')
-    page.get_by_role('button',name='Extract fields from text').click()
+    reveal_control(page.locator('#scan-text')).fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT GB123456789')
+    reveal_control(page.get_by_role('button',name='Extract fields from text')).click()
     print('SCAN',page.locator('[data-form="scanned-contact"] input[name="name"]').input_value())
     for width in [320,375,390,430,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':900})
@@ -172,17 +173,17 @@ with sync_playwright() as p:
     assert ack.count()==1
     assert ack.locator('[data-action="record-local-ack"]').is_disabled()
     assert ack.locator('button[aria-disabled="true"]').is_disabled()
-    ack.locator('[name="termsAccepted"]').check()
-    ack.locator('[name="privacyAcknowledged"]').check()
+    reveal_control(ack.locator('[name="termsAccepted"]')).check()
+    reveal_control(ack.locator('[name="privacyAcknowledged"]')).check()
     assert ack.locator('[data-action="record-local-ack"]').is_enabled()
     assert ack.locator('button[aria-disabled="true"]').is_disabled()
-    ack.locator('[data-action="record-local-ack"]').click()
+    reveal_control(ack.locator('[data-action="record-local-ack"]')).click()
     page.wait_for_timeout(100)
     assert page.evaluate("JSON.parse(localStorage.getItem('invoicepico_legal_acknowledgements'))[0].recordType")=='local-preview-only'
     assert page.evaluate("JSON.parse(localStorage.getItem('invoicepico_legal_acknowledgements'))[0].tamperResistant") is False
     page.evaluate("() => goto('/app/settings')");page.wait_for_timeout(250)
     page.evaluate("() => {window.__confirmCalled=false;window.confirm=()=>{window.__confirmCalled=true;return false}}")
-    page.locator('[data-action="delete-workspace"]').click()
+    reveal_control(page.locator('[data-action="delete-workspace"]')).click()
     assert page.evaluate('window.__confirmCalled')
     assert page.evaluate("!!localStorage.getItem('invoicepico_active')")
     print('ERRORS',errors[:20])
@@ -190,7 +191,7 @@ with sync_playwright() as p:
     mc=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
     mp=mc.new_page();mp.set_content(html);mp.add_script_tag(content=polyfill+'\n'+bundle);mp.wait_for_timeout(500)
     mp.evaluate("() => goto('/signin')");mp.wait_for_timeout(350)
-    mp.get_by_role('button',name='Entrepreneur test workspace').click();mp.wait_for_timeout(500)
+    reveal_control(mp.get_by_role('button',name='Entrepreneur test workspace')).click();mp.wait_for_timeout(500)
     mp.screenshot(path=str(OUT/'invoicepico_mobile.png'),full_page=True)
     print('MOBILE width overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
     print('MOBILE nav',mp.locator('.mobile-nav a').count())
@@ -202,7 +203,7 @@ with sync_playwright() as p:
     assert mp.get_by_role('heading',name='Withdrawal & cancellation').count()==1
     assert mp.evaluate('document.documentElement.scrollWidth <= innerWidth')
     mp.evaluate("() => goto('/app/dashboard')");mp.wait_for_timeout(350)
-    mp.locator('[data-action="new-doc"][data-kind="payslip"]').last.click();mp.wait_for_timeout(650)
+    reveal_control(mp.locator('[data-action="new-doc"][data-kind="payslip"]').last).click();mp.wait_for_timeout(650)
     print('PAYROLL editor',mp.get_by_text('Employee & pay period').count(), 'overflow',mp.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
     mp.screenshot(path=str(OUT/'invoicepico_mobile_editor.png'),full_page=True)
     mc.close();context.close();b.close()

@@ -6,6 +6,7 @@ from pathlib import Path
 import fitz
 import numpy as np
 import cv2
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
@@ -31,7 +32,7 @@ with sync_playwright() as playwright:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(BASE, wait_until="domcontentloaded")
     page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click()
     page.wait_for_selector("main#page-content")
     out = Path(tempfile.gettempdir()) / "invoicepico-a4-pdf"
     out.mkdir(exist_ok=True)
@@ -136,7 +137,7 @@ with sync_playwright() as playwright:
     page.wait_for_selector("main#page-content")
     page.evaluate("id=>location.hash='#/app/doc/'+id", preview_id)
     page.wait_for_selector('[data-preview-canvas="editor"]')
-    page.locator("[data-interface-language]").first.select_option("fi")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("fi")
     preview = page.evaluate("""async()=>{
       const {formatDate,formatMoney}=await import('./src/model.js'),m=await import('./src/i18n.js');
       const canvas=document.querySelector('[data-preview-canvas="editor"]');
@@ -149,9 +150,9 @@ with sync_playwright() as playwright:
     route = page.evaluate("location.hash")
     number = page.locator("[data-doc-field='number']")
     draft = page.locator("[data-line='0'][data-lfield='description']")
-    draft.fill("Unsaved Finnish-interface draft")
+    reveal_control(draft).fill("Unsaved Finnish-interface draft")
     for locale in ["fi", "et", "de", "el", "uk", "en"]:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         page.wait_for_timeout(80)
         assert page.evaluate("location.hash") == route, f"Language change lost the open editor route at {locale}"
         assert draft.input_value() == "Unsaved Finnish-interface draft", f"Language change lost unsaved line at {locale}"

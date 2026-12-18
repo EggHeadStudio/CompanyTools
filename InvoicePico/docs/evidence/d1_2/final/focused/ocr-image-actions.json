@@ -1,0 +1,20 @@
+{
+  "actualBundledOcrExtractedEmail": true,
+  "rotationFourTurnsReturnsIdentity": true,
+  "cropApplied": true,
+  "actualRetryExtractedEmail": true,
+  "syntheticBrowserCameraRetakeStopCapture": true,
+  "physicalCamera": "NOT TESTED",
+  "ocrRequests": [
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/tesseract.esm.min.js",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/worker.min.js",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/lang/eng.traineddata.gz",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/worker.min.js",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/worker.min.js",
+    "http://127.0.0.1:8766/InvoicePico/assets/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js"
+  ],
+  "initialRecognizedText": "D11 Synthetic Studio\nocr@example.test\n42 Test Street\n00100 Helsinki\nFinland\n",
+  "pageErrors": []
+}

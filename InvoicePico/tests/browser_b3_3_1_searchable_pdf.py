@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from tempfile import gettempdir
 import fitz
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get("INVOICEPICO_TEST_URL","http://127.0.0.1:8766/InvoicePico/")
@@ -22,7 +23,7 @@ with sync_playwright() as playwright:
     page=context.new_page()
     errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until="domcontentloaded");page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector("main#page-content")
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click();page.wait_for_selector("main#page-content")
     exported=page.evaluate("""async kinds=>{
       const model=await import('./src/model.js'),{generatePdf}=await import('./src/pdf.js');
       const workspace=await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active'));
@@ -62,13 +63,13 @@ with sync_playwright() as playwright:
         output=Path(gettempdir())/f"invoicepico-b3-3-1-{result['kind']}-{result['plan']}-{result['layout']}.pdf";output.write_bytes(base64.b64decode(result['pdf']))
     page.set_viewport_size({"width":390,"height":844})
     page.evaluate("location.hash='#/app/documents'")
-    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
-    page.locator('[data-client-field="name"]').fill('Mobile searchable customer')
-    page.locator('[data-line="0"][data-lfield="description"]').fill('Mobile PDF download test')
+    reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();page.wait_for_selector('[data-doc-field="number"]')
+    reveal_control(page.locator('[data-client-field="name"]')).fill('Mobile searchable customer')
+    reveal_control(page.locator('[data-line="0"][data-lfield="description"]')).fill('Mobile PDF download test')
     page.wait_for_timeout(600)
     assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"), 'Mobile invoice editor has horizontal overflow'
     with page.expect_download(timeout=7000) as download_info:
-        page.locator('[data-action="download-pdf"]').last.click()
+        reveal_control(page.locator('[data-action="download-pdf"]').last).click()
     download=download_info.value;mobile_path=Path(gettempdir())/'invoicepico-b3-3-1-mobile-download.pdf';download.save_as(str(mobile_path))
     mobile_pdf=fitz.open(mobile_path);mobile_text=' '.join(mobile_pdf[0].get_text().split())
     assert mobile_pdf.page_count>=1 and 'INV-' in mobile_text and 'Mobile PDF download test' in mobile_text, 'Mobile PDF download did not produce a readable PDF'

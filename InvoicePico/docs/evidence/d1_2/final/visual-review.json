@@ -1,0 +1,104 @@
+[
+  {
+    "file": "matrix/group-1/dashboard-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "d9d150559e9c394450b71f9afb8cfbbbaa2d7ebc34962e495cc6686958ce3146"
+  },
+  {
+    "file": "matrix/group-2/app-documents-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "218712fc5829be56549291c614b370791db4f5abd8df483324f365d53c8cb4df"
+  },
+  {
+    "file": "matrix/group-2/app-settings-fi-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "2b913b8c21c55ebbb3817afc5cfe856659a2cb2974372f17d0e6f4326e0c9a6d"
+  },
+  {
+    "file": "matrix/group-1/app-doc-invoice-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "8bbce65597cbd24be58a487660e98368487a389a11414da99e57228f13cd4c5b"
+  },
+  {
+    "file": "ux/settings-groups-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "fcafa9285978266a247038d33ca5b5c7198d217f9eafaa9f7bec37451812eb9b"
+  },
+  {
+    "file": "ux/more-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "846d10229b89ddcf2db78333b0daf3204ffd1b4d493c02ccc49b4e9dd230c4b0"
+  },
+  {
+    "file": "ux/more-text-200-percent-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "70afdf8001fa905a79fe01ee9b6408518caaafdeabe86bc2ebab57bb20891bb0"
+  },
+  {
+    "file": "ux/customer-dialog-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "7ad2f0ee26c5dc3a39ed1b80f20b2d4ac6b3ff9575f9f2e8ca325955e0f8ee94"
+  },
+  {
+    "file": "ux/preview-fit-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "1f2a404567e835a0c888d9093072f42a33e665c1f980a0c76ecb39a7eca1998f"
+  },
+  {
+    "file": "ux/preview-zoom-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "070a4c6e1c83b608f93a8aa1d62eba9eec38a3d4e6f003a7643b8fca43d6884d"
+  },
+  {
+    "file": "ux/payment-dialog-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "d47d6898ee2a0f919cdc46ac0f7d4fe038ff533aec094fd073c128340fcbc100"
+  },
+  {
+    "file": "pdf/controlled-bank-details.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "a97d88928cc907a48e97bb6f367243d96333477772614838c95c4d8a624f2783"
+  },
+  {
+    "file": "unified/after-documents-paid-fi-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "e589d3f19020e63a3400bea9d545bacdeec14ea1006a9777172fe8375a87cbee"
+  },
+  {
+    "file": "unified/after-editor-paid-fi-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "ea0138d32c7973859d1606426c0de1c83eb69b466a45f7d1942988b3749a1ee7"
+  },
+  {
+    "file": "unified/after-documents-overdue-fi-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "8a0c79b0b4923490987a5fb66882e0571d4939b34d2d47dfb6e71f98857b6779"
+  },
+  {
+    "file": "unified/after-documents-paid-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "a8b15bf4d4a2f907f73957e702e7bb3b1fed01fc2111aec421400a6bf5ff92dd"
+  },
+  {
+    "file": "unified/after-editor-paid-fi-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "d55fa660aee3fb4c177d80499ac54b038202c4b42605ff474bf585132d920661"
+  }
+]

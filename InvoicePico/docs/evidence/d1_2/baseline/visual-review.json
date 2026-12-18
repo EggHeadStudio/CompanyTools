@@ -1,0 +1,26 @@
+[
+  {
+    "file": "ux/dashboard-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "84b901d0521ba7affdac24606b22480f18a88d3834726d835722ef49e7bf650d"
+  },
+  {
+    "file": "ux/doc-invoice-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "3a939827890704234d2a97821adfb28f5c74bb73b0b56a79f38997c99eb53eb4"
+  },
+  {
+    "file": "ux/customer-dialog-390.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "3976ca2c5d9a8f925bff5cca2978b0825c73a0d0a82b09904ae08c8c169d38aa"
+  },
+  {
+    "file": "ux/backups-1440.png",
+    "reviewed": true,
+    "reviewer": "Codex visual inspection",
+    "sha256": "0ed9a37488886819716fe1b7a262b1d546aee7d1a4ebcedabddd4aed9dcd293c"
+  }
+]

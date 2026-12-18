@@ -1,0 +1,62 @@
+[
+  {
+    "script": "browser_d1_2_ux.py",
+    "exitCode": 0,
+    "seconds": 53.9,
+    "sha256": "aa11ace9b05076a8534489a13b9ca0b48786359443673b7f42622884ac15b9b2"
+  },
+  {
+    "script": "browser_d1_2_workflows.py",
+    "exitCode": 0,
+    "seconds": 63.4,
+    "sha256": "06200bb17e3e6198a935c87542b6d91ee06acfdbcd4ccdcee74b776512de0d43"
+  },
+  {
+    "script": "browser_b4_3_1_credit_notes.py",
+    "exitCode": 0,
+    "seconds": 45.3,
+    "sha256": "7f51d0dff0ca55617e115478b2af692ea9d3e2b748e24c8038d6964783e14867"
+  },
+  {
+    "script": "browser_smoke.py",
+    "exitCode": 0,
+    "seconds": 25.6,
+    "sha256": "6ac09fa5ba46b41fe023c0b6a741cfd28b36209de875ddc11a98640a08f6a0e0"
+  },
+  {
+    "script": "run_a4_offline_github_path.py",
+    "exitCode": 0,
+    "seconds": 24.3,
+    "sha256": "19b821976a239f3c55c4b6e1e6af5153d8d4730271b2240d3038428a08a7e964"
+  },
+  {
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 117.7,
+    "sha256": "faea3b1dc12fc3d7ffdfd57faaaf706e3700d26efd64a354eb88a9cdb8cacc12"
+  },
+  {
+    "script": "browser_c4_update.py",
+    "exitCode": 0,
+    "seconds": 56.8,
+    "sha256": "7c7b1e2fc26ded5768b93b9fa7170861b93533fcfa8b6ba610b14c079bdbb6c6"
+  },
+  {
+    "script": "browser_unified_invoice_status.py",
+    "exitCode": 0,
+    "seconds": 326.7,
+    "sha256": "7a032c2c9d21b9e5014556b1370e6c37f659ecce868f5c614fcf0b257e14870c"
+  },
+  {
+    "script": "browser_b4_2_payments.py",
+    "exitCode": 0,
+    "seconds": 32.6,
+    "sha256": "ec3ad25ad78ae14e0e62a28891af327ae8fb342e3c286ca2afbc0bf84a69c9bc"
+  },
+  {
+    "script": "browser_invoice_payment_status_ux.py",
+    "exitCode": 0,
+    "seconds": 278.5,
+    "sha256": "9fdfeeb76c4aa60094e76250b68fa3606ca03b8e6607b39d0d0ccb91e3fc45ed"
+  }
+]

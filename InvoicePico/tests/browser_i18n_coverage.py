@@ -5,6 +5,7 @@ Set INVOICEPICO_TEST_URL to override the base URL.
 """
 import json, os, re
 from pathlib import Path
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -39,26 +40,26 @@ with sync_playwright() as p:
     page.on('pageerror',lambda error: errors.append(str(error)))
     page.on('dialog',lambda dialog:dialog.accept())
     page.goto(BASE,wait_until='networkidle')
-    page.locator('[data-interface-language]').first.select_option('en')
-    page.locator('a[href="#/signin"]').first.click()
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
+    reveal_control(page.locator('[data-interface-language]').first).select_option('en')
+    reveal_control(page.locator('a[href="#/signin"]').first).click()
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click()
     page.wait_for_timeout(250)
 
     page.evaluate("async()=>{const f=await import('./tests/c2_fixture.mjs'),d=await import('./src/db.js');const w=f.c2Fixture();await d.writeWorkspace(w);localStorage.setItem('invoicepico_active',w.id)}")
-    page.reload(wait_until='networkidle');page.locator('[data-interface-language]').select_option('en')
+    page.reload(wait_until='networkidle');reveal_control(page.locator('[data-interface-language]')).select_option('en')
 
     # Switching between two non-English languages must use the original source,
     # not attempt to reinterpret the first translation as an English key.
     selector=page.locator('[data-interface-language]').first
     expected=page.evaluate("async()=>{const m=await import('./src/i18n.js');return {fi:m.t('Dashboard','fi'),uk:m.t('Dashboard','uk')}}")
-    selector.select_option('fi');page.wait_for_timeout(20)
+    reveal_control(selector).select_option('fi');page.wait_for_timeout(20)
     assert expected['fi'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
-    selector.select_option('uk');page.wait_for_timeout(20)
+    reveal_control(selector).select_option('uk');page.wait_for_timeout(20)
     assert expected['uk'] in '\n'.join(page.locator('.sidebar-nav').all_inner_texts())
-    selector.select_option('en');page.wait_for_timeout(20)
+    reveal_control(selector).select_option('en');page.wait_for_timeout(20)
 
     legal_slugs=['terms','privacy','data-backups','billing','consumer-rights','cookies-storage','responsible-computing','company']
-    routes=['/','/signin','/withdrawal','/privacy','/legal']+[f'/legal/{slug}' for slug in legal_slugs]+['/app/dashboard','/app/documents','/app/recurring','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/billing','/app/help','/app/legal']+[f'/app/legal/{slug}' for slug in legal_slugs]
+    routes=['/','/signin','/withdrawal','/privacy','/legal']+[f'/legal/{slug}' for slug in legal_slugs]+['/app/dashboard','/app/documents','/app/recurring','/app/clients','/app/catalog','/app/scan','/app/backups','/app/settings','/app/more','/app/billing','/app/help','/app/legal']+[f'/app/legal/{slug}' for slug in legal_slugs]
     screens={}
     def go(route):
         page.evaluate('(r)=>location.hash="#"+r',route)
@@ -77,17 +78,17 @@ with sync_playwright() as p:
         go(route);add(route)
 
     # Include the recurring-template editor in the live route/locale/width matrix.
-    go('/app/recurring');page.locator('[data-action="new-recurring-template"]').first.click()
+    go('/app/recurring');reveal_control(page.locator('[data-action="new-recurring-template"]').first).click()
     page.wait_for_selector('[data-form="recurring-template"]');add('/app/recurring#new-template-modal')
-    page.locator('[data-action="close-modal"]').first.click();page.wait_for_timeout(40)
+    reveal_control(page.locator('[data-action="close-modal"]').first).click();page.wait_for_timeout(40)
 
     for kind in ['invoice','quote','receipt','credit','payslip']:
         go('/app/documents')
         button=page.locator(f'[data-action="new-doc"][data-kind="{kind}"]').first
-        try: button.wait_for(state='visible',timeout=3000)
+        try: reveal_control(button).wait_for(state='visible',timeout=3000)
         except Exception: pass
         assert button.count(),f'{kind} creation control is missing from Documents'
-        button.click();page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_timeout(180)
+        reveal_control(button).click();page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_timeout(180)
         assert page.locator('.editor-form').count(),f'{kind} editor did not open: {page.evaluate("location.hash")}'
         assert 'Not found' not in page.locator('#app').inner_text(),f'{kind} editor opened a missing document'
         route='/app/doc/'+kind;add(route)
@@ -95,39 +96,39 @@ with sync_playwright() as p:
 
     go('/app/clients')
     if page.locator('[data-action="open-client"]').count():
-        page.locator('[data-action="open-client"]').first.click();page.wait_for_timeout(80);add('/app/clients#new-client-modal')
-        page.locator('[data-action="dismiss-modal"]').click(position={'x':5,'y':5})
+        reveal_control(page.locator('[data-action="open-client"]').first).click();page.wait_for_timeout(80);add('/app/clients#new-client-modal')
+        reveal_control(page.locator('[data-action="dismiss-modal"]')).click(position={'x':5,'y':5})
     go('/app/catalog')
     if page.locator('[data-action="open-item"]').count():
-        page.locator('[data-action="open-item"]').first.click();page.wait_for_timeout(80);add('/app/catalog#new-item-modal')
-        page.locator('[data-action="dismiss-modal"]').click(position={'x':5,'y':5})
+        reveal_control(page.locator('[data-action="open-item"]').first).click();page.wait_for_timeout(80);add('/app/catalog#new-item-modal')
+        reveal_control(page.locator('[data-action="dismiss-modal"]')).click(position={'x':5,'y':5})
     go('/app/scan')
     if page.locator('#scan-text').count():
-        page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
-        page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60);add('/app/scan#review')
+        reveal_control(page.locator('#scan-text')).fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
+        reveal_control(page.locator('[data-action="parse-scan"]')).click();page.wait_for_timeout(60);add('/app/scan#review')
 
     # A language change keeps a currently open modal and its unsaved field value.
-    go('/app/clients');page.locator('[data-action="open-client"]').click();page.wait_for_timeout(80)
-    modal_name=page.locator('[data-form="client"] input[name="name"]');modal_name.fill('Unsaved modal localization draft')
+    go('/app/clients');reveal_control(page.locator('[data-action="open-client"]')).click();page.wait_for_timeout(80)
+    modal_name=page.locator('[data-form="client"] input[name="name"]');reveal_control(modal_name).fill('Unsaved modal localization draft')
     modal_hash=page.evaluate('location.hash');selector=page.locator('[data-interface-language]').first
     for language in ['fi','uk','en']:
-        selector.select_option(language);page.wait_for_timeout(30)
+        reveal_control(selector).select_option(language);page.wait_for_timeout(30)
         assert modal_name.input_value()=='Unsaved modal localization draft'
         assert page.locator('[data-form="client"]').is_visible()
         assert page.evaluate('location.hash')==modal_hash
-    page.locator('[data-action="dismiss-modal"]').click(position={'x':5,'y':5})
+    reveal_control(page.locator('[data-action="dismiss-modal"]')).click(position={'x':5,'y':5})
 
     # Confirm that an interface-language change does not rerender or discard an active draft.
     go('/app/documents')
     button=page.locator('[data-action="new-doc"][data-kind="invoice"]').first
     if button.count():
-        button.click();page.wait_for_timeout(100)
+        reveal_control(button).click();page.wait_for_timeout(100)
         picker=page.locator('[data-client-picker]')
         if picker.count() and picker.locator('option').count()>1:
-            picker.select_option(index=1);page.wait_for_timeout(150)
-        page.locator('[data-line="0"][data-lfield="description"]').fill('Unsaved localization draft')
-        page.locator('[data-line="0"][data-lfield="price"]').fill('123.45')
-        page.locator('[data-line="0"][data-lfield="taxRate"]').fill('25')
+            reveal_control(picker).select_option(index=1);page.wait_for_timeout(150)
+        reveal_control(page.locator('[data-line="0"][data-lfield="description"]')).fill('Unsaved localization draft')
+        reveal_control(page.locator('[data-line="0"][data-lfield="price"]')).fill('123.45')
+        reveal_control(page.locator('[data-line="0"][data-lfield="taxRate"]')).fill('25')
         page.wait_for_timeout(500)
         selector=page.locator('[data-interface-language]').first
         number_before=page.locator('[data-doc-field="number"]').input_value()
@@ -136,7 +137,7 @@ with sync_playwright() as p:
         route_before=page.evaluate('location.hash')
         financial_before=page.evaluate('''async()=>{const {readWorkspace}=await import('./src/db.js');const {calculateDocument}=await import('./src/model.js');const ws=await readWorkspace(localStorage.getItem('invoicepico_active'));const d=ws.documents.find(x=>x.id===location.hash.split('/').pop());return {totals:calculateDocument(d),currency:d.currency,documentLanguage:d.documentLanguage,taxRate:d.lines[0].taxRate,price:d.lines[0].price,quantity:d.lines[0].quantity}}''')
         for language in ['fi','uk','en']:
-            selector.select_option(language);page.wait_for_timeout(30)
+            reveal_control(selector).select_option(language);page.wait_for_timeout(30)
             assert page.locator('[data-line="0"][data-lfield="description"]').input_value()=='Unsaved localization draft'
             assert page.locator('[data-doc-field="number"]').input_value()==number_before
             assert page.locator('#document-language').input_value()==document_language_before
@@ -151,10 +152,10 @@ with sync_playwright() as p:
         go('/app/backups')
         page.evaluate("()=>{window.__reviewEvents=[];if(window.__reviewWatcher)return;window.__reviewWatcher=true;for(const kind of ['change','input','submit'])document.addEventListener(kind,e=>{if(e.target.id?.startsWith('backup')||e.target.dataset?.form==='backup-import')window.__reviewEvents.push({kind,id:e.target.id,form:e.target.dataset?.form,length:e.target.value?.length})},true)}")
         if legacy:
-            page.locator('#backup-file').set_input_files(str(Path(__file__).parent/'fixtures/c2-legacy-v1.ipbackup'));password='legacy-test-passphrase-only'
+            reveal_control(page.locator('#backup-file')).set_input_files(str(Path(__file__).parent/'fixtures/c2-legacy-v1.ipbackup'));password='legacy-test-passphrase-only'
         else:
-            page.locator('#backup-file').set_input_files({'name':'global-synthetic.ipbackup','mimeType':'application/json','buffer':review_text.encode()});password='C2 synthetic only - strong test passphrase'
-        page.locator('#backup-import-password').fill(password);assert page.locator('[data-action="confirm-backup-restore"]').count()==0;page.locator('[data-form="backup-import"] button[type="submit"]').click()
+            reveal_control(page.locator('#backup-file')).set_input_files({'name':'global-synthetic.ipbackup','mimeType':'application/json','buffer':review_text.encode()});password='C2 synthetic only - strong test passphrase'
+        reveal_control(page.locator('#backup-import-password')).fill(password);assert page.locator('[data-action="confirm-backup-restore"]').count()==0;reveal_control(page.locator('[data-form="backup-import"] button[type="submit"]')).click()
         try:page.wait_for_selector('[data-action="confirm-backup-restore"]')
         except Exception:
             print({'reviewLegacy':legacy,'status':page.locator('[data-backup-status]').inner_text(),'pageErrors':errors,'events':page.evaluate('window.__reviewEvents'),'passwordLength':page.locator('#backup-import-password').input_value().__len__()},flush=True);raise
@@ -170,14 +171,32 @@ with sync_playwright() as p:
         '/app/doc/invoice#payment-reversal-modal':('reverse-payment','payment-reversal'),
     }
     for name,(action,form) in financial_dialogs.items():
-        go('/app/doc/invoice-issued');page.locator(f'[data-action="{action}"]').first.click()
+        go('/app/doc/invoice-issued');reveal_control(page.locator(f'[data-action="{action}"]').first).click()
         page.wait_for_selector(f'[data-form="{form}"]');add(name)
-        page.locator('[data-action="close-modal"]').click()
+        reveal_control(page.locator('[data-action="close-modal"]')).click()
     go('/app/settings');page.evaluate("async()=>(await import('./src/storage-health.js')).storageFailure(new DOMException('Synthetic quota failure','QuotaExceededError'))");add('/app/settings#storage-failure')
 
     # Dictionary keys are loaded from the same shipped module used by the app.
     catalog=page.evaluate('''async()=>{const m=await import('./src/i18n.js'),q=await import('./tests/i18n_catalog_quality.mjs');const locales=m.LANGUAGES.map(x=>x.code),keys=m.TRANSLATION_SOURCE_KEYS,vars=s=>[...String(s).matchAll(/\\{(\\w+)\\}/g)].map(x=>x[1]).sort().join(',');return {locales,keys,encodingFindings:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>q.catalogEncodingProblem(key,m.t(key,locale),locale))])),keyCounts:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>m.hasTranslation(key,locale)).length])),missing:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>!m.hasTranslation(key,locale))])),empty:m.EMPTY_TRANSLATION_KEYS,placeholderMismatches:Object.fromEntries(locales.map(locale=>[locale,keys.filter(key=>vars(m.t(key,'en'))!==vars(m.t(key,locale)))])),pluralCategories:Object.fromEntries(locales.map(locale=>{const rule=new Intl.PluralRules(m.documentLocale(locale));return [locale,rule.resolvedOptions().pluralCategories]})),unchangedEnglishCatalogKeys:Object.fromEntries(locales.filter(locale=>locale!=='en').map(locale=>[locale,keys.filter(key=>m.t(key,'en')===m.t(key,locale))]))}}''')
     source_keys=catalog['keys']
+    # D.1.2: audit the real disclosed fields and both editor-owned forms as well
+    # as the compact default screens. Open summaries with normal browser clicks.
+    def expand_sections():
+        for section in page.locator('details[data-ux-section]').all():
+            if not section.evaluate('e=>e.open'):
+                reveal_control(section.locator(':scope > summary')).click()
+    def compact_sections(company=False):
+        # A previous expanded-state visit must not turn a compact-state audit
+        # into another expanded audit through the user's retained UI preference.
+        for section in reversed(page.locator('details[data-ux-section]').all()):
+            wanted=company and section.get_attribute('data-ux-section')=='company'
+            if section.evaluate('e=>e.open')!=wanted:
+                reveal_control(section.locator(':scope > summary')).click()
+    go('/app/settings');expand_sections();add('/app/settings#expanded-sections')
+    invoice_hash=screens['/app/doc/invoice']['hash']
+    go_hash(invoice_hash);expand_sections();add('/app/doc/invoice#expanded-sections')
+    go_hash(invoice_hash);reveal_control(page.locator('[data-action="editor-new-client"]')).click();page.wait_for_selector('[data-form="client"]');add('/app/doc/invoice#new-client-modal');reveal_control(page.locator('[data-action="close-modal"]')).click()
+    reveal_control(page.locator('[data-action="editor-company"]')).click();page.wait_for_selector('[data-form="company-profile"]');add('/app/doc/invoice#company-profile-modal');reveal_control(page.locator('[data-action="close-modal"]')).click()
     # Optional orchestration discovery only. Acceptance still runs every discovered
     # state through this same unchanged locale/width/detection loop in disjoint groups.
     if os.environ.get('INVOICEPICO_I18N_ROUTE_LIST'):
@@ -188,10 +207,17 @@ with sync_playwright() as p:
     def restore_state(route):
         global storage_failure_restorations
         if page.locator('#modal-root .modal').count():
-            page.locator('[data-action="close-modal"]').first.click()
+            reveal_control(page.locator('[data-action="close-modal"]').first).click()
         if route in ('/app/backups#verified-review','/app/backups#legacy-review'):
             open_backup_review(route.endswith('legacy-review'));return
         go_hash(screens[route]['hash'])
+        if route.endswith('#expanded-sections'):expand_sections()
+        elif route.startswith('/app/settings'):compact_sections(company=True)
+        elif route.startswith('/app/doc/'):compact_sections()
+        if route.endswith('#new-client-modal') and route.startswith('/app/doc/'):
+            reveal_control(page.locator('[data-action="editor-new-client"]')).click();page.wait_for_selector('[data-form="client"]')
+        if route.endswith('#company-profile-modal'):
+            reveal_control(page.locator('[data-action="editor-company"]')).click();page.wait_for_selector('[data-form="company-profile"]')
         if route=='/app/settings#storage-failure':
             # Navigation can clear the synthetic health failure. Recreate it for
             # every measured width, rather than auditing ordinary Settings twice.
@@ -202,23 +228,23 @@ with sync_playwright() as p:
             storage_failure_restorations+=1
         if route in financial_dialogs:
             action,form=financial_dialogs[route]
-            page.locator(f'[data-action="{action}"]').first.click();page.wait_for_selector(f'[data-form="{form}"]')
+            reveal_control(page.locator(f'[data-action="{action}"]').first).click();page.wait_for_selector(f'[data-form="{form}"]')
         if route.startswith('/app/doc/') and not page.locator('.editor-form').count():
             kind=route.split('/')[-1]
             go('/app/documents')
             button=page.locator(f'[data-action="new-doc"][data-kind="{kind}"]').first
-            button.wait_for(state='visible',timeout=3000);button.click()
+            reveal_control(button).wait_for(state='visible',timeout=3000);reveal_control(button).click()
             page.wait_for_function("location.hash.startsWith('#/app/doc/')",timeout=5000);page.wait_for_selector('.editor-form')
             screens[route]['hash']=page.evaluate('location.hash')
         if route.endswith('#new-client-modal') and not page.locator('[data-form="client"]').is_visible():
-            page.locator('[data-action="open-client"]').first.click();page.wait_for_selector('[data-form="client"]')
+            reveal_control(page.locator('[data-action="open-client"]').first).click();page.wait_for_selector('[data-form="client"]')
         elif route.endswith('#new-item-modal') and not page.locator('[data-form="item"]').is_visible():
-            page.locator('[data-action="open-item"]').first.click();page.wait_for_timeout(80)
+            reveal_control(page.locator('[data-action="open-item"]').first).click();page.wait_for_timeout(80)
         elif route.endswith('#new-template-modal') and not page.locator('[data-form="recurring-template"]').is_visible():
-            page.locator('[data-action="new-recurring-template"]').first.click();page.wait_for_selector('[data-form="recurring-template"]')
+            reveal_control(page.locator('[data-action="new-recurring-template"]').first).click();page.wait_for_selector('[data-form="recurring-template"]')
         elif route.endswith('#review') and page.locator('#scan-text').count() and not page.locator('[data-form="scanned-contact"]').count():
-            page.locator('#scan-text').fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
-            page.locator('[data-action="parse-scan"]').click();page.wait_for_timeout(60)
+            reveal_control(page.locator('#scan-text')).fill('Acme Ltd\nBusiness Avenue 10\ncontact@acme.com\nVAT ID: GB123456789')
+            reveal_control(page.locator('[data-action="parse-scan"]')).click();page.wait_for_timeout(60)
     if os.environ.get('INVOICEPICO_I18N_ONLY_ROUTES'):
         selected=set(os.environ['INVOICEPICO_I18N_ONLY_ROUTES'].split(','));screens={r:v for r,v in screens.items() if r in selected};assert selected==set(screens)
     for route in screens:
@@ -228,11 +254,11 @@ with sync_playwright() as p:
             selector=page.locator('[data-interface-language]').first
             page.set_viewport_size({'width':width,'height':900})
             page.wait_for_timeout(30)
-            if selector.count(): selector.select_option('en')
+            if selector.count(): reveal_control(selector).select_option('en')
             else: page.evaluate("async()=>{const m=await import('./src/i18n.js');m.translateDom(document.body,'en')}")
             english_nodes=visible_text(); english_attrs=visible_attributes()
             for locale in catalog['locales']:
-                if selector.count(): selector.select_option(locale)
+                if selector.count(): reveal_control(selector).select_option(locale)
                 else: page.evaluate("async (code)=>{const m=await import('./src/i18n.js');m.translateDom(document.body,code)}",locale)
                 translated_nodes=visible_text(); translated_attrs=visible_attributes()
                 # Native select options have no visible text-node rectangles. Check their
@@ -259,12 +285,12 @@ with sync_playwright() as p:
                 if page.evaluate('document.documentElement.scrollWidth>window.innerWidth'):
                     overflow.append({'route':route,'locale':locale,'width':width,'scrollWidth':page.evaluate('document.documentElement.scrollWidth')})
                 if route in ('/app/doc/invoice','/app/documents','/app/settings','/app/backups#verified-review','/app/backups#legacy-review','/app/recurring#new-template-modal','/app/doc/invoice#payment-summary','/app/doc/credit#credit-summary') and width in (390,1440) and locale in ('en','fi'):
-                    if route=='/app/settings':page.locator('#data-storage').scroll_into_view_if_needed()
-                    if route.endswith('payment-summary'):page.locator('.invoice-payment-card').scroll_into_view_if_needed()
-                    if route.endswith('credit-summary'):page.locator('.credit-note-card').scroll_into_view_if_needed()
+                    if route=='/app/settings':reveal_control(page.locator('#data-storage')).scroll_into_view_if_needed()
+                    if route.endswith('payment-summary'):reveal_control(page.locator('.invoice-payment-card')).scroll_into_view_if_needed()
+                    if route.endswith('credit-summary'):reveal_control(page.locator('.credit-note-card')).scroll_into_view_if_needed()
                     target=OUT/(re.sub(r'[^a-z0-9]+','-',route.lower()).strip('-')+f'-{locale}-{width}.png');page.screenshot(path=str(target));screenshot_paths.append(str(target))
                     if route=='/app/backups#verified-review':
-                        page.locator('[data-action="confirm-backup-restore"]').scroll_into_view_if_needed()
+                        reveal_control(page.locator('[data-action="confirm-backup-restore"]')).scroll_into_view_if_needed()
                         target=OUT/f'restore-confirmation-{locale}-{width}.png';page.screenshot(path=str(target));screenshot_paths.append(str(target))
                 if route=='/app/dashboard' and width==390 and locale in REPRESENTATIVE:
                     page.set_viewport_size({'width':390,'height':844})

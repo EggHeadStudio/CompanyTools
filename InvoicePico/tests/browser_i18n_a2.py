@@ -2,6 +2,7 @@
 import os
 import tempfile
 from pathlib import Path
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
@@ -91,9 +92,9 @@ with sync_playwright() as p:
     page.wait_for_selector(".landing h1")
     page.evaluate("location.hash='#/signin'")
     page.wait_for_selector("[data-action='open-demo'][data-plan='entrepreneur']")
-    page.locator("[data-action='open-demo'][data-plan='entrepreneur']").click()
+    reveal_control(page.locator("[data-action='open-demo'][data-plan='entrepreneur']")).click()
     page.wait_for_selector("#page-content")
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     locales = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.LANGUAGES.map(x=>x.code)}")
     assert locales == LOCALES, f"Unexpected locale set: {locales}"
@@ -110,15 +111,15 @@ with sync_playwright() as p:
         page.wait_for_timeout(120)
         action = page.locator(f"button[data-action='new-doc'][data-kind='{kind}']").first
         assert action.count() >= 1, f"Missing create action for {kind}"
-        action.click()
+        reveal_control(action).click()
         page.wait_for_selector(".editor-layout")
-        page.locator("[data-interface-language]").first.select_option("en")
+        reveal_control(page.locator("[data-interface-language]").first).select_option("en")
         page.wait_for_timeout(25)
         route = page.evaluate("location.hash")
         baseline = snapshot(page)
         assert baseline, f"No editor controls captured for {kind}"
         for locale in LOCALES:
-            page.locator("[data-interface-language]").first.select_option(locale)
+            reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
             page.wait_for_timeout(18)
             actual = snapshot(page)
             target = expected(page, baseline, locale)
@@ -136,74 +137,74 @@ with sync_playwright() as p:
     for kind in KINDS:
         page.evaluate("r=>location.hash=r", route_states[kind])
         page.wait_for_selector(".editor-layout")
-        page.locator("[data-interface-language]").first.select_option("de")
+        reveal_control(page.locator("[data-interface-language]").first).select_option("de")
         page.set_viewport_size({"width": 390, "height": 844})
         preview_toggle = page.locator("[data-action='toggle-preview']")
         assert preview_toggle.is_visible()
-        preview_toggle.click()
+        reveal_control(preview_toggle).click()
         hide_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Hide preview','de')}")
         assert hide_de in preview_toggle.inner_text()
         assert "mobile-open" in page.locator("#preview-panel").get_attribute("class")
-        preview_toggle.click()
+        reveal_control(preview_toggle).click()
         show_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Show preview','de')}")
         assert show_de in preview_toggle.inner_text()
         page.set_viewport_size({"width": 1440, "height": 1050})
         if kind == "payslip":
             count = page.locator("[data-paygroup='earnings'][data-payfield='description']").count()
-            page.locator("[data-action='add-payline'][data-group='earnings']").click()
+            reveal_control(page.locator("[data-action='add-payline'][data-group='earnings']")).click()
             page.wait_for_timeout(80)
             assert page.locator("[data-paygroup='earnings'][data-payfield='description']").count() == count + 1
             assert page.locator("[data-interface-language]").first.input_value() == "de"
             assert page.locator("[data-action='add-payline'][data-group='earnings']").inner_text().strip().endswith(page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Add earnings','de')}") )
-            page.locator(f"[data-action='remove-payline'][data-group='earnings'][data-index='{count}']").click()
+            reveal_control(page.locator(f"[data-action='remove-payline'][data-group='earnings'][data-index='{count}']")).click()
         else:
             count = page.locator(".line-editor-row").count()
-            page.locator("[data-action='add-line']").click()
+            reveal_control(page.locator("[data-action='add-line']")).click()
             page.wait_for_timeout(80)
             assert page.locator(".line-editor-row").count() == count + 1
             assert page.locator("[data-interface-language]").first.input_value() == "de"
             add_item_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Add item','de')}")
             assert add_item_de in page.locator("[data-action='add-line']").inner_text()
-            page.locator(f"[data-action='remove-line'][data-index='{count}']").click()
+            reveal_control(page.locator(f"[data-action='remove-line'][data-index='{count}']")).click()
         page.wait_for_timeout(80)
 
     # Exercise language and data independence on each editor, with extra line and customer coverage on invoices.
     for kind in KINDS:
         page.evaluate("r=>location.hash=r", route_states[kind])
         page.wait_for_selector(".editor-layout")
-        page.locator("[data-interface-language]").first.select_option("en")
+        reveal_control(page.locator("[data-interface-language]").first).select_option("en")
         number = page.locator("[data-doc-field='number']")
-        number.fill(f"A2-{kind.upper()}-UNSAVED")
+        reveal_control(number).fill(f"A2-{kind.upper()}-UNSAVED")
         if kind == "payslip":
-            page.locator("[data-doc-field='employeeName']").fill("Untranslated Person")
-            page.locator("[data-doc-field='employeeId']").fill("STAFF-23")
-            page.locator("[data-paygroup='earnings'][data-payfield='description']").first.fill("Base earnings")
-            page.locator("[data-paygroup='earnings'][data-payfield='amount']").first.fill("1250.75")
-            page.locator("[data-paygroup='deductions'][data-payfield='description']").first.fill("Withholding")
-            page.locator("[data-paygroup='deductions'][data-payfield='amount']").first.fill("110.25")
+            reveal_control(page.locator("[data-doc-field='employeeName']")).fill("Untranslated Person")
+            reveal_control(page.locator("[data-doc-field='employeeId']")).fill("STAFF-23")
+            reveal_control(page.locator("[data-paygroup='earnings'][data-payfield='description']").first).fill("Base earnings")
+            reveal_control(page.locator("[data-paygroup='earnings'][data-payfield='amount']").first).fill("1250.75")
+            reveal_control(page.locator("[data-paygroup='deductions'][data-payfield='description']").first).fill("Withholding")
+            reveal_control(page.locator("[data-paygroup='deductions'][data-payfield='amount']").first).fill("110.25")
         else:
             if kind == "invoice":
                 picker = page.locator("[data-client-picker]")
                 client_option = picker.locator("option").nth(1).get_attribute("value")
-                picker.select_option(client_option)
+                reveal_control(picker).select_option(client_option)
                 page.wait_for_selector("[data-line='0'][data-lfield='description']")
-            page.locator("[data-client-field='name']").fill("Example Customer A2")
-            page.locator("[data-line='0'][data-lfield='description']").fill("Unsaved service line")
-            page.locator("[data-line='0'][data-lfield='quantity']").fill("2.5")
-            page.locator("[data-line='0'][data-lfield='price']").fill("84.20")
-            page.locator("[data-line='0'][data-lfield='taxRate']").fill("25.5")
-            page.locator("[data-line='0'][data-lfield='discount']").fill("7")
-            page.locator("[data-doc-field='notes']").fill("Keep this exact note through language changes.")
+            reveal_control(page.locator("[data-client-field='name']")).fill("Example Customer A2")
+            reveal_control(page.locator("[data-line='0'][data-lfield='description']")).fill("Unsaved service line")
+            reveal_control(page.locator("[data-line='0'][data-lfield='quantity']")).fill("2.5")
+            reveal_control(page.locator("[data-line='0'][data-lfield='price']")).fill("84.20")
+            reveal_control(page.locator("[data-line='0'][data-lfield='taxRate']")).fill("25.5")
+            reveal_control(page.locator("[data-line='0'][data-lfield='discount']")).fill("7")
+            reveal_control(page.locator("[data-doc-field='notes']")).fill("Keep this exact note through language changes.")
             if kind == "invoice":
-                page.locator("[data-action='add-line']").click()
+                reveal_control(page.locator("[data-action='add-line']")).click()
                 page.wait_for_timeout(80)
-                page.locator("[data-line='1'][data-lfield='description']").fill("Second unsaved line")
-                page.locator("[data-line='1'][data-lfield='quantity']").fill("3")
-                page.locator("[data-line='1'][data-lfield='price']").fill("15.10")
-            page.locator("[data-doc-field='discountType']").select_option("fixed")
-            page.locator("[data-doc-field='discountValue']").fill("5")
+                reveal_control(page.locator("[data-line='1'][data-lfield='description']")).fill("Second unsaved line")
+                reveal_control(page.locator("[data-line='1'][data-lfield='quantity']")).fill("3")
+                reveal_control(page.locator("[data-line='1'][data-lfield='price']")).fill("15.10")
+            reveal_control(page.locator("[data-doc-field='discountType']")).select_option("fixed")
+            reveal_control(page.locator("[data-doc-field='discountValue']")).fill("5")
         document_language = page.locator("[data-doc-field='documentLanguage']")
-        document_language.select_option("de")
+        reveal_control(document_language).select_option("de")
         page.wait_for_timeout(600)
         preview_canvas = page.locator("[data-preview-canvas='editor']")
         assert preview_canvas.count() == 1, f"{kind} A4 preview canvas is missing"
@@ -218,7 +219,7 @@ with sync_playwright() as p:
         signature_paths_before = 0
         if kind == "invoice":
             canvas = page.locator(".signature-canvas")
-            canvas.scroll_into_view_if_needed()
+            reveal_control(canvas).scroll_into_view_if_needed()
             box = canvas.bounding_box()
             assert box
             page.mouse.move(box["x"] + 20, box["y"] + 35)
@@ -226,15 +227,15 @@ with sync_playwright() as p:
             page.mouse.move(box["x"] + 90, box["y"] + 54, steps=4)
             page.mouse.move(box["x"] + 160, box["y"] + 30, steps=4)
             page.mouse.up()
-            page.locator("[data-signature-field='enabled']").check()
-            page.locator("[data-signature-field='size']").select_option("large")
+            reveal_control(page.locator("[data-signature-field='enabled']")).check()
+            reveal_control(page.locator("[data-signature-field='size']")).select_option("large")
             signature_before = "large"
             signature_paths_before = page.locator(".signature-live-preview svg path").count()
             assert signature_paths_before == 1, "Signature stroke was not captured"
         selects_before = page.locator(".editor-form select").evaluate_all("els=>els.map(e=>[e.dataset.docField||e.dataset.clientPicker!==undefined?'control':e.id,e.value])")
         current_route = page.evaluate("location.hash")
         for locale in ["fi", "et", "uk", "en"]:
-            page.locator("[data-interface-language]").first.select_option(locale)
+            reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
             assert page.evaluate("location.hash") == current_route, f"Route changed while switching {kind} to {locale}"
             assert page.locator("[data-doc-field='documentLanguage']").input_value() == "de", f"Document Language changed with Interface Language in {kind}"
             fields_after = page.locator(".editor-form input:not([type='checkbox']):not([type='file']),.editor-form textarea").evaluate_all("els=>els.map(e=>[e.getAttribute('data-doc-field')||e.getAttribute('data-client-field')||e.getAttribute('data-line')||e.getAttribute('data-payfield'),e.value])")
@@ -256,29 +257,29 @@ with sync_playwright() as p:
     page.wait_for_timeout(120)
     page.wait_for_selector(".editor-layout")
     assert page.locator(".page-head h1").inner_text().strip() == "Invoice"
-    page.locator("[data-interface-language]").first.select_option("fi")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("fi")
     number = page.locator("[data-doc-field='number']")
-    number.fill("")
-    page.locator("[data-action='download-pdf']").last.click()
+    reveal_control(number).fill("")
+    reveal_control(page.locator("[data-action='download-pdf']").last).click()
     toast = page.locator(".toast")
-    toast.wait_for(state="visible", timeout=3000)
+    reveal_control(toast).wait_for(state="visible", timeout=3000)
     assert toast.count() == 1
     error_fi = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Enter a document number.','fi')}")
     assert error_fi in toast.inner_text(), "Document validation toast did not follow Interface Language"
-    number.fill("A2-INVOICE-UNSAVED")
+    reveal_control(number).fill("A2-INVOICE-UNSAVED")
     dialog_messages = []
     page.once("dialog", lambda dialog: (dialog_messages.append(dialog.message), dialog.dismiss()))
-    page.locator("[data-action='delete-doc']").click()
+    reveal_control(page.locator("[data-action='delete-doc']")).click()
     assert dialog_messages, "Document delete confirmation did not open"
     expected_dialog = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Permanently delete this document from this browser? This cannot be undone without a backup.','fi')}")
     assert dialog_messages[0] == expected_dialog, "Document confirmation did not follow Interface Language"
 
     # PDF generation stays available with a localized preview, and keeps the entered amounts intact.
-    page.locator("[data-client-field='name']").fill("Example Customer A2")
-    page.locator("[data-line='0'][data-lfield='description']").fill("PDF smoke line")
-    page.locator("[data-doc-field='issueDate']").fill("2026-12-09")
+    reveal_control(page.locator("[data-client-field='name']")).fill("Example Customer A2")
+    reveal_control(page.locator("[data-line='0'][data-lfield='description']")).fill("PDF smoke line")
+    reveal_control(page.locator("[data-doc-field='issueDate']")).fill("2026-12-09")
     with page.expect_download(timeout=30000) as download_info:
-        page.locator("[data-action='download-pdf']").last.click()
+        reveal_control(page.locator("[data-action='download-pdf']").last).click()
     download = download_info.value
     pdf_path = Path(tempfile.gettempdir()) / download.suggested_filename
     download.save_as(pdf_path)
@@ -290,7 +291,7 @@ with sync_playwright() as p:
         page.evaluate("r=>location.hash=r", route_states[kind])
         page.wait_for_selector(".editor-layout")
         for locale in VISUAL_LOCALES:
-            page.locator("[data-interface-language]").first.select_option(locale)
+            reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 900})
                 page.wait_for_timeout(40)

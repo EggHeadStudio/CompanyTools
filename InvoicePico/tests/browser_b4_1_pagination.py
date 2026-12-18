@@ -3,6 +3,7 @@ import base64
 import os
 from pathlib import Path
 import fitz
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -13,7 +14,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1440,'height':1000})
     page.goto(BASE,wait_until='domcontentloaded')
     page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click()
     results=page.evaluate("""async counts=>{
       const model=await import('./src/model.js'),{generatePdf}=await import('./src/pdf.js');
       const workspace=model.demoWorkspaces('en')[2];workspace.plan='entrepreneur';

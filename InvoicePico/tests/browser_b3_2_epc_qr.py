@@ -6,6 +6,7 @@ from tempfile import gettempdir
 import cv2
 import fitz
 import numpy as np
+from ux_controls import reveal_control, wait_for_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -25,28 +26,28 @@ with sync_playwright() as playwright:
     assert cache_name==expected_cache, f'Updated service-worker shell cache should activate: {cache_name}; expected {expected_cache}'
     cached_pdf_assets=page.evaluate("async name=>{const cache=await caches.open(name),urls=(await cache.keys()).map(request=>new URL(request.url).pathname);return ['NotoSans-Regular.ttf','NotoSans-Bold.ttf','pdf-lib-1.17.1.min.js','fontkit-1.1.1.umd.min.js'].map(asset=>[asset,urls.some(url=>url.endsWith('/'+asset))])}",cache_name)
     assert all(present for _,present in cached_pdf_assets), f'Offline PDF dependencies are missing from the shell cache: {cached_pdf_assets}'
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector('main#page-content')
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click();page.wait_for_selector('main#page-content')
     page.evaluate("location.hash='#/app/documents'")
-    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
-    page.locator('[data-payment-profile-field]').select_option('FI')
-    page.locator('[data-payment-reference-field="scheme"]').select_option('iso11649')
-    page.locator('[data-action="generate-payment-reference"]').click()
+    reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();page.wait_for_selector('[data-doc-field="number"]')
+    reveal_control(page.locator('[data-payment-profile-field]')).select_option('FI')
+    reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('iso11649')
+    reveal_control(page.locator('[data-action="generate-payment-reference"]')).click()
     page.wait_for_function("() => /^RF[0-9]{2}[A-Z0-9]+$/.test(document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value || '')")
-    page.locator('[data-line="0"][data-lfield="price"]').fill('125.50')
-    toggle=page.locator('[data-visibility-field="epcQr"]');toggle.check()
-    page.wait_for_selector('.epc-qr-editor-preview svg')
+    reveal_control(page.locator('[data-line="0"][data-lfield="price"]')).fill('125.50')
+    toggle=page.locator('[data-visibility-field="epcQr"]');reveal_control(toggle).check()
+    wait_for_control(page,'.epc-qr-editor-preview svg')
     page.wait_for_function("() => document.querySelector('#epc-qr-preview [role=status]')?.textContent.includes('ready')")
     payload=page.locator('.epc-payload').input_value()
     assert payload.startswith('BCD\n002\n1\nSCT\n') and 'EUR157.50' in payload
     message=page.locator('[data-doc-field="sepaPaymentMessage"]')
-    message.fill('This must not mix with an RF reference')
+    reveal_control(message).fill('This must not mix with an RF reference')
     assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='This must not mix with an RF reference'
     assert page.locator('#epc-qr-preview').inner_text().find('Use one valid RF reference')>=0
-    page.locator('[data-doc-field="sepaPaymentMessage"]').fill('')
-    page.wait_for_selector('.epc-qr-editor-preview svg')
-    page.locator('[data-visibility-field="bankBarcode"]').check()
-    page.locator('[data-visibility-field="virtualBankBarcode"]').check()
-    page.wait_for_selector('#virtual-payment-code')
+    reveal_control(page.locator('[data-doc-field="sepaPaymentMessage"]')).fill('')
+    wait_for_control(page,'.epc-qr-editor-preview svg')
+    reveal_control(page.locator('[data-visibility-field="bankBarcode"]')).check()
+    reveal_control(page.locator('[data-visibility-field="virtualBankBarcode"]')).check()
+    wait_for_control(page,'#virtual-payment-code')
     assert page.locator('.epc-payload').input_value()==payload
 
     # Independent decoder reads the actual browser-rendered SVG symbol.
@@ -111,30 +112,30 @@ with sync_playwright() as playwright:
     assert fallback['pages']>1 and fallback['qrPage']==0 and fallback['barcodePage']==0 and fallback['firstPageLineCount']<24, f'Long invoice must reserve first-page payment symbols and continue overflowing lines: {fallback}'
 
     # Explicit unstructured mode is saved with the document and occupies its own EPC field.
-    page.locator('[data-visibility-field="bankBarcode"]').uncheck()
-    page.locator('[data-visibility-field="virtualBankBarcode"]').uncheck()
-    page.locator('[data-payment-reference-field="scheme"]').select_option('none')
-    page.locator('[data-doc-field="sepaRemittanceMode"]').select_option('unstructured')
-    page.locator('[data-doc-field="sepaPaymentMessage"]').fill('Invoice INV-2026-7')
-    page.wait_for_selector('.epc-qr-editor-preview svg')
+    reveal_control(page.locator('[data-visibility-field="bankBarcode"]')).uncheck()
+    reveal_control(page.locator('[data-visibility-field="virtualBankBarcode"]')).uncheck()
+    reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('none')
+    reveal_control(page.locator('[data-doc-field="sepaRemittanceMode"]')).select_option('unstructured')
+    reveal_control(page.locator('[data-doc-field="sepaPaymentMessage"]')).fill('Invoice INV-2026-7')
+    wait_for_control(page,'.epc-qr-editor-preview svg')
     free_text_payload=page.locator('.epc-payload').input_value()
     assert free_text_payload.split('\n')[10]=='Invoice INV-2026-7'
     assert 'not a structured reference' in page.locator('#epc-qr-preview').inner_text()
 
     # Workspace defaults, language independence and saved visibility survive reload.
-    page.locator('[data-interface-language]').select_option('fi')
+    reveal_control(page.locator('[data-interface-language]')).select_option('fi')
     page.wait_for_timeout(150)
     assert page.locator('.epc-payload').input_value()==free_text_payload
-    page.locator('#document-language').select_option('de')
+    reveal_control(page.locator('#document-language')).select_option('de')
     assert page.locator('.epc-payload').input_value()==free_text_payload
-    page.reload(wait_until='domcontentloaded');page.wait_for_selector('.epc-qr-card')
+    page.reload(wait_until='domcontentloaded');wait_for_control(page,'.epc-qr-card')
     assert page.locator('[data-visibility-field="epcQr"]').is_checked()
     assert page.locator('[data-doc-field="sepaRemittanceMode"]').input_value()=='unstructured'
     assert page.locator('.epc-payload').input_value()==free_text_payload
 
     # Supported seller profiles and narrow/mobile widths keep the QR controls usable.
     for profile in ['FI','EE','DE','NL','SE']:
-        page.locator('[data-payment-profile-field]').select_option(profile)
+        reveal_control(page.locator('[data-payment-profile-field]')).select_option(profile)
         page.wait_for_timeout(50)
         assert page.locator('.epc-qr-editor-preview svg').count()==1
     for width in WIDTHS:
@@ -143,20 +144,20 @@ with sync_playwright() as playwright:
         dimensions=page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,qr:document.querySelector('.epc-qr-editor-preview')?.getBoundingClientRect().width,svg:document.querySelector('.epc-qr-editor-preview svg')?.getBoundingClientRect().width})")
         assert dimensions['scroll']<=dimensions['client']+1, f'horizontal overflow at {width}px: {dimensions}'
         assert dimensions['svg']<=dimensions['qr']+1, f'QR preview clipped at {width}px: {dimensions}'
-    page.locator('[data-action="duplicate-doc"]').click();page.wait_for_selector('[data-doc-field="number"]')
+    reveal_control(page.locator('[data-action="duplicate-doc"]')).click();page.wait_for_selector('[data-doc-field="number"]')
     assert page.locator('[data-doc-field="sepaRemittanceMode"]').input_value()=='unstructured'
     assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='Invoice INV-2026-7'
     assert page.locator('[data-visibility-field="epcQr"]').is_checked()
-    page.locator('[data-doc-field="status"]').select_option('sent')
+    reveal_control(page.locator('[data-doc-field="status"]')).select_option('sent')
     assert page.locator('[data-visibility-field="epcQr"]').is_disabled()
     assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='Invoice INV-2026-7'
-    page.reload(wait_until='domcontentloaded');page.wait_for_selector('.epc-qr-card')
+    page.reload(wait_until='domcontentloaded');wait_for_control(page,'.epc-qr-card')
     assert page.locator('[data-visibility-field="epcQr"]').is_checked()
     assert page.locator('[data-doc-field="sepaPaymentMessage"]').input_value()=='Invoice INV-2026-7'
     page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#settings-form')
-    default=page.locator('[name="defaultVisibility_epcQr"]');assert not default.is_checked();default.check()
-    page.locator('#settings-form button[type="submit"]').first.click();page.wait_for_timeout(250)
-    page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-visibility-field="epcQr"]')
+    default=page.locator('[name="defaultVisibility_epcQr"]');assert not default.is_checked();reveal_control(default).check()
+    reveal_control(page.locator('#settings-form button[type="submit"]').first).click();page.wait_for_timeout(250)
+    page.evaluate("location.hash='#/app/documents'");reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();wait_for_control(page,'[data-visibility-field="epcQr"]')
     assert page.locator('[data-visibility-field="epcQr"]').is_checked(), 'Workspace EPC QR default did not apply to a new invoice.'
     assert not errors, errors
     document.close();browser.close()

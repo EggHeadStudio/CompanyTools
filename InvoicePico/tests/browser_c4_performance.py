@@ -1,6 +1,7 @@
 """Measured isolated 25/1000/10000-record storage/PDF/restart; C.2 worker timings rerun separately."""
 import json,os,time
 from pathlib import Path
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/c4';OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -10,7 +11,7 @@ with sync_playwright() as p:
         context=browser.new_context(reduced_motion='reduce');page=context.new_page();page_errors=[];failed_requests=[];console_errors=[]
         page.on('pageerror',lambda e:page_errors.append(str(e)));page.on('requestfailed',lambda r:failed_requests.append({'url':r.url,'failure':r.failure}));page.on('console',lambda m:console_errors.append(m.text) if m.type=='error' else None)
         start=time.perf_counter();page.goto(BASE,wait_until='networkidle')
-        try:page.locator('[data-interface-language]').wait_for()
+        try:reveal_control(page.locator('[data-interface-language]')).wait_for()
         except Exception:
             diagnostic={'records':size,'pageErrors':page_errors,'failedRequests':failed_requests,'consoleErrors':console_errors,'body':page.locator('body').inner_text()[:1000]}
             (OUT/'performance-startup-diagnostic.json').write_text(json.dumps(diagnostic,indent=2),encoding='utf-8');print(json.dumps(diagnostic),flush=True);raise

@@ -2,6 +2,7 @@
 import os
 import tempfile
 from pathlib import Path
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
@@ -30,7 +31,7 @@ def discard_dirty_modal(page):
     expected=page.evaluate("async()=> (await import('./src/i18n.js')).t('Leave this page with unsaved changes?',document.documentElement.lang)")
     messages=[]
     page.once('dialog',lambda dialog:(messages.append(dialog.message),dialog.accept()))
-    page.locator("[data-action='close-modal']").click()
+    reveal_control(page.locator("[data-action='close-modal']")).click()
     assert messages==[expected], 'Unsaved modal discard confirmation was missing or untranslated'
     assert page.locator('#modal-root .modal').count()==0
 
@@ -104,11 +105,11 @@ with sync_playwright() as playwright:
     page.wait_for_selector(".landing h1")
     page.evaluate("location.hash='#/signin'")
     page.wait_for_selector("[data-action='open-demo'][data-plan='entrepreneur']")
-    page.locator("[data-action='open-demo'][data-plan='entrepreneur']").click(no_wait_after=True)
+    reveal_control(page.locator("[data-action='open-demo'][data-plan='entrepreneur']")).click(no_wait_after=True)
     page.wait_for_function("location.hash.startsWith('#/app/')")
     page.wait_for_selector("main#page-content")
     print("A3.1 acceptance: workspace ready", flush=True)
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     assert page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.LANGUAGES.map(x=>x.code)}") == LOCALES
     key_count = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.A3_1_KEYS.length}")
@@ -128,127 +129,127 @@ with sync_playwright() as playwright:
         assert baseline, f"{route}: no application UI captured"
         source_by_route[route] = baseline
         for locale in LOCALES:
-            page.locator("[data-interface-language]").first.select_option(locale)
+            reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
             assert page.evaluate("location.hash") == route_hashes[route], f"{route}/{locale}: route changed"
             assert_translated(page, baseline, "#page-content", locale, route)
-        page.locator("[data-interface-language]").first.select_option("en")
+        reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     # Create and edit contact dialogs translate in place without touching user-entered values.
     print("A3.1 acceptance: contact dialogs", flush=True)
     page.evaluate("location.hash='#/app/clients'")
     page.wait_for_function("document.querySelector('main#page-content h1')?.textContent.trim()==='Clients'")
-    page.locator("[data-action='open-client']").first.click()
-    page.locator("#modal-root .modal[role='dialog']").wait_for()
+    reveal_control(page.locator("[data-action='open-client']").first).click()
+    reveal_control(page.locator("#modal-root .modal[role='dialog']")).wait_for()
     client_modal_rows = snapshot(page, "#modal-root .modal")
     client_form = page.locator('[data-form="client"]')
-    client_form.locator('[name="name"]').fill("Northwind Test GmbH")
-    client_form.locator('[name="email"]').fill("contact@example.test")
-    client_form.locator('[name="address"]').fill("7 Example Street")
+    reveal_control(client_form.locator('[name="name"]')).fill("Northwind Test GmbH")
+    reveal_control(client_form.locator('[name="email"]')).fill("contact@example.test")
+    reveal_control(client_form.locator('[name="address"]')).fill("7 Example Street")
     client_values = page.locator('[data-form="client"] input, [data-form="client"] textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])")
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert_translated(page, client_modal_rows, "#modal-root .modal", locale, "new-client-modal")
         assert page.locator("#modal-root .modal").is_visible()
         assert page.locator('[data-form="client"] input, [data-form="client"] textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])") == client_values, f"Client modal values changed in {locale}"
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
     discard_dirty_modal(page)
-    page.locator("[data-action='edit-client']").first.click()
+    reveal_control(page.locator("[data-action='edit-client']").first).click()
     edit_rows = snapshot(page, "#modal-root .modal")
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert_translated(page, edit_rows, "#modal-root .modal", locale, "edit-client-modal")
-    page.locator("[data-interface-language]").first.select_option("en")
-    page.locator("[data-action='close-modal']").click()
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
+    reveal_control(page.locator("[data-action='close-modal']")).click()
 
-    page.locator("[data-action='edit-client']").first.click()
+    reveal_control(page.locator("[data-action='edit-client']").first).click()
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         expected_dialog = page.evaluate("async l=>{const m=await import('./src/i18n.js');return m.t('Delete this saved contact? Existing document snapshots will remain.',l)}", locale)
         messages = []
         page.once("dialog", lambda dialog, messages=messages: (messages.append(dialog.message), dialog.dismiss()))
-        page.locator("[data-action='delete-client']").click()
+        reveal_control(page.locator("[data-action='delete-client']")).click()
         assert messages == [expected_dialog], f"Client confirmation was not localized in {locale}: {messages}"
-    page.locator("[data-interface-language]").first.select_option("en")
-    page.locator("[data-action='close-modal']").click()
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
+    reveal_control(page.locator("[data-action='close-modal']")).click()
 
     # Search-created empty states remain translated after the result region is replaced.
     search = page.locator('[data-search="clients"]')
-    search.fill("no-match-for-a3")
+    reveal_control(search).fill("no-match-for-a3")
     assert page.locator("#client-results .empty").is_visible()
     empty_client_rows = snapshot(page, "#client-results")
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert_translated(page, empty_client_rows, "#client-results", locale, "client-empty-search")
         assert page.locator('[data-search="clients"]').input_value() == "no-match-for-a3"
-    page.locator("[data-interface-language]").first.select_option("en")
-    page.locator('[data-search="clients"]').fill("")
-    page.locator("[data-action='open-client']").first.click()
-    page.locator('[data-form="client"] [name="name"]').fill("Saved A3 client GmbH")
-    page.locator("[data-interface-language]").first.select_option("fi")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
+    reveal_control(page.locator('[data-search="clients"]')).fill("")
+    reveal_control(page.locator("[data-action='open-client']").first).click()
+    reveal_control(page.locator('[data-form="client"] [name="name"]')).fill("Saved A3 client GmbH")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("fi")
     client_saved_toast = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Save contact','fi')}")
-    page.locator('[data-form="client"] button[type="submit"]').click()
+    reveal_control(page.locator('[data-form="client"] button[type="submit"]')).click()
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected", arg=client_saved_toast)
     assert page.locator('#client-results .record-card h3').filter(has_text="Saved A3 client GmbH").count() == 1, "Saving a client changed user-entered name"
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     # Catalog modal fields and values are kept when switching language.
     print("A3.1 acceptance: catalog dialog", flush=True)
     page.evaluate("location.hash='#/app/catalog'")
     page.wait_for_function("document.querySelector('main#page-content h1')?.textContent.trim()==='Items & services'")
-    page.locator("[data-action='open-item']").click()
-    page.locator("#modal-root .modal[role='dialog']").wait_for()
+    reveal_control(page.locator("[data-action='open-item']")).click()
+    reveal_control(page.locator("#modal-root .modal[role='dialog']")).wait_for()
     item_modal_rows = snapshot(page, "#modal-root .modal")
-    page.locator('[data-form="item"] [name="name"]').fill("Consulting block A3")
-    page.locator('[data-form="item"] [name="description"]').fill("User-entered line description")
-    page.locator('[data-form="item"] [name="unit"]').fill("hours")
-    page.locator('[data-form="item"] [name="price"]').fill("145.50")
-    page.locator('[data-form="item"] [name="taxRate"]').fill("24")
+    reveal_control(page.locator('[data-form="item"] [name="name"]')).fill("Consulting block A3")
+    reveal_control(page.locator('[data-form="item"] [name="description"]')).fill("User-entered line description")
+    reveal_control(page.locator('[data-form="item"] [name="unit"]')).fill("hours")
+    reveal_control(page.locator('[data-form="item"] [name="price"]')).fill("145.50")
+    reveal_control(page.locator('[data-form="item"] [name="taxRate"]')).fill("24")
     item_values = page.locator('[data-form="item"] input, [data-form="item"] textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])")
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert_translated(page, item_modal_rows, "#modal-root .modal", locale, "new-item-modal")
         assert page.locator('[data-form="item"] input, [data-form="item"] textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])") == item_values, f"Catalog modal values changed in {locale}"
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
     discard_dirty_modal(page)
-    page.locator("[data-action='edit-item']").first.click()
+    reveal_control(page.locator("[data-action='edit-item']").first).click()
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         expected_dialog = page.evaluate("async l=>{const m=await import('./src/i18n.js');return m.t('Delete this saved item? Existing document lines stay unchanged.',l)}", locale)
         messages = []
         page.once("dialog", lambda dialog, messages=messages: (messages.append(dialog.message), dialog.dismiss()))
-        page.locator("[data-action='delete-item']").click()
+        reveal_control(page.locator("[data-action='delete-item']")).click()
         assert messages == [expected_dialog], f"Catalog confirmation was not localized in {locale}: {messages}"
-    page.locator("[data-interface-language]").first.select_option("en")
-    page.locator("[data-action='close-modal']").click()
-    page.locator("[data-action='open-item']").click()
-    page.locator('[data-form="item"] [name="name"]').fill("Saved A3 item")
-    page.locator("[data-interface-language]").first.select_option("de")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
+    reveal_control(page.locator("[data-action='close-modal']")).click()
+    reveal_control(page.locator("[data-action='open-item']")).click()
+    reveal_control(page.locator('[data-form="item"] [name="name"]')).fill("Saved A3 item")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("de")
     item_saved_toast = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Save item','de')}")
-    page.locator('[data-form="item"] button[type="submit"]').click()
+    reveal_control(page.locator('[data-form="item"] button[type="submit"]')).click()
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected", arg=item_saved_toast)
     assert page.locator('#catalog-results .record-card h3').filter(has_text="Saved A3 item").count() == 1, "Saving a catalog item changed user-entered name"
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     # OCR text, recognized values, source kind, selected party, and OCR language are independent of UI locale.
     print("A3.1 acceptance: scan review", flush=True)
     page.evaluate("location.hash='#/app/scan'")
     page.wait_for_function("document.querySelector('main#page-content h1')?.textContent.trim()==='Scan & import'")
-    page.locator('[data-ocr-language]').select_option('de')
-    page.locator('#scan-source-kind').select_option('existing-invoice')
-    page.locator('#scan-text').fill('Invoice\nCompany: Test Muster GmbH\nEmail: scan@example.test\nTelephone: +49 30 123456\nStreet: 9 Beispielstrasse\nCity: Berlin\nCountry: Germany\nVAT: DE123456789')
-    page.locator("[data-action='parse-scan']").click()
-    page.locator('#scan-result [data-form="scanned-contact"]').wait_for()
+    reveal_control(page.locator('[data-ocr-language]')).select_option('de')
+    reveal_control(page.locator('#scan-source-kind')).select_option('existing-invoice')
+    reveal_control(page.locator('#scan-text')).fill('Invoice\nCompany: Test Muster GmbH\nEmail: scan@example.test\nTelephone: +49 30 123456\nStreet: 9 Beispielstrasse\nCity: Berlin\nCountry: Germany\nVAT: DE123456789')
+    reveal_control(page.locator("[data-action='parse-scan']")).click()
+    reveal_control(page.locator('#scan-result [data-form="scanned-contact"]')).wait_for()
     assert page.locator('.toast span').inner_text() == page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Review extracted contact','en')}")
-    page.locator("[data-interface-language]").first.select_option("fi")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("fi")
     assert page.locator('.toast span').inner_text() == page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Review extracted contact','fi')}")
-    page.locator("[data-interface-language]").first.select_option("en")
-    page.locator('#scan-party').select_option('buyer')
-    page.locator("[data-action='reparse-scan-party']").click()
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
+    reveal_control(page.locator('#scan-party')).select_option('buyer')
+    reveal_control(page.locator("[data-action='reparse-scan-party']")).click()
     scan_rows = snapshot(page, "#page-content")
     original_scan_text = page.locator('#scan-text').input_value()
     original_scan_fields = page.locator('#scan-result input:not([type=checkbox]), #scan-result textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])")
     for locale in LOCALES:
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         assert_translated(page, scan_rows, "#page-content", locale, "scan-review")
         assert page.locator('#scan-text').input_value() == original_scan_text, f"OCR source text changed in {locale}"
         assert page.locator('#scan-result input:not([type=checkbox]), #scan-result textarea').evaluate_all("els=>els.map(e=>[e.name,e.value])") == original_scan_fields, f"OCR review values changed in {locale}"
@@ -256,7 +257,7 @@ with sync_playwright() as playwright:
         assert page.locator('#scan-source-kind').input_value() == 'existing-invoice'
         assert page.locator('#scan-party').input_value() == 'buyer'
         assert page.locator('#scan-source-kind option[data-i18n-option="Business card"]').inner_text() == page.evaluate("async l=>{const m=await import('./src/i18n.js');return m.t('Business card',l)}", locale)
-    page.locator("[data-interface-language]").first.select_option("en")
+    reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     screenshots = Path(tempfile.mkdtemp(prefix="invoicepico-a3-1-visual-"))
     print("A3.1 acceptance: responsive sweep", flush=True)
@@ -270,7 +271,7 @@ with sync_playwright() as playwright:
         page.evaluate("r=>location.hash='#/app/'+r", route)
         page.wait_for_function("expected=>document.querySelector('main#page-content h1')?.textContent.trim()===expected", arg=heading)
         for locale in VISUAL_LOCALES:
-            page.locator("[data-interface-language]").first.select_option(locale)
+            reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 900 if width >= 768 else 844})
                 # Match the existing D.1 visual harness: wait for font and native
@@ -287,7 +288,7 @@ with sync_playwright() as playwright:
                 assert not width_overflow, f"{route}/{locale}: horizontal overflow at {width}px"
                 if width == 390 or (locale == "en" and width == 1440):
                     page.screenshot(path=str(screenshots / f"{route}-{locale}-{width}.png"), full_page=True)
-        page.locator("[data-interface-language]").first.select_option("en")
+        reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
     assert not UNTRANSLATED, f"Untranslated application-owned strings: {UNTRANSLATED}"
     assert not errors, f"Browser runtime errors: {errors}"

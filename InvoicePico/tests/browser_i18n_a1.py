@@ -1,6 +1,7 @@
-﻿"""A.1 full public surface localization, route/state, and responsive acceptance."""
+"""A.1 full public surface localization, route/state, and responsive acceptance."""
 import os
 from pathlib import Path
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("INVOICEPICO_TEST_URL", "http://127.0.0.1:8766/InvoicePico/")
@@ -79,7 +80,7 @@ with sync_playwright() as p:
         return page.evaluate("""async ({key,locale}) => { const m=await import('./src/i18n.js'); return m.t(key,locale) }""", {"key": key, "locale": locale})
 
     def choose(locale):
-        page.locator("[data-interface-language]").first.select_option(locale)
+        reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
         page.wait_for_timeout(15)
 
     def go(route):
@@ -122,7 +123,7 @@ with sync_playwright() as p:
     go("/signin")
     page.wait_for_selector(".auth-main h1")
     draft = page.locator('input[name="workspaceName"]')
-    draft.fill("A.1 unsaved workspace")
+    reveal_control(draft).fill("A.1 unsaved workspace")
     for locale in catalog["locales"]:
         choose(locale)
         expected = tr("Welcome to InvoicePico.", locale)
@@ -149,7 +150,7 @@ with sync_playwright() as p:
     # Preserve the already completed dashboard/shared-navigation portion of A.1.
     go("/signin")
     choose("en")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click()
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click()
     page.wait_for_selector(".app-shell .page-head h1")
     for locale in catalog["locales"]:
         choose(locale)
@@ -181,11 +182,11 @@ with sync_playwright() as p:
     # Demo interaction remains demo-only; create-workspace persists and shows a localized notice.
     go("/signin")
     choose("fi")
-    draft.fill("   ")
+    reveal_control(draft).fill("   ")
     draft.press("Enter")
     page.wait_for_selector(".toast")
     assert page.locator(".toast").inner_text().strip() == tr("Please enter a business name.", "fi")
-    draft.fill("A.1 Local demo")
+    reveal_control(draft).fill("A.1 Local demo")
     draft.press("Enter")
     page.wait_for_selector(".app-shell .page-head h1")
     page.wait_for_timeout(300)

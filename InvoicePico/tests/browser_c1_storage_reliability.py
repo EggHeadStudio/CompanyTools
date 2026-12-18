@@ -1,6 +1,7 @@
 """C.1 isolated real IndexedDB, failure injection, two tabs and offline acceptance."""
 import json, os, time
 from pathlib import Path
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 PROJECT=Path(__file__).resolve().parents[1]
@@ -11,66 +12,66 @@ with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
     context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce')
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
-    page.goto(BASE,wait_until='domcontentloaded');page.locator('[data-interface-language]').first.select_option('en');page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_url('**/#/app/dashboard');page.evaluate(INJECT)
-    page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#data-storage');page.locator('[data-action="check-storage-health"]').click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().readable===true")
+    page.goto(BASE,wait_until='domcontentloaded');reveal_control(page.locator('[data-interface-language]').first).select_option('en');page.evaluate("location.hash='#/signin'")
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click();page.wait_for_url('**/#/app/dashboard');page.evaluate(INJECT)
+    page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#data-storage');reveal_control(page.locator('[data-action="check-storage-health"]')).click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().readable===true")
     assert page.evaluate("async()=>(await import('./src/storage-health.js')).storageHealth().writable")
     persistence_before=page.evaluate("async()=>(await import('./src/storage-health.js')).storageHealth().persistence")
-    if page.locator('[data-action="request-storage-persistence"]').count():page.locator('[data-action="request-storage-persistence"]').click()
+    if page.locator('[data-action="request-storage-persistence"]').count():reveal_control(page.locator('[data-action="request-storage-persistence"]')).click()
     persistence_after=page.evaluate("async()=>(await import('./src/storage-health.js')).storageHealth().persistence")
     assert persistence_after in ('granted','denied','not-granted','unsupported','unknown')
-    page.locator('[data-action="check-storage-integrity"]').click();page.wait_for_function("async()=>!!(await import('./src/storage-health.js')).storageHealth().integrity")
+    reveal_control(page.locator('[data-action="check-storage-integrity"]')).click();page.wait_for_function("async()=>!!(await import('./src/storage-health.js')).storageHealth().integrity")
     page.evaluate("()=>{window.__getAll=IDBObjectStore.prototype.getAll;IDBObjectStore.prototype.getAll=function(){throw new DOMException('Synthetic inspection failure','SecurityError')}}")
-    page.locator('[data-action="check-storage-integrity"]').click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().integrity?.status==='unavailable'")
+    reveal_control(page.locator('[data-action="check-storage-integrity"]')).click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().integrity?.status==='unavailable'")
     assert 'Inspection unavailable' in page.locator('#data-storage').inner_text()
     page.evaluate("IDBObjectStore.prototype.getAll=window.__getAll;delete window.__getAll")
-    page.locator('[data-action="check-storage-integrity"]').click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().integrity?.status==='clean'")
+    reveal_control(page.locator('[data-action="check-storage-integrity"]')).click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().integrity?.status==='clean'")
     # Non-navigation actions must preserve an explicitly unsaved Settings form.
-    company=page.locator('#settings-form [name="name"]');company.fill('C1 unsaved Settings')
+    company=page.locator('#settings-form [name="name"]');reveal_control(company).fill('C1 unsaved Settings')
     escape_messages=[]
     def escape_dialog(dialog):
         escape_messages.append(dialog.message);dialog.accept()
     page.on('dialog',escape_dialog);page.keyboard.press('Escape');page.remove_listener('dialog',escape_dialog)
     assert not escape_messages,'Escape without a modal must not discard a dirty Settings form'
-    page.locator('[data-action="toggle-theme"]').click();page.wait_for_selector('.app-shell[data-theme="dark"]')
+    reveal_control(page.locator('[data-action="toggle-theme"]')).click();page.wait_for_selector('.app-shell[data-theme="dark"]')
     assert company.input_value()=='C1 unsaved Settings'
-    page.locator('[data-action="remove-company-logo"]').click();page.wait_for_timeout(200)
+    reveal_control(page.locator('[data-action="remove-company-logo"]')).click();page.wait_for_timeout(200)
     assert company.input_value()=='C1 unsaved Settings'
     page.once('dialog',lambda dialog:dialog.dismiss());page.evaluate("location.hash='#/app/documents'");page.wait_for_timeout(100)
     assert page.evaluate('location.hash')=='#/app/settings'
     assert company.input_value()=='C1 unsaved Settings'
     page.once('dialog',lambda dialog:dialog.accept())
     # Browser save failure: current UI input stays present and committed state is unchanged.
-    page.evaluate("location.hash='#/app/documents'");page.wait_for_selector('[data-action="new-doc"]');page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('.editor-form')
+    page.evaluate("location.hash='#/app/documents'");page.wait_for_selector('[data-action="new-doc"]');reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();page.wait_for_selector('.editor-form')
     doc_id=page.evaluate("location.hash.split('/').pop()")
     page.wait_for_timeout(600)
     read_description="async id=>{const db=await import('./src/db.js');const ws=await db.readWorkspace(localStorage.getItem('invoicepico_active'));return ws.documents.find(d=>d.id===id).lines[0].description}"
     old=page.evaluate(read_description,doc_id)
-    page.evaluate("window.__storageFailure='quota'");control=page.locator('[data-line="0"][data-lfield="description"]');control.fill('Retained Finnish ääkköset after failed save');page.wait_for_timeout(750)
+    page.evaluate("window.__storageFailure='quota'");control=page.locator('[data-line="0"][data-lfield="description"]');reveal_control(control).fill('Retained Finnish ääkköset after failed save');page.wait_for_timeout(750)
     assert control.input_value()=='Retained Finnish ääkköset after failed save'
     assert page.evaluate(read_description,doc_id)==old
     assert page.locator('[data-storage-failure]').is_visible()
     assert page.evaluate("async()=>['failed','unavailable'].includes((await import('./src/storage-health.js')).storageHealth().saveState)")
-    page.locator('#document-language').select_option('fi')
+    reveal_control(page.locator('#document-language')).select_option('fi')
     page.wait_for_function("document.querySelector('.toast span')?.textContent==='Keep this page open and retry saving.'")
     assert page.locator('#document-language').input_value()=='fi'
     assert page.locator('[data-interface-language]').input_value()=='en'
-    page.evaluate("window.__storageFailure=null");page.locator('[data-action="retry-local-save"]').click();page.wait_for_function("async()=> (await import('./src/storage-health.js')).storageHealth().saveState==='saved'")
+    page.evaluate("window.__storageFailure=null");reveal_control(page.locator('[data-action="retry-local-save"]')).click();page.wait_for_function("async()=> (await import('./src/storage-health.js')).storageHealth().saveState==='saved'")
     assert page.evaluate(read_description,doc_id)=='Retained Finnish ääkköset after failed save'
     # Failed invoice issuance must not look issued; financial database status remains draft.
-    page.evaluate("window.__storageFailure='abort'");page.locator('[data-doc-field="status"]').select_option('sent');page.wait_for_timeout(700)
+    page.evaluate("window.__storageFailure='abort'");reveal_control(page.locator('[data-doc-field="status"]')).select_option('sent');page.wait_for_timeout(700)
     status=page.evaluate("async id=>{const db=await import('./src/db.js');return (await db.readWorkspace(localStorage.getItem('invoicepico_active'))).documents.find(d=>d.id===id).status}",doc_id)
     assert status=='draft'
     assert page.locator('[data-doc-field="status"]').input_value()=='draft'
-    page.evaluate("window.__storageFailure=null");page.locator('[data-action="retry-local-save"]').click();page.wait_for_timeout(550)
+    page.evaluate("window.__storageFailure=null");reveal_control(page.locator('[data-action="retry-local-save"]')).click();page.wait_for_timeout(550)
     # Explicit-save forms retain their DOM draft on navigation cancellation and failed submit.
-    page.evaluate("location.hash='#/app/clients'");page.wait_for_selector('[data-action="open-client"]');page.locator('[data-action="open-client"]').first.click();customer=page.locator('[data-form="client"]');customer.locator('[name="name"]').fill('C1 retained customer')
+    page.evaluate("location.hash='#/app/clients'");page.wait_for_selector('[data-action="open-client"]');reveal_control(page.locator('[data-action="open-client"]').first).click();customer=page.locator('[data-form="client"]');reveal_control(customer.locator('[name="name"]')).fill('C1 retained customer')
     page.once('dialog',lambda dialog:dialog.dismiss());page.evaluate("location.hash='#/app/catalog'");page.wait_for_timeout(120)
     assert page.evaluate('location.hash')=='#/app/clients'
     assert customer.locator('[name="name"]').input_value()=='C1 retained customer'
-    page.evaluate("window.__storageFailure='quota'");customer.locator('button[type="submit"]').click();page.wait_for_timeout(300)
+    page.evaluate("window.__storageFailure='quota'");reveal_control(customer.locator('button[type="submit"]')).click();page.wait_for_timeout(300)
     assert customer.is_visible() and customer.locator('[name="name"]').input_value()=='C1 retained customer'
-    page.evaluate("window.__storageFailure=null");customer.locator('button[type="submit"]').click();page.wait_for_timeout(350)
+    page.evaluate("window.__storageFailure=null");reveal_control(customer.locator('button[type="submit"]')).click();page.wait_for_timeout(350)
     assert not page.locator('[data-form="client"]').count()
     assert page.evaluate("async()=>{const w=await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active'));return w.clients.filter(c=>c.name==='C1 retained customer').length}")==1
     print('PASS UI: real IndexedDB probe, actual persistence result',persistence_before,'->',persistence_after,'quota/abort retention and retry',flush=True)
@@ -111,11 +112,11 @@ with sync_playwright() as p:
     page.on('dialog',lambda dialog:dialog.accept())
     cases=0
     for plan in ('simple','advanced','entrepreneur'):
-        page.evaluate("location.hash='#/signin'");page.wait_for_timeout(90);page.locator(f'[data-action="open-demo"][data-plan="{plan}"]').click();page.wait_for_url('**/#/app/dashboard');page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#data-storage')
+        page.evaluate("location.hash='#/signin'");page.wait_for_timeout(90);reveal_control(page.locator(f'[data-action="open-demo"][data-plan="{plan}"]')).click();page.wait_for_url('**/#/app/dashboard');page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#data-storage')
         for width in WIDTHS:
             page.set_viewport_size({'width':width,'height':950})
             for locale in LOCALES:
-                page.locator('[data-interface-language]').first.select_option(locale)
+                reveal_control(page.locator('[data-interface-language]').first).select_option(locale)
                 assert page.locator('#data-storage').is_visible()
                 assert page.locator('#data-storage h2').inner_text()==page.evaluate("async code=>(await import('./src/i18n.js')).t('Data & Storage',code)",locale)
                 assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(plan,width,locale)
@@ -123,12 +124,12 @@ with sync_playwright() as p:
     print('PASS Data & Storage responsive/locale UI:',cases,'cases',flush=True)
     state_cases=page.evaluate('''async locales=>{const h=await import('./src/storage-health.js'),i=await import('./src/i18n.js');let cases=0;for(const locale of locales){for(const [state,error] of [['unsaved',null],['failed',new DOMException('Injected','QuotaExceededError')],['conflict',Object.assign(new Error('Injected'),{code:'storage-conflict'})],['unavailable',new DOMException('Injected','InvalidStateError')]]){document.querySelector('[data-interface-language]').value=locale;document.querySelector('[data-interface-language]').dispatchEvent(new Event('change',{bubbles:true}));if(error)h.storageFailure(error);else{h.markStorageClean();h.markStorageDirty()}const expected=i.t({unsaved:'Unsaved changes',failed:'Save failed',conflict:'Conflicting changes',unavailable:'Unavailable'}[state],locale);if(![...document.querySelectorAll('[data-save-state]')].some(node=>node.textContent===expected))throw new Error('Untranslated state '+state+' '+locale);cases++}}h.markStorageClean();return cases}''',list(LOCALES))
     print('PASS localized unsaved/failure/conflict/unavailable states:',state_cases,flush=True)
-    page.locator('[data-interface-language]').first.select_option('fi');page.set_viewport_size({'width':390,'height':1000});page.locator('#data-storage').screenshot(path=str(Path(os.environ.get('TEMP','.'))/'invoicepico-c1-storage-mobile.png'))
+    reveal_control(page.locator('[data-interface-language]').first).select_option('fi');page.set_viewport_size({'width':390,'height':1000});page.locator('#data-storage').screenshot(path=str(Path(os.environ.get('TEMP','.'))/'invoicepico-c1-storage-mobile.png'))
     performance_results=page.evaluate('''async()=>{const db=await import('./src/db.js'),m=await import('./src/model.js'),h=await import('./src/storage-health.js'),output=[];for(const count of [25,1000,10000]){const workspace=m.createWorkspace('C1 synthetic benchmark','simple'),source=m.makeDocument(workspace,'invoice');workspace.documents=Array.from({length:count},(_,index)=>({...structuredClone(source),id:'benchmark-'+index,number:'BENCH-'+index}));await db.writeWorkspace(workspace);let started=performance.now();await db.checkStorageHealth();const healthMs=performance.now()-started;started=performance.now();const result=await h.inspectIntegrity([workspace]);output.push({records:result.records,healthMs:Math.round(healthMs),integrityMs:Math.round(performance.now()-started),status:result.status});await db.deleteWorkspace(workspace.id)}return output}''')
     assert all(item['status']=='clean' for item in performance_results),performance_results
     print('PASS small/medium/large synthetic diagnostics:',performance_results,flush=True)
     # Reopen the current app offline without altering any origin storage.
-    page.locator('[data-interface-language]').first.select_option('en');page.wait_for_function('!!navigator.serviceWorker.controller');page.evaluate("location.hash='#/app/settings'");page.wait_for_timeout(500);context.set_offline(True);page.reload(wait_until='domcontentloaded');page.wait_for_selector('#data-storage');page.locator('[data-action="check-storage-health"]').click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().readable===true");context.set_offline(False)
+    reveal_control(page.locator('[data-interface-language]').first).select_option('en');page.wait_for_function('!!navigator.serviceWorker.controller');page.evaluate("location.hash='#/app/settings'");page.wait_for_timeout(500);context.set_offline(True);page.reload(wait_until='domcontentloaded');page.wait_for_selector('#data-storage');reveal_control(page.locator('[data-action="check-storage-health"]')).click();page.wait_for_function("async()=>(await import('./src/storage-health.js')).storageHealth().readable===true");context.set_offline(False)
     assert not errors,errors
     # Database lifecycle in a separate context/database: versionchange closes an idle connection.
     lifecycle=tab.evaluate('''async()=>{const d=await import('./src/db.js');await d.openDB();return await new Promise((resolve,reject)=>{const r=indexedDB.open('invoicepico-local-v1',2);r.onupgradeneeded=()=>{};r.onblocked=()=>reject(new Error('Application connection did not close on versionchange'));r.onerror=()=>reject(r.error);r.onsuccess=()=>{r.result.close();resolve(true)}})}''')

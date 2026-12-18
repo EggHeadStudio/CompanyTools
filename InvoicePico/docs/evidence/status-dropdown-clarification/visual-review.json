@@ -1,0 +1,22 @@
+[
+  {
+    "file": "selector-light-1440.png",
+    "reviewed": true,
+    "sha256": "0b09709b0a3185a356188c01d3a1ae7ae3702b0042067456df71ecfc4594ae12"
+  },
+  {
+    "file": "selector-light-390.png",
+    "reviewed": true,
+    "sha256": "09e902e085ac07f47ad00c61426c284db9ee5b01c436a5280e3e7994ffcc0284"
+  },
+  {
+    "file": "selector-dark-1440.png",
+    "reviewed": true,
+    "sha256": "f30f684bbcc23c3d00aa1e3ff3355a843fad3c434b1c3c65d3d5129d10d14bf9"
+  },
+  {
+    "file": "selector-dark-390.png",
+    "reviewed": true,
+    "sha256": "c2b8d6cf02fd37ef32dc92fa979f9a4aaa6e41db65081d5566935995f394cd67"
+  }
+]

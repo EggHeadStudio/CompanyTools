@@ -3,6 +3,7 @@ import hashlib,io,json,os,re,subprocess,tempfile,threading,zipfile
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from ux_controls import reveal_control
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('INVOICEPICO_UPDATE_OUTPUT',str(ROOT/'docs/evidence/c4')));OUT.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
@@ -46,7 +47,7 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True);context=browser.new_context(reduced_motion='reduce');page=context.new_page();base=f'http://127.0.0.1:{server.server_port}/CompanyTools/InvoicePico/'
-            page.goto(base);page.locator('[data-interface-language]').select_option('en');page.evaluate("location.hash='#/signin'");page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_url('**/#/app/dashboard');page.wait_for_function('!!navigator.serviceWorker.controller');page.wait_for_function("version=>caches.keys().then(keys=>keys.includes('invoicepico-shell-v'+version))",arg=old_version)
+            page.goto(base);reveal_control(page.locator('[data-interface-language]')).select_option('en');page.evaluate("location.hash='#/signin'");reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click();page.wait_for_url('**/#/app/dashboard');page.wait_for_function('!!navigator.serviceWorker.controller');page.wait_for_function("version=>caches.keys().then(keys=>keys.includes('invoicepico-shell-v'+version))",arg=old_version)
             old_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})");assert old_runtime=={'version':old_version,'keys':old_keys}
             before=page.evaluate("async()=>{const d=await import('./src/db.js');const w=await d.readWorkspace(localStorage.getItem('invoicepico_active'));return JSON.stringify(w)}")
             backup=page.evaluate("async()=>{const d=await import('./src/db.js'),b=await import('./src/backup.js'),w=await d.readWorkspace(localStorage.getItem('invoicepico_active'));return b.encryptBackup(w,'C4 synthetic update backup only')}")
@@ -67,9 +68,9 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
                 page.wait_for_timeout(100)
             page.wait_for_timeout(500);page.wait_for_selector('main#page-content')
             new_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})")
-            if new_runtime!={'version':new_version,'keys':1168}:
-                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1168},'result':'FAIL'},indent=2),encoding='utf-8')
-            assert new_runtime=={'version':new_version,'keys':1168},new_runtime
+            if new_runtime!={'version':new_version,'keys':1171}:
+                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1171},'result':'FAIL'},indent=2),encoding='utf-8')
+            assert new_runtime=={'version':new_version,'keys':1171},new_runtime
             assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")==before
             verified=page.evaluate("async text=>{const b=await import('./src/backup.js');return (await b.verifyBackup(text,'C4 synthetic update backup only')).version}",backup);assert verified==2
             context.set_offline(True);page.reload();page.wait_for_selector('main#page-content');core=page.evaluate("async()=>(await import('../CompanyToolsCore/src/v1/index.js')).CORE_VERSION");assert core=='1.0.0';context.close();browser.close()

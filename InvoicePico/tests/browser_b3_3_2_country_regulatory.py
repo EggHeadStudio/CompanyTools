@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from tempfile import gettempdir
 import fitz
+from ux_controls import reveal_control, wait_for_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get("INVOICEPICO_TEST_URL","http://127.0.0.1:8766/InvoicePico/")
@@ -20,7 +21,7 @@ with sync_playwright() as playwright:
     context=browser.new_context(viewport={"width":1440,"height":1000},reduced_motion="reduce")
     page=context.new_page();errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until="domcontentloaded");page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="entrepreneur"]').click();page.wait_for_selector("main#page-content")
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="entrepreneur"]')).click();page.wait_for_selector("main#page-content")
     result=page.evaluate("""async()=>{
       const model=await import('./src/model.js'),pdf=await import('./src/pdf.js'),{readWorkspace}=await import('./src/db.js');
       const workspace=await readWorkspace(localStorage.getItem('invoicepico_active')),source=model.makeDocument(workspace,'invoice');
@@ -49,7 +50,7 @@ with sync_playwright() as playwright:
         page.set_viewport_size({"width":width,"height":900});page.evaluate("location.hash='#/app/settings'");page.wait_for_timeout(80)
         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),f'horizontal overflow at {width}px'
     page.set_viewport_size({"width":390,"height":844});page.evaluate("location.hash='#/app/documents'")
-    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('.regulatory-evidence-card')
+    reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();wait_for_control(page,'.regulatory-evidence-card')
     assert page.locator('.regulatory-evidence-card').get_by_text('Status: unverified').is_visible()
     assert 'not a cleared fiscal invoice' in page.locator('.regulatory-evidence-card').inner_text().lower()
     assert not errors,errors

@@ -11,14 +11,15 @@ export function invoiceStatusPresentation(invoice,summary){
   return {key:key==='Unpaid'?'Sent':key,tone:['paid','settledByCredits','settledByPaymentsAndCredits'].includes(summary.settlementStatus)?'paid':'sent',detailKey:''};
 }
 
-// Calculated choices are informational, never lifecycle writes.
+// Keep the effective state separate from the three editable lifecycle choices.
 export function invoiceStatusSelection(invoice,summary){
   const presentation=invoiceStatusPresentation(invoice,summary);
   const values={Draft:'draft',Sent:'sent',Cancelled:'cancelled',Paid:'paid',Overdue:'overdue'};
   const value=values[presentation.key]||summary.settlementStatus;
-  const options=[['draft','Draft'],['sent','Sent'],['paid','Paid'],['overdue','Overdue'],['cancelled','Cancelled']].map(([value,key])=>({value,key,disabled:['paid','overdue'].includes(value)}));
-  if(!options.some(option=>option.value===value))options.push({value,key:presentation.key,disabled:true});
-  return {value,options};
+  const options=[['draft','Draft'],['sent','Sent'],['cancelled','Cancelled']].map(([value,key])=>({value,key,disabled:false}));
+  const lifecycleValue=invoice.status;
+  const showEffectiveStatus=presentation.key!==options.find(option=>option.value===lifecycleValue)?.key;
+  return {value,lifecycleValue,showEffectiveStatus,options};
 }
 
 export function invoiceMatchesPaymentFilter(invoice,summary,filter){

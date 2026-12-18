@@ -1,6 +1,7 @@
 """B.2.1 live application checks for generated payment references."""
 import os
 from pathlib import Path
+from ux_controls import reveal_control, wait_for_control
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
@@ -19,16 +20,16 @@ with sync_playwright() as playwright:
     context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce')
     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(BASE,wait_until='domcontentloaded');page.evaluate("location.hash='#/signin'")
-    page.locator('[data-action="open-demo"][data-plan="simple"]').click();page.wait_for_selector('main#page-content')
+    reveal_control(page.locator('[data-action="open-demo"][data-plan="simple"]')).click();page.wait_for_selector('main#page-content')
     page.evaluate("location.hash='#/app/documents'")
-    page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
+    reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();page.wait_for_selector('[data-doc-field="number"]')
     route=page.evaluate('location.hash')
-    page.locator('[data-payment-profile-field]').select_option('FI')
-    page.locator('[data-payment-reference-field="scheme"]').select_option('fiDomestic')
-    page.wait_for_selector('[data-action="generate-payment-reference"]')
+    reveal_control(page.locator('[data-payment-profile-field]')).select_option('FI')
+    reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('fiDomestic')
+    wait_for_control(page,'[data-action="generate-payment-reference"]')
     assert page.locator('[data-action="generate-payment-reference"]').count()==1,'FI generation action was not enabled after selecting its scheme'
     before_total=page.locator('.summary-total strong').last.inner_text()
-    page.locator('[data-action="generate-payment-reference"]').click()
+    reveal_control(page.locator('[data-action="generate-payment-reference"]')).click()
     page.wait_for_function("document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value.length > 0")
     fi=page.locator('[data-payment-reference-field="value"]').input_value()
     assert len(fi)>=11 and fi.isdigit(),f'Generated FI reference is malformed: {fi}'
@@ -38,55 +39,55 @@ with sync_playwright() as playwright:
     assert page.locator('.summary-total strong').last.inner_text()==before_total,'Reference generation changed invoice totals'
 
     # Invalid manual entry stays visible and blocks issue.
-    page.locator('[data-payment-reference-field="value"]').fill('12345A')
+    reveal_control(page.locator('[data-payment-reference-field="value"]')).fill('12345A')
     assert page.locator('[data-payment-reference-field="value"]').input_value()=='12345A'
     assert page.locator('[data-payment-reference-field="value"]').get_attribute('aria-invalid')=='true'
     overlong='1234567890'*3
-    page.locator('[data-payment-reference-field="value"]').fill(overlong)
+    reveal_control(page.locator('[data-payment-reference-field="value"]')).fill(overlong)
     assert page.locator('[data-payment-reference-field="value"]').input_value()==overlong,'Overlong reference input was silently truncated'
     assert page.locator('[data-payment-reference-field="value"]').get_attribute('aria-invalid')=='true'
-    page.locator('[data-doc-field="status"]').select_option('sent')
+    reveal_control(page.locator('[data-doc-field="status"]')).select_option('sent')
     assert page.locator('[data-doc-field="status"]').input_value()=='draft','An invalid reference was allowed to issue'
-    page.locator('[data-payment-reference-field="value"]').fill(fi)
-    page.locator('[data-doc-field="status"]').select_option('sent')
+    reveal_control(page.locator('[data-payment-reference-field="value"]')).fill(fi)
+    reveal_control(page.locator('[data-doc-field="status"]')).select_option('sent')
     page.wait_for_function("async()=>{const db=await import('./src/db.js'),w=await db.readWorkspace(localStorage.getItem('invoicepico_active'));return w.documents.find(d=>location.hash.endsWith(d.id))?.status==='sent'}")
     assert not page.locator('[data-payment-reference-field="value"]').is_editable(),'Issued reference input was not frozen'
     assert page.locator('[data-action="generate-payment-reference"]:enabled').count()==0,'Issued reference retained an enabled generation action'
     page.wait_for_timeout(250);page.reload(wait_until='domcontentloaded');page.wait_for_selector('[data-doc-field="number"]')
     assert page.locator('[data-payment-reference-field="value"]').input_value()==fi,'Issued reference changed after reload'
-    page.locator('[data-action="duplicate-doc"]').click();page.wait_for_selector('[data-doc-field="number"]')
+    reveal_control(page.locator('[data-action="duplicate-doc"]')).click();page.wait_for_selector('[data-doc-field="number"]')
     assert page.locator('[data-payment-reference-field="value"]').input_value()=='','Duplicate inherited original payment reference'
     assert page.locator('[data-doc-field="status"]').input_value()=='draft'
 
     # EE and RF UI generation are available in the correct payment profiles.
-    page.locator('[data-payment-profile-field]').select_option('EE')
-    page.locator('[data-payment-reference-field="scheme"]').select_option('eeDomestic')
-    page.wait_for_selector('[data-action="generate-payment-reference"]')
-    page.locator('[data-action="generate-payment-reference"]').click()
+    reveal_control(page.locator('[data-payment-profile-field]')).select_option('EE')
+    reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('eeDomestic')
+    wait_for_control(page,'[data-action="generate-payment-reference"]')
+    reveal_control(page.locator('[data-action="generate-payment-reference"]')).click()
     ee=page.locator('[data-payment-reference-field="value"]').input_value()
     page.wait_for_function("() => /^[0-9]{2,20}$/.test(document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value || '')")
     ee=page.locator('[data-payment-reference-field="value"]').input_value()
     assert ee.isdigit() and len(ee)>=10 and 'valid' in page.locator('#payment-reference-status').inner_text().lower(),f'EE reference did not validate: {ee}'
-    page.locator('[data-payment-profile-field]').select_option('DE')
+    reveal_control(page.locator('[data-payment-profile-field]')).select_option('DE')
     assert page.locator('[data-payment-reference-field="scheme"] option[value="fiDomestic"]').count()==0,'DE profile exposed Finnish domestic references'
-    page.locator('[data-payment-reference-field="scheme"]').select_option('iso11649')
-    page.wait_for_selector('[data-action="generate-payment-reference"]')
+    reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('iso11649')
+    wait_for_control(page,'[data-action="generate-payment-reference"]')
     page.once('dialog',lambda dialog:dialog.accept())
-    page.locator('[data-action="generate-payment-reference"]').click()
+    reveal_control(page.locator('[data-action="generate-payment-reference"]')).click()
     page.wait_for_function("() => /^RF/.test(document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value || '')")
     rf=page.locator('[data-payment-reference-field="value"]').input_value()
     assert rf.startswith('RF') and 'valid' in page.locator('#payment-reference-status').inner_text().lower(),f'RF reference did not validate: {rf}'
     page.wait_for_function("arg => document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)", arg=rf.replace(' ','') )
     assert rf.replace(' ','') in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ','')
     visibility=page.locator('[data-visibility-field="paymentReference"]')
-    visibility.uncheck();page.wait_for_function("arg => !document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)",arg=rf.replace(' ',''));assert rf.replace(' ','') not in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ',''),'Hidden RF reference remained in the live preview accessibility text'
-    visibility.check();page.wait_for_function("arg => document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)", arg=rf.replace(' ','') )
+    reveal_control(visibility).uncheck();page.wait_for_function("arg => !document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)",arg=rf.replace(' ',''));assert rf.replace(' ','') not in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ',''),'Hidden RF reference remained in the live preview accessibility text'
+    reveal_control(visibility).check();page.wait_for_function("arg => document.querySelector('[data-preview-canvas=\"editor\"]')?.getAttribute('aria-label')?.replaceAll(' ','').includes(arg)", arg=rf.replace(' ','') )
     assert rf.replace(' ','') in page.locator('[data-preview-canvas=editor]').get_attribute('aria-label').replace(' ','')
 
     # Language changes keep the document route, data, and calculations.
     total=page.locator('.summary-total strong').last.inner_text()
     for locale in LOCALES:
-        page.locator('[data-interface-language]').first.select_option(locale)
+        reveal_control(page.locator('[data-interface-language]').first).select_option(locale)
         assert page.evaluate('location.hash')==route or page.evaluate('location.hash').startswith('#/app/doc/'),'Language change navigated away from the editor'
         assert page.locator('[data-payment-reference-field="value"]').input_value()==rf
         assert page.locator('.summary-total strong').last.inner_text()==total
@@ -129,10 +130,10 @@ with sync_playwright() as playwright:
     # All three plans expose the same verified FI generator.
     for plan in ['advanced','entrepreneur']:
         page.evaluate("location.hash='#/app/billing'");page.wait_for_selector(f'[data-action="switch-demo-plan"][data-plan="{plan}"]')
-        page.locator(f'[data-action="switch-demo-plan"][data-plan="{plan}"]').click();page.wait_for_timeout(160)
-        page.evaluate("location.hash='#/app/documents'");page.locator('[data-action="new-doc"][data-kind="invoice"]').first.click();page.wait_for_selector('[data-doc-field="number"]')
-        page.locator('[data-payment-profile-field]').select_option('FI');page.locator('[data-payment-reference-field="scheme"]').select_option('fiDomestic');page.wait_for_selector('[data-action="generate-payment-reference"]')
-        page.locator('[data-action="generate-payment-reference"]').click()
+        reveal_control(page.locator(f'[data-action="switch-demo-plan"][data-plan="{plan}"]')).click();page.wait_for_timeout(160)
+        page.evaluate("location.hash='#/app/documents'");reveal_control(page.locator('[data-action="new-doc"][data-kind="invoice"]').first).click();page.wait_for_selector('[data-doc-field="number"]')
+        reveal_control(page.locator('[data-payment-profile-field]')).select_option('FI');reveal_control(page.locator('[data-payment-reference-field="scheme"]')).select_option('fiDomestic');wait_for_control(page,'[data-action="generate-payment-reference"]')
+        reveal_control(page.locator('[data-action="generate-payment-reference"]')).click()
         page.wait_for_function("() => /^[0-9]{4,20}$/.test(document.querySelector('[data-payment-reference-field=\\\"value\\\"]')?.value || '')")
         tier_doc=page.evaluate("""async()=>{const {readWorkspace}=await import('./src/db.js'),w=await readWorkspace(localStorage.getItem('invoicepico_active'));return w.documents.find(d=>location.hash.endsWith(d.id))}""")
         assert tier_doc['brandingSnapshot']['plan']==plan,f'{plan} tier did not create its document'

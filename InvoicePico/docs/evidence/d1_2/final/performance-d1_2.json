@@ -1,0 +1,85 @@
+{
+  "runs": [
+    {
+      "iteration": 1,
+      "metrics": {
+        "startupMs": 1464.8,
+        "documentsMs": 148.5,
+        "createDraftMs": 283.9,
+        "createAndSelectCustomerMs": 516.2,
+        "firstCatalogSelectionMs": 183.2,
+        "committedSaveMs": 133.4,
+        "languageSwitchMs": 76.6,
+        "paymentDisclosureMs": 112.5,
+        "issueAndCommitMs": 384.8,
+        "openPaymentMs": 279.3,
+        "previewZoomAndFitMs": 213.1,
+        "exportPdfMs": 485.4,
+        "returnToEditorMs": 300.9,
+        "settingsMs": 198.3,
+        "settingsPaymentDisclosureMs": 97.2
+      },
+      "documentDomRetainedOnLanguageChange": true
+    },
+    {
+      "iteration": 2,
+      "metrics": {
+        "startupMs": 1482.9,
+        "documentsMs": 137.2,
+        "createDraftMs": 217.0,
+        "createAndSelectCustomerMs": 280.0,
+        "firstCatalogSelectionMs": 120.2,
+        "committedSaveMs": 109.4,
+        "languageSwitchMs": 59.6,
+        "paymentDisclosureMs": 57.8,
+        "issueAndCommitMs": 275.6,
+        "openPaymentMs": 143.0,
+        "previewZoomAndFitMs": 141.5,
+        "exportPdfMs": 368.1,
+        "returnToEditorMs": 185.9,
+        "settingsMs": 132.6,
+        "settingsPaymentDisclosureMs": 71.2
+      },
+      "documentDomRetainedOnLanguageChange": true
+    },
+    {
+      "iteration": 3,
+      "metrics": {
+        "startupMs": 1106.7,
+        "documentsMs": 176.1,
+        "createDraftMs": 300.5,
+        "createAndSelectCustomerMs": 347.3,
+        "firstCatalogSelectionMs": 120.9,
+        "committedSaveMs": 143.1,
+        "languageSwitchMs": 77.7,
+        "paymentDisclosureMs": 111.7,
+        "issueAndCommitMs": 359.8,
+        "openPaymentMs": 252.1,
+        "previewZoomAndFitMs": 182.5,
+        "exportPdfMs": 634.7,
+        "returnToEditorMs": 183.3,
+        "settingsMs": 200.4,
+        "settingsPaymentDisclosureMs": 72.8
+      },
+      "documentDomRetainedOnLanguageChange": true
+    }
+  ],
+  "medianMs": {
+    "startupMs": 1464.8,
+    "documentsMs": 148.5,
+    "createDraftMs": 283.9,
+    "createAndSelectCustomerMs": 347.3,
+    "firstCatalogSelectionMs": 120.9,
+    "committedSaveMs": 133.4,
+    "languageSwitchMs": 76.6,
+    "paymentDisclosureMs": 111.7,
+    "issueAndCommitMs": 359.8,
+    "openPaymentMs": 252.1,
+    "previewZoomAndFitMs": 182.5,
+    "exportPdfMs": 485.4,
+    "returnToEditorMs": 185.9,
+    "settingsMs": 198.3,
+    "settingsPaymentDisclosureMs": 72.8
+  },
+  "measurement": "Native UI and IndexedDB; elapsed automation latency includes two paint frames; no controlled before/after speedup or physical-phone claim"
+}
