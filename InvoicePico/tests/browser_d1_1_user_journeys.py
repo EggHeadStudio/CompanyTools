@@ -8,7 +8,7 @@ import copy, json, os, tempfile, time
 from pathlib import Path
 import fitz
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/d1_1';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('INVOICEPICO_ACCEPTANCE_OUTPUT',str(ROOT/'docs/evidence/d1_1')));OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 READ="async()=>await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active'))"
 SUMMARY="""async id=>{const d=await import('./src/db.js'),m=await import('./src/model.js'),w=await d.readWorkspace(localStorage.getItem('invoicepico_active')),v=w.documents.find(x=>x.id===id);return m.calculateInvoiceFinancialSummary(v,w.paymentLedger,w.creditAllocations,w.documents,w.id)}"""

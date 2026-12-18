@@ -2,9 +2,15 @@
 
 **Status reviewed:** 18 December 2026
 
-**Current translation catalog:** 1,167 source keys in each of 23 locales in D.1.1 (1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 1,168 source keys in each of 23 locales after the focused invoice/payment UX correction (1,167 after D.1.1; 1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
-## Current D.1.1 acceptance
+## Current focused invoice/payment UX correction
+
+**Focused engineering acceptance COMPLETE; commercial launch BLOCKED.** The invoice header now integrates the authoritative automatic financial status beside the unchanged lifecycle selector. Record payment pre-fills the exact outstanding amount in the opening interface locale, preserves edits across language changes, shows invoice/customer/payment-reference context, and leaves the optional bank transaction reference empty. Duplicate-submit protection and stale-review refresh retain existing ledger/idempotency rules. No financial model, schema, snapshots, backup formats or Core API changes.
+
+Shell/config **0.9.39**, Core **1.0.0**, **1,168 keys per locale**. Final-source checks pass **198 application / 19 Core** tests, both syntax checks, **45 browser suites** across a documented test-port resumption, **552 affected 23-language/eight-width combinations / 26,312 option checks**, six tier/device financial workflows, 138 dialog locale contexts and a two-tab stale/duplicate retry. All 28 protected sources remain unchanged; v1/v2 backups, offline/update/published-path checks and the **96-file** demo artifact pass. Three quiet existing product measurement runs also pass; physical devices and bank verification remain untested. See [focused report](INVOICE_PAYMENT_STATUS_UX_FIX_REPORT.md) and [final attestation](evidence/invoice-payment-status-ux/final-attestation.json). No Git commit, push, provider activation or D.1.2 redesign.
+
+## D.1.1 acceptance checkpoint
 
 **D.1.1 local engineering acceptance COMPLETE; commercial launch BLOCKED.** D.1.1 corrects reproduced malformed catalog prefixes, false Print popup errors, modal keyboard/title/return focus, unnamed Settings/OCR fields and missing mobile Catalog access. Clear pilot terminology is repaired; native OCR confirmation and unavailable-tier explanation are localized. Open financial/recurring dialog language bindings and the lost storage-recovery click are also corrected. Existing catalog repairs total 462 values, plus one actual new source key in all 23 locales. Current shell/config **0.9.38**, Core **1.0.0**, unchanged storage/schema and v1/v2 identities.
 

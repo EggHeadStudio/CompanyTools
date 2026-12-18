@@ -1,0 +1,10 @@
+{
+  "files": [
+    "browser_invoice_payment_status_ux.py",
+    "run_invoice_payment_status_acceptance.py",
+    "verify_invoice_payment_status_acceptance.py"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": ""
+}

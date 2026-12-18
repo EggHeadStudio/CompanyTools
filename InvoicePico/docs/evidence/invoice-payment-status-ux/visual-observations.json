@@ -1,0 +1,28 @@
+[
+  {
+    "width": 1440,
+    "badge": "Maksettu",
+    "colors": {
+      "color": "rgb(18, 107, 79)",
+      "background": "rgb(232, 248, 240)"
+    }
+  },
+  {
+    "width": 390,
+    "badge": "Maksettu",
+    "colors": {
+      "color": "rgb(18, 107, 79)",
+      "background": "rgb(232, 248, 240)"
+    }
+  },
+  {
+    "width": 1440,
+    "amount": "1 000,50",
+    "bankReference": ""
+  },
+  {
+    "width": 390,
+    "amount": "1 000,50",
+    "bankReference": ""
+  }
+]

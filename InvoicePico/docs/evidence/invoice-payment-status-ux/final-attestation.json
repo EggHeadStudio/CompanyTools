@@ -1,0 +1,32 @@
+{
+  "status": "PASS - focused invoice status and payment entry UX",
+  "atUtc": "2026-12-18T09:37:55.565989+00:00",
+  "baselineCommit": "527dfdeeeb5d9a188aeb70a97dce221c3f909e6b",
+  "runtimeFingerprint": "final-source.json",
+  "applicationTests": 198,
+  "coreTests": 19,
+  "browserSuites": 45,
+  "statusScenarios": 13,
+  "tierDeviceContexts": 6,
+  "dialogLocaleContexts": 138,
+  "affectedMatrixCombinations": 552,
+  "optionChecks": 26312,
+  "locales": 23,
+  "keysPerLocale": 1168,
+  "originalInvoiceSnapshotsUnchanged": true,
+  "existingFinancialAndStorageModulesUnchanged": 28,
+  "encryptedBackupVersions": [
+    1,
+    2
+  ],
+  "offlinePublishedPathAndUpdate": "PASS",
+  "commercialRelease": "BLOCKED",
+  "artifactFiles": 96,
+  "notTested": [
+    "Physical iOS/Android and device keyboards",
+    "Actual bank/provider verification",
+    "Native assistive technology or physical print/file UI"
+  ],
+  "noCommitOrPush": true,
+  "D1_2Started": false
+}

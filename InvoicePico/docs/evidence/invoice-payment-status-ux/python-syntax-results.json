@@ -1,0 +1,6 @@
+{
+  "command": "python -X utf8 -m compileall -q InvoicePico/tests",
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "InvoicePico/tests\\browser_i18n_a2.py:59: SyntaxWarning: invalid escape sequence '\\d'\n  const resolve = value => String(value).replace(/Page (\\d+) of (\\d+)/g, (_, page, total) => m.t('Page {page} of {total}', locale, {page, total}));\nInvoicePico/tests\\browser_i18n_a2.py:74: SyntaxWarning: invalid escape sequence '\\p'\n  if (/^[\\p{P}\\p{S}\\uFFFD]+$/u.test(key) || /^\\d{4}-\\d{2}-\\d{2}$/u.test(key)) continue; // glyphs and literal dates are locale-neutral values.\n"
+}

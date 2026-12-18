@@ -1,0 +1,64 @@
+{
+  "runs": [
+    {
+      "iteration": 1,
+      "metrics": {
+        "startupLandingMs": 2200.4,
+        "dashboardMs": 410.6,
+        "newDraftMs": 381.4,
+        "committedSaveMs": 168.4,
+        "languageSwitchMs": 126.7,
+        "previewAlreadyLiveMs": 55.2,
+        "pdfExportMs": 757.2,
+        "reopenEditorMs": 244.9
+      },
+      "ocrAssetsWithoutOcrUse": [],
+      "editorDomPreservedOnLanguageChange": true,
+      "note": "End-to-end automation latency, includes two paint frames; no speedup or phone-performance claim"
+    },
+    {
+      "iteration": 2,
+      "metrics": {
+        "startupLandingMs": 1480.0,
+        "dashboardMs": 337.5,
+        "newDraftMs": 249.3,
+        "committedSaveMs": 113.4,
+        "languageSwitchMs": 52.7,
+        "previewAlreadyLiveMs": 32.9,
+        "pdfExportMs": 426.2,
+        "reopenEditorMs": 228.7
+      },
+      "ocrAssetsWithoutOcrUse": [],
+      "editorDomPreservedOnLanguageChange": true,
+      "note": "End-to-end automation latency, includes two paint frames; no speedup or phone-performance claim"
+    },
+    {
+      "iteration": 3,
+      "metrics": {
+        "startupLandingMs": 1291.9,
+        "dashboardMs": 370.2,
+        "newDraftMs": 299.4,
+        "committedSaveMs": 173.9,
+        "languageSwitchMs": 65.9,
+        "previewAlreadyLiveMs": 54.5,
+        "pdfExportMs": 448.7,
+        "reopenEditorMs": 189.6
+      },
+      "ocrAssetsWithoutOcrUse": [],
+      "editorDomPreservedOnLanguageChange": true,
+      "note": "End-to-end automation latency, includes two paint frames; no speedup or phone-performance claim"
+    }
+  ],
+  "medianMs": {
+    "startupLandingMs": 1480.0,
+    "dashboardMs": 370.2,
+    "newDraftMs": 299.4,
+    "committedSaveMs": 168.4,
+    "languageSwitchMs": 65.9,
+    "previewAlreadyLiveMs": 54.5,
+    "pdfExportMs": 448.7,
+    "reopenEditorMs": 228.7
+  },
+  "comparison": "No controlled before/after benchmark; no improvement claim",
+  "previewScope": "Existing synchronous A4 canvas ready, not PDF generation"
+}

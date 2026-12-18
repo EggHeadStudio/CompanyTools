@@ -1,0 +1,17 @@
+{
+  "restoredHistoricalEvidence": true,
+  "freshCopies": [
+    "rerun-historical\\evidence\\b4_4_2_pdf\\long-content-contact-sheet.jpg",
+    "rerun-historical\\evidence\\b4_4_2_pdf\\pagination-metrics.json",
+    "rerun-historical\\evidence\\c1\\browser-acceptance.json",
+    "rerun-historical\\evidence\\c2\\atomic-performance.json",
+    "rerun-historical\\evidence\\c2\\backup-mobile-fi.png",
+    "rerun-historical\\evidence\\c2\\restore-review-desktop-fi.png",
+    "rerun-historical\\evidence\\c2\\restore-review-mobile-fi.png",
+    "rerun-historical\\evidence\\c3\\core-mobile-fi.png",
+    "rerun-historical\\evidence\\c4\\large-workspaces.json",
+    "rerun-historical\\evidence\\c4\\reliability-races.json",
+    "rerun-historical\\evidence\\d1\\demo-help-390.png",
+    "rerun-historical\\evidence\\d1\\demo-safety-browser.json"
+  ]
+}

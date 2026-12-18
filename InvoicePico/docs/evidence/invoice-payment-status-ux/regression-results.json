@@ -1,0 +1,317 @@
+[
+  {
+    "index": 1,
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 117.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 2,
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 0,
+    "seconds": 26.5,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 3,
+    "script": "browser_c2_atomic_performance.py",
+    "exitCode": 0,
+    "seconds": 17.8,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 4,
+    "script": "browser_c2_localized_states.py",
+    "exitCode": 0,
+    "seconds": 183.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 5,
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 91.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 6,
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 11.3,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 7,
+    "script": "browser_i18n_a1.py",
+    "exitCode": 0,
+    "seconds": 65.8,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 8,
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 128.1,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 9,
+    "script": "browser_i18n_a3_1.py",
+    "exitCode": 0,
+    "seconds": 87.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 10,
+    "script": "browser_i18n_a3_2.py",
+    "exitCode": 0,
+    "seconds": 100.4,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 11,
+    "script": "browser_i18n_a4_pdf.py",
+    "exitCode": 0,
+    "seconds": 61.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 12,
+    "script": "browser_b1_invoice_fields.py",
+    "exitCode": 0,
+    "seconds": 28.5,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 13,
+    "script": "browser_b2_1_payment_references.py",
+    "exitCode": 0,
+    "seconds": 21.1,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 14,
+    "script": "browser_b2_2_swedish_ocr.py",
+    "exitCode": 0,
+    "seconds": 83.6,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 15,
+    "script": "browser_b3_1_finnish_barcode.py",
+    "exitCode": 0,
+    "seconds": 26.4,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 16,
+    "script": "browser_b3_2_epc_qr.py",
+    "exitCode": 0,
+    "seconds": 29.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 17,
+    "script": "browser_b3_3_1_searchable_pdf.py",
+    "exitCode": 0,
+    "seconds": 25.5,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 18,
+    "script": "browser_b3_3_2_country_regulatory.py",
+    "exitCode": 0,
+    "seconds": 15.8,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 19,
+    "script": "browser_b4_1.py",
+    "exitCode": 0,
+    "seconds": 41.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 20,
+    "script": "browser_b4_1_pagination.py",
+    "exitCode": 0,
+    "seconds": 10.3,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 21,
+    "script": "browser_b4_2_payments.py",
+    "exitCode": 0,
+    "seconds": 48.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 22,
+    "script": "browser_b4_3_1_credit_notes.py",
+    "exitCode": 0,
+    "seconds": 49.4,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 23,
+    "script": "browser_b4_3_2_reminders.py",
+    "exitCode": 0,
+    "seconds": 49.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 24,
+    "script": "browser_b4_4_1_recurring.py",
+    "exitCode": 0,
+    "seconds": 34.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 25,
+    "script": "browser_b4_4_2_pdf_layout.py",
+    "exitCode": 0,
+    "seconds": 18.8,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 26,
+    "script": "browser_batch_004_1.py",
+    "exitCode": 0,
+    "seconds": 19.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 27,
+    "script": "browser_in_memory.py",
+    "exitCode": 0,
+    "seconds": 41.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 28,
+    "script": "browser_smoke.py",
+    "exitCode": 0,
+    "seconds": 17.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 29,
+    "script": "run_a4_offline_github_path.py",
+    "exitCode": 0,
+    "seconds": 23.6,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 30,
+    "script": "browser_c2_export_safety.py",
+    "exitCode": 0,
+    "seconds": 17.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 31,
+    "script": "browser_c3_core_integration.py",
+    "exitCode": 0,
+    "seconds": 98.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 32,
+    "script": "browser_c3_measure.py",
+    "exitCode": 0,
+    "seconds": 13.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 33,
+    "script": "browser_c4_reliability.py",
+    "exitCode": 0,
+    "seconds": 18.8,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 34,
+    "script": "browser_c4_full_recovery.py",
+    "exitCode": 0,
+    "seconds": 84.3,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 35,
+    "script": "browser_c4_update.py",
+    "exitCode": 0,
+    "seconds": 50.6,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 36,
+    "script": "browser_c4_performance.py",
+    "exitCode": 0,
+    "seconds": 12.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 37,
+    "script": "browser_d1_demo_safety.py",
+    "exitCode": 0,
+    "seconds": 202.5,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 38,
+    "script": "browser_d1_1_product_audit.py",
+    "exitCode": 0,
+    "seconds": 187.3,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 39,
+    "script": "browser_d1_1_user_journeys.py",
+    "exitCode": 0,
+    "seconds": 143.6,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 40,
+    "script": "browser_d1_1_i18n_rendering.py",
+    "exitCode": 0,
+    "seconds": 85.3,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 41,
+    "script": "browser_d1_1_control_actions.py",
+    "exitCode": 0,
+    "seconds": 43.8,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 42,
+    "script": "browser_d1_1_visual_review.py",
+    "exitCode": 0,
+    "seconds": 14.1,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 43,
+    "script": "browser_d1_1_conditional_actions.py",
+    "exitCode": 0,
+    "seconds": 32.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 44,
+    "script": "browser_d1_1_ocr_image.py",
+    "exitCode": 0,
+    "seconds": 10.6,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 45,
+    "script": "browser_invoice_payment_status_ux.py",
+    "exitCode": 0,
+    "seconds": 271.0,
+    "sourceFingerprint": "final-source.json"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "index": 1,
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 108.4,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 2,
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 0,
+    "seconds": 21.7,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 4,
+    "script": "browser_c2_localized_states.py",
+    "exitCode": 0,
+    "seconds": 157.1,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 5,
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 84.6,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 6,
+    "script": "browser_c1_localized_states.py",
+    "exitCode": 0,
+    "seconds": 11.3,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 7,
+    "script": "browser_i18n_a1.py",
+    "exitCode": 0,
+    "seconds": 67.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 8,
+    "script": "browser_i18n_a2.py",
+    "exitCode": 0,
+    "seconds": 130.9,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 9,
+    "script": "browser_i18n_a3_1.py",
+    "exitCode": 0,
+    "seconds": 92.4,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 10,
+    "script": "browser_i18n_a3_2.py",
+    "exitCode": 0,
+    "seconds": 104.5,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 11,
+    "script": "browser_i18n_a4_pdf.py",
+    "exitCode": 0,
+    "seconds": 59.1,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 12,
+    "script": "browser_b1_invoice_fields.py",
+    "exitCode": 0,
+    "seconds": 27.2,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 13,
+    "script": "browser_b2_1_payment_references.py",
+    "exitCode": 0,
+    "seconds": 22.0,
+    "sourceFingerprint": "final-source.json"
+  },
+  {
+    "index": 14,
+    "script": "browser_b2_2_swedish_ocr.py",
+    "exitCode": 1,
+    "seconds": 42.3,
+    "sourceFingerprint": "final-source.json"
+  }
+]

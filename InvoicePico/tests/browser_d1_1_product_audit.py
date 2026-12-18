@@ -3,7 +3,7 @@ import base64, json, os
 import fitz
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/d1_1';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('INVOICEPICO_ACCEPTANCE_OUTPUT',str(ROOT/'docs/evidence/d1_1')));OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 WIDTHS=[320,375,390,430,768,1024,1440,1920]
 SLUGS=['terms','privacy','data-backups','billing','consumer-rights','cookies-storage','responsible-computing','company']

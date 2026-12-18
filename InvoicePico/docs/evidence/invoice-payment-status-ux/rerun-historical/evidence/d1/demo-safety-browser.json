@@ -1,0 +1,120 @@
+{
+  "engine": "Playwright Chromium",
+  "engineVersion": "156.0.8078.4",
+  "results": [
+    {
+      "environment": "development",
+      "plan": "simple",
+      "forgedFlagsBlocked": true,
+      "checkoutPortalDenied": true,
+      "tierSwitchesRemainDemo": true,
+      "reloadPreservesWorkspace": true,
+      "pageErrors": [],
+      "mutatingRequests": []
+    },
+    {
+      "environment": "development",
+      "plan": "advanced",
+      "forgedFlagsBlocked": true,
+      "checkoutPortalDenied": true,
+      "tierSwitchesRemainDemo": true,
+      "reloadPreservesWorkspace": true,
+      "pageErrors": [],
+      "mutatingRequests": []
+    },
+    {
+      "environment": "development",
+      "plan": "entrepreneur",
+      "forgedFlagsBlocked": true,
+      "checkoutPortalDenied": true,
+      "tierSwitchesRemainDemo": true,
+      "reloadPreservesWorkspace": true,
+      "pageErrors": [],
+      "mutatingRequests": []
+    },
+    {
+      "environment": "published",
+      "plan": "simple",
+      "forgedFlagsBlocked": true,
+      "checkoutPortalDenied": true,
+      "tierSwitchesRemainDemo": true,
+      "reloadPreservesWorkspace": true,
+      "pageErrors": [],
+      "mutatingRequests": []
+    },
+    {
+      "environment": "published",
+      "plan": "advanced",
+      "forgedFlagsBlocked": true,
+      "checkoutPortalDenied": true,
+      "tierSwitchesRemainDemo": true,
+      "reloadPreservesWorkspace": true,
+      "pageErrors": [],
+      "mutatingRequests": []
+    },
+    {
+      "environment": "published",
+      "plan": "entrepreneur",
+      "forgedFlagsBlocked": true,
+      "checkoutPortalDenied": true,
+      "tierSwitchesRemainDemo": true,
+      "reloadPreservesWorkspace": true,
+      "pageErrors": [],
+      "mutatingRequests": []
+    }
+  ],
+  "publicLocaleWidthCases": 736,
+  "routes": [
+    "/",
+    "/signin",
+    "/app/billing",
+    "/app/help"
+  ],
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "artifact": {
+    "commercialRelease": "BLOCKED",
+    "demoSafety": "PASS",
+    "releaseChannel": "DEMO",
+    "commercialReleaseApproved": false,
+    "productionAuthentication": "NOT_IMPLEMENTED",
+    "liveBilling": "DISABLED",
+    "productionActivationImplemented": false,
+    "reasons": [
+      "owner-commercial-approval-missing",
+      "final-product-name-unconfirmed",
+      "legal-seller-unconfirmed",
+      "market-scope-unconfirmed",
+      "gate-unverified:productIdentity",
+      "gate-unverified:trademarkClearance",
+      "gate-unverified:sellerIdentity",
+      "gate-unverified:marketScope",
+      "gate-unverified:dataHandlingReview",
+      "gate-unverified:legalReview",
+      "gate-unverified:privacyReview",
+      "gate-unverified:serverArchitecture",
+      "gate-unverified:authBackend",
+      "gate-unverified:billingBackend",
+      "gate-unverified:productionSecurity",
+      "gate-unverified:deploymentAcceptance",
+      "gate-unverified:externalAcceptance",
+      "production-activation-not-implemented",
+      "server-authorization-not-implemented",
+      "live-billing-disabled"
+    ],
+    "safetyIssues": [],
+    "prerequisites": [],
+    "scannedFiles": 96,
+    "scope": "Local source/artifact preflight only; no approval authenticity, Git history, live hosting or external service certification."
+  },
+  "newUiStrings": 0,
+  "fullGlobalMatrixExecutedByThisScript": false
+}

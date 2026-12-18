@@ -171,3 +171,22 @@
 /* D.1.1: preserve access to sidebar destinations through mobile More/Settings. */
 .mobile-workspace-links{display:none}
 @media(max-width:700px){.mobile-workspace-links{display:grid;gap:8px;margin:0}}
+.invoice-status-controls{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:65%;min-width:0}
+.invoice-effective-status{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:100%}
+.invoice-effective-status .status{white-space:normal;overflow-wrap:anywhere;line-height:1.4;text-transform:none}
+.invoice-effective-status .status-paid{color:#126b4f}
+.invoice-effective-status .status-overdue,.invoice-effective-status .status-cancelled{color:#9b2940}
+.invoice-effective-status .status-sent{color:#275084}
+.invoice-effective-status .status-draft{color:#554d68}
+.invoice-effective-status .status [data-i18n-key]{color:inherit;font-size:inherit}
+.invoice-lifecycle-control{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:100%;min-width:0}
+.invoice-lifecycle-control .status-select{min-width:0;max-width:100%}
+.invoice-payment-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.invoice-payment-form .payment-amount-field,.invoice-payment-form .payment-reference-context,.invoice-payment-form .payment-transaction-field,.invoice-payment-form .payment-note-field{grid-column:1/-1}
+.payment-invoice-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.payment-invoice-context dt,.payment-reference-context dt{font-size:12px;color:var(--muted);margin-bottom:5px}
+.payment-invoice-context dd,.payment-reference-context dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.payment-reference-context{margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.payment-outstanding{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.invoice-payment-form .field,.invoice-payment-form input,.invoice-payment-form select,.invoice-payment-form textarea{min-width:0;max-width:100%}
+@media(max-width:520px){.invoice-status-controls{max-width:62%}.invoice-lifecycle-control{align-items:flex-end;flex-direction:column}.invoice-payment-form .form-grid,.payment-invoice-context{grid-template-columns:minmax(0,1fr)}}
