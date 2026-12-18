@@ -4,7 +4,13 @@
 
 **Current translation catalog:** 1,168 source keys in each of 23 locales after the focused invoice/payment UX correction (1,167 after D.1.1; 1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
 
-## Current focused invoice/payment UX correction
+## Current unified invoice status correction
+
+**Focused engineering acceptance COMPLETE; commercial launch BLOCKED.** The same authoritative status now drives the actual editor dropdown, Payment Tracking, Documents/mobile cards and dashboard Recent documents. Paid and Overdue are present as automatic disabled options; fully paid invoices show a green Paid badge. Dashboard aggregation includes linked credits and excludes drafts/cancellations from receivables; cash, credit and mixed settlement filters stay distinct. Scoped mobile fixes keep the selected caption readable and invoice cards within narrow screens.
+
+Shell/cache **0.9.40**; unchanged **1,168 keys × 23 locales**. Final-source **202 application / 19 Core tests**, both syntax gates, **one new + 12 existing browser suites** pass across the documented guarded resumption. Coverage includes six tier/device contexts, 78 status cases, 276 localized Paid/Overdue contexts (552 editor/list views), 48 responsive cases at eight widths, and the existing localization regression's 522 visits / 38,218 exact comparisons. All 28 protected sources remain unchanged; payment/reversal/filter/dashboard/chart, v1/v2 backups, conflicts, offline and cache update checks pass. See [unified status report](UNIFIED_INVOICE_STATUS_FIX_REPORT.md) and [final acceptance](evidence/unified-invoice-status/acceptance.json). Physical devices remain untested. No financial/storage algorithm, snapshot/schema/backup format, Core API, subscription capability, commit/push or D.1.2 work.
+
+## Invoice/payment UX acceptance checkpoint
 
 **Focused engineering acceptance COMPLETE; commercial launch BLOCKED.** The invoice header now integrates the authoritative automatic financial status beside the unchanged lifecycle selector. Record payment pre-fills the exact outstanding amount in the opening interface locale, preserves edits across language changes, shows invoice/customer/payment-reference context, and leaves the optional bank transaction reference empty. Duplicate-submit protection and stale-review refresh retain existing ledger/idempotency rules. No financial model, schema, snapshots, backup formats or Core API changes.
 

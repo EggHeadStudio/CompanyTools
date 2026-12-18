@@ -1,0 +1,17 @@
+[
+  {
+    "script": "browser_b4_2_payments.py",
+    "exitCode": 1,
+    "seconds": 42.8
+  },
+  {
+    "script": "browser_b4_3_1_credit_notes.py",
+    "exitCode": 0,
+    "seconds": 54.2
+  },
+  {
+    "script": "browser_b4_3_2_reminders.py",
+    "exitCode": 0,
+    "seconds": 54.8
+  }
+]

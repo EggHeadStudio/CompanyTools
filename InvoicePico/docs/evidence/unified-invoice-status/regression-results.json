@@ -1,0 +1,62 @@
+[
+  {
+    "script": "browser_b4_3_1_credit_notes.py",
+    "exitCode": 0,
+    "seconds": 50.5
+  },
+  {
+    "script": "browser_b4_3_2_reminders.py",
+    "exitCode": 0,
+    "seconds": 53.3
+  },
+  {
+    "script": "browser_c1_storage_reliability.py",
+    "exitCode": 0,
+    "seconds": 113.7
+  },
+  {
+    "script": "browser_c2_backup_recovery.py",
+    "exitCode": 0,
+    "seconds": 144.2
+  },
+  {
+    "script": "browser_d1_1_user_journeys.py",
+    "exitCode": 0,
+    "seconds": 178.7
+  },
+  {
+    "script": "run_a4_offline_github_path.py",
+    "exitCode": 0,
+    "seconds": 34.1
+  },
+  {
+    "script": "browser_d1_1_i18n_rendering.py",
+    "exitCode": 0,
+    "seconds": 107.4
+  },
+  {
+    "script": "browser_in_memory.py",
+    "exitCode": 0,
+    "seconds": 44.1
+  },
+  {
+    "script": "browser_c4_update.py",
+    "exitCode": 0,
+    "seconds": 76.6
+  },
+  {
+    "script": "browser_d1_1_control_actions.py",
+    "exitCode": 0,
+    "seconds": 52.9
+  },
+  {
+    "script": "browser_b4_2_payments.py",
+    "exitCode": 0,
+    "seconds": 54.0
+  },
+  {
+    "script": "browser_invoice_payment_status_ux.py",
+    "exitCode": 0,
+    "seconds": 310.6
+  }
+]

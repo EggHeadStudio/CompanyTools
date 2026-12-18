@@ -8,7 +8,26 @@ export function invoiceStatusPresentation(invoice,summary){
   const keys={paid:'Paid',settledByCredits:'Settled by credit',settledByPaymentsAndCredits:'Settled by payment and credit',partiallyPaid:'Partially paid',partiallyCovered:'Partially covered',partiallyCredited:'Partially credited',unpaid:'Unpaid'};
   const key=keys[summary.settlementStatus]||'Unpaid';
   if(summary.isOverdue)return {key:'Overdue',tone:'overdue',detailKey:key==='Unpaid'?'':key};
-  return {key,tone:['paid','settledByCredits','settledByPaymentsAndCredits'].includes(summary.settlementStatus)?'paid':key==='Unpaid'?'draft':'sent',detailKey:''};
+  return {key:key==='Unpaid'?'Sent':key,tone:['paid','settledByCredits','settledByPaymentsAndCredits'].includes(summary.settlementStatus)?'paid':'sent',detailKey:''};
+}
+
+// Calculated choices are informational, never lifecycle writes.
+export function invoiceStatusSelection(invoice,summary){
+  const presentation=invoiceStatusPresentation(invoice,summary);
+  const values={Draft:'draft',Sent:'sent',Cancelled:'cancelled',Paid:'paid',Overdue:'overdue'};
+  const value=values[presentation.key]||summary.settlementStatus;
+  const options=[['draft','Draft'],['sent','Sent'],['paid','Paid'],['overdue','Overdue'],['cancelled','Cancelled']].map(([value,key])=>({value,key,disabled:['paid','overdue'].includes(value)}));
+  if(!options.some(option=>option.value===value))options.push({value,key:presentation.key,disabled:true});
+  return {value,options};
+}
+
+export function invoiceMatchesPaymentFilter(invoice,summary,filter){
+  if(filter==='all')return true;
+  if(invoice.kind!=='invoice'||invoice.status!=='sent'||summary.integrityError)return false;
+  if(filter==='overdue')return summary.isOverdue;
+  if(filter==='partial')return ['partiallyPaid','partiallyCovered','partiallyCredited'].includes(summary.settlementStatus);
+  if(filter==='unpaid')return summary.settlementStatus==='unpaid';
+  return summary.settlementStatus===filter;
 }
 
 // Format an editable number, without a currency symbol or a lossy minor/100 conversion.

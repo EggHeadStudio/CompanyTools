@@ -1,5 +1,5 @@
 import {createWorkspace,makeDocument,createInvoicePaymentEntry,createInvoicePaymentReversal,createCreditNoteFromInvoice} from '../src/model.js';
-export const STATUS_CASES={unpaid:'Unpaid',paid:'Paid',partial:'Partially paid',overdue:'Overdue',overduePartial:'Overdue',draft:'Draft',cancelled:'Cancelled',credit:'Settled by credit',mixed:'Settled by payment and credit',reversed:'Unpaid',creditReversed:'Unpaid',partialCredit:'Partially credited',partialMixed:'Partially covered'};
+export const STATUS_CASES={unpaid:'Sent',paid:'Paid',partial:'Partially paid',overdue:'Overdue',overduePartial:'Overdue',draft:'Draft',cancelled:'Cancelled',credit:'Settled by credit',mixed:'Settled by payment and credit',reversed:'Sent',creditReversed:'Sent',partialCredit:'Partially credited',partialMixed:'Partially covered'};
 export function paymentStatusFixture(plan='entrepreneur',state='unpaid',currency='EUR',instance=''){
  const w=createWorkspace('Payment UX synthetic workspace',plan,'en');w.id=`payment-ux-${plan}-${state}-${currency}${instance?'-'+instance:''}`;w.org.name='Payment UX Studio';w.org.iban='FI2112345600000785';w.org.currency=currency;w.settings.locale='en-GB';
  w.clients=[{id:'internal-customer-id',name:'Müller & Öst synthetic customer',email:'customer@example.test',country:'Germany'}];

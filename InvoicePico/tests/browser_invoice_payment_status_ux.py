@@ -2,7 +2,7 @@
 import json,os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/evidence/invoice-payment-status-ux';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('INVOICEPICO_PAYMENT_UX_OUTPUT',str(ROOT/'docs/evidence/invoice-payment-status-ux')));OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 READ="async()=>(await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active'))"
 results=[];install_sequence=0
@@ -29,9 +29,13 @@ with sync_playwright() as p:
    cases=page.evaluate("async()=>(await import('./tests/invoice_payment_status_fixture.mjs')).STATUS_CASES")
    for state,key in cases.items():
     install(state);before=page.evaluate(READ);status(key)
-    assert page.locator('[data-doc-field="status"] option').evaluate_all('es=>es.map(e=>e.value)')==['draft','sent','cancelled']
-    assert page.locator('[data-doc-field="status"]').input_value()==before['documents'][0]['status']
-    if state=='overduePartial':assert page.locator('[data-effective-status-detail]').inner_text()=='Partially paid'
+    options=page.locator('[data-doc-field="status"] option').evaluate_all('es=>es.map(e=>({value:e.value,disabled:e.disabled}))')
+    assert [o['value'] for o in options if not o['disabled']]==['draft','sent','cancelled']
+    assert all(any(o['value']==v and o['disabled'] for o in options) for v in ['paid','overdue'])
+    assert page.locator('[data-doc-field="status"] option:checked').inner_text()==key
+    if state=='overduePartial':
+     assert page.locator('[data-invoice-effective-status] [data-effective-status-detail]').inner_text()=='Partially paid'
+     assert page.locator('.invoice-payment-card [data-effective-status-detail]').inner_text()=='Partially paid'
     geometry=page.locator('.document-details-card').evaluate("e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('input,select,[data-invoice-effective-status]')].filter(n=>n.getClientRects().length).every(n=>{const b=n.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1})}");assert geometry,(tier,touch,state)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(tier,touch,state)
     assert page.evaluate(READ)==before
@@ -41,7 +45,7 @@ with sync_playwright() as p:
    # No manual Paid/Overdue assignment even from a forged native option/change.
    install('manual-guard');before=page.evaluate(READ)
    for forged in ['paid','overdue']:
-    page.locator('[data-doc-field="status"]').evaluate("(e,value)=>{e.add(new Option(value,value));e.value=value;e.dispatchEvent(new Event('change',{bubbles:true}))}",forged);assert page.locator('[data-doc-field="status"]').input_value()=='sent';status('Unpaid');assert page.evaluate(READ)==before
+    page.locator('[data-doc-field="status"]').evaluate("(e,value)=>{e.add(new Option(value,value));e.value=value;e.dispatchEvent(new Event('change',{bubbles:true}))}",forged);assert page.locator('[data-doc-field="status"]').input_value()=='sent';status('Sent');assert page.evaluate(READ)==before
    # Every UI locale opens with its own accepted number format; switching retains edits.
    install('localization');before=page.evaluate(READ);languages=page.evaluate("async()=>(await import('./src/i18n.js')).LANGUAGES.map(l=>l.code)")
    for lang in languages:
@@ -62,12 +66,12 @@ with sync_playwright() as p:
    answers.append(False);form.locator('button[type="submit"]').click();assert page.evaluate(READ)==before and form.is_visible()
    form.evaluate('e=>{e.requestSubmit();e.requestSubmit()}');form.wait_for(state='detached');status('Partially paid');w=page.evaluate(READ);assert [e['amountMinorUnits'] for e in w['paymentLedger']]==[25000];assert w['paymentLedger'][0]['transactionReference']=='';assert w['documents'][0]==invoice_before
    page.reload(wait_until='networkidle');status('Partially paid');form=open_payment();assert form.locator('[name="amount"]').input_value()==expected_amount(75050);assert form.locator('[name="transactionReference"]').input_value()=='';form.locator('[name="transactionReference"]').fill('User supplied statement entry');form.locator('button[type="submit"]').click();form.wait_for(state='detached');status('Paid');w=page.evaluate(READ);assert len(w['paymentLedger'])==2 and sum(e['amountMinorUnits'] for e in w['paymentLedger'])==100050;assert w['paymentLedger'][1]['transactionReference']=='User supplied statement entry';assert w['documents'][0]==invoice_before
-   page.reload(wait_until='networkidle');status('Paid');page.locator('[data-doc-field="status"]').select_option('cancelled');assert page.locator('[data-doc-field="status"]').input_value()=='sent';assert page.evaluate(READ)['documents'][0]==invoice_before
+   page.reload(wait_until='networkidle');status('Paid');page.locator('[data-doc-field="status"]').select_option('cancelled');assert page.locator('[data-doc-field="status"]').input_value()=='paid';assert page.evaluate(READ)['documents'][0]==invoice_before
    if tier=='entrepreneur':page.screenshot(path=str(OUT/f'after-paid-header-{390 if touch else 1440}.png'))
    page.locator('[data-action="reverse-payment"]').first.click();form=page.locator('[data-form="payment-reversal"]');form.locator('[name="reason"]').fill('Synthetic returned payment');form.locator('button[type="submit"]').click();form.wait_for(state='detached');status('Partially paid');w=page.evaluate(READ);assert len(w['paymentLedger'])==3 and w['paymentLedger'][-1]['type']=='reversal';assert w['documents'][0]==invoice_before
    # Actual credit allocation and reversal refresh the same invoice header.
    page.locator('[data-interface-language]').select_option('en');install('creditReversed');before=page.evaluate(READ);invoice_before=before['documents'][0];page.evaluate("location.hash='#/app/doc/credit'");page.locator('[data-action="open-credit-allocation"]').click();form=page.locator('[data-form="credit-allocation"]');form.locator('[name="amount"]').fill('250.00');form.locator('button[type="submit"]').click();form.wait_for(state='detached');page.evaluate("location.hash='#/app/doc/invoice'");status('Partially credited');assert page.evaluate(READ)['documents'][0]==invoice_before
-   page.evaluate("location.hash='#/app/doc/credit'");page.locator('[data-action="reverse-credit-allocation"]').first.click();form=page.locator('[data-form="credit-allocation-reversal"]');form.locator('[name="reason"]').fill('Synthetic credit reversal');form.locator('button[type="submit"]').click();form.wait_for(state='detached');page.evaluate("location.hash='#/app/doc/invoice'");status('Unpaid');assert page.evaluate(READ)['documents'][0]==invoice_before
+   page.evaluate("location.hash='#/app/doc/credit'");page.locator('[data-action="reverse-credit-allocation"]').first.click();form=page.locator('[data-form="credit-allocation-reversal"]');form.locator('[name="reason"]').fill('Synthetic credit reversal');form.locator('button[type="submit"]').click();form.wait_for(state='detached');page.evaluate("location.hash='#/app/doc/invoice'");status('Sent');assert page.evaluate(READ)['documents'][0]==invoice_before
    install('no-reference',no_reference=True);before=page.evaluate(READ);form=open_payment();assert not form.locator('[data-payment-invoice-reference]').count();assert form.locator('[data-payment-invoice-number]').inner_text()=='INV-UX-0001';assert form.locator('[name="transactionReference"]').input_value()=='';assert page.evaluate(READ)==before;page.locator('[data-action="close-modal"]').click()
    install('jpy','JPY');form=open_payment();assert form.locator('[name="amount"]').input_value()==expected_amount(1000,'JPY');page.locator('[data-action="close-modal"]').click()
    assert not errors,errors;results.append({'tier':tier,'touch':touch,'statusCases':len(cases),'locales':len(languages),'partialMinorUnits':25000,'remainingMinorUnits':75050,'paidMinorUnits':100050,'duplicateEvents':False,'snapshotsUnchanged':True,'paymentReversal':True,'creditAllocationAndReversal':True,'referenceAndOptionalBankReference':True,'missingReferenceDoesNotGenerateOne':True,'zeroMinorUnitCurrency':True,'pageErrors':errors});print('PASS focused',tier,'touch' if touch else 'desktop',flush=True);context.close()

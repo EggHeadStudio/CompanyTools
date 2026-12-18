@@ -179,8 +179,16 @@
 .invoice-effective-status .status-sent{color:#275084}
 .invoice-effective-status .status-draft{color:#554d68}
 .invoice-effective-status .status [data-i18n-key]{color:inherit;font-size:inherit}
+.status[data-effective-status-key]{text-transform:none;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.status[data-effective-status-key] [data-i18n-key]{color:inherit;font-size:inherit}
+.status-paid[data-effective-status-key],.status-select[data-effective-tone="paid"]{color:#126b4f;background:#e8f8f0}
+.status-overdue[data-effective-status-key],.status-cancelled[data-effective-status-key],.status-select[data-effective-tone="overdue"],.status-select[data-effective-tone="cancelled"]{color:#9b2940;background:#fcebf0}
+.status-sent[data-effective-status-key],.status-select[data-effective-tone="sent"]{color:#275084;background:#eaf1ff}
+.status-draft[data-effective-status-key],.status-select[data-effective-tone="draft"]{color:#554d68;background:#f0edf5}
 .invoice-lifecycle-control{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:100%;min-width:0}
-.invoice-lifecycle-control .status-select{min-width:0;max-width:100%}
+.invoice-lifecycle-control .status-select{width:auto;min-width:8rem;max-width:100%;flex:0 1 auto}
+.mobile-document.invoice-status-document,.invoice-status-document .mobile-document-bottom>div:first-child{min-width:0}
+.invoice-status-document .mobile-document-bottom strong{max-width:100%}
 .invoice-payment-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .invoice-payment-form .payment-amount-field,.invoice-payment-form .payment-reference-context,.invoice-payment-form .payment-transaction-field,.invoice-payment-form .payment-note-field{grid-column:1/-1}
 .payment-invoice-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}

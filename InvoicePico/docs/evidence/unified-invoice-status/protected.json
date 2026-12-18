@@ -1,0 +1,114 @@
+[
+  {
+    "file": "InvoicePico/src/model.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/db.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/pdf.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/ocr.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/payment-reference.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/payment-code-fi.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/payment-code-epc.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/recurring-invoices.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/payment-reminders.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup-crypto.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup-validation.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup-file.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup-worker.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup-jobs.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/backup-ui.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/legal.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/release-readiness.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/src/stripe.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/backup.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/config.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/i18n.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/index.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/operations.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/storage.js",
+    "unchanged": true
+  },
+  {
+    "file": "CompanyToolsCore/src/v1/ui.js",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/assets/bg_desktop.webp",
+    "unchanged": true
+  },
+  {
+    "file": "InvoicePico/assets/bg_mobile.webp",
+    "unchanged": true
+  }
+]

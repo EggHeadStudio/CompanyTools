@@ -45,14 +45,14 @@ with sync_playwright() as p:
         assert page.locator('[data-form="invoice-payment"]').count()==1,plan
         page.locator('[data-form="invoice-payment"] [name="amount"]').fill('750.00')
         page.locator('[data-form="invoice-payment"] button[type="submit"]').click()
-        page.wait_for_function("document.querySelector('.invoice-payment-card')?.innerText.includes('Paid invoices')")
+        page.wait_for_function("document.querySelector('.invoice-payment-card [data-effective-status-key=Paid]')?.innerText==='Paid' && document.querySelector('[data-doc-field=status]')?.value==='paid'")
         assert '€0.00' in page.locator('.invoice-payment-card').inner_text(),plan
-        page.reload(wait_until='domcontentloaded');page.wait_for_function("document.querySelector('.invoice-payment-card')?.innerText.includes('Paid invoices')")
+        page.reload(wait_until='domcontentloaded');page.wait_for_function("document.querySelector('.invoice-payment-card [data-effective-status-key=Paid]')?.innerText==='Paid' && document.querySelector('[data-doc-field=status]')?.value==='paid'")
         # Return the first 500 payment with an immutable reversal event.
         page.locator('[data-action="reverse-payment"]').first.click()
         page.locator('[data-form="payment-reversal"] [name="reason"]').fill('Returned by the customer')
         page.locator('[data-form="payment-reversal"] button[type="submit"]').click()
-        page.wait_for_function("document.querySelector('.invoice-payment-card')?.innerText.includes('Partially paid invoices')")
+        page.wait_for_function("document.querySelector('.invoice-payment-card [data-effective-status-key=\"Partially paid\"]')?.innerText==='Partially paid' && document.querySelector('[data-doc-field=status]')?.value==='partiallyPaid'")
         assert '€500.00' in page.locator('.invoice-payment-card').inner_text(),plan
         # Two competing 300 payments: IndexedDB transaction serialization must permit exactly one.
         concurrency=page.evaluate("""async(invoiceId)=>{const db=await import('./src/db.js'),model=await import('./src/model.js'),workspaceId=localStorage.getItem('invoicepico_active'),amountMinorUnits=30000,payload=n=>({operationId:'race-'+n,id:'race-entry-'+n,amountMinorUnits,currency:'EUR',paymentDate:'2026-12-10',method:'bankTransfer'});const results=await Promise.allSettled([db.recordInvoicePayment(workspaceId,invoiceId,payload('a')),db.recordInvoicePayment(workspaceId,invoiceId,payload('b'))]);const workspace=await db.readWorkspace(workspaceId),invoice=workspace.documents.find(item=>item.id===invoiceId),summary=model.calculateInvoicePaymentSummary(invoice,workspace.paymentLedger,workspaceId);return {successes:results.filter(x=>x.status==='fulfilled').length,failures:results.filter(x=>x.status==='rejected').length,summary,events:workspace.paymentLedger.filter(x=>x.invoiceId===invoiceId).length}}""",invoice_id)
