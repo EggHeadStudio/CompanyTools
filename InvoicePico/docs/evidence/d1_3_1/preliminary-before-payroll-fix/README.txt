@@ -1,0 +1,1 @@
+Preliminary attempts only, superseded by subsequent viewed PDF label/spacing corrections. Interrupted or runtime-invalidated matrix results are not final acceptance. Retained failures include obsolete display-label expectations; no detector was disabled.

@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "baselineWholeFileSha256": "0f8739160d0548f4da374c8595676d6a3d9d9b7eb82ab591bd30012e542f6530",
+  "finalWholeFileSha256": "0b16fa6c8060242e5866c59fae5e5a57129fd9c6bfd58ca6b9f982dd100a94ef",
+  "exactParagraphReplacements": [
+    {
+      "before": "<p>Paid invoices · last seven months · ${h(ws.org.currency)}</p>",
+      "after": "<p data-i18n-key=\"Recorded payments · last seven months · {currency}\" data-i18n-param-currency=\"${h(ws.org.currency)}\">${h(t('Recorded payments · last seven months · {currency}',interfaceLanguage,{currency:ws.org.currency}))}</p>"
+    },
+    {
+      "before": "<p>Currently exploring the <strong>${h(t(PLANS[ws.plan].label,interfaceLanguage))}</strong> demo level. No trial, purchase price, payment, renewal or subscription is available. Switching below changes local demo features only.</p>",
+      "after": "<p data-i18n-key=\"Current demo plan: {plan}. No subscription trial, purchase price, payment, renewal or subscription is available. Switching below changes local demo features only.\" data-i18n-param-plan=\"${h(t(PLANS[ws.plan].label,interfaceLanguage))}\" data-i18n-param-plan-key=\"${h(PLANS[ws.plan].label)}\">${h(t(\"Current demo plan: {plan}. No subscription trial, purchase price, payment, renewal or subscription is available. Switching below changes local demo features only.\",interfaceLanguage,{plan:t(PLANS[ws.plan].label,interfaceLanguage)}))}</p>"
+    }
+  ],
+  "exactContextReplacements": {
+    "<label>${h(t('Save as recurring template',interfaceLanguage))}</label><select name=\"sourceDocumentInfo\" disabled><option value=\"\" data-i18n-option=\"Create\">${h(t('Create',interfaceLanguage))}</option>": "<label>${txSpan('Invoice')}</label><select name=\"sourceDocumentInfo\" disabled><option value=\"\" data-i18n-option=\"Not specified\">${h(t('Not specified',interfaceLanguage))}</option>",
+    "<span class=\"chip\"><span data-no-i18n>${h(PLANS[ws.plan].label)}</span>": "<span class=\"chip\"><span data-i18n-key=\"${h(PLANS[ws.plan].label)}\">${h(t(PLANS[ws.plan].label,interfaceLanguage))}</span>",
+    "<a class=\"btn btn-secondary\" data-no-i18n href=\"#/app/doc/${h(doc.sourceInvoiceId)}\">${h(t('Original invoice reference',interfaceLanguage))} ? ${h(doc.sourceInvoiceNumber||'')}</a>": "<a class=\"btn btn-secondary\" href=\"#/app/doc/${h(doc.sourceInvoiceId)}\">${txSpan('Original invoice reference')}: <span data-no-i18n>${h(doc.sourceInvoiceNumber||'')}</span></a>",
+    "<a class=\"btn btn-secondary\" href=\"#/app/doc/${h(doc.sourceQuoteId)}\">${h(t('From quote',interfaceLanguage))} ? ${h(doc.sourceQuoteNumber||'')}</a>": "<a class=\"btn btn-secondary\" href=\"#/app/doc/${h(doc.sourceQuoteId)}\">${txSpan('From quote')}: <span data-no-i18n>${h(doc.sourceQuoteNumber||'')}</span></a>",
+    "<div class=\"table-sub payment-state\">${h(t(doc.status==='draft'?'Draft':'Credit note',interfaceLanguage))} ? ${txSpan('Applied credit')}: ${h(formatCurrencyMinorUnits(summary.appliedMinorUnits,doc.currency,ws.settings.locale||'en-GB'))}${original?` ? ${h(t('Original invoice reference',interfaceLanguage))} ${h(original.number)}`:''}</div>": "<div class=\"table-sub payment-state\">${txSpan(doc.status==='draft'?'Draft':'Credit note')} · ${txSpan('Applied credit')}: <span data-no-i18n>${h(formatCurrencyMinorUnits(summary.appliedMinorUnits,doc.currency,ws.settings.locale||'en-GB'))}</span>${original?` · ${txSpan('Original invoice reference')}: <span data-no-i18n>${h(original.number)}</span>`:''}</div>",
+    "<strong><span>${h(t(name,interfaceLanguage))}</span> <span>${h(t('test workspace',interfaceLanguage))}</span></strong>": "<strong><span>${h(t(name,interfaceLanguage))}</span> · <span>${h(t('test workspace',interfaceLanguage))}</span></strong>"
+  },
+  "inlineFinancialLogicUnchanged": true
+}

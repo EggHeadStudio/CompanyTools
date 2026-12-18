@@ -40,7 +40,7 @@ for result in results:
     assert result['number'] in all_text,(result['count'],'document number missing')
     assert 'TOTAL DUE' in all_text or 'TOTAL' in all_text,(result['count'],'document total missing')
     assert all(f'Page {index+1} of {pdf.page_count}' in text for index,text in enumerate(pages)),(result['count'],'footer page numbers missing')
-    assert 'Finnish bank barcode' in pages[0] and 'Virtual payment code' in pages[0],(result['count'],'payment code labels not on page one')
+    assert 'Finnish bank barcode' in pages[0] and 'Virtual bank barcode' in pages[0],(result['count'],'payment code labels not on page one')
     assert all(sum(1 for row in rows if row in text)>0 for text in pages),(result['count'],'blank invoice continuation page')
     counts_by_page=[sum(text.count(row) for row in rows) for text in pages]
     print(f"{result['count']} lines: {pdf.page_count} pages; line distribution {counts_by_page}; searchable rows once; total/footer present; payment codes page 1")

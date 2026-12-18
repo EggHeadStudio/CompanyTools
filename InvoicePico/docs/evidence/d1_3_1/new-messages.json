@@ -1,0 +1,58 @@
+{
+  "Current demo plan: {plan}. No subscription trial, purchase price, payment, renewal or subscription is available. Switching below changes local demo features only.": {
+    "en": "Current demo plan: {plan}. No subscription trial, purchase price, payment, renewal or subscription is available. Switching below changes local demo features only.",
+    "fi": "Nykyinen demotaso: {plan}. Tilausten kokeilujaksoa, ostohintoja, maksamista, tilausten uusimista tai varsinaisia tilauksia ei ole käytössä. Alla tehtävä vaihto muuttaa vain paikallisen demon ominaisuuksia.",
+    "et": "Praegune demopakett: {plan}. Tellimuse prooviperioodi, ostuhinda, maksmist, uuendamist ega tellimust ei pakuta. Allpool paketi vahetamine muudab ainult kohaliku demo funktsioone.",
+    "sv": "Aktuell demonivå: {plan}. Ingen provperiod för abonnemang, inget inköpspris, ingen betalning, förnyelse eller prenumeration är tillgänglig. Ett byte nedan ändrar endast funktionerna i den lokala demon.",
+    "nb": "Gjeldende demonivå: {plan}. Prøveperiode for abonnement, kjøpspris, betaling, fornyelse og abonnement er ikke tilgjengelig. Et bytte nedenfor endrer bare funksjonene i den lokale demoen.",
+    "da": "Aktuelt demoniveau: {plan}. Prøveperiode for abonnement, købspris, betaling, fornyelse og abonnement er ikke tilgængelige. Et skift nedenfor ændrer kun funktionerne i den lokale demo.",
+    "de": "Aktuelle Demo-Stufe: {plan}. Es sind weder eine Abonnement-Testphase noch ein Kaufpreis, eine Zahlung, Verlängerung oder ein Abonnement verfügbar. Ein Wechsel unten ändert nur die Funktionen der lokalen Demo.",
+    "es": "Plan de demostración actual: {plan}. No se ofrecen períodos de prueba de suscripción, precios de compra, pagos, renovaciones ni suscripciones. Cambiar de plan a continuación solo modifica las funciones de la demostración local.",
+    "tr": "Geçerli demo planı: {plan}. Abonelik deneme süresi, satın alma fiyatı, ödeme, yenileme veya abonelik sunulmamaktadır. Aşağıdan plan değiştirmek yalnızca yerel demonun özelliklerini değiştirir.",
+    "fr": "Formule de démonstration actuelle : {plan}. Aucun essai d’abonnement, prix d’achat, paiement, renouvellement ou abonnement n’est proposé. Le changement ci-dessous modifie uniquement les fonctions de la démonstration locale.",
+    "it": "Piano demo attuale: {plan}. Non sono disponibili periodi di prova dell’abbonamento, prezzi di acquisto, pagamenti, rinnovi o abbonamenti. Il cambio qui sotto modifica solo le funzionalità della demo locale.",
+    "nl": "Huidig demoniveau: {plan}. Er zijn geen proefperiode voor een abonnement, aankoopprijs, betaling, verlenging of abonnement beschikbaar. Hieronder wisselen wijzigt alleen de functies van de lokale demo.",
+    "pl": "Bieżący plan demonstracyjny: {plan}. Okres próbny subskrypcji, cena zakupu, płatności, odnowienia i subskrypcje nie są dostępne. Zmiana poniżej dotyczy tylko funkcji lokalnej wersji demonstracyjnej.",
+    "pt-PT": "Plano de demonstração atual: {plan}. Não estão disponíveis períodos de teste de subscrição, preços de compra, pagamentos, renovações ou subscrições. A alteração abaixo afeta apenas as funcionalidades da demonstração local.",
+    "pt-BR": "Plano de demonstração atual: {plan}. Não há período de teste de assinatura, preço de compra, pagamento, renovação ou assinatura disponível. A troca abaixo altera apenas os recursos da demonstração local.",
+    "uk": "Поточний демонстраційний план: {plan}. Пробний період передплати, ціна придбання, оплата, поновлення та передплата недоступні. Зміна плану нижче впливає лише на функції локальної демонстрації.",
+    "cs": "Aktuální ukázkový tarif: {plan}. Zkušební období předplatného, kupní cena, platba, obnovení ani předplatné nejsou k dispozici. Změna níže upraví pouze funkce místní ukázky.",
+    "sk": "Aktuálny ukážkový program: {plan}. Skúšobné obdobie predplatného, kúpna cena, platba, obnovenie ani predplatné nie sú k dispozícii. Zmena nižšie upraví iba funkcie miestnej ukážky.",
+    "hu": "Jelenlegi demócsomag: {plan}. Előfizetési próbaidőszak, vételár, fizetés, megújítás és előfizetés nem érhető el. Az alábbi váltás csak a helyi demó funkcióit módosítja.",
+    "ro": "Plan demonstrativ actual: {plan}. Nu sunt disponibile perioade de probă pentru abonament, prețuri de achiziție, plăți, reînnoiri sau abonamente. Schimbarea de mai jos modifică doar funcțiile demonstrației locale.",
+    "el": "Τρέχον πρόγραμμα επίδειξης: {plan}. Δεν διατίθενται δοκιμαστική περίοδος συνδρομής, τιμή αγοράς, πληρωμή, ανανέωση ή συνδρομή. Η παρακάτω αλλαγή τροποποιεί μόνο τις λειτουργίες της τοπικής επίδειξης.",
+    "lt": "Dabartinis demonstracinis planas: {plan}. Prenumeratos bandomasis laikotarpis, pirkimo kaina, mokėjimas, pratęsimas ir prenumerata nepasiekiami. Pakeitimas toliau keičia tik vietinės demonstracijos funkcijas.",
+    "lv": "Pašreizējais demonstrācijas plāns: {plan}. Abonementa izmēģinājuma periods, pirkuma cena, maksājums, atjaunošana un abonements nav pieejami. Tālāk veiktā maiņa ietekmē tikai vietējās demonstrācijas funkcijas."
+  },
+  "EMPLOYER": {
+    "en":"EMPLOYER", "fi":"TYÖNANTAJA", "et":"TÖÖANDJA", "sv":"ARBETSGIVARE", "nb":"ARBEIDSGIVER", "da":"ARBEJDSGIVER", "de":"ARBEITGEBER", "es":"EMPLEADOR", "tr":"İŞVEREN", "fr":"EMPLOYEUR", "it":"DATORE DI LAVORO", "nl":"WERKGEVER", "pl":"PRACODAWCA", "pt-PT":"ENTIDADE EMPREGADORA", "pt-BR":"EMPREGADOR", "uk":"РОБОТОДАВЕЦЬ", "cs":"ZAMĚSTNAVATEL", "sk":"ZAMESTNÁVATEĽ", "hu":"MUNKÁLTATÓ", "ro":"ANGAJATOR", "el":"ΕΡΓΟΔΟΤΗΣ", "lt":"DARBDAVYS", "lv":"DARBA DEVĒJS"
+  },
+  "Pay period": {
+    "en":"Pay period", "fi":"Palkkakausi", "et":"Palgaperiood", "sv":"Löneperiod", "nb":"Lønnsperiode", "da":"Lønperiode", "de":"Abrechnungszeitraum", "es":"Período salarial", "tr":"Ücret dönemi", "fr":"Période de paie", "it":"Periodo di paga", "nl":"Loonperiode", "pl":"Okres rozliczeniowy", "pt-PT":"Período de remuneração", "pt-BR":"Período de pagamento", "uk":"Розрахунковий період", "cs":"Výplatní období", "sk":"Výplatné obdobie", "hu":"Béridőszak", "ro":"Perioada de salarizare", "el":"Περίοδος μισθοδοσίας", "lt":"Darbo užmokesčio laikotarpis", "lv":"Algas periods"
+  },
+  "Recorded payments · last seven months · {currency}": {
+    "en": "Recorded payments · last seven months · {currency}",
+    "fi": "Kirjatut maksut · viimeiset seitsemän kuukautta · {currency}",
+    "et": "Registreeritud maksed · viimased seitse kuud · {currency}",
+    "sv": "Registrerade betalningar · de senaste sju månaderna · {currency}",
+    "nb": "Registrerte betalinger · de siste sju månedene · {currency}",
+    "da": "Registrerede betalinger · de seneste syv måneder · {currency}",
+    "de": "Erfasste Zahlungen · letzte sieben Monate · {currency}",
+    "es": "Pagos registrados · últimos siete meses · {currency}",
+    "tr": "Kaydedilen ödemeler · son yedi ay · {currency}",
+    "fr": "Paiements enregistrés · sept derniers mois · {currency}",
+    "it": "Pagamenti registrati · ultimi sette mesi · {currency}",
+    "nl": "Geregistreerde betalingen · afgelopen zeven maanden · {currency}",
+    "pl": "Zarejestrowane płatności · ostatnie siedem miesięcy · {currency}",
+    "pt-PT": "Pagamentos registados · últimos sete meses · {currency}",
+    "pt-BR": "Pagamentos registrados · últimos sete meses · {currency}",
+    "uk": "Зареєстровані платежі · останні сім місяців · {currency}",
+    "cs": "Zaznamenané platby · posledních sedm měsíců · {currency}",
+    "sk": "Zaznamenané platby · posledných sedem mesiacov · {currency}",
+    "hu": "Rögzített befizetések · az elmúlt hét hónap · {currency}",
+    "ro": "Plăți înregistrate · ultimele șapte luni · {currency}",
+    "el": "Καταγεγραμμένες πληρωμές · τελευταίοι επτά μήνες · {currency}",
+    "lt": "Užregistruoti mokėjimai · pastarieji septyni mėnesiai · {currency}",
+    "lv": "Reģistrētie maksājumi · pēdējie septiņi mēneši · {currency}"
+  }
+}

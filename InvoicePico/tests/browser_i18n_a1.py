@@ -133,7 +133,7 @@ with sync_playwright() as p:
         language_control=page.locator("[data-interface-language]").first
         assert language_control.get_attribute("aria-label") == tr("Interface language", locale)
         assert language_control.get_attribute("title") == tr("Interface language", locale)
-        card_label = tr("Entrepreneur", locale) + " " + tr("test workspace", locale)
+        card_label = tr("Entrepreneur", locale) + " · " + tr("test workspace", locale)
         assert page.locator('[data-action="open-demo"][data-plan="entrepreneur"] strong').inner_text().strip() == card_label
         actual = surface_snapshot(page, ".auth-layout")
         baseline = source_surfaces["/signin"]

@@ -1,0 +1,12 @@
+{
+  "reviewerKind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+  "independentProfessionalCertification": false,
+  "context": "Public demo-entry buttons, signin(), every existing tier",
+  "sourceKeysRetained": ["Simple", "Advanced", "Entrepreneur", "test workspace"],
+  "observedFinnish": ["Perus testityötila", "Laaja testityötila", "Yrittäjä testityötila"],
+  "correctedFinnish": ["Perus · testityötila", "Laaja · testityötila", "Yrittäjä · testityötila"],
+  "correctedEnglish": ["Simple · test workspace", "Advanced · test workspace", "Entrepreneur · test workspace"],
+  "decision": "Separate the named product tier from its descriptor with neutral punctuation. Retain the existing translated values, source identities and tier names; avoid forming an uninflected Finnish noun phrase from separate translated fragments.",
+  "implementation": "Exactly one literal separator in the existing button caption; no document data, plan capability, subscription, sign-in or storage behaviour changes.",
+  "regressions": ["Independent exact EN/FI demo-caption assertions in browser_d1_3_1_linguistic_ui.py", "Existing 23-locale demo-card expectations retain their exact label assertion with the reviewed separator", "Complete final-source global responsive matrix"]
+}

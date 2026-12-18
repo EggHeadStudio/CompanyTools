@@ -1,0 +1,1 @@
+Preliminary attempts only. Superseded by the reminder PDF label/spacing correction. The runtime fingerprint deliberately invalidated matrix acceptance. Retained failures include old display-label expectations; no detector was disabled.

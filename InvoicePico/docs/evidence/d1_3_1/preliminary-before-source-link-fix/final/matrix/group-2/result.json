@@ -1,0 +1,25 @@
+{
+  "group": 2,
+  "routes": [
+    "/withdrawal",
+    "/legal/terms",
+    "/legal/billing",
+    "/legal/responsible-computing",
+    "/app/documents",
+    "/app/catalog",
+    "/app/settings",
+    "/app/help",
+    "/app/legal/privacy",
+    "/app/legal/consumer-rights",
+    "/app/legal/company",
+    "/app/doc/quote",
+    "/app/doc/payslip",
+    "/app/scan#review",
+    "/app/doc/invoice#payment-summary",
+    "/app/doc/invoice#payment-validation",
+    "/app/doc/invoice#payment-reversal-modal",
+    "/app/doc/invoice#expanded-sections"
+  ],
+  "exitCode": 0,
+  "seconds": 646.8
+}

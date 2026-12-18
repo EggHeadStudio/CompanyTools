@@ -6,7 +6,9 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];REPO=ROOT.parent;OUT=ROOT/'docs/evidence/d1_2/final/pdf';OUT.mkdir(parents=True,exist_ok=True)
 BASE=os.environ.get('INVOICEPICO_TEST_URL','http://127.0.0.1:8766/InvoicePico/')
 old=subprocess.check_output(['git','show','465a9f9:InvoicePico/src/pdf.js'],cwd=REPO).decode('utf-8').replace('\r\n','\n')
-new=(ROOT/'src/pdf.js').read_text(encoding='utf-8');assert new==old.replace("join(' ? ')","join(' · ')")
+new=(ROOT/'src/pdf.js').read_text(encoding='utf-8');expected=old.replace("join(' ? ')","join(' · ')")
+for before,after in json.loads((ROOT/'docs/evidence/d1_3_1/pdf-presentation-replacements.json').read_text(encoding='utf-8')).items():expected=expected.replace(before,after)
+assert new==expected
 with sync_playwright() as pw:
  b=pw.chromium.launch(headless=True);p=b.new_page();p.goto(BASE,wait_until='networkidle')
  result=p.evaluate(r"""async old=>{

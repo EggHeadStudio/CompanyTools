@@ -48,9 +48,9 @@ with sync_playwright() as p:
   printed=page.evaluate("""async()=>{const {blob,url}=window.__printedPdf,bytes=new Uint8Array(await blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return {url,pdf:btoa(binary)}}""")
   assert printed['url'] in popup_requests,(plan,popup_requests,printed['url'])
   pdf=fitz.open(stream=base64.b64decode(printed['pdf']),filetype='pdf');assert 'INV-C2-1' in ''.join(p.get_text() for p in pdf)
-  assert not any('Popup blocked' in t for t in page.locator('.toast').all_inner_texts())
+  assert not any('Pop-up blocked' in t for t in page.locator('.toast').all_inner_texts())
   if not preview.is_closed():preview.close()
-  page.evaluate('window.__actualOpen=window.open;window.open=()=>null');reveal_control(page.locator('[data-action="print-doc"]')).click();page.wait_for_function("[...document.querySelectorAll('.toast')].some(e=>e.textContent.includes('Popup blocked'))");assert len(popups)==1;page.evaluate('window.open=window.__actualOpen');checks.append({'tier':plan,'printActualBlobPopup':True,'openerIsNull':True,'noFalseBlockedMessage':True,'actualBlockedMessage':True})
+  page.evaluate('window.__actualOpen=window.open;window.open=()=>null');reveal_control(page.locator('[data-action="print-doc"]')).click();page.wait_for_function("[...document.querySelectorAll('.toast')].some(e=>e.textContent.includes('Pop-up blocked'))");assert len(popups)==1;page.evaluate('window.open=window.__actualOpen');checks.append({'tier':plan,'printActualBlobPopup':True,'openerIsNull':True,'noFalseBlockedMessage':True,'actualBlockedMessage':True})
   for route in ['/app/settings','/app/doc/draft','/app/doc/invoice-issued','/app/documents','/app/backups','/app/recurring']:
    go(route)
    for width in WIDTHS:

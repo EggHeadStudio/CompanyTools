@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "baselineCommit": "ed06bb617991cc8bf261d58acda9d3c851192ec2",
+  "shellVersion": "0.9.43",
+  "CoreVersion": "1.0.0",
+  "sourceFingerprint": "final-source.json",
+  "applicationUnitTests": 215,
+  "CoreUnitTests": 19,
+  "browserSuites": 53,
+  "globalMatrixCases": 10672,
+  "globalMatrixStates": 58,
+  "activeValidationLocaleWidthChecks": 184,
+  "catalogKeysPerLocale": 1175,
+  "locales": 23,
+  "reviewDecisions": 2350,
+  "reviewCounts": {
+    "en": {
+      "REVIEWED_UNCHANGED": 1059,
+      "CORRECTED": 112,
+      "ADDED_REVIEWED": 4
+    },
+    "fi": {
+      "REVIEWED_UNCHANGED": 820,
+      "CORRECTED": 351,
+      "ADDED_REVIEWED": 4
+    }
+  },
+  "specialistReviewRecordsPending": 732,
+  "protectedSourcesUnchanged": 27,
+  "exactPdfPresentationFixes": 6,
+  "changedBaselineRuntimeFiles": [
+    "InvoicePico/src/app-config.js",
+    "InvoicePico/src/app.js",
+    "InvoicePico/src/i18n.js",
+    "InvoicePico/src/pdf.js",
+    "InvoicePico/styles.css",
+    "InvoicePico/sw.js",
+    "InvoicePico/package.json"
+  ],
+  "newRuntimeModule": "InvoicePico/src/i18n-d1-3-1.js",
+  "newENFIPdfChecks": 32,
+  "independentENFIUIVisits": 576,
+  "staticArtifactFiles": 99,
+  "commercialResult": "BLOCKED (expected exit 2)",
+  "demoResult": "PASS",
+  "gitDiffCheck": "PASS",
+  "noCommitPushDeploy": true,
+  "independentProfessionalCertification": false,
+  "physicalDevices": "NOT TESTED"
+}

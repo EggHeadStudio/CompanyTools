@@ -1,0 +1,8 @@
+{
+  "line('Applied credits')": "line('Applied credit')",
+  "text(ctx,line('PAYMENT DETAILS'),84,cursor,16,accent,'700');cursor=flow(destination": "text(ctx,line('PAYMENT DETAILS'),84,cursor,16,accent,'700');cursor+=28;cursor=flow(destination",
+  "text(ctx,line('Payment reference'),84,cursor,16,accent,'700');cursor=flow(reminder.paymentReferenceSnapshot.value": "text(ctx,line('Payment reference'),84,cursor,16,accent,'700');cursor+=28;cursor=flow(reminder.paymentReferenceSnapshot.value",
+  "label(doc,'FROM')": "label(doc,doc.kind==='payslip'?'EMPLOYER':'FROM')",
+  "label(doc,'BILL TO')": "label(doc,doc.kind==='payslip'?'EMPLOYEE':'BILL TO')",
+  "${label(doc,'Period start')}: ${date(doc.payPeriodStart)} ? ${date(doc.payPeriodEnd)}": "${label(doc,'Pay period')}: ${date(doc.payPeriodStart)} – ${date(doc.payPeriodEnd)}"
+}

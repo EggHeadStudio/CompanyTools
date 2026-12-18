@@ -1,0 +1,33 @@
+{
+  "range": [1101, 1171],
+  "method": "AI directly read and reviewed every EN/FI value in settings, responsible-computing cards, public demo/billing links, legal navigation and accessibility. Marketing card text is application-owned; named canonical English legal document bodies remain unchanged.",
+  "summary": "Correct literal Finnish plan/storage/legal translations and complete natural sentences. Preserve all local-demo, no-purchase and data-loss limitations. Chart accessibility must describe the actual effective recorded-payment series. Stable source keys and proper branding retained.",
+  "corrections": {
+    "1117:en": ["Documents and customer records are stored in this browser by default.", "Canonical customer terminology for the same entity.", "financial-documents/customer"],
+    "1118:fi": ["SUUNNITELTU KEVYEKSI", "Natural purposeful-design heading rather than an incomplete sentence.", "style/finnish-naturalness"],
+    "1121:fi": ["InvoicePico on suunniteltu asiakirjojen paikalliseen luomiseen. Tässä versiossa laskusi ja asiakastietosi tallennetaan oletusarvoisesti tähän selaimeen. Sovellus ei lähetä niitä InvoicePicon asiakirjapalvelimelle.", "Correct number, developer build jargon, sentence capitalization and upload/download direction.", "storage/local-processing"],
+    "1123:fi": ["Paikallinen tallennus", "Local-first is not ensimmäinen varastointi.", "storage/local-processing"],
+    "1125:fi": ["Ei automaattista laskujen pilviarkistoa", "Remove malformed oletuslaskupilvitarkistoa and name the absent managed archive.", "storage/local-processing"],
+    "1126:fi": ["Sovellus ei luo asiakirjoillesi ylläpidettyä arkistoa.", "Consistent document term and meaning of managed archive.", "storage/local-processing"],
+    "1131:fi": ["InvoicePico ei ylläpidä asiakirjoillesi pilviarkistoa. Vie salatut varmuuskopiot ja palauta ne toisella laitteella.", "Natural wording and missing object restored; maintain no-cloud-archive limitation.", "storage/local-processing"],
+    "1132:fi": ["DEMOTASOJEN ESITTELYT", "Plans are demo tiers, not business plans.", "commercial/demo-tiers"],
+    "1134:fi": ["Vertaa demotasojen ominaisuuksia. Yhtään tilaustasoa ei tällä hetkellä voi ostaa.", "Correct suunnitelma and clearly state no plan is for sale.", "commercial/demo-tiers"],
+    "1135:fi": ["InvoicePico käyttää selaimessa sovellukseen sisältyvää Tesseract-tekstintunnistusta. Tarkista poimitut tiedot ennen niiden tallentamista tai käyttämistä. Kamerakuvia ei lähetetä InvoicePicolle.", "Natural OCR term and action instruction; do not imply an upload.", "ocr/text-recognition"],
+    "1137:fi": ["Demotasot", "Consistent plan/tier terminology.", "commercial/demo-tiers"],
+    "1138:fi": ["Peruuttaminen ja irtisanominen", "Withdrawal is a consumer cancellation right, not withdrawal of money; distinguish termination.", "legal/withdrawal-vs-cancellation"],
+    "1139:fi": ["Tuen ja tietosuojan yhteystiedot (vielä avoinna)", "Do not imply a contact is waiting or invent actual contact details.", "commercial/merchant-identity"],
+    "1140:fi": ["Oikeudelliset tiedot", "Legal is a navigation category, not an adjective declaring lawful operation.", "legal/navigation"],
+    "1141:fi": ["Toimintatapamme", "Concise natural navigation heading.", "style/finnish-naturalness"],
+    "1146:fi": ["SUUNNITELTU SELKEÄÄN TYÖSKENTELYYN", "Consistent with the sentence-case source variant without an approval implication.", "style/finnish-naturalness"],
+    "1147:fi": ["Valitse yksi kolmesta erillisestä paikallisesta testityötilasta.", "Independent workspaces are separate, not self-governing.", "commercial/demo-tiers"],
+    "1149:fi": ["Demotasojen esittelyt eivät ole myyntitarjouksia.", "Correct literal plan and offer-for-sale wording.", "commercial/demo-tiers"],
+    "1150:fi": ["vain demo, ei ostohintaa", "Match the explicit absence of a purchase price.", "commercial/demo-tiers"],
+    "1155:fi": ["Yrityksesi arki selkeämmäksi.", "Natural product tagline rather than simplifying the company itself.", "style/finnish-naturalness"],
+    "1157:en": ["Recorded payments over the last seven months", "The chart includes effective partial and full recorded payments, not invoice face values.", "payments/cash-chart"],
+    "1157:fi": ["Kirjatut maksut viimeisten seitsemän kuukauden ajalta", "Match the unchanged cash-by-payment-date calculation.", "payments/cash-chart"],
+    "1158:fi": ["Yrityksesi", "Consistent studio/workspace navigation vocabulary, not physical studio premises.", "accessibility/navigation"],
+    "1166:en": ["Customer", "Use one term for the same client/customer entity.", "financial-documents/customer"]
+  },
+  "specialistKeys": [1112,1116,1117,1120,1121,1123,1124,1125,1126,1127,1128,1130,1131,1132,1134,1135,1137,1138,1139,1140,1142,1143,1144,1145,1149,1150,1157,1159],
+  "specialistReason": "AI-assisted linguistic engineering review is complete for these entries. Independent privacy, legal, accounting, commercial-claim and banking approval remains pending; canonical contract bodies are not rewritten."
+}

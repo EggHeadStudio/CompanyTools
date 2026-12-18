@@ -1,0 +1,1 @@
+Stopped only verified matrix controller 47776 and its three coverage workers before strengthening the active-validation-state assertion. Runtime unchanged. Earlier interrupted matrix is not final acceptance.

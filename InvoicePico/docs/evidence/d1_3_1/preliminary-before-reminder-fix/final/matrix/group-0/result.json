@@ -1,0 +1,26 @@
+{
+  "group": 0,
+  "routes": [
+    "/",
+    "/privacy",
+    "/legal/privacy",
+    "/legal/consumer-rights",
+    "/legal/company",
+    "/app/recurring",
+    "/app/scan",
+    "/app/more",
+    "/app/legal",
+    "/app/legal/data-backups",
+    "/app/legal/cookies-storage",
+    "/app/recurring#new-template-modal",
+    "/app/doc/receipt",
+    "/app/clients#new-client-modal",
+    "/app/backups#verified-review",
+    "/app/doc/credit#credit-summary",
+    "/app/doc/invoice#credit-note-modal",
+    "/app/settings#storage-failure",
+    "/app/doc/invoice#new-client-modal"
+  ],
+  "exitCode": 0,
+  "seconds": 589.1
+}

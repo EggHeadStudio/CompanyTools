@@ -1,0 +1,24 @@
+{
+  "range": [1, 100],
+  "method": "AI-assisted contextual review of every English and Finnish row in this range, read directly from the actual merged lookup, with PDF label and OCR party-role source inspection. Not an automated semantic approval or independent native certification.",
+  "summary": "Navigation, manual lifecycle and calculated payment states, document headings/totals, payment terms, payroll labels, legal navigation, OCR party selection and signature controls. Preserve owner-approved Paid/Overdue wording. Distinguish document notes from additional information and cancellation from applying reviewed OCR changes. Quote is retained as a concise, internationally understood UI label; quotation is the glossary's expanded concept.",
+  "corrections": {
+    "0004:en": ["Language & region", "Sentence case for a settings section; retain the stable source key.", "style/sentence-case"],
+    "0014:fi": ["Aloitus", "Koti is a literal house/home translation; Aloitus identifies the application start view naturally.", "navigation/home"],
+    "0050:fi": ["TARJOUS YHTEENSÄ", "The genitive TARJOUKSEN followed by YHTEENSÄ is ungrammatical for a document total.", "financial-documents/quotation"],
+    "0052:fi": ["MAKSUEHDOT", "The document section contains payment terms, which can include more than a payment period.", "invoicing/payment-terms"],
+    "0054:fi": ["HUOMAUTUKSET", "Keep Notes distinct from the separate Additional information field.", "invoicing/notes"],
+    "0060:fi": ["Työntekijän tunnus", "Unify the document's staff identifier with the application term; never imply a national personal identity number.", "payroll/employee-id"],
+    "0063:fi": ["PALKKAERÄ", "Use the correct Finnish compound for a payroll component, without implying statutory payroll calculation.", "payroll/pay-component"],
+    "0066:fi": ["Käsin laadittu palkkalaskelma", "Natural Finnish for a manually prepared statement; retain the manual limitation.", "payroll/manual-template"],
+    "0070:fi": ["Lakiasiat ja tietosuoja", "A legal-information navigation label covers legal matters rather than an unspecified singular law.", "legal/navigation"],
+    "0073:fi": ["Tietosi ja vastuu varmuuskopioinnista", "The navigation heading must retain the source's explicit backup-responsibility concept.", "storage/backup-responsibility"],
+    "0080:en": ["Customer / invoice recipient", "OCR party selection identifies a party, not an address field or the literal From/Bill to heading.", "ocr/party-role"],
+    "0080:fi": ["Asiakas / laskun vastaanottaja", "Bill to identifies the invoice recipient in this party selector, not a billing address.", "ocr/party-role"],
+    "0081:en": ["Supplier / seller", "Parallel role nouns are clearer than a noun followed by the heading From.", "ocr/party-role"],
+    "0081:fi": ["Toimittaja / myyjä", "Sentence case and parallel party-role nouns.", "ocr/party-role"],
+    "0087:fi": ["Peruuta muuttamatta tietoja", "Peruuttamatta muutoksia reverses the action's meaning. This cancels OCR application and leaves existing data unchanged.", "actions/cancel-without-applying"]
+  },
+  "specialistKeys": [25, 33, 45, 46, 47, 58, 59, 66, 70, 71, 72, 73, 74, 75, 76, 77, 90],
+  "specialistReason": "Linguistic decision recorded; payroll/tax identifiers, legal-document headings and signature/privacy/responsibility scope need qualified approval for an actual commercial use. Canonical contract bodies remain unchanged."
+}

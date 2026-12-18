@@ -22,6 +22,10 @@ NATURAL_IDENTICAL_PAIRS = {("da", "Version"), ("de", "Version"), ("fr", "Version
 # Correct country names exposed by newly live-translated payment-profile options.
 # This remains limited to the exact locale/name pairs; expected labels are still checked.
 NATURAL_IDENTICAL_PAIRS.update({('da','Finland'),('nb','Finland'),('nl','Finland'),('sv','Finland'),('es','Estonia'),('it','Estonia'),('pl','Estonia'),('ro','Estonia')})
+# The new complete billing paragraph translates its plan-name parameter too.
+# Entrepreneur is the actual French term as well as this existing tier name.
+# Keep the exact DOM target checks; this is one justified locale/key pair.
+NATURAL_IDENTICAL_PAIRS.add(('fr','Entrepreneur'))
 NATURAL_IDENTICAL = {
     "InvoicePico", "EggHeadStudio", "GitHub Pages", "Stripe", "Firebase", "Cloudflare",
     "IndexedDB", "PBKDF2-SHA256", "AES-256-GCM", "iCloud Drive, OneDrive or Google Drive",
@@ -72,7 +76,7 @@ def snapshot(page, root):
 def check_localized(page, rows, root, locale, where, untranslated):
     actual = snapshot(page, root)
     expected = page.evaluate("""async ({rows,locale})=>{
-      const m=await import('./src/i18n.js');
+      const m=await import('./tests/reviewed_i18n_lookup.mjs');
       return rows.map(r=>{
         if(r[0]==='key'){const params=Object.fromEntries(Object.entries(r[4]||{}).map(([name,value])=>[name,value&&typeof value==='object'&&value.key?m.t(value.key,locale):value]));if(r[2]!==null)params.count=r[2];return ['key',r[1],r[2],m.t(r[1],locale,params),r[4]||{}]}
         if(r[0]==='attr')return ['attr',r[1],m.t(r[2],locale)];
@@ -88,12 +92,12 @@ def check_localized(page, rows, root, locale, where, untranslated):
     assert not differences, f"{where}/{locale}: rendered text mismatch: {differences[:6]}"
     if locale != "en":
         unresolved = page.evaluate("""async ({rows,locale,allowed,naturalPairs})=>{
-          const m=await import('./src/i18n.js'),bad=[];
+          const m=await import('./tests/reviewed_i18n_lookup.mjs'),bad=[];
           for(const r of rows){
             if(r[0]==='country-option')continue;
             const key=r[0]==='key'||r[0]==='option'?r[1]:r[0]==='attr'?r[2]:r[1];
             if(!allowed.includes(key)&&!(naturalPairs.includes(locale+'|'+key))&&m.t(key,locale)===key)bad.push(key);
-            if(r[0]==='key')for(const value of Object.values(r[4]||{}))if(value&&typeof value==='object'&&value.key&&m.t(value.key,locale)===value.key)bad.push(value.key);
+            if(r[0]==='key')for(const value of Object.values(r[4]||{}))if(value&&typeof value==='object'&&value.key&&!naturalPairs.includes(locale+'|'+value.key)&&m.t(value.key,locale)===value.key)bad.push(value.key);
           }
           return [...new Set(bad)];
         }""", {"rows": rows, "locale": locale, "allowed": list(NATURAL_IDENTICAL), "naturalPairs": [l+"|"+k for l,k in NATURAL_IDENTICAL_PAIRS]})
@@ -121,7 +125,7 @@ with sync_playwright() as playwright:
     page.wait_for_function("location.hash.startsWith('#/app/')")
     page.wait_for_selector("main#page-content")
     reveal_control(page.locator("[data-interface-language]").first).select_option("en")
-    assert page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.LANGUAGES.map(x=>x.code)}") == LOCALES
+    assert page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.LANGUAGES.map(x=>x.code)}") == LOCALES
 
     # Actual screen text and accessible names are checked in every supported locale.
     source_by_route = {}
@@ -174,12 +178,12 @@ with sync_playwright() as playwright:
         assert page.locator('[data-preview-canvas="settings"]').get_attribute("aria-label") == preview_before, f"Document preview language/content changed in {locale}"
     reveal_control(page.locator("[data-interface-language]").first).select_option("en")
     reveal_control(page.locator('#settings-form [name="name"]')).fill("")
-    invalid_notice=page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Company name is required.','en')}")
+    invalid_notice=page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Company name is required.','en')}")
     reveal_control(page.locator('#settings-form button[type="submit"]')).click()
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected",arg=invalid_notice)
     assert page.locator('#settings-form [name="name"]').input_value()=="", "Invalid form changed the unsaved company name"
     reveal_control(page.locator('#settings-form [name="name"]')).fill("A3.2 Synthetic Studio")
-    save_notice=page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Workspace and document settings saved. Issued documents keep their captured details.','en')}")
+    save_notice=page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Workspace and document settings saved. Issued documents keep their captured details.','en')}")
     reveal_control(page.locator('#settings-form button[type="submit"]')).click()
     page.wait_for_function("expected=>document.querySelector('.toast span')?.textContent.trim()===expected",arg=save_notice)
     assert "A3.2 Synthetic Studio" in page.locator("#settings-form [name=name]").input_value()
@@ -212,7 +216,7 @@ with sync_playwright() as playwright:
     reveal_control(page.locator("[data-interface-language]").first).select_option("fi")
     reveal_control(page.locator("#backup-file")).set_input_files({"name": "synthetic-a32.ipbackup", "mimeType": "application/json", "buffer": backup_contents.encode("utf-8")})
     reveal_control(page.locator("#backup-import-password")).fill("Synthetic-only-a32-passphrase")
-    restore_notice = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Backup restored and reread. Existing workspaces were not changed.','fi')}")
+    restore_notice = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Backup restored and reread. Existing workspaces were not changed.','fi')}")
     reveal_control(page.locator('[data-form="backup-import"] button[type="submit"]')).click()
     page.wait_for_selector('[data-action="confirm-backup-restore"]')
     if page.locator('#backup-review-ack').count():reveal_control(page.locator('#backup-review-ack')).check()
@@ -231,7 +235,7 @@ with sync_playwright() as playwright:
     wait_for_control(page,'[data-action="delete-workspace"]')
     for locale in LOCALES:
         reveal_control(page.locator("[data-interface-language]").first).select_option(locale)
-        expected = page.evaluate("async l=>{const m=await import('./src/i18n.js');return m.t('Delete this workspace and every document in it from this device? This cannot be undone.',l)}", locale)
+        expected = page.evaluate("async l=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Delete this workspace and every document in it from this device? This cannot be undone.',l)}", locale)
         messages = []
         page.once("dialog", lambda dialog, messages=messages: (messages.append(dialog.message), dialog.dismiss()))
         reveal_control(page.locator('[data-action="delete-workspace"]')).click()

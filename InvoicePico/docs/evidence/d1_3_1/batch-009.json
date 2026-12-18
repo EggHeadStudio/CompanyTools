@@ -1,0 +1,30 @@
+{
+  "range": [801, 900],
+  "method": "AI directly read and reviewed every EN/FI pair for credit allocations, reminder documents, recurrence controls, navigation and storage. Existing financial distinctions and manually reported delivery semantics retained.",
+  "summary": "Credit is not a cash refund; reminders remain fee-free local documents; recurring templates create drafts without automatic delivery. Names, periods and date policies use concise professional Finnish. Existing correct financial balances and labels accepted unchanged.",
+  "corrections": {
+    "0802:en": ["Credited line items", "Credit lines can represent services as well as products.", "financial-documents/line-item"],
+    "0802:fi": ["Hyvitettävät laskurivit", "The credit creation/review section includes services and draft lines, not only already credited products.", "financial-documents/line-item"],
+    "0804:en": ["Quantity to credit", "Match the credit creation form's editable quantity and Finnish action meaning.", "financial-documents/credit-note"],
+    "0812:fi": ["Kumoa hyvityksen kohdistus", "Use the same reversal verb as payment-entry reversals, distinct from cancelling the source invoice.", "payments/credit-allocation"],
+    "0813:fi": ["Hyvityksen kohdistus kumottu.", "Consistent reversal verb.", "payments/credit-allocation"],
+    "0822:fi": ["Kumoa kohdistus", "Consistent reversal verb and concise action.", "payments/credit-allocation"],
+    "0823:fi": ["Vahvistettu lasku säilyy ennallaan. Maksunpalautusta tai rahasuoritusta ei kirjata.", "Cash means received funds here, not only physical cash; no refund/received payment is recorded.", "payments/credit-vs-payment"],
+    "0825:fi": ["Alkuperäisen laskun rivikuvauksia, hintoja, alennuksia ja verokantoja ei voi muuttaa.", "Invoice lines include services, not just products.", "financial-documents/line-item"],
+    "0829:fi": ["Vahvistettuja hyvityslaskuja tai hyvityslaskuja, joilla on kohdistushistoriaa, ei voi poistaa.", "Issued is vahvistettu, not approved by an authority; both protected categories are credit notes.", "financial-documents/issued-snapshot"],
+    "0830:fi": ["Vahvistettu hyvityslasku säilyy ennallaan.", "Consistent finalisation term without approval claim.", "financial-documents/issued-snapshot"],
+    "0845:fi": ["Valinnainen lisätieto", "An optional note need not be a warning.", "payments/payment-note"],
+    "0848:fi": ["Peruuta muistutus", "Consistent cancellation button vocabulary.", "style/finnish-actions"],
+    "0870:en": ["Payment term in days from issue date", "Specify the numeric day offset rather than an awkward due-days fragment.", "payments/payment-terms"],
+    "0870:fi": ["Maksuaika päivinä laskun päiväyksestä", "Grammatical numeric payment-term label.", "payments/payment-terms"],
+    "0872:fi": ["Keskeytä laskujen luonti", "The template is paused, not physically interrupted; specify the effect.", "recurrence/manual-generation"],
+    "0873:fi": ["Jatka laskujen luontia", "Natural action paired with pausing, without claiming automated background delivery.", "recurrence/manual-generation"],
+    "0877:fi": ["Toistuvat laskut säilyvät luonnoksina, kunnes vahvistat ne itse.", "Issuing is not verified delivery.", "financial-documents/issued-snapshot"],
+    "0881:fi": ["Laskuluonnos luotu. Sitä ei ole vahvistettu eikä lähetetty.", "Natural lifecycle order; preserve both explicit limitations.", "financial-documents/issued-snapshot"],
+    "0889:en": ["29 February handling", "Name the date policy without jargon; British date order.", "recurrence/calendar-policy"],
+    "0889:fi": ["Helmikuun 29. päivän käsittely", "The setting specifies handling in non-leap years, not the date itself.", "recurrence/calendar-policy"],
+    "0895:fi": ["Muokkaus", "Natural navigation breadcrumb rather than an awkward tool noun.", "accessibility/navigation"]
+  },
+  "specialistKeys": [801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,817,818,819,821,822,823,824,825,827,828,829,830,831,839,840,850,851,852,853,854,857,860,870,877,878,881,888,889,900],
+  "specialistReason": "Engineering linguistic review retains the actual credit/payment/reminder/recurrence model. Accounting presentation, legal effect of credit notes/reminders, statutory payment terms and storage guarantees remain subject to independent qualified approval."
+}

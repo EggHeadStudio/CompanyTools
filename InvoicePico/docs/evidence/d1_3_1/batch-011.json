@@ -1,0 +1,31 @@
+{
+  "range": [1001, 1100],
+  "method": "AI directly read and reviewed every EN/FI value in public marketing, privacy explanations, sign-in/demo selection, dashboard and chart captions. Actual app chart source inspected: values sum effective recorded cash payments by payment date, not total turnover or only fully paid invoices. OCR source confirms bundled Tesseract support.",
+  "summary": "Proper names in landing examples remain unchanged; ordinary example descriptions are application-owned copy. Privacy and inactive subscriptions retain limitations. Chart wording must accurately describe recorded receipts without changing any financial calculation.",
+  "corrections": {
+    "1011:fi": ["Ammattimaiset laskut minuuteissa.", "Natural concise marketing Finnish rather than an awkward literal comparison.", "style/finnish-naturalness"],
+    "1015:en": ["Invoices and customer data stay on your device.", "Use customer consistently for the same saved-contact entity.", "financial-documents/customer"],
+    "1020:fi": ["Harkitut työkalut toimivat saumattomasti yhdessä. Kaikki löytyy sieltä, mistä pitääkin.", "Restore the required relative-clause comma.", "style/finnish-naturalness"],
+    "1022:fi": ["Muokattavat laskurivit, alennukset, ALV-kannat ja maksuehdot sekä välitön PDF-vienti.", "Payment terms are broader than the number of days allowed for payment.", "payments/payment-terms"],
+    "1023:en": ["Documents, organised", "Consistent British English spelling.", "style/british-english"],
+    "1025:en": ["Customers & services", "Use one term for saved customers throughout the product.", "financial-documents/customer"],
+    "1028:fi": ["Valokuvaa käyntikortti tai käytä laitteesi Liveteksti-toimintoa tietojen tarkistamiseen ja uudelleenkäyttöön.", "Use Apple's established Finnish feature name; retain optional device support.", "ocr/text-recognition"],
+    "1030:fi": ["InvoicePico ei ylläpidä yritysasiakirjojen pilviarkistoa. Vie salattuja varmuuskopioita ja palauta ne toisella laitteella.", "Match the scoped document-archive statement rather than claiming that no information ever reaches any server.", "storage/local-processing"],
+    "1035:en": ["Explore what each demo level includes. Production subscriptions remain unavailable until the required release checks are complete.", "Do not promise activation merely after an unspecified validation event.", "commercial/release-prerequisites"],
+    "1035:fi": ["Tutustu demossa eri tasojen sisältöön. Varsinaiset tilaukset eivät ole käytössä ennen vaadittujen julkaisutarkistusten valmistumista.", "Avoid vague developer validointi and unconditional activation promise.", "commercial/release-prerequisites"],
+    "1050:en": ["Text-recognition support depends on the browser and device. InvoicePico includes local OCR; you can also paste copied text or enter details manually. Camera image handling does not require an upload to InvoicePico.", "The old TextDetector-only claim predates the bundled OCR engine; update the explanation without changing that engine.", "ocr/text-recognition"],
+    "1050:fi": ["Tekstintunnistuksen tuki riippuu selaimesta ja laitteesta. InvoicePico sisältää paikallisen tekstintunnistuksen. Voit myös liittää kopioitua tekstiä tai syöttää tiedot itse. Kamerakuvaa ei tarvitse lähettää InvoicePicolle.", "Correct the obsolete claim that other browsers can only use manual entry.", "ocr/text-recognition"],
+    "1055:fi": ["Salatut varmuuskopiot", "The context is encrypted backup exports, not all document exports.", "storage/encrypted-backup"],
+    "1056:en": ["Your .ipbackup is encrypted on your device with the password you choose.", "The software cannot guarantee who else knows a user-selected password.", "storage/backup-password"],
+    "1056:fi": ["Laite salaa .ipbackup-varmuuskopion valitsemallasi salasanalla.", "Do not assert that only the user knows their chosen password.", "storage/backup-password"],
+    "1058:fi": ["Laitteen oma tekstintunnistus ei edellytä kuvan lähettämistä palvelimelle, kun toiminto on käytettävissä.", "Retain the availability qualification and precise does-not-require meaning.", "ocr/text-recognition"],
+    "1063:fi": ["Suunniteltu selkeään työskentelyyn", "Natural product heading without implying certification or guaranteed trust.", "style/finnish-naturalness"],
+    "1086:en": ["Total of paid invoices", "Clearer wording for the legacy invoice-total label; actual dashboard uses recorded-payment data separately.", "payments/payment-vs-invoice-total"],
+    "1090:en": ["Recorded payments overview", "The chart sums manually recorded incoming payments, not accounting revenue.", "payments/cash-chart"],
+    "1090:fi": ["Kirjattujen maksujen yhteenveto", "Liikevaihto is not the chart's recorded-cash metric.", "payments/cash-chart"],
+    "1091:en": ["Recorded payments · last seven months · EUR", "Include partial payments rather than claiming only fully paid invoices; keep stable legacy key.", "payments/cash-chart"],
+    "1091:fi": ["Kirjatut maksut · viimeiset seitsemän kuukautta · EUR", "Match the actual cash chart; a new parameterized source is required for the selected currency.", "payments/cash-chart"]
+  },
+  "specialistKeys": [1014,1015,1017,1028,1030,1035,1036,1037,1039,1043,1044,1046,1048,1050,1052,1053,1054,1056,1058,1060,1065,1068,1069,1071,1073,1075,1079,1085,1086,1087,1090,1091,1097],
+  "specialistReason": "Public privacy, product availability and financial presentation receive AI-assisted contextual wording review. Independent legal/commercial/accounting suitability and device-specific guarantees remain unapproved. No canonical contract body or feature capability changed."
+}

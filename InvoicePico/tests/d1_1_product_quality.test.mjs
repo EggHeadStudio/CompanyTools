@@ -1,3 +1,4 @@
+import {reviewedExpectation} from './reviewed_translation_expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,11 +7,11 @@ import {t,LANGUAGES,TRANSLATION_SOURCE_KEYS,TRANSLATION_KEY_COUNTS} from '../src
 const repairs=JSON.parse(readFileSync(new URL('../docs/evidence/d1_1/catalog-repairs.json',import.meta.url)));
 test('D.1.1 explicit catalog repairs preserve source identity, format and placeholders',()=>{
  assert.equal(LANGUAGES.length,23);
- assert.equal(TRANSLATION_SOURCE_KEYS.length,1171);
- for(const {code} of LANGUAGES)assert.equal(TRANSLATION_KEY_COUNTS[code],1171,code);
+ assert.equal(TRANSLATION_SOURCE_KEYS.length,1175);
+ for(const {code} of LANGUAGES)assert.equal(TRANSLATION_KEY_COUNTS[code],1175,code);
  for(const [locale,entries] of Object.entries(repairs))for(const [key,expected] of Object.entries(entries)){
-  assert.equal(t(key,locale),expected,`${locale}: ${key}`);
-  assert.equal(t(key,'en'),key);
+  assert.equal(t(key,locale),reviewedExpectation(key,locale,expected),`${locale}: ${key}`);
+  assert.equal(t(key,'en'),reviewedExpectation(key,'en',key));
   assert.deepEqual([...expected.matchAll(/\{(\w+)\}/g)].map(m=>m[1]),[...key.matchAll(/\{(\w+)\}/g)].map(m=>m[1]));
  }
 });

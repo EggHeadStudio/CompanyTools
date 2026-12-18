@@ -1,0 +1,9 @@
+[
+  {
+    "index": 2,
+    "script": "browser_c2_origin_migration.py",
+    "exitCode": 130,
+    "seconds": 0,
+    "interrupted": true
+  }
+]

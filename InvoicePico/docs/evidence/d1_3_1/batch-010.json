@@ -1,0 +1,28 @@
+{
+  "range": [901, 1000],
+  "method": "AI directly read and reviewed every EN/FI value in browser storage, backup verification/restore, recovery, recurrence and public hero/navigation. Checks distinguish estimates, browser confirmations, encrypted-file authentication and external guarantees.",
+  "summary": "Browser storage is not an external backup and a verified encrypted file is not independent legal/accounting certification. Translation preserves all safety warnings and unchanged cryptographic/restore operations. Public claims remain local-demo claims rather than paid subscription activation.",
+  "corrections": {
+    "0906:en": ["Storage used at this website address (approx.)", "Explain origin usage without unexplained developer terminology.", "storage/origin"],
+    "0906:fi": ["Tämän verkko-osoitteen tallennustilan käyttö (arvio)", "A browser origin is not simply a domain and the metric concerns storage.", "storage/origin"],
+    "0907:en": ["Estimated storage quota at this website address", "Explain which storage quota is estimated.", "storage/origin"],
+    "0907:fi": ["Tämän verkko-osoitteen arvioitu tallennuskiintiö", "Distinguish quota from generic domain usage.", "storage/origin"],
+    "0919:fi": ["Tarkista tallennettujen tietueiden väliset yhteydet.", "These are record relationships, not clickable web links.", "storage/integrity"],
+    "0921:en": ["Last completed local save", "Use the UI save term rather than low-level write.", "storage/save-confirmation"],
+    "0921:fi": ["Viimeisin valmistunut paikallinen tallennus", "Use the normal Finnish save term.", "storage/save-confirmation"],
+    "0930:en": ["Completed saves are confirmed by the browser; they are not external backups.", "Clear safety warning without storage-engine jargon.", "storage/save-confirmation"],
+    "0930:fi": ["Valmistuneet tallennukset ovat selaimen vahvistamia. Ne eivät ole ulkoisia varmuuskopioita.", "Clear grammatical plural and concrete save term; preserve warning.", "storage/save-confirmation"],
+    "0943:fi": ["Tiedosto läpäisi tarkistuksen", "Natural result message.", "storage/backup-validation"],
+    "0944:en": ["Encrypted-file authentication and supported format checked.", "Authentication is of the encrypted file, not a signed-in identity.", "storage/backup-validation"],
+    "0944:fi": ["Salauksen eheys ja tuettu tiedostomuoto tarkistettu.", "Avoid implying user-identity verification in a local encrypted-file check.", "storage/backup-validation"],
+    "0945:fi": ["Tietuerakenne ja taloudellisten tietojen väliset yhteydet tarkistettu.", "Use the record-relationship term consistently.", "storage/integrity"],
+    "0951:fi": ["Varmuuskopion tiedot ovat virheelliset tai vioittuneet.", "Natural data-corruption terminology and complete error sentence.", "storage/backup-validation"],
+    "0954:fi": ["Taloudellisissa tietueissa tai niiden välisissä yhteyksissä on virheitä.", "Financial relationships are connections between records, not social relationships.", "storage/integrity"],
+    "0971:fi": ["Tallentamattomia lomaketietoja ei sisällytetä. Jatketaanko muistissa olevalla työtilalla?", "Unsubmitted local fields are not unsent network requests; state the actual omission.", "storage/session-recovery"],
+    "0974:fi": ["Luo uudelleenkäytettävä laskutusaikataulu ja tarkista jokainen luonnos ennen sen vahvistamista.", "Finalisation is not automatic sending.", "financial-documents/issued-snapshot"],
+    "0976:fi": ["Kumottu hyvityksen kohdistus", "Consistent credit-allocation reversal terminology.", "payments/credit-allocation"],
+    "0996:fi": ["Tiedot tallennetaan paikallisesti", "Explain the storage model without implying permanence or cross-browser sharing.", "storage/local-processing"]
+  },
+  "specialistKeys": [900,901,908,918,928,929,930,944,945,946,947,948,954,955,958,963,964,966,967,968,971,974,977,981,983,992,995,996],
+  "specialistReason": "Storage, encryption, commercial and financial limitations retain their engineering meaning. Legal sufficiency of user notices, external backup guarantees and financial validation scope still require independent specialist review."
+}

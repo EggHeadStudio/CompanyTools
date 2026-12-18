@@ -2,9 +2,17 @@
 
 **Status reviewed:** 18 December 2026
 
-**Current translation catalog:** 1,171 source keys in each of 23 locales after D.1.2 (three new section headings /69 translations; 1,168 after the focused invoice/payment UX correction) (1,167 after D.1.1; 1,166 after C.4; 1,161 after C.2/C.3; 1,124 after C.1; 993 after B.4.2; 931 after B.4.1; 897 at the B.3.3.2 checkpoint; 866 at B.3.2; 838 at B.3.1; 812 after B.2.2; 787 after B.2.1; 767 after B.1; 747 at A.4). Counts are reported from the merged source catalog, not inferred by adding historical per-batch estimates.
+**Current translation catalog:** 1,175 source keys in each of 23 locales after D.1.3.1 (four new sources /92 values; 1,171 after D.1.2). Counts are reported from the actual merged catalog.
 
-## Current status-selector clarification — 0.9.42
+## Current D.1.3.1 closure — 0.9.43
+
+**Scoped English/Finnish linguistic engineering acceptance COMPLETE; commercial activation BLOCKED.** All 1,175 keys in each selected locale have explicit AI-assisted contextual decisions: **2,350 reviews**, **112 EN /351 FI existing corrections**, **1,879 unchanged accepted values**, and **eight new EN/FI source reviews**. Other 21 original dictionaries retain every existing value and receive only four necessary new sources. Qualified native/legal/accounting/bank approval is not claimed; 732 sensitive locale records retain a pending specialist flag.
+
+Final-source **215 app /19 Core tests**, both syntax gates, **53 browser suites**, **58×23×8 =10,672** current matrix cases, **184 active validation checks**, and **32 new EN/FI PDFs** pass. Status selector remains manual Draft/Sent/Cancelled, with green calculated Paid and correct Overdue/credit/cash behaviour. Backup v1/v2, conflicts/recovery, Core harness, real 0.9.42→0.9.43 offline/cache update and safe static artifact pass. Financial/storage/bank/OCR/signature/legal/Core sources are preserved; the PDF file has six exact documented label/heading/date-separator presentation fixes. Responsive credit-dialog, public demo-card and linked-document button defects are corrected narrowly.
+
+[Release report](RELEASE_CLOSURE_D_1_3_1_REPORT.md), [complete review](evidence/d1_3_1/translation-review.json), [final attestation](evidence/d1_3_1/final/acceptance.json), [glossary](INVOICEPICO_TERMINOLOGY_GLOSSARY.md), [style guide](LOCALIZATION_STYLE_GUIDE.md), [review workflow](D_1_3_LOCALIZATION_REVIEW_PROCESS.md), [specialist register](D_1_3_1_LEGAL_WORDING_REGISTER.md). Physical devices and independent professional certification remain outside this acceptance. No next locale batch, D.1.4 work, commit, push or deployment.
+
+## Retained status-selector clarification — 0.9.42
 
 The owner's later clarification is implemented: manual Draft/Sent/Cancelled only; calculated Paid/Overdue/partial/credit states use a separate colored badge. Duplicate lifecycle badges and the Payment Tracking subtitle are removed. Financial resolver, ledgers, snapshots, database, backups, PDF and Core are unchanged from D.1.2. **209 app /19 Core tests, both syntax gates, 10 targeted browser suites, 78 status cases in six tier/device contexts, all 23 locales/eight widths, and four light/dark visual checks PASS.** The full 50-suite/10,120-case run below belongs to 0.9.41; it was not rerun as a global matrix for this narrow clarification. Commercial launch remains BLOCKED; no commit/push/deploy.
 

@@ -166,13 +166,17 @@ with sync_playwright() as p:
     # D.1.1: actual financial dialogs were absent from the previous global matrix.
     financial_dialogs={
         '/app/doc/invoice#payment-modal':('open-payment','invoice-payment'),
+        '/app/doc/invoice#payment-validation':('open-payment','invoice-payment'),
         '/app/doc/invoice#credit-note-modal':('create-credit-note','create-credit-note'),
         '/app/doc/invoice#reminder-modal':('create-payment-reminder','payment-reminder'),
         '/app/doc/invoice#payment-reversal-modal':('reverse-payment','payment-reversal'),
     }
     for name,(action,form) in financial_dialogs.items():
         go('/app/doc/invoice-issued');reveal_control(page.locator(f'[data-action="{action}"]').first).click()
-        page.wait_for_selector(f'[data-form="{form}"]');add(name)
+        page.wait_for_selector(f'[data-form="{form}"]')
+        if name.endswith('#payment-validation'):
+            reveal_control(page.locator('[data-form="invoice-payment"] [name="amount"]')).fill('0');reveal_control(page.locator('[data-form="invoice-payment"] button[type="submit"]')).click();page.wait_for_selector('.toast')
+        add(name)
         reveal_control(page.locator('[data-action="close-modal"]')).click()
     go('/app/settings');page.evaluate("async()=>(await import('./src/storage-health.js')).storageFailure(new DOMException('Synthetic quota failure','QuotaExceededError'))");add('/app/settings#storage-failure')
 
@@ -185,6 +189,9 @@ with sync_playwright() as p:
         for section in page.locator('details[data-ux-section]').all():
             if not section.evaluate('e=>e.open'):
                 reveal_control(section.locator(':scope > summary')).click()
+    def expand_document_actions():
+        for menu in page.locator('details.document-actions-menu').all():
+            if not menu.evaluate('e=>e.open'):reveal_control(menu.locator(':scope > summary')).click()
     def compact_sections(company=False):
         # A previous expanded-state visit must not turn a compact-state audit
         # into another expanded audit through the user's retained UI preference.
@@ -197,6 +204,9 @@ with sync_playwright() as p:
     go_hash(invoice_hash);expand_sections();add('/app/doc/invoice#expanded-sections')
     go_hash(invoice_hash);reveal_control(page.locator('[data-action="editor-new-client"]')).click();page.wait_for_selector('[data-form="client"]');add('/app/doc/invoice#new-client-modal');reveal_control(page.locator('[data-action="close-modal"]')).click()
     reveal_control(page.locator('[data-action="editor-company"]')).click();page.wait_for_selector('[data-form="company-profile"]');add('/app/doc/invoice#company-profile-modal');reveal_control(page.locator('[data-action="close-modal"]')).click()
+    # Application-owned source-link captions must not be hidden as user data.
+    for kind in ['credit','converted']:
+        go('/app/doc/'+kind);page.wait_for_selector('.editor-form');expand_document_actions();add('/app/doc/'+kind+'#document-actions')
     # Optional orchestration discovery only. Acceptance still runs every discovered
     # state through this same unchanged locale/width/detection loop in disjoint groups.
     if os.environ.get('INVOICEPICO_I18N_ROUTE_LIST'):
@@ -204,6 +214,7 @@ with sync_playwright() as p:
         context.close();browser.close();raise SystemExit(0)
     untranslated={}; untranslated_attributes={}; untranslated_options={}; option_checks=0; layout_collisions=[]; overflow=[]; screenshot_paths=[]
     storage_failure_restorations=0
+    active_validation_checks=0
     def restore_state(route):
         global storage_failure_restorations
         if page.locator('#modal-root .modal').count():
@@ -214,6 +225,7 @@ with sync_playwright() as p:
         if route.endswith('#expanded-sections'):expand_sections()
         elif route.startswith('/app/settings'):compact_sections(company=True)
         elif route.startswith('/app/doc/'):compact_sections()
+        if route.endswith('#document-actions'):expand_document_actions()
         if route.endswith('#new-client-modal') and route.startswith('/app/doc/'):
             reveal_control(page.locator('[data-action="editor-new-client"]')).click();page.wait_for_selector('[data-form="client"]')
         if route.endswith('#company-profile-modal'):
@@ -229,6 +241,8 @@ with sync_playwright() as p:
         if route in financial_dialogs:
             action,form=financial_dialogs[route]
             reveal_control(page.locator(f'[data-action="{action}"]').first).click();page.wait_for_selector(f'[data-form="{form}"]')
+            if route.endswith('#payment-validation'):
+                reveal_control(page.locator('[data-form="invoice-payment"] [name="amount"]')).fill('0');reveal_control(page.locator('[data-form="invoice-payment"] button[type="submit"]')).click();page.wait_for_selector('.toast')
         if route.startswith('/app/doc/') and not page.locator('.editor-form').count():
             kind=route.split('/')[-1]
             go('/app/documents')
@@ -258,8 +272,17 @@ with sync_playwright() as p:
             else: page.evaluate("async()=>{const m=await import('./src/i18n.js');m.translateDom(document.body,'en')}")
             english_nodes=visible_text(); english_attrs=visible_attributes()
             for locale in catalog['locales']:
+                # Recreate the transient error before every locale. The toast's
+                # ordinary expiry must not turn a validation-state visit into
+                # an unvalidated payment form under slow/shared machine load.
+                if route.endswith('#payment-validation'):
+                    reveal_control(page.locator('[data-form="invoice-payment"] [name="amount"]')).fill('0');reveal_control(page.locator('[data-form="invoice-payment"] button[type="submit"]')).click();page.wait_for_selector('.toast')
                 if selector.count(): reveal_control(selector).select_option(locale)
                 else: page.evaluate("async (code)=>{const m=await import('./src/i18n.js');m.translateDom(document.body,code)}",locale)
+                if route.endswith('#payment-validation'):
+                    expected_error=page.evaluate("async locale=>(await import('./src/i18n.js')).t('Payment amount must be greater than zero.',locale)",locale)
+                    assert page.locator('.toast').inner_text().strip()==expected_error,(locale,width,'active validation message')
+                    active_validation_checks+=1
                 translated_nodes=visible_text(); translated_attrs=visible_attributes()
                 # Native select options have no visible text-node rectangles. Check their
                 # explicit source keys separately, including disabled visible selectors.
@@ -305,6 +328,7 @@ with sync_playwright() as p:
     report=OUT/'I18N_SOURCE_AUDIT.json' if os.environ.get('INVOICEPICO_I18N_OUTPUT') else OUT.parent/'I18N_SOURCE_AUDIT.json'
     result['layoutCollisions']=layout_collisions
     result['corruptCatalogValues']=catalog['encodingFindings']
+    result['activeValidationLocaleWidthChecks']=active_validation_checks
     result['optionTranslationChecks']=option_checks
     result['untranslatedOptionsByScreenAndLocale']=untranslated_options
     result['activeStorageFailureRestorations']=storage_failure_restorations

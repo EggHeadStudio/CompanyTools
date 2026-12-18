@@ -1,0 +1,29 @@
+{
+  "baselineCommit": "ed06bb617991cc8bf261d58acda9d3c851192ec2",
+  "staticHttpCache": "public, max-age=3600; content-based ETags",
+  "freshRuntimeAssets": true,
+  "httpVersions": [
+    "0.9.42",
+    "0.9.43"
+  ],
+  "oldRuntime": {
+    "version": "0.9.42",
+    "keys": 1171
+  },
+  "newRuntime": {
+    "version": "0.9.43",
+    "keys": 1175
+  },
+  "offlineUpdate": "network-unavailable",
+  "oldCacheRetainsWorkingAppOffline": true,
+  "newReleaseActivates": true,
+  "oldCacheRemoved": true,
+  "exactDatabaseRetained": true,
+  "existingV2FileReadable": true,
+  "coreOffline": "1.0.0",
+  "reviewedTranslationsOffline": {
+    "customer": "Customers",
+    "storage": "Paikallinen tallennus",
+    "chart": "Kirjatut maksut \u00b7 viimeiset seitsem\u00e4n kuukautta \u00b7 USD"
+  }
+}

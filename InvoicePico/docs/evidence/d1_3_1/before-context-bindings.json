@@ -1,0 +1,20 @@
+[
+  {
+    "document": "credit",
+    "href": "#/app/doc/invoice-issued",
+    "english": "Original invoice number ? INV-C2-1",
+    "afterFinnishSwitch": "Original invoice number ? INV-C2-1",
+    "skippedAsUserData": true
+  },
+  {
+    "document": "converted",
+    "href": "#/app/doc/quote",
+    "english": "From quote ? QTE-C2-1",
+    "afterFinnishSwitch": "From quote ? QTE-C2-1",
+    "skippedAsUserData": false
+  },
+  {
+    "settingsPlanBadge": "Entrepreneur\n·\nPaikallinen esikatselu",
+    "locale": "fi"
+  }
+]

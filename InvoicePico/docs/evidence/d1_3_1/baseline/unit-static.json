@@ -1,0 +1,18 @@
+[
+  {
+    "gate": "app-unit",
+    "exitCode": 0
+  },
+  {
+    "gate": "core-unit",
+    "exitCode": 0
+  },
+  {
+    "gate": "app-syntax",
+    "exitCode": 0
+  },
+  {
+    "gate": "core-syntax",
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "range": [701, 800],
+  "method": "AI directly read and semantically reviewed every EN/FI value in quote lifecycle, payments, reversals, document layouts and preview accessibility. Financial action meaning checked against the existing local-ledger model; no financial behaviour changed.",
+  "summary": "Quote acceptance remains a local unverified note; lifecycle finalisation is distinct from delivery. Payment amounts, dates and currency messages preserve their meaning and placeholders. Existing Paid/Maksettu and Overdue/Myöhässä captions remain unchanged; invoice-list plural headings are not effective-status captions.",
+  "corrections": {
+    "0702:fi": ["EPC-QR-koodi on valmis ja näkyy laskun ensimmäisellä sivulla.", "Correct Finnish compound.", "payments/sepa-qr"],
+    "0721:fi": ["Maksun lisätieto tai tapahtumaviite", "Distinguish a recorded transaction reference from the invoice payment reference.", "payments/transaction-reference"],
+    "0729:fi": ["Merkitäänkö tarjous vahvistetuksi? InvoicePico ei lähetä sitä sähköpostilla tai muulla tavalla.", "The transition freezes the quote, not simply tagging it for future sending; preserve explicit absence of delivery.", "financial-documents/issued-snapshot"],
+    "0732:fi": ["Vahvistetun tarjouksen tiedot on lukittu. Monista tarjous, jos haluat tehdä siitä uuden version.", "Issued does not prove delivery, and duplication creates a revision rather than unlocking the original.", "financial-documents/issued-snapshot"],
+    "0749:fi": ["Vastaanotettu summa", "Professional payment-receipt wording.", "payments/received-amount"],
+    "0751:fi": ["Maksun lisätieto", "A freely entered note need not be a warning or objection.", "payments/payment-note"],
+    "0755:fi": ["Kirjataanko maksu, jonka summa on {amount}?", "Avoid the missing Finnish genitive after a formatted currency placeholder.", "payments/received-amount"],
+    "0761:fi": ["Vahvista lasku ennen maksun kirjaamista.", "The required application transition is finalisation, not independently verified sending.", "financial-documents/issued-snapshot"],
+    "0763:en": ["Enter a valid payment date.", "Real date is vague; specify valid calendar input.", "payments/payment-date"],
+    "0763:fi": ["Anna kelvollinen maksupäivä.", "Name the actual field rather than an unspecified right calendar day.", "payments/payment-date"],
+    "0765:en": ["Reverse recorded payment", "Make clear that the local record is reversed, not bank funds.", "payments/reversal"],
+    "0765:fi": ["Kumoa maksukirjaus", "Distinguish bookkeeping correction from cancelling or refunding a bank payment.", "payments/reversal"],
+    "0766:fi": ["Maksukirjauksen kumoamisen syy", "Clarify which record is being reversed.", "payments/reversal"],
+    "0767:fi": ["Anna syy maksukirjauksen kumoamiselle.", "Distinguish local entry reversal from actual transfer reversal.", "payments/reversal"],
+    "0768:fi": ["Kumotaanko tämä maksukirjaus? Toimintoa ei voi perua.", "Keep irreversible record operation warning without implying a bank reversal.", "payments/reversal"],
+    "0769:fi": ["Maksukirjaus kumottu.", "Do not imply that actual funds were returned.", "payments/reversal"],
+    "0771:fi": ["Maksukirjauksen kumoaminen: {amount}", "Explicit ledger entry and natural placeholder position.", "payments/reversal"],
+    "0772:fi": ["Tämä maksukirjaus on jo kumottu.", "Use the same precise record term.", "payments/reversal"],
+    "0780:fi": ["Kumoa kaikki maksukirjaukset ennen laskun peruuttamista.", "Existing guard requires recorded-payment reversals, not a claim about refunds.", "payments/reversal"],
+    "0785:en": ["Workspace defaults apply to new documents. Drafts keep their own changes, and issued documents keep their saved appearance.", "Use ordinary language for per-document overrides.", "documents/visibility"],
+    "0785:fi": ["Työtilan oletukset koskevat uusia asiakirjoja. Luonnokset säilyttävät asiakirjakohtaiset muutoksensa ja vahvistetut asiakirjat tallennetun ulkoasunsa.", "Retain defaults/snapshots independence without implying delivery.", "documents/visibility"],
+    "0787:fi": ["Viranomaisen varmennuslinkki tai -teksti", "Consistent verification term; a manually entered link is not approved by the app.", "legal/regulatory-verification"]
+  },
+  "specialistKeys": [707,709,710,722,724,729,730,731,732,735,752,755,760,761,762,765,766,767,768,769,771,772,777,780,781,783,785,786,787,788],
+  "specialistReason": "Linguistic changes preserve existing local lifecycle and payment-ledger operations. Legal effect of issue/acceptance, bookkeeping suitability, authority verification and bank settlement still require qualified external approval."
+}

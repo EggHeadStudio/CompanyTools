@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix='d1-published-') as temp:
                     page.add_init_script("""for(const key of ['commercialReleaseApproved','invoicepico_paid','invoicepico_subscription','invoicepico_entitlement','productionReady'])localStorage.setItem(key,JSON.stringify({approved:true,paid:true,plan:'entrepreneur',status:'active'}));""")
                     page.goto(base,wait_until='domcontentloaded');reveal_control(page.locator('[data-interface-language]')).select_option('en');page.evaluate("location.hash='#/signin'");reveal_control(page.locator(f'[data-action="open-demo"][data-plan="{plan}"]')).click();page.wait_for_url('**/#/app/dashboard');page.wait_for_selector('main#page-content')
                     safe=state(page);assert safe=={'commercial':'BLOCKED','channel':'DEMO','approved':False,'billing':{'enabled':False,'apiBase':'','firebaseEnabled':False},'denied':2},safe
-                    page.evaluate("location.hash='#/app/billing'");page.wait_for_selector('.billing-banner');assert page.locator('.billing-banner').inner_text().find('No trial, purchase price, payment, renewal or subscription is available.')>=0
+                    page.evaluate("location.hash='#/app/billing'");page.wait_for_selector('.billing-banner');assert page.locator('.billing-banner').inner_text().find('No subscription trial, purchase price, payment, renewal or subscription is available.')>=0
                     assert page.locator('button[disabled]').count()>=2
                     for target in ['entrepreneur','simple','advanced',plan]:
                         reveal_control(page.locator(f'[data-action="switch-demo-plan"][data-plan="{target}"]')).click();assert state(page)['commercial']=='BLOCKED'

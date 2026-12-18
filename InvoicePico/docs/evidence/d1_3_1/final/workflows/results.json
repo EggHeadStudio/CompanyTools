@@ -1,0 +1,1394 @@
+[
+  {
+    "tier": "simple",
+    "touch": false,
+    "workflows": [
+      {
+        "name": "A — blank workspace to first PDF without a catalog",
+        "interactions": 17,
+        "routeChanges": 1,
+        "modalOpenings": 2,
+        "nativeConfirmations": 0,
+        "seconds": 3.233,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/dashboard",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "editor-company"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "name"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "address"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "postalCode"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "city"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "email"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "country"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "Tallenna yrityksen tiedot"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "editor-new-client"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "name"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "Tallenna yhteystieto"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "description"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "price"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "quantity"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "B — existing customer/catalog to PDF, historical seven-action scope",
+        "interactions": 6,
+        "routeChanges": 2,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 1.473,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "Asiakirjat1"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": ""
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "Syötä asiakkaan tiedotCustomer Ää"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "Lisää tuoterekisteristä…Catalog service Ää"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "C — issue and collect the outstanding invoice",
+        "interactions": 7,
+        "routeChanges": 2,
+        "modalOpenings": 1,
+        "nativeConfirmations": 1,
+        "seconds": 1.487,
+        "events": [
+          {
+            "kind": "edit",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "dueDate"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "status"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "open-payment"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "LaskuINV-2026-0002AsiakasCustomer Ää\n Avoin saldo125,50 €\n Vastaanotettu summaKäytä laskun valuuttaa"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "Tarkista maksu"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": "Asiakirjat2"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "INV-2026-0002"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/ad1fdeb1-0025-4f3f-973f-b7e615ba6911",
+            "control": ""
+          }
+        ]
+      },
+      {
+        "name": "D — independent German document in Finnish UI",
+        "interactions": 3,
+        "routeChanges": 0,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.812,
+        "events": [
+          {
+            "kind": "select",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "documentLanguage"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "E — visible essential navigation",
+        "interactions": 7,
+        "routeChanges": 7,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 1.038,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/4aedc292-804e-4449-98ef-5785701b31c0",
+            "control": "Tuotteet ja palvelut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/catalog",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/catalog",
+            "control": "Toistuvat laskut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/recurring",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/recurring",
+            "control": "Skannaa ja tuo"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/scan",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/scan",
+            "control": "Asetukset"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/settings",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/settings",
+            "control": "Varmuuskopiot"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/backups",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/backups",
+            "control": "Tilaukset ja laskutus"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/billing",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/billing",
+            "control": "Ohje ja tietosuoja"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/help",
+            "control": ""
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "timingLimit": "Automation elapsed time under shared machine load; no controlled speedup claim"
+  },
+  {
+    "tier": "advanced",
+    "touch": false,
+    "workflows": [
+      {
+        "name": "A — blank workspace to first PDF without a catalog",
+        "interactions": 17,
+        "routeChanges": 1,
+        "modalOpenings": 2,
+        "nativeConfirmations": 0,
+        "seconds": 2.608,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/dashboard",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "editor-company"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "name"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "address"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "postalCode"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "city"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "email"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "country"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "Tallenna yrityksen tiedot"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "editor-new-client"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "name"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "Tallenna yhteystieto"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "description"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "price"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "quantity"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "B — existing customer/catalog to PDF, historical seven-action scope",
+        "interactions": 6,
+        "routeChanges": 2,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 1.032,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "Asiakirjat1"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": ""
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "Syötä asiakkaan tiedotCustomer Ää"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "Lisää tuoterekisteristä…Catalog service Ää"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "C — issue and collect the outstanding invoice",
+        "interactions": 7,
+        "routeChanges": 2,
+        "modalOpenings": 1,
+        "nativeConfirmations": 1,
+        "seconds": 1.118,
+        "events": [
+          {
+            "kind": "edit",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "dueDate"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "status"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "open-payment"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "LaskuINV-2026-0002AsiakasCustomer Ää\n Avoin saldo125,50 €\n Vastaanotettu summaKäytä laskun valuuttaa"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "Tarkista maksu"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": "Asiakirjat2"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "INV-2026-0002"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/edf3dd34-3054-4b10-83d7-e6fa3d531bf4",
+            "control": ""
+          }
+        ]
+      },
+      {
+        "name": "D — independent German document in Finnish UI",
+        "interactions": 3,
+        "routeChanges": 0,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.413,
+        "events": [
+          {
+            "kind": "select",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "documentLanguage"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "E — visible essential navigation",
+        "interactions": 7,
+        "routeChanges": 7,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.794,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/0fe53e1e-b10a-4edf-a2ba-7d851c44c98a",
+            "control": "Tuotteet ja palvelut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/catalog",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/catalog",
+            "control": "Toistuvat laskut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/recurring",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/recurring",
+            "control": "Skannaa ja tuo"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/scan",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/scan",
+            "control": "Asetukset"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/settings",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/settings",
+            "control": "Varmuuskopiot"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/backups",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/backups",
+            "control": "Tilaukset ja laskutus"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/billing",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/billing",
+            "control": "Ohje ja tietosuoja"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/help",
+            "control": ""
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "timingLimit": "Automation elapsed time under shared machine load; no controlled speedup claim"
+  },
+  {
+    "tier": "entrepreneur",
+    "touch": false,
+    "workflows": [
+      {
+        "name": "A — blank workspace to first PDF without a catalog",
+        "interactions": 17,
+        "routeChanges": 1,
+        "modalOpenings": 2,
+        "nativeConfirmations": 0,
+        "seconds": 2.415,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/dashboard",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "editor-company"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "name"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "address"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "postalCode"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "city"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "email"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "country"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "Tallenna yrityksen tiedot"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "editor-new-client"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "name"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "Tallenna yhteystieto"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "description"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "price"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "quantity"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "B — existing customer/catalog to PDF, historical seven-action scope",
+        "interactions": 6,
+        "routeChanges": 2,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.91,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "Asiakirjat1"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": ""
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "Syötä asiakkaan tiedotCustomer Ää"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "Lisää tuoterekisteristä…Catalog service Ää"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "C — issue and collect the outstanding invoice",
+        "interactions": 7,
+        "routeChanges": 2,
+        "modalOpenings": 1,
+        "nativeConfirmations": 1,
+        "seconds": 1.329,
+        "events": [
+          {
+            "kind": "edit",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "dueDate"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "status"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "open-payment"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "LaskuINV-2026-0002AsiakasCustomer Ää\n Avoin saldo125,50 €\n Vastaanotettu summaKäytä laskun valuuttaa"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "Tarkista maksu"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": "Asiakirjat2"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "INV-2026-0002"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/c43ec660-6a7d-4fee-b32f-4be06d5e6aa2",
+            "control": ""
+          }
+        ]
+      },
+      {
+        "name": "D — independent German document in Finnish UI",
+        "interactions": 3,
+        "routeChanges": 0,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.672,
+        "events": [
+          {
+            "kind": "select",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "documentLanguage"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "E — visible essential navigation",
+        "interactions": 7,
+        "routeChanges": 7,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.672,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/119dfbf2-c124-4c18-93bc-9ee475280fab",
+            "control": "Tuotteet ja palvelut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/catalog",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/catalog",
+            "control": "Toistuvat laskut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/recurring",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/recurring",
+            "control": "Skannaa ja tuo"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/scan",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/scan",
+            "control": "Asetukset"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/settings",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/settings",
+            "control": "Varmuuskopiot"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/backups",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/backups",
+            "control": "Tilaukset ja laskutus"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/billing",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/billing",
+            "control": "Ohje ja tietosuoja"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/help",
+            "control": ""
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "timingLimit": "Automation elapsed time under shared machine load; no controlled speedup claim"
+  },
+  {
+    "tier": "entrepreneur",
+    "touch": true,
+    "workflows": [
+      {
+        "name": "A — blank workspace to first PDF without a catalog",
+        "interactions": 17,
+        "routeChanges": 1,
+        "modalOpenings": 2,
+        "nativeConfirmations": 0,
+        "seconds": 2.335,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/dashboard",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "editor-company"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "name"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "address"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "postalCode"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "city"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "email"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "country"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "Tallenna yrityksen tiedot"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "editor-new-client"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "ref: <Node>"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "name"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "Tallenna yhteystieto"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "description"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "price"
+          },
+          {
+            "kind": "edit",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "quantity"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "B — existing customer/catalog to PDF, historical seven-action scope",
+        "interactions": 6,
+        "routeChanges": 2,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 5.715,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "Takaisin asiakirjoihin"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "new-doc"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": ""
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "Syötä asiakkaan tiedotCustomer Ää"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "Lisää tuoterekisteristä…Catalog service Ää"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "C — issue and collect the outstanding invoice",
+        "interactions": 7,
+        "routeChanges": 2,
+        "modalOpenings": 1,
+        "nativeConfirmations": 1,
+        "seconds": 6.849,
+        "events": [
+          {
+            "kind": "edit",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "dueDate"
+          },
+          {
+            "kind": "select",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "status"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "open-payment"
+          },
+          {
+            "kind": "modal",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "LaskuINV-2026-0002AsiakasCustomer Ää\n Avoin saldo125,50 €\n Vastaanotettu summaKäytä laskun valuuttaa"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "Tarkista maksu"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": "Takaisin asiakirjoihin"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/documents",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/documents",
+            "control": "INV-2026-0002"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/doc/c09fbe8d-fa7d-490d-aa7c-6c57daa537f6",
+            "control": ""
+          }
+        ]
+      },
+      {
+        "name": "D — independent German document in Finnish UI",
+        "interactions": 3,
+        "routeChanges": 0,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 0.684,
+        "events": [
+          {
+            "kind": "select",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "documentLanguage"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "save-doc"
+          },
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "download-pdf"
+          }
+        ]
+      },
+      {
+        "name": "E — visible essential navigation",
+        "interactions": 13,
+        "routeChanges": 13,
+        "modalOpenings": 0,
+        "nativeConfirmations": 0,
+        "seconds": 1.583,
+        "events": [
+          {
+            "kind": "click",
+            "route": "#/app/doc/7c6ec15d-f2b3-4eb4-bc7f-5d4c2aee3293",
+            "control": "Lisää"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/more",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/more",
+            "control": "Tuotteet ja palvelut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/catalog",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/catalog",
+            "control": "Lisää"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/more",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/more",
+            "control": "Toistuvat laskut"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/recurring",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/recurring",
+            "control": "Lisää"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/more",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/more",
+            "control": "Skannaa ja tuo"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/scan",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/scan",
+            "control": "Lisää"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/more",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/more",
+            "control": "Asetukset"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/settings",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/settings",
+            "control": "Vie tai palauta tiedot"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/backups",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/backups",
+            "control": "Lisää"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/more",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/more",
+            "control": "Tilaukset ja laskutus"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/billing",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/billing",
+            "control": "Lisää"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/more",
+            "control": ""
+          },
+          {
+            "kind": "click",
+            "route": "#/app/more",
+            "control": "Ohje ja tietosuoja"
+          },
+          {
+            "kind": "route",
+            "route": "#/app/help",
+            "control": ""
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "timingLimit": "Automation elapsed time under shared machine load; no controlled speedup claim"
+  }
+]

@@ -79,8 +79,8 @@ for result in results:
     for amount in result['lineAmounts']:
         assert amount.replace('\u00a0',' ') in normalized_text,(result['number'],'line amount missing or incorrect',amount)
     if result['codes']:
-        assert all('Finnish bank barcode' in texts[0] and 'Virtual payment code' in texts[0] and 'EPC SEPA payment QR' in texts[0] for _ in [0]),(result['number'],'payment codes not on page one')
-        assert all(not any(key in text for key in ('Finnish bank barcode','Virtual payment code','EPC SEPA payment QR')) for text in texts[1:]),(result['number'],'payment codes repeated after page one')
+        assert all('Finnish bank barcode' in texts[0] and 'Virtual bank barcode' in texts[0] and 'EPC SEPA payment QR' in texts[0] for _ in [0]),(result['number'],'payment codes not on page one')
+        assert all(not any(key in text for key in ('Finnish bank barcode','Virtual bank barcode','EPC SEPA payment QR')) for text in texts[1:]),(result['number'],'payment codes repeated after page one')
     pdf_path=output_dir/f"{result['count']}-{'codes' if result['codes'] else 'plain'}.pdf";pdf_path.write_bytes(raw)
     if result['count'] in (10,30,100) and (result['count']==10 or result['codes']):
         evidence.append((result['number'],pages[0].get_pixmap(matrix=fitz.Matrix(1.3,1.3),alpha=False).pil_image()))

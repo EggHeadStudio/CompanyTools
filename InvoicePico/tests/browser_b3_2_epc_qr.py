@@ -74,7 +74,7 @@ with sync_playwright() as playwright:
     pdf_path=Path(gettempdir())/'invoicepico-b3-2.pdf';pdf_path.write_bytes(base64.b64decode(pdf_result['pdf']))
     document=fitz.open(pdf_path);assert len(document)==1
     extracted=document[0].get_text();normalized=' '.join(extracted.split())
-    for required in ['INV-2026-0003','Your Studio Ltd','TOTAL DUE','IBAN: FI21 1234 5600 0007 85','RF56 1000 0000 00','Virtual payment code']:
+    for required in ['INV-2026-0003','Your Studio Ltd','TOTAL DUE','IBAN: FI21 1234 5600 0007 85','RF56 1000 0000 00','Virtual bank barcode']:
         assert required in normalized, f'Searchable PDF text is missing {required!r}: {normalized}'
         assert document[0].search_for(required), f'PDF text search did not locate visible text {required!r}'
     found=[]

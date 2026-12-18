@@ -1,0 +1,149 @@
+{
+  "screenshots": [
+    "final-storage-cards-en-375.png",
+    "final-demo-cards-en-375.png",
+    "final-storage-cards-en-768.png",
+    "final-demo-cards-en-768.png",
+    "final-storage-cards-en-1440.png",
+    "final-demo-cards-en-1440.png",
+    "final-demo-entry-en.png",
+    "final-storage-cards-fi-375.png",
+    "final-demo-cards-fi-375.png",
+    "final-storage-cards-fi-768.png",
+    "final-demo-cards-fi-768.png",
+    "final-storage-cards-fi-1440.png",
+    "final-demo-cards-fi-1440.png",
+    "final-demo-entry-fi.png",
+    "final-paid-en-light-documents-390.png",
+    "final-paid-en-light-invoice-390.png",
+    "final-paid-en-light-documents-1440.png",
+    "final-paid-en-light-invoice-1440.png",
+    "final-paid-en-dark-documents-390.png",
+    "final-paid-en-dark-invoice-390.png",
+    "final-paid-en-dark-documents-1440.png",
+    "final-paid-en-dark-invoice-1440.png",
+    "final-paid-fi-light-documents-390.png",
+    "final-paid-fi-light-invoice-390.png",
+    "final-paid-fi-light-documents-1440.png",
+    "final-paid-fi-light-invoice-1440.png",
+    "final-paid-fi-dark-documents-390.png",
+    "final-paid-fi-dark-invoice-390.png",
+    "final-paid-fi-dark-documents-1440.png",
+    "final-paid-fi-dark-invoice-1440.png"
+  ],
+  "paidCases": [
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "light",
+      "width": 390,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "light",
+      "width": 390,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "light",
+      "width": 1440,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "light",
+      "width": 1440,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "dark",
+      "width": 390,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "dark",
+      "width": 390,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "dark",
+      "width": 1440,
+      "route": "/app/documents",
+      "greenPaid": true
+    },
+    {
+      "locale": "fi",
+      "theme": "dark",
+      "width": 1440,
+      "route": "/app/doc/invoice",
+      "greenPaid": true
+    }
+  ],
+  "physicalDevice": false
+}

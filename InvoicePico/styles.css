@@ -224,3 +224,23 @@
 @media(max-width:700px){.mobile-document-top{flex-wrap:wrap}.mobile-document-top>div:first-child{min-width:0;flex:1 1 40%}.mobile-document-top>.status{max-width:60%}.mobile-document-top>.payment-state{flex:1 0 100%;max-width:100%;margin-top:0}.mobile-document-bottom>div:first-child{min-width:0}.mobile-document-bottom strong{max-width:100%}}
 
 .invoice-status-controls>.invoice-effective-status:empty{display:none}
+
+/* Credit creation: retain complete labels and amounts inside narrow dialogs. */
+.modal [data-form="create-credit-note"]{grid-template-columns:minmax(0,1fr);min-width:0}
+.modal [data-form="create-credit-note"]>.notice{display:block;min-width:0;overflow-wrap:anywhere}
+.modal [data-form="create-credit-note"]>.notice>p{margin:8px 0 0}
+.modal [data-form="create-credit-note"] .credit-selection-row{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(64px,80px);gap:8px;align-items:center;min-width:0}
+.modal [data-form="create-credit-note"] .credit-selection-row>span{min-width:0;overflow-wrap:anywhere}
+.modal [data-form="create-credit-note"] .credit-selection-row small{display:block;margin-top:4px}
+.modal [data-form="create-credit-note"] .credit-selection-row input[type="number"]{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.modal [data-form="create-credit-note"] .credit-selection-row input[type="checkbox"]{width:18px;min-width:0;margin:0}
+
+/* Long translated demo captions must not determine a card's minimum width. */
+.pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pricing-grid>.price-card{min-width:0}
+.price-card .plan-price,.price-card .plan-name,.price-card .plan-detail,.price-card .plan-list li{overflow-wrap:anywhere;min-width:0}
+@media(max-width:1023px){.pricing-grid{grid-template-columns:1fr}}
+
+/* Linked document captions and identifiers wrap independently in compact menus. */
+.page-actions a.btn{flex-wrap:wrap;white-space:normal}
+.page-actions a.btn>span{min-width:0;max-width:100%;overflow-wrap:anywhere}

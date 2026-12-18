@@ -1,0 +1,80 @@
+[
+  {
+    "id": "0553:en",
+    "key": "Payment reference",
+    "locale": "en",
+    "value": "Payment reference",
+    "revision": "64bfe98474e9fef2f5c3073fdb3f2b136b3c135e6480bed67b2c46e6e513f2d9",
+    "decision": {
+      "kind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+      "independentProfessionalCertification": false,
+      "reason": "Viewed English/Finnish reminder PDFs and inspected the exact three-expression PDF patch. Payment reference remains the invoice reference, recorded payments remain the local incoming-payment total, and Applied credit/Kohdistettu hyvitys now labels the existing allocated-credit total. Two explicit heading gaps prevent overlap. No amount, ledger, reference or snapshot is changed.",
+      "validation": "32 independently checked EN/FI searchable PDFs; exact heading-span separation and complete 23-locale PDF key coverage."
+    }
+  },
+  {
+    "id": "0553:fi",
+    "key": "Payment reference",
+    "locale": "fi",
+    "value": "Maksuviite",
+    "revision": "39ef6d44a972e98e31a2ee408a92d447c5b4291525a51156c5bf28ffbcd63402",
+    "decision": {
+      "kind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+      "independentProfessionalCertification": false,
+      "reason": "Viewed English/Finnish reminder PDFs and inspected the exact three-expression PDF patch. Payment reference remains the invoice reference, recorded payments remain the local incoming-payment total, and Applied credit/Kohdistettu hyvitys now labels the existing allocated-credit total. Two explicit heading gaps prevent overlap. No amount, ledger, reference or snapshot is changed.",
+      "validation": "32 independently checked EN/FI searchable PDFs; exact heading-span separation and complete 23-locale PDF key coverage."
+    }
+  },
+  {
+    "id": "0740:en",
+    "key": "Payments recorded",
+    "locale": "en",
+    "value": "Payments recorded",
+    "revision": "001cd8525683a81ae1b737537a1dc2651556067a17c7d67813556f0b3ef37bd2",
+    "decision": {
+      "kind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+      "independentProfessionalCertification": false,
+      "reason": "Viewed English/Finnish reminder PDFs and inspected the exact three-expression PDF patch. Payment reference remains the invoice reference, recorded payments remain the local incoming-payment total, and Applied credit/Kohdistettu hyvitys now labels the existing allocated-credit total. Two explicit heading gaps prevent overlap. No amount, ledger, reference or snapshot is changed.",
+      "validation": "32 independently checked EN/FI searchable PDFs; exact heading-span separation and complete 23-locale PDF key coverage."
+    }
+  },
+  {
+    "id": "0740:fi",
+    "key": "Payments recorded",
+    "locale": "fi",
+    "value": "Kirjatut maksut",
+    "revision": "009ee774f8a081189fdb9e61caf4df0fdb4c5a85f475a01d158570fce308dc2a",
+    "decision": {
+      "kind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+      "independentProfessionalCertification": false,
+      "reason": "Viewed English/Finnish reminder PDFs and inspected the exact three-expression PDF patch. Payment reference remains the invoice reference, recorded payments remain the local incoming-payment total, and Applied credit/Kohdistettu hyvitys now labels the existing allocated-credit total. Two explicit heading gaps prevent overlap. No amount, ledger, reference or snapshot is changed.",
+      "validation": "32 independently checked EN/FI searchable PDFs; exact heading-span separation and complete 23-locale PDF key coverage."
+    }
+  },
+  {
+    "id": "0806:en",
+    "key": "Applied credit",
+    "locale": "en",
+    "value": "Applied credit",
+    "revision": "2105caf5132c0a398738080e5aa54fad1c5083f3d11c8af2c7c223349595d63c",
+    "decision": {
+      "kind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+      "independentProfessionalCertification": false,
+      "reason": "Viewed English/Finnish reminder PDFs and inspected the exact three-expression PDF patch. Payment reference remains the invoice reference, recorded payments remain the local incoming-payment total, and Applied credit/Kohdistettu hyvitys now labels the existing allocated-credit total. Two explicit heading gaps prevent overlap. No amount, ledger, reference or snapshot is changed.",
+      "validation": "32 independently checked EN/FI searchable PDFs; exact heading-span separation and complete 23-locale PDF key coverage."
+    }
+  },
+  {
+    "id": "0806:fi",
+    "key": "Applied credit",
+    "locale": "fi",
+    "value": "Kohdistettu hyvitys",
+    "revision": "017cf3d52515360b05e6e2eeccf6d06155fb86a3d53923a89904041c19daa4eb",
+    "decision": {
+      "kind": "AI_ASSISTED_CONTEXTUAL_REVIEW",
+      "independentProfessionalCertification": false,
+      "reason": "Viewed English/Finnish reminder PDFs and inspected the exact three-expression PDF patch. Payment reference remains the invoice reference, recorded payments remain the local incoming-payment total, and Applied credit/Kohdistettu hyvitys now labels the existing allocated-credit total. Two explicit heading gaps prevent overlap. No amount, ledger, reference or snapshot is changed.",
+      "validation": "32 independently checked EN/FI searchable PDFs; exact heading-span separation and complete 23-locale PDF key coverage."
+    }
+  }
+]

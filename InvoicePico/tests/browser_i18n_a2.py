@@ -29,7 +29,7 @@ def launch_options():
 
 def snapshot(page):
     return page.evaluate("""async () => {
-      const m = await import('./src/i18n.js');
+      const m = await import('./tests/reviewed_i18n_lookup.mjs');
       const root = document.querySelector('#page-content');
       if (!root || !root.querySelector('.editor-layout')) throw new Error('Document editor is not rendered');
       const out = [];
@@ -56,7 +56,7 @@ def snapshot(page):
 
 def expected(page, source, locale):
     return page.evaluate("""async ({source, locale}) => {
-      const m = await import('./src/i18n.js');
+      const m = await import('./tests/reviewed_i18n_lookup.mjs');
       const resolve = value => String(value).replace(/Page (\d+) of (\d+)/g, (_, page, total) => m.t('Page {page} of {total}', locale, {page, total}));
       return source.map(row => row[0] === 'option'
         ? ['option', row[1], m.t(row[1], locale)]
@@ -68,7 +68,7 @@ def expected(page, source, locale):
 
 def unresolved(page, rows, locale):
     return page.evaluate("""async ({rows, locale, natural}) => {
-      const m = await import('./src/i18n.js'); const misses = [], regionCodes = {Finland:'FI',Germany:'DE',Estonia:'EE',Netherlands:'NL',Sweden:'SE'}, display = new Intl.DisplayNames([m.LANGUAGES.find(x=>x.code===locale)?.locale||locale], {type:'region'});
+      const m = await import('./tests/reviewed_i18n_lookup.mjs'); const misses = [], regionCodes = {Finland:'FI',Germany:'DE',Estonia:'EE',Netherlands:'NL',Sweden:'SE'}, display = new Intl.DisplayNames([m.LANGUAGES.find(x=>x.code===locale)?.locale||locale], {type:'region'});
       for (const row of rows) {
         const key = row[0] === 'option' ? row[1] : row[0] === 'attr' ? row[2] : row[1];
         if (locale === 'en') continue;
@@ -96,11 +96,11 @@ with sync_playwright() as p:
     page.wait_for_selector("#page-content")
     reveal_control(page.locator("[data-interface-language]").first).select_option("en")
 
-    locales = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.LANGUAGES.map(x=>x.code)}")
+    locales = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.LANGUAGES.map(x=>x.code)}")
     assert locales == LOCALES, f"Unexpected locale set: {locales}"
-    initial_keys = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.A2_EDITOR_KEYS}")
+    initial_keys = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.A2_EDITOR_KEYS}")
     for locale in LOCALES:
-        missing = page.evaluate("async l=>{const m=await import('./src/i18n.js');return m.A2_EDITOR_KEYS.filter(k=>l!=='en'&&m.t(k,l)===k)}", locale)
+        missing = page.evaluate("async l=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.A2_EDITOR_KEYS.filter(k=>l!=='en'&&m.t(k,l)===k)}", locale)
         unexpected = [key for key in missing if (locale, key) not in NATURAL_IDENTICAL]
         assert not unexpected, f"Untranslated A.2 catalog entries for {locale}: {unexpected}"
 
@@ -142,11 +142,11 @@ with sync_playwright() as p:
         preview_toggle = page.locator("[data-action='toggle-preview']")
         assert preview_toggle.is_visible()
         reveal_control(preview_toggle).click()
-        hide_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Hide preview','de')}")
+        hide_de = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Hide preview','de')}")
         assert hide_de in preview_toggle.inner_text()
         assert "mobile-open" in page.locator("#preview-panel").get_attribute("class")
         reveal_control(preview_toggle).click()
-        show_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Show preview','de')}")
+        show_de = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Show preview','de')}")
         assert show_de in preview_toggle.inner_text()
         page.set_viewport_size({"width": 1440, "height": 1050})
         if kind == "payslip":
@@ -155,7 +155,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(80)
             assert page.locator("[data-paygroup='earnings'][data-payfield='description']").count() == count + 1
             assert page.locator("[data-interface-language]").first.input_value() == "de"
-            assert page.locator("[data-action='add-payline'][data-group='earnings']").inner_text().strip().endswith(page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Add earnings','de')}") )
+            assert page.locator("[data-action='add-payline'][data-group='earnings']").inner_text().strip().endswith(page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Add earnings','de')}") )
             reveal_control(page.locator(f"[data-action='remove-payline'][data-group='earnings'][data-index='{count}']")).click()
         else:
             count = page.locator(".line-editor-row").count()
@@ -163,7 +163,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(80)
             assert page.locator(".line-editor-row").count() == count + 1
             assert page.locator("[data-interface-language]").first.input_value() == "de"
-            add_item_de = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Add item','de')}")
+            add_item_de = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Add item','de')}")
             assert add_item_de in page.locator("[data-action='add-line']").inner_text()
             reveal_control(page.locator(f"[data-action='remove-line'][data-index='{count}']")).click()
         page.wait_for_timeout(80)
@@ -264,14 +264,14 @@ with sync_playwright() as p:
     toast = page.locator(".toast")
     reveal_control(toast).wait_for(state="visible", timeout=3000)
     assert toast.count() == 1
-    error_fi = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Enter a document number.','fi')}")
+    error_fi = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Enter a document number.','fi')}")
     assert error_fi in toast.inner_text(), "Document validation toast did not follow Interface Language"
     reveal_control(number).fill("A2-INVOICE-UNSAVED")
     dialog_messages = []
     page.once("dialog", lambda dialog: (dialog_messages.append(dialog.message), dialog.dismiss()))
     reveal_control(page.locator("[data-action='delete-doc']")).click()
     assert dialog_messages, "Document delete confirmation did not open"
-    expected_dialog = page.evaluate("async()=>{const m=await import('./src/i18n.js');return m.t('Permanently delete this document from this browser? This cannot be undone without a backup.','fi')}")
+    expected_dialog = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.t('Permanently delete this document from this browser? This cannot be undone without a backup.','fi')}")
     assert dialog_messages[0] == expected_dialog, "Document confirmation did not follow Interface Language"
 
     # PDF generation stays available with a localized preview, and keeps the entered amounts intact.
