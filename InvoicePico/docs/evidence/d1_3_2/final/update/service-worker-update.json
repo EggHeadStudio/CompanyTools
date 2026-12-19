@@ -1,0 +1,45 @@
+{
+  "baselineCommit": "3534fdc26b0512be965090254e54cd40ddc00592",
+  "staticHttpCache": "public, max-age=3600; content-based ETags",
+  "freshRuntimeAssets": true,
+  "httpVersions": [
+    "0.9.43",
+    "0.9.44"
+  ],
+  "oldRuntime": {
+    "version": "0.9.43",
+    "keys": 1175
+  },
+  "newRuntime": {
+    "version": "0.9.44",
+    "keys": 1175
+  },
+  "offlineUpdate": "network-unavailable",
+  "oldCacheRetainsWorkingAppOffline": true,
+  "newReleaseActivates": true,
+  "oldCacheRemoved": true,
+  "exactDatabaseRetained": true,
+  "existingV2FileReadable": true,
+  "coreOffline": "1.0.0",
+  "reviewedTranslationsOffline": {
+    "customer": "Customers",
+    "storage": "Paikallinen tallennus",
+    "chart": "Kirjatut maksut · viimeiset seitsemän kuukautta · USD"
+  },
+  "etSvOfflineUiAndPdfs": [
+    {
+      "locale": "et",
+      "actualUi": "Kliendid",
+      "searchablePdfHeading": "ARVE",
+      "pdfPages": 1,
+      "retainedDatabaseAndV2Backup": true
+    },
+    {
+      "locale": "sv",
+      "actualUi": "Kunder",
+      "searchablePdfHeading": "FAKTURA",
+      "pdfPages": 1,
+      "retainedDatabaseAndV2Backup": true
+    }
+  ]
+}

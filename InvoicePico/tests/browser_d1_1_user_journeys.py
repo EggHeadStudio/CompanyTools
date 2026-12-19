@@ -18,6 +18,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='d11-ui-') as tm
  browser=p.chromium.launch(headless=True)
  for plan,touch in [('simple',False),('advanced',False),('entrepreneur',False),('entrepreneur',True)]:
   label=plan+('-touch' if touch else '-desktop');context=browser.new_context(viewport={'width':390 if touch else 1440,'height':844 if touch else 1000},has_touch=touch,is_mobile=touch,accept_downloads=True,reduced_motion='reduce');page=context.new_page();page.on('dialog',lambda d:d.accept());errors=[];page.on('pageerror',lambda e:errors.append(str(e)));metrics={};actions=[0]
+  failed_requests=[];console_errors=[]
+  page.on('requestfailed',lambda r:failed_requests.append({'url':r.url,'failure':r.failure}))
+  page.on('console',lambda m:console_errors.append(m.text) if m.type=='error' else None)
   def timed(name,operation):
    start=time.perf_counter();value=operation();metrics[name]=round((time.perf_counter()-start)*1000,1);return value
   def click(selector):actions[0]+=1;reveal_control(page.locator(selector).first).click()
@@ -45,7 +48,10 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='d11-ui-') as tm
    assert all(abs(pg.rect.width-595.28)<1 and abs(pg.rect.height-841.89)<1 for pg in doc)
    if touch or plan=='simple':(OUT/(label+'-'+name+'.pdf')).write_bytes(path.read_bytes())
    return {'pages':len(doc),'searchable':True,'A4':True,'bytes':path.stat().st_size}
-  timed('startupMs',lambda:page.goto(BASE,wait_until='networkidle'));select('[data-interface-language]','fi');go('/signin')
+  try:
+   timed('startupMs',lambda:page.goto(BASE,wait_until='networkidle'));select('[data-interface-language]','fi');go('/signin')
+  except Exception:
+   (OUT/(label+'-startup-failure.json')).write_text(json.dumps({'url':page.url,'body':page.locator('body').inner_text(),'pageErrors':errors,'consoleErrors':console_errors,'failedRequests':failed_requests},ensure_ascii=False,indent=2),encoding='utf-8');page.screenshot(path=str(OUT/(label+'-startup-failure.png')));raise
   if plan=='simple':
    fill('[name="workspaceName"]','D11 synthetic business');click('[data-form="create-workspace"] button[type="submit"]');page.wait_for_url('**/#/app/dashboard')
   else:

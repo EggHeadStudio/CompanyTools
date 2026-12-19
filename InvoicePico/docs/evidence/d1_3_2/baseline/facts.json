@@ -1,0 +1,38 @@
+{
+  "head": "3534fdc26b0512be965090254e54cd40ddc00592",
+  "workingTree": "?? InvoicePico/docs/evidence/d1_3_2/\n",
+  "shellVersion": "0.9.43",
+  "CoreVersion": "1.0.0",
+  "keys": 1175,
+  "locales": [
+    "en",
+    "fi",
+    "et",
+    "sv",
+    "nb",
+    "da",
+    "de",
+    "es",
+    "tr",
+    "fr",
+    "it",
+    "nl",
+    "pl",
+    "pt-PT",
+    "pt-BR",
+    "uk",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "el",
+    "lt",
+    "lv"
+  ],
+  "priorReviewHashes": {
+    "translation-review.json": "f551f659a05a482a548c4f67fb035644b1a592129c1387c429db8e722f6f2ba5",
+    "review-checkpoint-en.json": "5f4414429a6fee92942037d46f308c0a88f7de19ee3fab1f9dc1950584e85ab1",
+    "review-checkpoint-fi.json": "c427b38fcafa62c12fde38a4d0d647bf00a2fe7607659e6bed6960a95cfe076d",
+    "final/acceptance.json": "15dcc77a2f58c574ef58f6509ddbe799f9a42668214a7f64856bbe1a45b41a35"
+  }
+}

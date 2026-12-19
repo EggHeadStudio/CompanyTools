@@ -18,11 +18,15 @@ export function qualityFindings(key,value,locale,english){
  if(value!==value.trim()||/ {2,}/u.test(value))findings.push('whitespace-review');
  if(locale!=='en'&&value===english&&!IDENTIFIERS.has(key))findings.push('copied-english-review');
  if(locale==='fi'&&/^(?:[A-Z](?:Vie |salattu |riippumaton)|Iovat|OEkaunis|A teknisten)/u.test(value))findings.push('suspicious-leading-character');
+ // Confirmed D.1.3.2 defects only. Detection flags a review; it never edits text
+ // or considers a successful technical check a linguistic approval.
+ if(locale==='et'&&/^(?:A\. |I on |One ilus)/u.test(value))findings.push('suspicious-leading-character');
+ if(locale==='sv'&&/^(?:A endast |I har |Record |Nr\. |Local demo )/u.test(value))findings.push('suspicious-leading-character');
  return findings;
 }
 export function statusFindings(values,locale){
  const keys=['Draft','Sent','Cancelled','Paid','Overdue','Partially paid','Settled by credit','Settled by payment and credit','Partially credited','Partially covered'];
- const expected={en:{Draft:'Draft',Sent:'Sent',Cancelled:'Cancelled',Paid:'Paid',Overdue:'Overdue'},fi:{Draft:'Luonnos',Sent:'Lähetetty',Cancelled:'Peruutettu',Paid:'Maksettu',Overdue:'Myöhässä'}}[locale]||{};
+ const expected={en:{Draft:'Draft',Sent:'Sent',Cancelled:'Cancelled',Paid:'Paid',Overdue:'Overdue'},fi:{Draft:'Luonnos',Sent:'Lähetetty',Cancelled:'Peruutettu',Paid:'Maksettu',Overdue:'Myöhässä'},et:{Draft:'Mustand',Sent:'Saadetud',Cancelled:'Tühistatud',Paid:'Makstud',Overdue:'Üle tähtaja'},sv:{Draft:'Utkast',Sent:'Skickad',Cancelled:'Makulerad',Paid:'Betald',Overdue:'Förfallen'}}[locale]||{};
  const findings=[];
  for(const [key,value] of Object.entries(expected))if(values[key]!==value)findings.push({key,type:'known-status-inconsistency',expected:value,actual:values[key]});
  for(const [index,key] of keys.entries())for(const other of keys.slice(index+1))if(values[key]&&values[key]===values[other])findings.push({key,other,type:'duplicate-distinct-status'});

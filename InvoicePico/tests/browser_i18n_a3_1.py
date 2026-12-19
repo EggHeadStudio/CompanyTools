@@ -11,6 +11,8 @@ LOCALES = ["en", "fi", "et", "sv", "nb", "da", "de", "es", "tr", "fr", "it", "nl
 VISUAL_LOCALES = ["en", "fi", "et", "de", "el", "uk"]
 WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920]
 NATURAL_IDENTICAL = {("fr", "Client"), ("fr", "Clients"), ("fr", "Email"), ("fr", "Documents"), ("fr", "Actions"), ("nl", "Email"), ("ro", "Document"), ("ro", "Client")}
+# Same precise reviewed pair as the catalog check below and the global gate.
+NATURAL_IDENTICAL.add(("sv", "Status"))
 UNTRANSLATED = []
 ROUTES = {
     "documents": "Documents",
@@ -122,7 +124,10 @@ with sync_playwright() as playwright:
     key_count = page.evaluate("async()=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.A3_1_KEYS.length}")
     assert key_count == 96, f"Expected 96 A.3.1 keys, found {key_count}"
     for locale in LOCALES:
-        missing = page.evaluate("async l=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.A3_1_KEYS.filter(k=>l!=='en'&&m.t(k,l)===k)}", locale)
+        # Swedish Status is the reviewed native noun, legitimately spelled as
+        # in English. Keep the existing copied-source check for every other pair.
+        missing = page.evaluate("async l=>{const m=await import('./tests/reviewed_i18n_lookup.mjs');return m.A3_1_KEYS.filter(k=>l!=='en'&&m.t(k,l)===k&&!(l==='sv'&&k==='Status'))}", locale)
+        if locale=='sv':assert page.evaluate("async()=>(await import('./src/i18n.js')).t('Status','sv')")=='Status'
         assert not missing, f"A.3.1 catalog is incomplete for {locale}: {missing}"
 
     source_by_route = {}

@@ -1,0 +1,5072 @@
+{
+  "result": "PASS",
+  "visits": 576,
+  "cases": [
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 320,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 375,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 390,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 430,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 768,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 1024,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 1440,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/",
+      "width": 1920,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 320,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 375,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 390,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 430,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 768,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1024,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1440,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1920,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 320,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 375,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 390,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 430,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 768,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1440,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1920,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 320,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 375,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 390,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 430,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 768,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1024,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1440,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1920,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 320,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 375,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 390,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 430,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 768,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1024,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1440,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1920,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 320,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 375,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 390,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 430,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 768,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1024,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1440,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1920,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 320,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 375,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 390,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 430,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 768,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1024,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1440,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1920,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 320,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 375,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 390,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 430,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 768,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1024,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1440,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1920,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 320,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 375,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 390,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 430,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 768,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 1024,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 1440,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/",
+      "width": 1920,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 320,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 375,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 390,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 430,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 768,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1024,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1440,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1920,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 320,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 375,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 390,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 430,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 768,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1440,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1920,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 320,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 375,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 390,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 430,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 768,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1024,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1440,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1920,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 320,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 375,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 390,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 430,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 768,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1024,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1440,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1920,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 320,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 375,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 390,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 430,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 768,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1024,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1440,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1920,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 320,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 375,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 390,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 430,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 768,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1024,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1440,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1920,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 320,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 375,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 390,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 430,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 768,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1024,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1440,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1920,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "simple",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 320,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 375,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 390,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 430,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 768,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 1024,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 1440,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/",
+      "width": 1920,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 320,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 375,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 390,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 430,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 768,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1024,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1440,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1920,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 320,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 375,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 390,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 430,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 768,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1440,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1920,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 320,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 375,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 390,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 430,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 768,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1024,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1440,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1920,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 320,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 375,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 390,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 430,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 768,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1024,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1440,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1920,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 320,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 375,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 390,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 430,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 768,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1024,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1440,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1920,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 320,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 375,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 390,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 430,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 768,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1024,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1440,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1920,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 320,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 375,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 390,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 430,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 768,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1024,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1440,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1920,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 320,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 375,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 390,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 430,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 768,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 1024,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 1440,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/",
+      "width": 1920,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 320,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 375,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 390,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 430,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 768,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1024,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1440,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1920,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 320,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 375,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 390,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 430,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 768,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1440,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1920,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 320,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 375,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 390,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 430,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 768,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1024,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1440,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1920,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 320,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 375,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 390,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 430,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 768,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1024,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1440,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1920,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 320,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 375,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 390,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 430,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 768,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1024,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1440,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1920,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 320,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 375,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 390,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 430,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 768,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1024,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1440,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1920,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 320,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 375,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 390,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 430,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 768,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1024,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1440,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1920,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "advanced",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 320,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 375,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 390,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 430,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 768,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 1024,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 1440,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/",
+      "width": 1920,
+      "independentExpected": [
+        "Andmed salvestatakse vaikimisi seadmesse",
+        "Taganemisõigus ja tellimuse lõpetamine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 320,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 375,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 390,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 430,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 768,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1024,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1440,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/signin",
+      "width": 1920,
+      "independentExpected": [
+        "Tere tulemast InvoicePicosse."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 320,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 375,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 390,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 430,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 768,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1440,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/dashboard",
+      "width": 1920,
+      "independentExpected": [
+        "Registreeritud maksete ülevaade",
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 320,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 375,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 390,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 430,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 768,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1024,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1440,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/documents",
+      "width": 1920,
+      "independentExpected": [
+        "Dokumendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 320,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 375,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 390,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 430,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 768,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1024,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1440,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/clients",
+      "width": 1920,
+      "independentExpected": [
+        "Kliendid"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 320,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 375,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 390,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 430,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 768,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1024,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1440,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/settings",
+      "width": 1920,
+      "independentExpected": [
+        "Dokumentide vaikekeel"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 320,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 375,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 390,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 430,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 768,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1024,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1440,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/backups",
+      "width": 1920,
+      "independentExpected": [
+        "Ekspordi krüptitud varukoopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 320,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 375,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 390,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 430,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 768,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1024,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1440,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/billing",
+      "width": 1920,
+      "independentExpected": [
+        "Praegune demopakett:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/help",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/scan",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/more",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "et",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "independentExpected": [
+        "Maksete jälgimine"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 320,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 375,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 390,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 430,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 768,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 1024,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 1440,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/",
+      "width": 1920,
+      "independentExpected": [
+        "Data lagras lokalt som standard",
+        "Ångerrätt och uppsägning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 320,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 375,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 390,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 430,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 768,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1024,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1440,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/signin",
+      "width": 1920,
+      "independentExpected": [
+        "Välkommen till InvoicePico."
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 320,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 375,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 390,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 430,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 768,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1440,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/dashboard",
+      "width": 1920,
+      "independentExpected": [
+        "Översikt över registrerade betalningar",
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 320,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 375,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 390,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 430,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 768,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1024,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1440,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/documents",
+      "width": 1920,
+      "independentExpected": [
+        "Dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 320,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 375,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 390,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 430,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 768,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1024,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1440,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/clients",
+      "width": 1920,
+      "independentExpected": [
+        "Kunder"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 320,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 375,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 390,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 430,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 768,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1024,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1440,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/settings",
+      "width": 1920,
+      "independentExpected": [
+        "Standardspråk för dokument"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 320,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 375,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 390,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 430,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 768,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1024,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1440,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/backups",
+      "width": 1920,
+      "independentExpected": [
+        "Exportera en krypterad säkerhetskopia"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 320,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 375,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 390,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 430,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 768,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1024,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1440,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/billing",
+      "width": 1920,
+      "independentExpected": [
+        "Aktuellt demopaket:"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/help",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/scan",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 320,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 375,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 390,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 430,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 768,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1024,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1440,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/more",
+      "width": 1920,
+      "independentExpected": []
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 320,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 375,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 390,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 430,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 768,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1024,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1440,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    },
+    {
+      "tier": "entrepreneur",
+      "locale": "sv",
+      "route": "/app/doc/invoice-issued",
+      "width": 1920,
+      "independentExpected": [
+        "Betalningsuppföljning"
+      ]
+    }
+  ],
+  "screenshots": [
+    "linguistic-et-landing-390.png",
+    "linguistic-et-landing-1440.png",
+    "linguistic-et-signin-390.png",
+    "linguistic-et-signin-1440.png",
+    "linguistic-et-app-dashboard-390.png",
+    "linguistic-et-app-dashboard-1440.png",
+    "linguistic-et-app-documents-390.png",
+    "linguistic-et-app-documents-1440.png",
+    "linguistic-et-app-clients-390.png",
+    "linguistic-et-app-clients-1440.png",
+    "linguistic-et-app-settings-390.png",
+    "linguistic-et-app-settings-1440.png",
+    "linguistic-et-app-backups-390.png",
+    "linguistic-et-app-backups-1440.png",
+    "linguistic-et-app-billing-390.png",
+    "linguistic-et-app-billing-1440.png",
+    "linguistic-et-app-help-390.png",
+    "linguistic-et-app-help-1440.png",
+    "linguistic-et-app-scan-390.png",
+    "linguistic-et-app-scan-1440.png",
+    "linguistic-et-app-more-390.png",
+    "linguistic-et-app-more-1440.png",
+    "linguistic-et-app-doc-invoice-issued-390.png",
+    "linguistic-et-app-doc-invoice-issued-1440.png",
+    "linguistic-et-invoice-payment-390.png",
+    "linguistic-et-invoice-payment-1440.png",
+    "linguistic-et-invoice-payment-1920.png",
+    "linguistic-et-create-credit-note-390.png",
+    "linguistic-et-create-credit-note-1440.png",
+    "linguistic-et-create-credit-note-1920.png",
+    "linguistic-et-payment-reversal-390.png",
+    "linguistic-et-payment-reversal-1440.png",
+    "linguistic-et-payment-reversal-1920.png",
+    "linguistic-et-recurring-template-390.png",
+    "linguistic-et-recurring-template-1440.png",
+    "linguistic-sv-landing-390.png",
+    "linguistic-sv-landing-1440.png",
+    "linguistic-sv-signin-390.png",
+    "linguistic-sv-signin-1440.png",
+    "linguistic-sv-app-dashboard-390.png",
+    "linguistic-sv-app-dashboard-1440.png",
+    "linguistic-sv-app-documents-390.png",
+    "linguistic-sv-app-documents-1440.png",
+    "linguistic-sv-app-clients-390.png",
+    "linguistic-sv-app-clients-1440.png",
+    "linguistic-sv-app-settings-390.png",
+    "linguistic-sv-app-settings-1440.png",
+    "linguistic-sv-app-backups-390.png",
+    "linguistic-sv-app-backups-1440.png",
+    "linguistic-sv-app-billing-390.png",
+    "linguistic-sv-app-billing-1440.png",
+    "linguistic-sv-app-help-390.png",
+    "linguistic-sv-app-help-1440.png",
+    "linguistic-sv-app-scan-390.png",
+    "linguistic-sv-app-scan-1440.png",
+    "linguistic-sv-app-more-390.png",
+    "linguistic-sv-app-more-1440.png",
+    "linguistic-sv-app-doc-invoice-issued-390.png",
+    "linguistic-sv-app-doc-invoice-issued-1440.png",
+    "linguistic-sv-invoice-payment-390.png",
+    "linguistic-sv-invoice-payment-1440.png",
+    "linguistic-sv-invoice-payment-1920.png",
+    "linguistic-sv-create-credit-note-390.png",
+    "linguistic-sv-create-credit-note-1440.png",
+    "linguistic-sv-create-credit-note-1920.png",
+    "linguistic-sv-payment-reversal-390.png",
+    "linguistic-sv-payment-reversal-1440.png",
+    "linguistic-sv-payment-reversal-1920.png",
+    "linguistic-sv-recurring-template-390.png",
+    "linguistic-sv-recurring-template-1440.png"
+  ],
+  "physicalDevice": false,
+  "browser": "Chromium emulated widths"
+}

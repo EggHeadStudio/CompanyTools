@@ -1,0 +1,33 @@
+{
+ "range":[1,90],
+ "summary":"Navigation, document types, exact manual versus calculated statuses, invoice/PDF headings, amounts, payroll roles, legal navigation and OCR/signature controls. Correct short interface wording is retained, including Estonian Arve/Pakkumine/Kreeditarve and Swedish Faktura/Offert. Sent remains delivery-labelled manual status; date heading does not establish delivery. VAT and generic tax terms preserve actual configured context.",
+ "method":"AI directly read every source/EN-reference and Estonian/Swedish pair in show_batch.py 1 90; compared document and control roles with the existing EN/FI glossary. Official MTA and Skatteverket vocabulary supports credit-note terminology; independent approval is not inferred.",
+ "specialistKeys":[23,25,30,45,46,57,58,66,70,71,72,73,74,75,76,77,89,90],
+ "specialistReason":"Qualified target-market legal/accounting/payroll review of document interpretation, privacy/consumer disclosures and signature limitations remains pending. Linguistic correction is not statutory or identity certification.",
+ "corrections":{
+  "0009:et":["Skanni ja impordi","Use natural imperative action labels consistent with the scan/import workflow.","actions/imperatives"],
+  "0023:sv":["Kreditfaktura","Use the standard Sweden invoicing term for the correcting invoice, distinct from a loan or payment.","documents/credit-note"],
+  "0030:sv":["Makulerad","Document cancellation is makulering; Avbryt is retained for cancelling an operation.","status/cancelled"],
+  "0043:et":["Ridade allahindlused","The total aggregates discounts from multiple invoice lines; use plural genitive.","amounts/line-discounts"],
+  "0050:et":["PAKKUMISE KOGUSUMMA","Use a grammatical noun phrase for the quotation total.","amounts/quote-total"],
+  "0050:sv":["OFFERTSUMMA","Use a natural Swedish compound for the quotation total.","amounts/quote-total"],
+  "0051:et":["KREEDITARVE SUMMA","Identify the credit-note amount rather than suggesting loan credit.","amounts/credit-note-total"],
+  "0051:sv":["KREDITERAT BELOPP","Label the credited amount clearly instead of an unnatural credit-total fragment.","amounts/credit-note-total"],
+  "0056:et":["Tasuda 14 päeva jooksul","Use the conventional concise payment instruction.","payments/terms"],
+  "0063:et":["PALGAOSA","Use a natural payroll component heading instead of a spaced literal compound.","payroll/pay-component"],
+  "0073:et":["Teie andmed ja vastutus varundamise eest","Retain the source meaning of backup responsibility.","storage/backup-responsibility"],
+  "0073:sv":["Dina data och ditt ansvar för säkerhetskopiering","Retain the backup-responsibility meaning omitted by the old heading.","storage/backup-responsibility"],
+  "0074:et":["Arveldamine ja tellimuse lõpetamine","Distinguish subscription termination from cancelling an arbitrary operation.","commercial/cancellation"],
+  "0080:et":["Klient / arve saaja","Use sentence case for the second role label.","parties/customer"],
+  "0080:sv":["Kund / fakturamottagare","Use sentence case for the second role label.","parties/customer"],
+  "0081:et":["Tarnija / müüja","Use sentence case for the second role label.","parties/seller"],
+  "0081:sv":["Leverantör / säljare","Use sentence case for the second role label.","parties/seller"],
+  "0082:et":["Rakenda sellele dokumendile","Use correct action and case for applying reviewed OCR fields to the current document.","ocr/apply"],
+  "0082:sv":["Använd i det här dokumentet","Describe applying the reviewed information, without suggesting an unrelated new document.","ocr/apply"],
+  "0087:sv":["Avbryt utan ändringar","Use a natural cancellation instruction while preserving the no-application behavior.","actions/cancel"],
+  "0088:sv":["Underskrift","Use the document-signing term for the existing handwritten visual mark.","signature/visual-mark"],
+  "0089:et":["Kasuta sellel dokumendil allkirja","Use a natural checkbox instruction for enabling the visual signature.","signature/visual-mark"],
+  "0089:sv":["Använd underskrift i det här dokumentet","Use consistent handwritten-document vocabulary without implying identity verification.","signature/visual-mark"],
+  "0090:sv":["Rita i rutan. Underskriften är en visuell markering och verifierar inte din identitet.","Use the reviewed signature term and state the implemented identity-verification limitation directly.","signature/visual-mark"]
+ }
+}

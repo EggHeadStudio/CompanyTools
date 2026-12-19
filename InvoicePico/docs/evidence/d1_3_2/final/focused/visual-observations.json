@@ -1,0 +1,96 @@
+[
+  {
+    "locale": "en",
+    "width": 1440,
+    "route": "/",
+    "screenshot": "review-en-1440.png",
+    "scrollWidth": 1440
+  },
+  {
+    "locale": "fi",
+    "width": 390,
+    "route": "/app/backups",
+    "screenshot": "review-fi-390.png",
+    "scrollWidth": 390
+  },
+  {
+    "locale": "et",
+    "width": 768,
+    "route": "/app/documents",
+    "screenshot": "review-et-768.png",
+    "scrollWidth": 768
+  },
+  {
+    "locale": "sv",
+    "width": 390,
+    "route": "/app/more",
+    "screenshot": "review-sv-390.png",
+    "scrollWidth": 390
+  },
+  {
+    "locale": "de",
+    "width": 1024,
+    "route": "/app/doc/draft",
+    "screenshot": "review-de-1024.png",
+    "scrollWidth": 1024
+  },
+  {
+    "locale": "el",
+    "width": 320,
+    "route": "/app/clients",
+    "screenshot": "review-el-320.png",
+    "scrollWidth": 320
+  },
+  {
+    "locale": "uk",
+    "width": 768,
+    "route": "/app/recurring",
+    "screenshot": "review-uk-768.png",
+    "scrollWidth": 768
+  },
+  {
+    "theme": "light",
+    "defaultPrimaryButton": {
+      "foreground": "rgb(255, 255, 255)",
+      "background": "none",
+      "solidBackground": "rgb(118, 83, 236)",
+      "mobileLinkForeground": "rgb(29, 25, 48)",
+      "mobileLinkBackground": "rgb(255, 255, 255)",
+      "moreGroupContrasts": [
+        17.02,
+        17.02
+      ],
+      "mobileLinkContrast": 17.02
+    },
+    "contrastAtGradientStops": [
+      4.98
+    ],
+    "scope": "Default colors only; user-selected colors and whole-site certification not implied"
+  },
+  {
+    "theme": "dark",
+    "defaultPrimaryButton": {
+      "foreground": "rgb(255, 255, 255)",
+      "background": "none",
+      "solidBackground": "rgb(118, 83, 236)",
+      "mobileLinkForeground": "rgb(244, 240, 255)",
+      "mobileLinkBackground": "rgb(33, 27, 48)",
+      "moreGroupContrasts": [
+        14.84,
+        14.84
+      ],
+      "mobileLinkContrast": 14.84
+    },
+    "contrastAtGradientStops": [
+      4.98
+    ],
+    "scope": "Default colors only; user-selected colors and whole-site certification not implied"
+  },
+  {
+    "cssViewport": 720,
+    "deviceScaleFactor": 2,
+    "physicalPixels": 1440,
+    "reflowNoHorizontalOverflow": true,
+    "nativeBrowserUiZoom": "NOT TESTED"
+  }
+]

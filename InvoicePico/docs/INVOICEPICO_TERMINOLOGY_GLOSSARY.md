@@ -1,5 +1,7 @@
 # InvoicePico working terminology — English and Finnish
 
+The separate [D.1.3.2 Estonian/Swedish extension](D_1_3_2_ET_SV_TERMINOLOGY_GLOSSARY.md) adds working terminology and independent specialist limitations without replacing any EN/FI decision below.
+
 D.1.3.1 · 18 December 2026. **AI-assisted contextual engineering review**, not independent native-speaker, accounting, tax, legal or bank certification. `REVIEWED` below means the working linguistic choice matches the existing product. The complete per-entry specialist flags take precedence over a short glossary label.
 
 ## Financial documents and parties

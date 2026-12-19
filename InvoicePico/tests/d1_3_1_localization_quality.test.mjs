@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {t,LANGUAGES,TRANSLATION_SOURCE_KEYS,TRANSLATION_KEY_COUNTS,hasTranslation} from '../src/i18n.js';
 import {placeholders} from '../../CompanyToolsCore/src/v1/i18n.js';
 import {qualityFindings,statusFindings,reviewRevision,reconcileReview} from '../../scripts/audit-localization-quality.mjs';
+import {reviewedExpectation} from './reviewed_translation_expectations.mjs';
 const read=name=>JSON.parse(readFileSync(new URL('../docs/evidence/d1_3_1/'+name,import.meta.url)));
 const review=read('translation-review.json'),baseline=read('baseline/inventory.json');
 test('D.1.3.1 every EN/FI key has an explicit contextual review, including unchanged entries',()=>{
@@ -38,7 +39,7 @@ test('D.1.3.1 all 23 catalogs complete; original other-language values remain un
  for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],1175);for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code));assert.deepEqual(placeholders(t(key,code)),placeholders(key))}}
  // Capture the original full 23-locale baseline independently of final source.
  const all=read('baseline/all-locale-values.json');
- for(const [locale,entries] of Object.entries(all))if(!['en','fi'].includes(locale))for(const [key,value] of Object.entries(entries))assert.equal(t(key,locale),value,locale+': '+key);
+ for(const [locale,entries] of Object.entries(all))if(!['en','fi'].includes(locale))for(const [key,value] of Object.entries(entries))assert.equal(t(key,locale),reviewedExpectation(key,locale,value),locale+': '+key);
  assert.equal(baseline.sourceKeys,1171);
 });
 test('D.1.3.1 audit detects defects without claiming semantic approval; revisions invalidate changes',()=>{

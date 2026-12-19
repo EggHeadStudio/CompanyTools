@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t} from '../../../src/i18n.js';
+const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,'../../../..');
+const out=path.join(HERE,'baseline');fs.mkdirSync(out,{recursive:true});
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
+const files=[...walk(path.join(ROOT,'InvoicePico/src')),...walk(path.join(ROOT,'CompanyToolsCore/src')),...walk(path.join(ROOT,'scripts')),...['index.html','styles.css','sw.js','manifest.webmanifest','package.json'].map(n=>path.join(ROOT,'InvoicePico',n)),path.join(ROOT,'.github/workflows/deploy.yml')];
+const hashes=Object.fromEntries(files.map(p=>[path.relative(ROOT,p).replaceAll('\\','/'),crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));
+const checkpoints=['translation-review.json','review-checkpoint-en.json','review-checkpoint-fi.json','final/acceptance.json'];
+const prior=Object.fromEntries(checkpoints.map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(HERE,'../d1_3_1',n))).digest('hex')]));
+fs.writeFileSync(path.join(out,'source.json'),JSON.stringify(hashes,null,2)+'\n');
+fs.writeFileSync(path.join(out,'facts.json'),JSON.stringify({head:execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),workingTree:execFileSync('git',['status','--short'],{cwd:ROOT,encoding:'utf8'}),shellVersion:'0.9.43',CoreVersion:'1.0.0',keys:TRANSLATION_SOURCE_KEYS.length,locales:LANGUAGES.map(l=>l.code),priorReviewHashes:prior},null,2)+'\n');
+fs.writeFileSync(path.join(out,'all-locale-values.json'),JSON.stringify(Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(TRANSLATION_SOURCE_KEYS.map(k=>[k,t(k,code)]))])),null,2)+'\n');
+console.log('Captured baseline',TRANSLATION_SOURCE_KEYS.length,LANGUAGES.length,Object.keys(hashes).length,'source hashes');

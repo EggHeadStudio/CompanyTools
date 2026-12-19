@@ -29,6 +29,14 @@ Working engineering standard from D.1.3.1. Applies to subsequent small locale re
 
 ## Shared technical rules
 
+### Estonian and Swedish extension — D.1.3.2
+
+- **Estonian:** use concise informal singular actions: Sisesta, Vali, Lisa, Kontrolli, Ava. Use sentence case and native compounds (makseviide, kreeditarve, maksemeeldetuletus). Use Seaded consistently in controls. Date labels describe the document/transaction role; do not infer saved formatting locale from UI language. Rephrase around `{amount}` or `{plan}` rather than attaching a case ending to an unknown variable. Distinguish maksekirje tühistamine from cancelling a document or refunding a bank payment.
+- **Swedish:** use standard Sweden Swedish, sentence case, native compounds and direct imperatives. Use kreditfaktura, kund, artikel, arbetsyta, abonnemang, säkerhetskopia and lösenfras in their actual contexts. Paid is Betald; Overdue is Förfallen; cancelled document is Makulerad; dismissing a dialog is Avbryt. Preserve Bankgirot checksiffra/längdsiffra and mjuk/hård kontroll. Describe a generic document issue date as Utfärdandedatum; use Fakturadatum when the field specifically concerns an invoice schedule. Keep placeholders intact and formulate whole sentences for variable amounts/package names.
+- Both languages distinguish camera text recognition from Bankgirot OCR. Neither translates user names/descriptions or turns local validation into bank/legal certification. Full contextual terms, EN/FI references and ambiguity notes are in the [ET/SV working glossary](D_1_3_2_ET_SV_TERMINOLOGY_GLOSSARY.md).
+
+The following established shared rules continue to apply:
+
 1. Keep stable source keys even if their English display values change. English is also a translated catalog. Review English display aliases separately in test expectations; never weaken actual DOM checks.
 2. Translate complete sentences. Parameters may be interpolated; do not assemble prose from English prefixes/suffixes. A complete new source requires every supported locale, exact placeholders, context evidence and an explicit review.
 3. Keep placeholders byte-for-byte, including case and multiplicity. Keep plural categories appropriate to the language. This catalog uses existing pluralization/interpolation; do not invent a new runtime scheme.

@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "baselineCommit": "3534fdc26b0512be965090254e54cd40ddc00592",
+  "shellVersion": "0.9.44",
+  "CoreVersion": "1.0.0",
+  "sourceFingerprint": "final-source.json",
+  "applicationUnitTests": 221,
+  "CoreUnitTests": 19,
+  "browserSuites": 56,
+  "globalMatrixCases": 10672,
+  "globalMatrixStates": 58,
+  "activeValidationLocaleWidthChecks": 184,
+  "catalogKeysPerLocale": 1175,
+  "locales": 23,
+  "reviewDecisions": 2350,
+  "reviewCounts": {
+    "et": {
+      "REVIEWED_UNCHANGED": 746,
+      "CORRECTED": 429
+    },
+    "sv": {
+      "REVIEWED_UNCHANGED": 743,
+      "CORRECTED": 432
+    }
+  },
+  "newSourceKeys": 0,
+  "other21LocaleValuesUnchanged": true,
+  "specialistReviewRecordsPending": 1372,
+  "protectedSourcesUnchanged": 28,
+  "sixPreviousPdfPresentationFixesPreserved": true,
+  "changedBaselineRuntimeFiles": [
+    "InvoicePico/src/app-config.js",
+    "InvoicePico/src/i18n.js",
+    "scripts/audit-localization-quality.mjs",
+    "InvoicePico/styles.css",
+    "InvoicePico/sw.js",
+    "InvoicePico/package.json"
+  ],
+  "newRuntimeModule": "InvoicePico/src/i18n-d1-3-2.js",
+  "newEtSvPrimaryPdfs": 32,
+  "additionalEditorLanguagePdfs": 4,
+  "additionalBankingPdfs": 2,
+  "additionalOfflinePdfs": 2,
+  "freshRetainedEnFiPdfs": 32,
+  "independentEtSvUiVisits": 576,
+  "staticArtifactFiles": 100,
+  "commercialResult": "BLOCKED (expected exit 2)",
+  "demoResult": "PASS",
+  "gitDiffCheck": "PASS",
+  "priorEnFiCheckpointsPreserved": true,
+  "noCommitPushDeploy": true,
+  "independentProfessionalCertification": false,
+  "physicalDevices": "NOT TESTED"
+}

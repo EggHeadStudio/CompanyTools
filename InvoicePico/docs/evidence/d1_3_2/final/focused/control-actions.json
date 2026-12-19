@@ -1,0 +1,224 @@
+{
+  "checks": [
+    {
+      "action": "skip-content",
+      "verified": "Keyboard activation focuses main and retains route"
+    },
+    {
+      "action": "go-backups",
+      "verified": "Navigated to backups"
+    },
+    {
+      "action": "go-recurring",
+      "verified": "Navigated to recurring"
+    },
+    {
+      "action": "new-for-client",
+      "verified": "Created persisted draft with selected existing customer"
+    },
+    {
+      "action": "filter-documents",
+      "verified": "Every document-kind tab returns exactly the fixture document IDs"
+    },
+    {
+      "action": "open-backup-verify",
+      "verified": "Opened real file verification form"
+    },
+    {
+      "action": "check-storage-health",
+      "verified": "Backup link opened the single Settings diagnostics owner; actual origin quota remains positive"
+    },
+    {
+      "action": "request-storage-persistence",
+      "verified": "Actual permission result denied; no granted guarantee"
+    },
+    {
+      "action": "copy-virtual-payment-code",
+      "verified": "Clipboard payload matches; virtual display grouping and native Windows CRLF representation accounted for explicitly"
+    },
+    {
+      "action": "copy-epc-payment-payload",
+      "verified": "Clipboard payload matches; virtual display grouping and native Windows CRLF representation accounted for explicitly"
+    },
+    {
+      "action": "refresh-reminder-balance",
+      "verified": "Re-read committed concurrent payment; €650 → €640; retained unsaved message"
+    },
+    {
+      "action": "download-reminder-pdf",
+      "verified": "Actual downloaded searchable PDF retains source invoice identity"
+    },
+    {
+      "action": "signature-undo",
+      "verified": "Removed exactly the new synthetic stroke"
+    },
+    {
+      "action": "signature-clear",
+      "verified": "Cleared persisted draft strokes"
+    },
+    {
+      "action": "signature-reset-size",
+      "verified": "Restored medium size without altering signature geometry rules"
+    },
+    {
+      "action": "start-camera",
+      "verified": "Denied/no-device branch provides visible recovery; positive physical camera NOT TESTED"
+    },
+    {
+      "action": "update-scan-contact",
+      "verified": "23 exact localized native prompts; only checked email field persisted; original customer name retained"
+    },
+    {
+      "action": "print-legal",
+      "verified": "Invoked native print function once; physical print dialog/output NOT TESTED"
+    },
+    {
+      "action": "record-local-ack",
+      "verified": "Editable local demo acknowledgement only; no commercial authorization"
+    },
+    {
+      "action": "new-doc:payslip unavailable",
+      "verified": "Simple/Advanced ×23 locales: exact localized requirement, unchanged route/workspace; no entitlement change"
+    },
+    {
+      "action": "start-demo",
+      "verified": "All three public plan controls enter the corresponding local demo"
+    },
+    {
+      "action": "scroll",
+      "verified": "Every visible landing scroll target actually enters viewport"
+    },
+    {
+      "action": "tour",
+      "verified": "Public exploration action opens local test entry"
+    },
+    {
+      "action": "signout",
+      "verified": "Leaves workspace without deleting local records"
+    },
+    {
+      "action": "delete-workspace",
+      "verified": "Cancel preserves disposable workspace; confirmation deletes only that workspace and preserves every other ID"
+    }
+  ],
+  "nativeOcrPrompts": [
+    {
+      "locale": "en",
+      "actual": "Update saved customer: Müller & Öst Oy?",
+      "expected": "Update saved customer: Müller & Öst Oy?"
+    },
+    {
+      "locale": "fi",
+      "actual": "Päivitä tallennettu asiakas: Müller & Öst Oy?",
+      "expected": "Päivitä tallennettu asiakas: Müller & Öst Oy?"
+    },
+    {
+      "locale": "et",
+      "actual": "Uuenda salvestatud klienti: Müller & Öst Oy?",
+      "expected": "Uuenda salvestatud klienti: Müller & Öst Oy?"
+    },
+    {
+      "locale": "sv",
+      "actual": "Uppdatera sparad kund: Müller & Öst Oy?",
+      "expected": "Uppdatera sparad kund: Müller & Öst Oy?"
+    },
+    {
+      "locale": "nb",
+      "actual": "Oppdater lagret kunde: Müller & Öst Oy?",
+      "expected": "Oppdater lagret kunde: Müller & Öst Oy?"
+    },
+    {
+      "locale": "da",
+      "actual": "Opdater gemt kunde: Müller & Öst Oy?",
+      "expected": "Opdater gemt kunde: Müller & Öst Oy?"
+    },
+    {
+      "locale": "de",
+      "actual": "Gespeicherten Kunden aktualisieren: Müller & Öst Oy?",
+      "expected": "Gespeicherten Kunden aktualisieren: Müller & Öst Oy?"
+    },
+    {
+      "locale": "es",
+      "actual": "Actualizar cliente guardado: Müller & Öst Oy?",
+      "expected": "Actualizar cliente guardado: Müller & Öst Oy?"
+    },
+    {
+      "locale": "tr",
+      "actual": "Kayıtlı müşteriyi güncelle: Müller & Öst Oy?",
+      "expected": "Kayıtlı müşteriyi güncelle: Müller & Öst Oy?"
+    },
+    {
+      "locale": "fr",
+      "actual": "Mettre à jour le client enregistré: Müller & Öst Oy?",
+      "expected": "Mettre à jour le client enregistré: Müller & Öst Oy?"
+    },
+    {
+      "locale": "it",
+      "actual": "Aggiorna cliente salvato: Müller & Öst Oy?",
+      "expected": "Aggiorna cliente salvato: Müller & Öst Oy?"
+    },
+    {
+      "locale": "nl",
+      "actual": "Opgeslagen klant bijwerken: Müller & Öst Oy?",
+      "expected": "Opgeslagen klant bijwerken: Müller & Öst Oy?"
+    },
+    {
+      "locale": "pl",
+      "actual": "Zaktualizuj zapisanego klienta: Müller & Öst Oy?",
+      "expected": "Zaktualizuj zapisanego klienta: Müller & Öst Oy?"
+    },
+    {
+      "locale": "pt-PT",
+      "actual": "Atualizar cliente guardado: Müller & Öst Oy?",
+      "expected": "Atualizar cliente guardado: Müller & Öst Oy?"
+    },
+    {
+      "locale": "pt-BR",
+      "actual": "Atualizar cliente salvo: Müller & Öst Oy?",
+      "expected": "Atualizar cliente salvo: Müller & Öst Oy?"
+    },
+    {
+      "locale": "uk",
+      "actual": "Оновити збереженого клієнта: Müller & Öst Oy?",
+      "expected": "Оновити збереженого клієнта: Müller & Öst Oy?"
+    },
+    {
+      "locale": "cs",
+      "actual": "Aktualizovat uloženého zákazníka: Müller & Öst Oy?",
+      "expected": "Aktualizovat uloženého zákazníka: Müller & Öst Oy?"
+    },
+    {
+      "locale": "sk",
+      "actual": "Aktualizovať uloženého zákazníka: Müller & Öst Oy?",
+      "expected": "Aktualizovať uloženého zákazníka: Müller & Öst Oy?"
+    },
+    {
+      "locale": "hu",
+      "actual": "Mentett ügyfél frissítése: Müller & Öst Oy?",
+      "expected": "Mentett ügyfél frissítése: Müller & Öst Oy?"
+    },
+    {
+      "locale": "ro",
+      "actual": "Actualizează clientul salvat: Müller & Öst Oy?",
+      "expected": "Actualizează clientul salvat: Müller & Öst Oy?"
+    },
+    {
+      "locale": "el",
+      "actual": "Ενημέρωση αποθηκευμένου πελάτη: Müller & Öst Oy?",
+      "expected": "Ενημέρωση αποθηκευμένου πελάτη: Müller & Öst Oy?"
+    },
+    {
+      "locale": "lt",
+      "actual": "Atnaujinti išsaugotą klientą: Müller & Öst Oy?",
+      "expected": "Atnaujinti išsaugotą klientą: Müller & Öst Oy?"
+    },
+    {
+      "locale": "lv",
+      "actual": "Atjaunināt saglabāto klientu: Müller & Öst Oy?",
+      "expected": "Atjaunināt saglabāto klientu: Müller & Öst Oy?"
+    }
+  ],
+  "pageErrors": [],
+  "physicalCamera": "NOT TESTED",
+  "physicalPrint": "NOT TESTED"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "gate": "application-unit",
+    "exitCode": 0,
+    "seconds": 54.7
+  },
+  {
+    "gate": "application-syntax",
+    "exitCode": 0,
+    "seconds": 34.3
+  },
+  {
+    "gate": "Core-unit",
+    "exitCode": 0,
+    "seconds": 5.5
+  },
+  {
+    "gate": "Core-syntax",
+    "exitCode": 0,
+    "seconds": 7.7
+  }
+]

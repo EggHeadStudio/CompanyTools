@@ -1,5 +1,6 @@
 """Actual HTTP-served SW release change, interrupted offline update, retained data and backup."""
-import hashlib,io,json,os,re,subprocess,tempfile,threading,zipfile
+import base64,hashlib,io,json,os,re,subprocess,tempfile,threading,zipfile
+import fitz
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -76,6 +77,16 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
             context.set_offline(True);page.reload();page.wait_for_selector('main#page-content');core=page.evaluate("async()=>(await import('../CompanyToolsCore/src/v1/index.js')).CORE_VERSION");assert core=='1.0.0'
             offline_text=page.evaluate("async()=>{const {t}=await import('./src/i18n.js');return {customer:t('Clients','en'),storage:t('Local-first storage','fi'),chart:t('Recorded payments · last seven months · {currency}','fi',{currency:'USD'})}}")
             assert offline_text=={'customer':'Customers','storage':'Paikallinen tallennus','chart':'Kirjatut maksut · viimeiset seitsemän kuukautta · USD'},offline_text
+            et_sv_offline=[]
+            for locale,heading,customers in [('et','ARVE','Kliendid'),('sv','FAKTURA','Kunder')]:
+                reveal_control(page.locator('[data-interface-language]').first).select_option(locale)
+                assert customers in page.locator('body').inner_text()
+                encoded=page.evaluate("""async locale=>{const db=await import('./src/db.js'),pdf=await import('./src/pdf.js'),w=await db.readWorkspace(localStorage.getItem('invoicepico_active')),doc=structuredClone(w.documents.find(d=>d.kind==='invoice'));doc.documentLanguage=locale;const blob=await pdf.generatePdf(doc,doc.sellerSnapshot||w.org,w.plan,w.settings.locale,w.settings),bytes=new Uint8Array(await blob.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)}""",locale)
+                data=base64.b64decode(encoded);pdfdoc=fitz.open(stream=data,filetype='pdf');text=' '.join(p.get_text() for p in pdfdoc);assert heading in text,(locale,text)
+                target=OUT/f'offline-{locale}.pdf';target.write_bytes(data);pdfdoc[0].get_pixmap().save(str(OUT/f'offline-{locale}.png'))
+                assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")==before
+                assert page.evaluate("async text=>{const b=await import('./src/backup.js');return (await b.verifyBackup(text,'C4 synthetic update backup only')).version}",backup)==2
+                et_sv_offline.append({'locale':locale,'actualUi':customers,'searchablePdfHeading':heading,'pdfPages':len(pdfdoc),'retainedDatabaseAndV2Backup':True})
             context.close();browser.close()
-            (OUT/'service-worker-update.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','freshRuntimeAssets':True,'httpVersions':[old_version,new_version],'oldRuntime':old_runtime,'newRuntime':new_runtime,'offlineUpdate':interrupted,'oldCacheRetainsWorkingAppOffline':True,'newReleaseActivates':True,'oldCacheRemoved':True,'exactDatabaseRetained':True,'existingV2FileReadable':True,'coreOffline':core,'reviewedTranslationsOffline':offline_text},indent=2),encoding='utf-8');print('PASS actual committed-to-current interrupted HTTP service-worker update, data/backup retention and final Core offline')
+            (OUT/'service-worker-update.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','freshRuntimeAssets':True,'httpVersions':[old_version,new_version],'oldRuntime':old_runtime,'newRuntime':new_runtime,'offlineUpdate':interrupted,'oldCacheRetainsWorkingAppOffline':True,'newReleaseActivates':True,'oldCacheRemoved':True,'exactDatabaseRetained':True,'existingV2FileReadable':True,'coreOffline':core,'reviewedTranslationsOffline':offline_text,'etSvOfflineUiAndPdfs':et_sv_offline},ensure_ascii=False,indent=2),encoding='utf-8');print('PASS actual committed-to-current interrupted HTTP service-worker update, data/backup retention and final Core offline')
     finally:server.shutdown();thread.join(timeout=3);server.server_close()

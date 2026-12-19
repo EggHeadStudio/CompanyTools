@@ -16,6 +16,9 @@ REPRESENTATIVE=['en','fi','et','de','es','tr','uk','el']
 # and Finland in Swedish, Norwegian, Danish and Dutch (Intl region names).
 # Recurrence examples retain the user's independent date/currency locale, not UI language.
 NATURAL_IDENTICAL_PAIRS={('fr','Active'),('et','Bankgiro number'),
+    # D.1.3.2: Status is the native Swedish noun; exact independent regression
+    # and per-record linguistic justification remain mandatory.
+    ('sv','Status'),
     ('sv','Finland'),('nb','Finland'),('da','Finland'),('nl','Finland'),
     ('fr','Actions'),('fr','Client'),('fr','Documents'),('fr','Signature'),('fr','Entrepreneur'),
     ('ro','Client'),('ro','Document'),('nl','Product'),('nl','Privacy'),('it','Privacy'),

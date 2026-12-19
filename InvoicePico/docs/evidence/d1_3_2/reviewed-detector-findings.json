@@ -1,0 +1,230 @@
+[
+  {
+    "id": "0100:sv",
+    "key": "Modern",
+    "locale": "sv",
+    "value": "Modern",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Modern is the normal Swedish adjective for the existing layout name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0278:sv",
+    "key": "Status",
+    "locale": "sv",
+    "value": "Status",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Status is the normal Swedish noun for status.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0405:et",
+    "key": "InvoicePico Violet",
+    "locale": "et",
+    "value": "InvoicePico Violet",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "InvoicePico Violet is a named product colour preset, preserved as a brand identifier.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0405:sv",
+    "key": "InvoicePico Violet",
+    "locale": "sv",
+    "value": "InvoicePico Violet",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "InvoicePico Violet is a named product colour preset, preserved as a brand identifier.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0427:et",
+    "key": "N/A",
+    "locale": "et",
+    "value": "N/A",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "N/A is the retained technical release-check status. app.js maps it to the separately translated Not applicable display value; it is not shown as untranslated prose.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0427:sv",
+    "key": "N/A",
+    "locale": "sv",
+    "value": "N/A",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "N/A is the retained technical release-check status. app.js maps it to the separately translated Not applicable display value; it is not shown as untranslated prose.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0519:sv",
+    "key": "Version",
+    "locale": "sv",
+    "value": "Version",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Version is the normal Swedish noun for software version.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0594:et",
+    "key": "Bankgiro number",
+    "locale": "et",
+    "value": "Bankgiro number",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Bankgiro is the named Swedish payment destination and number is the Estonian noun, legitimately identical to English spelling.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0694:et",
+    "key": "Argentina",
+    "locale": "et",
+    "value": "Argentina",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Argentina is the standard Estonian country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0694:sv",
+    "key": "Argentina",
+    "locale": "sv",
+    "value": "Argentina",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Argentina is the standard Swedish country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0695:et",
+    "key": "Colombia",
+    "locale": "et",
+    "value": "Colombia",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Colombia is the standard Estonian country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0695:sv",
+    "key": "Colombia",
+    "locale": "sv",
+    "value": "Colombia",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Colombia is the standard Swedish country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0697:sv",
+    "key": "Chile",
+    "locale": "sv",
+    "value": "Chile",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Chile is the standard Swedish country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0698:et",
+    "key": "Portugal",
+    "locale": "et",
+    "value": "Portugal",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Portugal is the standard Estonian country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0698:sv",
+    "key": "Portugal",
+    "locale": "sv",
+    "value": "Portugal",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Portugal is the standard Swedish country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0699:et",
+    "key": "India",
+    "locale": "et",
+    "value": "India",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "India is the standard Estonian country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0790:sv",
+    "key": "Finland",
+    "locale": "sv",
+    "value": "Finland",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Finland is the standard Swedish country name.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0846:et",
+    "key": "Post",
+    "locale": "et",
+    "value": "Post",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Post is the Estonian noun for the manually declared postal delivery channel.",
+    "detectionRetained": true
+  },
+  {
+    "id": "0846:sv",
+    "key": "Post",
+    "locale": "sv",
+    "value": "Post",
+    "findings": [
+      "copied-english-review"
+    ],
+    "decision": "REVIEWED_ACCEPTED",
+    "reason": "Post is the Swedish noun for the manually declared postal delivery channel.",
+    "detectionRetained": true
+  }
+]

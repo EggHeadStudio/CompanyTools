@@ -1,0 +1,9 @@
+{
+  "root": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_CompanyTools",
+  "host": "127.0.0.1",
+  "port": 8766,
+  "requestQueueSize": 256,
+  "previousPythonDefaultQueueSize": 5,
+  "change": "Local test server only; application source and all test assertions unchanged",
+  "evidence": "cold-start-diagnostic.json: ERR_CONNECTION_REFUSED for three real JS modules"
+}

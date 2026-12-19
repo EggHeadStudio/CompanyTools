@@ -1,0 +1,163 @@
+{
+  "result": "PASS",
+  "contexts": [
+    {
+      "locale": "et",
+      "profiles": [
+        {
+          "profile": "FI",
+          "actualEnabledSchemes": [
+            "none",
+            "fiDomestic",
+            "iso11649",
+            "unstructured"
+          ],
+          "labels": [
+            "Makseviide puudub",
+            "Soome riigisisene viitenumber (FI)",
+            "ISO 11649 RF-viide",
+            "Struktureerimata / vabatekst"
+          ]
+        },
+        {
+          "profile": "EE",
+          "actualEnabledSchemes": [
+            "none",
+            "eeDomestic",
+            "iso11649",
+            "unstructured"
+          ],
+          "labels": [
+            "Makseviide puudub",
+            "Eesti riigisisene viitenumber (EE)",
+            "ISO 11649 RF-viide",
+            "Struktureerimata / vabatekst"
+          ]
+        },
+        {
+          "profile": "OTHER",
+          "actualEnabledSchemes": [
+            "none",
+            "unstructured",
+            "iso11649"
+          ],
+          "labels": [
+            "Makseviide puudub",
+            "Struktureerimata / vabatekst",
+            "ISO 11649 RF-viide"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "mode": "ocr1",
+          "reference": "10000000009",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        },
+        {
+          "mode": "ocr2",
+          "reference": "10000000017",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        },
+        {
+          "mode": "ocr3",
+          "reference": "100000000222",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        },
+        {
+          "mode": "ocr4",
+          "reference": "010000000033",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        }
+      ],
+      "actualEncryptedV2RestoreRetainsAllDocumentsAndBankSettings": true
+    },
+    {
+      "locale": "sv",
+      "profiles": [
+        {
+          "profile": "FI",
+          "actualEnabledSchemes": [
+            "none",
+            "fiDomestic",
+            "iso11649",
+            "unstructured"
+          ],
+          "labels": [
+            "Ingen betalningsreferens",
+            "Finsk inhemsk referens (FI)",
+            "ISO 11649 RF-referens",
+            "Ostrukturerad fritext"
+          ]
+        },
+        {
+          "profile": "EE",
+          "actualEnabledSchemes": [
+            "none",
+            "eeDomestic",
+            "iso11649",
+            "unstructured"
+          ],
+          "labels": [
+            "Ingen betalningsreferens",
+            "Estnisk inhemsk referens (EE)",
+            "ISO 11649 RF-referens",
+            "Ostrukturerad fritext"
+          ]
+        },
+        {
+          "profile": "OTHER",
+          "actualEnabledSchemes": [
+            "none",
+            "unstructured",
+            "iso11649"
+          ],
+          "labels": [
+            "Ingen betalningsreferens",
+            "Ostrukturerad fritext",
+            "ISO 11649 RF-referens"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "mode": "ocr1",
+          "reference": "10000000009",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        },
+        {
+          "mode": "ocr2",
+          "reference": "10000000017",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        },
+        {
+          "mode": "ocr3",
+          "reference": "100000000222",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        },
+        {
+          "mode": "ocr4",
+          "reference": "010000000033",
+          "reloadRetained": true,
+          "languageSwitches": 9,
+          "correctNationalEligibilityExplanation": true
+        }
+      ],
+      "actualEncryptedV2RestoreRetainsAllDocumentsAndBankSettings": true
+    }
+  ]
+}
