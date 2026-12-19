@@ -3,6 +3,7 @@ import {cp,mkdir,readdir,readFile,writeFile,lstat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {assertDemoPublication,PUBLIC_ROOT_DOCUMENT} from './commercial-readiness.mjs';
+import {brandedStaticDocuments,brandedServiceWorker} from './display-metadata.mjs';
 export const REPOSITORY=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 async function assertNoSymlinks(directory){for(const entry of await readdir(directory,{withFileTypes:true})){const full=path.join(directory,entry.name);if((await lstat(full)).isSymbolicLink())throw Error('Static input contains a symbolic link');if(entry.isDirectory())await assertNoSymlinks(full);}}
 export async function buildStatic(destination){
@@ -12,6 +13,9 @@ export async function buildStatic(destination){
   const app=path.join(REPOSITORY,'InvoicePico'),target=path.join(out,'InvoicePico');await mkdir(target);
   for(const name of ['src','assets']){await assertNoSymlinks(path.join(app,name));await cp(path.join(app,name),path.join(target,name),{recursive:true});}
   for(const name of ['index.html','styles.css','sw.js','manifest.webmanifest'])await cp(path.join(app,name),path.join(target,name));
+  const branded=brandedStaticDocuments(await readFile(path.join(target,'index.html'),'utf8'),JSON.parse(await readFile(path.join(target,'manifest.webmanifest'),'utf8')));
+  await writeFile(path.join(target,'index.html'),branded.html);await writeFile(path.join(target,'manifest.webmanifest'),JSON.stringify(branded.manifest,null,2)+'\n');
+  await writeFile(path.join(target,'sw.js'),brandedServiceWorker(await readFile(path.join(target,'sw.js'),'utf8')));
   try{await lstat(path.join(app,'locales'));await assertNoSymlinks(path.join(app,'locales'));await cp(path.join(app,'locales'),path.join(target,'locales'),{recursive:true});}catch(error){if(error.code!=='ENOENT')throw error;}
   const core=path.join(REPOSITORY,'CompanyToolsCore','src');await assertNoSymlinks(core);await cp(core,path.join(out,'CompanyToolsCore','src'),{recursive:true});
   await writeFile(path.join(out,'index.html'),PUBLIC_ROOT_DOCUMENT);

@@ -139,7 +139,7 @@ with sync_playwright() as playwright:
     assert not page.locator('[data-visibility-field="sellerPhone"]').is_checked(), 'New invoice did not inherit seller-phone default'
     assert not page.locator('[data-visibility-field="customerEmail"]').is_checked(), 'New invoice did not inherit customer-email default'
     assert page.locator('[data-payment-profile-field]').input_value()=='workspace', 'New invoice should inherit the workspace profile'
-    profile=reveal_control(page.locator('.payment-reference-card .helptext').first).inner_text()
+    profile=reveal_control(page.locator('[data-payment-profile-summary]')).inner_text()
     assert 'Germany' in profile, f'Automatic payment profile did not follow the saved German account/profile: {profile}'
 
     # Restore a workspace default and confirm the earlier issued invoice remains locked and unchanged.

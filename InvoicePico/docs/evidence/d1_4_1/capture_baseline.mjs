@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {LANGUAGES,TRANSLATION_SOURCE_KEYS,t} from '../../../src/i18n.js';
+import {INVOICEPICO_CONFIG} from '../../../src/app-config.js';
+import {PLANS} from '../../../src/model.js';
+const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,'../../../..'),out=path.join(HERE,'baseline');fs.mkdirSync(out,{recursive:true});
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
+const files=[...walk(path.join(ROOT,'InvoicePico/src')),...walk(path.join(ROOT,'CompanyToolsCore/src')),...walk(path.join(ROOT,'scripts')),...['index.html','styles.css','sw.js','manifest.webmanifest','package.json'].map(n=>path.join(ROOT,'InvoicePico',n)),path.join(ROOT,'.github/workflows/deploy.yml')];
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+fs.writeFileSync(path.join(out,'source.json'),JSON.stringify(Object.fromEntries(files.map(p=>[path.relative(ROOT,p).replaceAll('\\','/'),hash(p)])),null,2)+'\n');
+fs.writeFileSync(path.join(out,'facts.json'),JSON.stringify({head:execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),workingTree:execFileSync('git',['status','--short'],{cwd:ROOT,encoding:'utf8'}),shellVersion:INVOICEPICO_CONFIG.version,core:JSON.parse(fs.readFileSync(path.join(ROOT,'CompanyToolsCore/package.json'))).version,keys:TRANSLATION_SOURCE_KEYS.length,locales:LANGUAGES.map(l=>l.code),plans:PLANS,priorReviewHashes:Object.fromEntries(['d1_3_1','d1_3_2'].flatMap(batch=>walk(path.join(HERE,'..',batch)).filter(p=>/review-checkpoint-|translation-review\.json$/.test(p)).map(p=>[path.relative(ROOT,p).replaceAll('\\','/'),hash(p)])))},null,2)+'\n');
+fs.writeFileSync(path.join(out,'all-locale-values.json'),JSON.stringify(Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(TRANSLATION_SOURCE_KEYS.map(k=>[k,t(k,code)]))])),null,2)+'\n');
+console.log('Captured',INVOICEPICO_CONFIG.version,TRANSLATION_SOURCE_KEYS.length,LANGUAGES.length);

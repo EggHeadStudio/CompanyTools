@@ -71,7 +71,7 @@ test('D.1 built public tree excludes decisions, fixtures, envs, source maps and 
 test('D.1 removed CI demo guard and mismatched shell/config fail the executable preflight',async()=>{
  const dir=await mkdtemp(path.join(os.tmpdir(),'d1-deployment-contract-'));
  try{
-  for(const name of ['scripts/commercial-readiness.mjs','scripts/check-commercial-readiness.mjs','InvoicePico/src/release-readiness.js','InvoicePico/src/stripe.js','InvoicePico/src/app-config.js','InvoicePico/index.html','InvoicePico/styles.css','InvoicePico/sw.js','InvoicePico/manifest.webmanifest','CompanyToolsCore/src/v1/config.js','.github/workflows/deploy.yml']){
+  for(const name of ['scripts/commercial-readiness.mjs','scripts/check-commercial-readiness.mjs','InvoicePico/src/release-readiness.js','InvoicePico/src/stripe.js','InvoicePico/src/app-config.js','InvoicePico/src/display-branding.js','InvoicePico/index.html','InvoicePico/styles.css','InvoicePico/sw.js','InvoicePico/manifest.webmanifest','CompanyToolsCore/src/v1/config.js','CompanyToolsCore/src/v1/i18n.js','CompanyToolsCore/src/v1/ui.js','.github/workflows/deploy.yml']){
    await mkdir(path.dirname(path.join(dir,name)),{recursive:true});await cp(path.join(ROOT,name),path.join(dir,name));
   }
   await mkdir(path.join(dir,'InvoicePico/assets'));await writeFile(path.join(dir,'package.json'),'{"type":"module"}');

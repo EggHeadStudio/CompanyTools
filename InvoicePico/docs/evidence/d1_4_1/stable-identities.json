@@ -1,0 +1,185 @@
+{
+  "protectedSources": [
+    {
+      "file": "InvoicePico/src/model.js",
+      "baseline": "2e0f1fb2acfb3e28462638ae2e48300feef59292f21fcda32a66809ed2918287",
+      "current": "2e0f1fb2acfb3e28462638ae2e48300feef59292f21fcda32a66809ed2918287",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/db.js",
+      "baseline": "448deb358ed87fa820d85d5b7069328b08fe0b129f6fc3d4bbf57245ae724801",
+      "current": "448deb358ed87fa820d85d5b7069328b08fe0b129f6fc3d4bbf57245ae724801",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/pdf.js",
+      "baseline": "fdad948d31f07a74049ff3bd33551f51b5db7faec138384d3547313e09aaee22",
+      "current": "fdad948d31f07a74049ff3bd33551f51b5db7faec138384d3547313e09aaee22",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/ocr.js",
+      "baseline": "6d4e788e22860e2248755de34cdf9f317887477f7addc4edb3ec488b803b733d",
+      "current": "6d4e788e22860e2248755de34cdf9f317887477f7addc4edb3ec488b803b733d",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/payment-reference.js",
+      "baseline": "35d2a8464f6fc047b85eee4bc69d642f204e701172b7ea7461d7a4633aef1cd1",
+      "current": "35d2a8464f6fc047b85eee4bc69d642f204e701172b7ea7461d7a4633aef1cd1",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/payment-code-fi.js",
+      "baseline": "eef71114a48a8877a2cd75612b380138877477b05eacf5bb056b10c621143958",
+      "current": "eef71114a48a8877a2cd75612b380138877477b05eacf5bb056b10c621143958",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/payment-code-epc.js",
+      "baseline": "ac5009667e4848d5689c963e4ca283faf347e9bb5c46a332d0be42cbf514a91f",
+      "current": "ac5009667e4848d5689c963e4ca283faf347e9bb5c46a332d0be42cbf514a91f",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/recurring-invoices.js",
+      "baseline": "f7df4a0f12af958fdd2637ecba6c2f6c5ce0709fa07b60edb85d32b3ee92df5c",
+      "current": "f7df4a0f12af958fdd2637ecba6c2f6c5ce0709fa07b60edb85d32b3ee92df5c",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/payment-reminders.js",
+      "baseline": "58523f480262d6efbfd8a5878dd46c5ab31208b4c6599414a79498d2ce852ad6",
+      "current": "58523f480262d6efbfd8a5878dd46c5ab31208b4c6599414a79498d2ce852ad6",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup.js",
+      "baseline": "67e7bc0bacb630215bec66d58ba7c286444a4f412d998da73d53a7321fb63bb1",
+      "current": "67e7bc0bacb630215bec66d58ba7c286444a4f412d998da73d53a7321fb63bb1",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup-crypto.js",
+      "baseline": "150f61808f38323a6965816964cadb82d3fef0b15a518f31fd0c8b3376719222",
+      "current": "150f61808f38323a6965816964cadb82d3fef0b15a518f31fd0c8b3376719222",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup-validation.js",
+      "baseline": "779cf7c30213bed8b333fe7c655683b55df4e69dccff5279a2c01490c55f511f",
+      "current": "779cf7c30213bed8b333fe7c655683b55df4e69dccff5279a2c01490c55f511f",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup-file.js",
+      "baseline": "ccbb617bc45cda1332b14f5cd564b976d09ef2c4c93f8b3818aa457f2129e54b",
+      "current": "ccbb617bc45cda1332b14f5cd564b976d09ef2c4c93f8b3818aa457f2129e54b",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup-worker.js",
+      "baseline": "d307677d8b7448b4eb0c7b4751a4fa133a42f1183a283c4c8713a6fdebced48b",
+      "current": "d307677d8b7448b4eb0c7b4751a4fa133a42f1183a283c4c8713a6fdebced48b",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup-jobs.js",
+      "baseline": "f4422f373655fe1aafd2a62a3476d30dd025d29b357a3ae6a06065dada2ed35d",
+      "current": "f4422f373655fe1aafd2a62a3476d30dd025d29b357a3ae6a06065dada2ed35d",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/backup-ui.js",
+      "baseline": "6fccd7db9eec7842fdd7f95d0a4ecac2a5f7f57d81d2412295aab63226f9e1d5",
+      "current": "6fccd7db9eec7842fdd7f95d0a4ecac2a5f7f57d81d2412295aab63226f9e1d5",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/legal.js",
+      "baseline": "706f8186e051762f1148619b4089fd2303f384c1381c79bb6df760156bddf9f4",
+      "current": "706f8186e051762f1148619b4089fd2303f384c1381c79bb6df760156bddf9f4",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/release-readiness.js",
+      "baseline": "46f4910662b26c476d52b5786c6b39c1433a0c0eaba811f177108c6328ce1887",
+      "current": "46f4910662b26c476d52b5786c6b39c1433a0c0eaba811f177108c6328ce1887",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/src/stripe.js",
+      "baseline": "7b86ac7839e6027ed6ab12d7f511ec808fd9f51f48b601f6b3c663abe8689a39",
+      "current": "7b86ac7839e6027ed6ab12d7f511ec808fd9f51f48b601f6b3c663abe8689a39",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/backup.js",
+      "baseline": "62ee1a5eb14ece93abaa3fbe77d4cffc776548086e688a741e6a2dc44e3e4c05",
+      "current": "62ee1a5eb14ece93abaa3fbe77d4cffc776548086e688a741e6a2dc44e3e4c05",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/config.js",
+      "baseline": "ed37e1d2ef09229fed5264a53e2696f4cd7ff4f007c55b13efe2c23eccda2e02",
+      "current": "ed37e1d2ef09229fed5264a53e2696f4cd7ff4f007c55b13efe2c23eccda2e02",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/i18n.js",
+      "baseline": "7e81e6ecc7b17fe3f4e5c16eec0c77053edf3153eccb39946ee9cbaa042301e8",
+      "current": "7e81e6ecc7b17fe3f4e5c16eec0c77053edf3153eccb39946ee9cbaa042301e8",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/index.js",
+      "baseline": "2b88aa52dc809d66f452d2183eb433b4a7f860dac4ee9e57ad10976eaba49c91",
+      "current": "2b88aa52dc809d66f452d2183eb433b4a7f860dac4ee9e57ad10976eaba49c91",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/operations.js",
+      "baseline": "7ba407147b30581e1d4c18ed9e77f131767da555f9f36812a76bb3392ef7b7f1",
+      "current": "7ba407147b30581e1d4c18ed9e77f131767da555f9f36812a76bb3392ef7b7f1",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/storage.js",
+      "baseline": "7016a58e392fc0f0b1c8d0f908c5bf7a27589e71ddb62fe134f7ea68b89742ce",
+      "current": "7016a58e392fc0f0b1c8d0f908c5bf7a27589e71ddb62fe134f7ea68b89742ce",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "CompanyToolsCore/src/v1/ui.js",
+      "baseline": "f2dd660c2f4077e03c8204e22fb30783f0b2e239a262e144903eda518fbb0013",
+      "current": "f2dd660c2f4077e03c8204e22fb30783f0b2e239a262e144903eda518fbb0013",
+      "baselineProvenance": "Original baseline/source.json"
+    },
+    {
+      "file": "InvoicePico/assets/bg_desktop.webp",
+      "baseline": "6b969bee7e3c4bff4bed6bb3ce28f6fa28684a46957e12ca4201e7a851544367",
+      "current": "6b969bee7e3c4bff4bed6bb3ce28f6fa28684a46957e12ca4201e7a851544367",
+      "baselineProvenance": "Immutable captured baseline HEAD Git object, independently cross-checked against the prior committed D132 protected-source manifest and unchanged current bytes; recovered after execution, not presented as an initial filesystem hash"
+    },
+    {
+      "file": "InvoicePico/assets/bg_mobile.webp",
+      "baseline": "1fa12cdbb4c9b3d61713ea5869ea9b2e23d96f2dbe159a554a5752374984e7db",
+      "current": "1fa12cdbb4c9b3d61713ea5869ea9b2e23d96f2dbe159a554a5752374984e7db",
+      "baselineProvenance": "Immutable captured baseline HEAD Git object, independently cross-checked against the prior committed D132 protected-source manifest and unchanged current bytes; recovered after execution, not presented as an initial filesystem hash"
+    }
+  ],
+  "database": "invoicepico-local-v1",
+  "schema": 1,
+  "workspaceStore": "workspaces",
+  "appId": "invoicepico",
+  "backupFormat": "invoicepico.encrypted-backup",
+  "backupVersions": [
+    1,
+    2
+  ],
+  "basePath": "/CompanyTools/InvoicePico/",
+  "manifestId": "./",
+  "core": "1.0.0",
+  "legalIdentity": "Unchanged canonical legal.js/release-readiness.js; display studio is not seller."
+}

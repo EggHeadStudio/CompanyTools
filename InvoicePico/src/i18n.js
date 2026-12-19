@@ -1,3 +1,6 @@
+import {DISPLAY_BRAND_MESSAGES} from './i18n-display-branding.js';
+import {materializeBrandMessages} from './display-branding.js';
+import {D1_4_1_TRANSLATIONS} from './i18n-d1-4-1.js';
 import {D1_3_2_TRANSLATIONS} from './i18n-d1-3-2.js';
 import {D1_3_1_TRANSLATIONS} from './i18n-d1-3-1.js';
 import {D1_2_TRANSLATIONS} from './i18n-d1-2.js';
@@ -505,6 +508,8 @@ for(const [locale,entries] of Object.entries(D1_2_TRANSLATIONS))Object.assign(CO
 for(const [locale,entries] of Object.entries(PAYMENT_UX_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(D1_3_1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
 for(const [locale,entries] of Object.entries(D1_3_2_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(D1_4_1_TRANSLATIONS))Object.assign(COMMON[locale],entries);
+for(const [locale,entries] of Object.entries(materializeBrandMessages(DISPLAY_BRAND_MESSAGES)))Object.assign(COMMON[locale],entries);
 const REVERSE=Object.fromEntries(LANGUAGES.map(({code})=>[code,Object.fromEntries(Object.entries(COMMON[code]||{}).map(([source,target])=>[target,source]))]));
 const TEXT_SOURCES=new WeakMap(),ATTRIBUTE_SOURCES=new WeakMap();
 function sourceValue(value,locale){return Object.hasOwn(COMMON.en,value)?value:REVERSE[locale]?.[value]||value}

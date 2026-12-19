@@ -8,7 +8,9 @@ import {COMMERCIAL_STATE,commercialStateReadiness} from '../InvoicePico/src/rele
 import {BILLING_CONFIG} from '../InvoicePico/src/stripe.js';
 import {INVOICEPICO_CONFIG} from '../InvoicePico/src/app-config.js';
 export const ROOT = path.resolve(fileURLToPath(new URL('../',import.meta.url)));
-export const PUBLIC_ROOT_DOCUMENT = '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./InvoicePico/"><title>Company Tools</title><a href="./InvoicePico/">Open InvoicePico</a></html>';
+export {publicRootDisplayDocument} from '../InvoicePico/src/display-branding.js';
+import {publicRootDisplayDocument} from '../InvoicePico/src/display-branding.js';
+export const PUBLIC_ROOT_DOCUMENT = publicRootDisplayDocument();
 export const REQUIRED_RELEASE_DOCUMENTS = Object.freeze(['D_COMMERCIAL_DECISION_REGISTER.md','D_OWNER_DECISIONS_REQUIRED.md','PRODUCT_NAME_CLEARANCE_FRAMEWORK.md','D_MARKET_SCOPE_AND_CLAIMS_MATRIX.md','D_PRODUCTION_ARCHITECTURE_FOUNDATION.md','D_PRODUCTION_SECURITY_DECISIONS.md','D_2_STAGING_IMPLEMENTATION_HANDOFF.md','LEGAL_RELEASE_CHECKLIST.md','PRIVACY_PROCESSING_REGISTER.md','THIRD_PARTY_SERVICES_AND_TRANSFERS.md','COMMERCIAL_RELEASE_BLOCKERS.md']);
 const SECRET_PATTERNS = [/\b(?:sk|rk)_(?:live|test)_[a-zA-Z0-9]{12,}/,/\bwhsec_[a-zA-Z0-9]{12,}/,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,/"private_key"\s*:\s*"[^"\n]*\\n/,/\bAKIA[0-9A-Z]{16}\b/,/\b(?:ghp_|github_pat_)[a-zA-Z0-9_]{20,}/];
 export function sensitiveContent(source) { return SECRET_PATTERNS.some(pattern => pattern.test(source)); }

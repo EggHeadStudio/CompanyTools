@@ -1,0 +1,7 @@
+{
+  "taskServerPid": 41292,
+  "port": 8766,
+  "commandVerifiedBeforeStop": true,
+  "stopped": true,
+  "preExistingServersUntouched": true
+}

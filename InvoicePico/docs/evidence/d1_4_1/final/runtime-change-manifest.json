@@ -1,0 +1,22 @@
+{
+  "changedBaselineFiles": [
+    "InvoicePico/src/app-config.js",
+    "InvoicePico/src/app.js",
+    "InvoicePico/src/i18n.js",
+    "scripts/build-static.mjs",
+    "scripts/commercial-readiness.mjs",
+    "InvoicePico/index.html",
+    "InvoicePico/sw.js",
+    "InvoicePico/manifest.webmanifest",
+    "InvoicePico/package.json"
+  ],
+  "addedRuntimeFiles": [
+    "InvoicePico/src/display-branding.js",
+    "InvoicePico/src/i18n-d1-4-1.js",
+    "InvoicePico/src/i18n-display-branding.js",
+    "InvoicePico/src/payment-settings-ui.js",
+    "InvoicePico/src/tier-presentation.js",
+    "scripts/display-metadata.mjs"
+  ],
+  "preservedProtectedSources": 28
+}

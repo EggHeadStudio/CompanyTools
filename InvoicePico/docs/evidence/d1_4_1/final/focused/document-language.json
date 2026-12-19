@@ -1,0 +1,450 @@
+{
+  "result": "PASS",
+  "pdfCount": 32,
+  "cases": [
+    {
+      "locale": "en",
+      "layout": "classic",
+      "kind": "invoice",
+      "total": 125.5,
+      "number": "d131-en-classic-invoice",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "classic",
+      "kind": "quote",
+      "total": 125.5,
+      "number": "d131-en-classic-quote",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "classic",
+      "kind": "credit",
+      "total": 125.5,
+      "number": "d131-en-classic-credit",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "classic",
+      "kind": "receipt",
+      "total": 125.5,
+      "number": "d131-en-classic-receipt",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "classic",
+      "kind": "payslip",
+      "total": 125.5,
+      "number": "d131-en-classic-payslip",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "modern",
+      "kind": "invoice",
+      "total": 125.5,
+      "number": "d131-en-modern-invoice",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "modern",
+      "kind": "quote",
+      "total": 125.5,
+      "number": "d131-en-modern-quote",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "modern",
+      "kind": "credit",
+      "total": 125.5,
+      "number": "d131-en-modern-credit",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "modern",
+      "kind": "receipt",
+      "total": 125.5,
+      "number": "d131-en-modern-receipt",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "modern",
+      "kind": "payslip",
+      "total": 125.5,
+      "number": "d131-en-modern-payslip",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "compact",
+      "kind": "invoice",
+      "total": 125.5,
+      "number": "d131-en-compact-invoice",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "compact",
+      "kind": "quote",
+      "total": 125.5,
+      "number": "d131-en-compact-quote",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "compact",
+      "kind": "credit",
+      "total": 125.5,
+      "number": "d131-en-compact-credit",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "compact",
+      "kind": "receipt",
+      "total": 125.5,
+      "number": "d131-en-compact-receipt",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "layout": "compact",
+      "kind": "payslip",
+      "total": 125.5,
+      "number": "d131-en-compact-payslip",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "classic",
+      "kind": "invoice",
+      "total": 125.5,
+      "number": "d131-fi-classic-invoice",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "classic",
+      "kind": "quote",
+      "total": 125.5,
+      "number": "d131-fi-classic-quote",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "classic",
+      "kind": "credit",
+      "total": 125.5,
+      "number": "d131-fi-classic-credit",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "classic",
+      "kind": "receipt",
+      "total": 125.5,
+      "number": "d131-fi-classic-receipt",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "classic",
+      "kind": "payslip",
+      "total": 125.5,
+      "number": "d131-fi-classic-payslip",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "modern",
+      "kind": "invoice",
+      "total": 125.5,
+      "number": "d131-fi-modern-invoice",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "modern",
+      "kind": "quote",
+      "total": 125.5,
+      "number": "d131-fi-modern-quote",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "modern",
+      "kind": "credit",
+      "total": 125.5,
+      "number": "d131-fi-modern-credit",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "modern",
+      "kind": "receipt",
+      "total": 125.5,
+      "number": "d131-fi-modern-receipt",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "modern",
+      "kind": "payslip",
+      "total": 125.5,
+      "number": "d131-fi-modern-payslip",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "compact",
+      "kind": "invoice",
+      "total": 125.5,
+      "number": "d131-fi-compact-invoice",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "compact",
+      "kind": "quote",
+      "total": 125.5,
+      "number": "d131-fi-compact-quote",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "compact",
+      "kind": "credit",
+      "total": 125.5,
+      "number": "d131-fi-compact-credit",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "compact",
+      "kind": "receipt",
+      "total": 125.5,
+      "number": "d131-fi-compact-receipt",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "layout": "compact",
+      "kind": "payslip",
+      "total": 125.5,
+      "number": "d131-fi-compact-payslip",
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "en",
+      "kind": "reminder",
+      "layout": "fixed",
+      "number": "reminder",
+      "total": 650,
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    },
+    {
+      "locale": "fi",
+      "kind": "reminder",
+      "layout": "fixed",
+      "number": "reminder",
+      "total": 650,
+      "pages": 1,
+      "searchableUnicode": true,
+      "textWithinA4": true
+    }
+  ],
+  "backupRoundTripLanguages": [
+    {
+      "id": "d131-en-classic-invoice",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-classic-quote",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-classic-credit",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-classic-receipt",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-classic-payslip",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-modern-invoice",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-modern-quote",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-modern-credit",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-modern-receipt",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-modern-payslip",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-compact-invoice",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-compact-quote",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-compact-credit",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-compact-receipt",
+      "language": "en"
+    },
+    {
+      "id": "d131-en-compact-payslip",
+      "language": "en"
+    },
+    {
+      "id": "d131-fi-classic-invoice",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-classic-quote",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-classic-credit",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-classic-receipt",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-classic-payslip",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-modern-invoice",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-modern-quote",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-modern-credit",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-modern-receipt",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-modern-payslip",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-compact-invoice",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-compact-quote",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-compact-credit",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-compact-receipt",
+      "language": "fi"
+    },
+    {
+      "id": "d131-fi-compact-payslip",
+      "language": "fi"
+    }
+  ],
+  "issuedWorkspaceUnchanged": true,
+  "interfaceLanguageIndependent": true
+}

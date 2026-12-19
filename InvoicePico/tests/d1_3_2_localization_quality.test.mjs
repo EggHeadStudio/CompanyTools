@@ -1,3 +1,5 @@
+import {PAYMENT_EXPLANATIONS} from '../src/i18n-d1-4-1.js';
+const D141_KEYS=new Set(Object.values(PAYMENT_EXPLANATIONS));
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +12,7 @@ const review=read('translation-review.json'),baseline=read('baseline/all-locale-
 test('D.1.3.2 every ET/SV value has an explicit final-context linguistic decision',()=>{
  assert.equal(review.reviewedRecords,2350);assert.equal(review.entries.length,2350);
  for(const locale of ['et','sv']){
-  const rows=review.entries.filter(e=>e.locale===locale);assert.equal(rows.length,1175);assert.deepEqual(new Set(rows.map(e=>e.key)),new Set(TRANSLATION_SOURCE_KEYS));
+  const rows=review.entries.filter(e=>e.locale===locale);assert.equal(rows.length,1175);assert.deepEqual(new Set(rows.map(e=>e.key)),new Set(TRANSLATION_SOURCE_KEYS.filter(k=>!D141_KEYS.has(k))));
   for(const e of rows){assert.notEqual(e.status,'PENDING');assert.ok(e.reason&&e.contexts&&e.confidence&&e.terminologyReferences.length);assert.equal(e.reviewer.kind,'AI_ASSISTED_CONTEXTUAL_REVIEW');assert.equal(e.reviewer.independentProfessionalCertification,false);assert.equal(e.revision,reviewRevision(e));assert.equal(e.oldTranslation,baseline[locale][e.key]);assert.equal(t(e.key,locale),e.newTranslation);assert.equal(e.value,e.newTranslation);assert.deepEqual(placeholders(e.newTranslation),placeholders(e.key));assert.ok(['REVIEWED_UNCHANGED','CORRECTED'].includes(e.linguisticDecision));if(e.specialistReviewRequired){assert.equal(e.status,'REQUIRES_SPECIALIST_REVIEW');assert.ok(e.specialistReason)}}
  }
 });
@@ -19,7 +21,7 @@ test('D.1.3.2 static pack contains exactly the explicit corrections and no new s
  for(const locale of ['et','sv']){
   const rows=review.entries.filter(e=>e.locale===locale&&e.linguisticDecision==='CORRECTED');assert.equal(rows.length,locale==='et'?429:432);assert.deepEqual(D1_3_2_TRANSLATIONS[locale],Object.fromEntries(rows.map(e=>[e.key,e.newTranslation])));
  }
- assert.equal(TRANSLATION_SOURCE_KEYS.length,1175);
+ assert.equal(TRANSLATION_SOURCE_KEYS.length,1179);
 });
 test('D.1.3.2 independent business, banking, grammar, privacy and document expectations',()=>{
  const expected={
@@ -46,7 +48,7 @@ test('D.1.3.2 independent business, banking, grammar, privacy and document expec
 });
 test('D.1.3.2 all 23 catalogs complete; other 21 locales remain bit-for-value unchanged',()=>{
  assert.equal(LANGUAGES.length,23);
- for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],1175);for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code));assert.deepEqual(placeholders(t(key,code)),placeholders(key));if(!['et','sv'].includes(code))assert.equal(t(key,code),baseline[code][key])}}
+ for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],1179);for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code));assert.deepEqual(placeholders(t(key,code)),placeholders(key));if(!D141_KEYS.has(key)&&!['et','sv'].includes(code))assert.equal(t(key,code),baseline[code][key])}}
 });
 test('D.1.3.2 audit flags confirmed malformed prefixes without approving or modifying them',()=>{
  for(const [locale,values] of [['et',['A. andmed','I on üle vaadanud','One ilus']],['sv',['A endast demo','I har granskat','Record betalning','Nr. molnkonto','Local demo arbetsyta']]])for(const value of values)assert.ok(qualityFindings('Heading',value,locale,'Heading').includes('suspicious-leading-character'));

@@ -1,0 +1,100 @@
+{
+  "head": "dd1614893d56f9627fcf87424f1cf6e6d317b499",
+  "workingTree": "?? InvoicePico/docs/evidence/d1_4_1/\n",
+  "shellVersion": "0.9.44",
+  "core": "1.0.0",
+  "keys": 1175,
+  "locales": [
+    "en",
+    "fi",
+    "et",
+    "sv",
+    "nb",
+    "da",
+    "de",
+    "es",
+    "tr",
+    "fr",
+    "it",
+    "nl",
+    "pl",
+    "pt-PT",
+    "pt-BR",
+    "uk",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "el",
+    "lt",
+    "lv"
+  ],
+  "plans": {
+    "simple": {
+      "label": "Simple",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt"
+      ],
+      "maxProfiles": 1,
+      "capabilities": {
+        "document.branding": false,
+        "document.customLogo": false,
+        "document.accentColor": false,
+        "document.logoSizing": false,
+        "document.layoutPresets": false,
+        "document.signature": false,
+        "workspace.branding": false
+      }
+    },
+    "advanced": {
+      "label": "Advanced",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt"
+      ],
+      "maxProfiles": 2,
+      "capabilities": {
+        "document.branding": true,
+        "document.customLogo": true,
+        "document.accentColor": true,
+        "document.logoSizing": false,
+        "document.layoutPresets": false,
+        "document.signature": false,
+        "workspace.branding": false
+      }
+    },
+    "entrepreneur": {
+      "label": "Entrepreneur",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt",
+        "payslip"
+      ],
+      "maxProfiles": 10,
+      "capabilities": {
+        "document.branding": true,
+        "document.customLogo": true,
+        "document.accentColor": true,
+        "document.logoSizing": true,
+        "document.layoutPresets": true,
+        "document.signature": true,
+        "workspace.branding": true
+      }
+    }
+  },
+  "priorReviewHashes": {
+    "InvoicePico/docs/evidence/d1_3_1/review-checkpoint-en.json": "5f4414429a6fee92942037d46f308c0a88f7de19ee3fab1f9dc1950584e85ab1",
+    "InvoicePico/docs/evidence/d1_3_1/review-checkpoint-fi.json": "c427b38fcafa62c12fde38a4d0d647bf00a2fe7607659e6bed6960a95cfe076d",
+    "InvoicePico/docs/evidence/d1_3_1/translation-review.json": "f551f659a05a482a548c4f67fb035644b1a592129c1387c429db8e722f6f2ba5",
+    "InvoicePico/docs/evidence/d1_3_2/review-checkpoint-et.json": "f581776b958689326cc6dcfbe5ad47f8aeaf0a8e9993167bac5ee052706c4620",
+    "InvoicePico/docs/evidence/d1_3_2/review-checkpoint-sv.json": "fa4eeb839ec6452626c885fdb2f2118470ca28872c0df2340fe64d3115e589b3",
+    "InvoicePico/docs/evidence/d1_3_2/translation-review.json": "52a60b150d7b7df5dd90697b2a5efe0b6e73e180c778fb5beb4950d9cb1a2b09"
+  }
+}

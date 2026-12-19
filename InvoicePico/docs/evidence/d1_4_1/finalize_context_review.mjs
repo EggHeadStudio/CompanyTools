@@ -1,0 +1,40 @@
+/* Explicit D141 scope decisions. No original review/checkpoint is overwritten. */
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {inventory,reconcileReview} from '../../../../scripts/audit-localization-quality.mjs';
+import {PAYMENT_EXPLANATIONS} from '../../../src/i18n-d1-4-1.js';
+import {DISPLAY_BRAND_MESSAGES} from '../../../src/i18n-display-branding.js';
+const HERE=new URL('./',import.meta.url),read=n=>JSON.parse(fs.readFileSync(new URL(n,HERE))),write=(n,v)=>fs.writeFileSync(new URL(n,HERE),JSON.stringify(v,null,2)+'\n');
+const current=await inventory(['en','fi','et','sv']);
+const newKeys=new Set(Object.values(PAYMENT_EXPLANATIONS)),brandKeys=new Set(Object.keys(DISPLAY_BRAND_MESSAGES.en));
+// Every changed placement below was directly assessed against the unchanged model:
+// common quotes/credits/discounts/OCR; Advanced logo/accent; Entrepreneur manual
+// payroll/layout/size/signature/workspace color. Public disclosures stay in place.
+const placementKeys=new Set(['Camera-assisted contact import','Clean professional templates','Custom logo and document accent color','Document layout previews','Entrepreneur','Everything in Advanced','Everything in Simple','Line and invoice discounts','Logo size and placement','More flexibility, same calm design','PDF export','Payroll statements (manual)','Private on-device storage','Quotes and credit notes','The beautiful essentials','Unlimited invoices and receipts','Workspace accent styling','Your business document studio','Workspace','Product','Withdrawal & cancellation','Demo plan previews are not offers for sale.','demo only, no purchase price','developed by','Simple','Advanced']);
+const explicit=new Set([...newKeys,...brandKeys,...placementKeys]);assert.equal(explicit.size,59);
+const cleanContexts=c=>({...c,locations:c.locations.map(({line,...rest})=>rest)}),decisions=[],summary={};
+for(const locale of ['en','fi','et','sv']){
+ const prior=read(`../${['en','fi'].includes(locale)?'d1_3_1':'d1_3_2'}/review-checkpoint-${locale}.json`),old=new Map(prior.entries.map(e=>[e.key,e]));
+ const entries=current.entries.filter(e=>e.locale===locale).map(e=>{
+  const before=old.get(e.key);if(before)assert.equal(e.value,before.value,'No existing translation may change: '+e.key);
+  const same=before&&JSON.stringify(e.contexts)===JSON.stringify(before.contexts);
+  if(same)return {...before,...e,status:before.status,reviewer:before.reviewer,reason:before.reason,confidence:before.confidence,linguisticDecision:before.linguisticDecision,specialistReviewRequired:before.specialistReviewRequired,specialistReason:before.specialistReason,terminologyReferences:before.terminologyReferences,oldTranslation:before.oldTranslation,newTranslation:e.value};
+  let disposition,reason;
+  if(newKeys.has(e.key)){disposition='NEW_CONTEXT_REVIEW';reason='Explicitly reviewed complete payment explanation: ordinary holder/IBAN/BIC with no ownership verification; profile independent of language/currency/layout; four reference identities distinguished; per-document terms/references and frozen issued data. Final EN/FI/ET/SV wording follows the working terminology. No bank/compliance approval is claimed.'}
+  else if(brandKeys.has(e.key)){disposition='DISPLAY_BINDING_REVIEW';reason='Explicitly reviewed unchanged complete sentence with the current approved product/family/studio names. Static locale-specific placeholders affect only this software display message. Stable source key, canonical legal text, seller identity, issuer and data stay separate. A future alternative name needs a fresh grammatical/inflection review.'}
+  else if(placementKeys.has(e.key)){disposition='TIER_OR_DISPLAY_CONTEXT_REVIEW';reason='Explicitly reviewed retained wording in the corrected tier/shared display context against PLANS/runtime guards. Quotes, credits, discounts and contact OCR are common; logo/accent are Advanced+; manual payroll and advanced visual controls are Entrepreneur. Existing demo, withdrawal and attribution explanations keep their meaning.'}
+  else {assert.ok(before,'Unexpected new source');assert.deepEqual(cleanContexts(e.contexts),cleanContexts(before.contexts),'Unexpected substantive context; requires direct decision: '+e.key);disposition='EXISTING_REVIEW_MECHANICALLY_RELOCATED';reason='Retain the existing explicit linguistic decision. Exact value, category, catalog ownership, source file and context excerpt are unchanged; only app.js line numbers moved after imports/UI grouping. This is not a new linguistic approval.'}
+  const specialist=before?.specialistReviewRequired??true,status=specialist?'REQUIRES_SPECIALIST_REVIEW':'REVIEWED';
+  const reviewer={kind:'AI_ASSISTED_CONTEXTUAL_REVIEW',independentProfessionalCertification:false,batch:'D.1.4.1',date:'2026-12-19',priorReviewer:before?.reviewer??null};
+  decisions.push({key:e.key,locale,oldValue:before?.value??null,newValue:e.value,oldContext:before?.contexts??null,newContext:e.contexts,disposition,reason,oldRevision:before?.revision??null,newRevision:e.revision,specialistApproval:'PENDING when flagged; no external certification'});
+  return {...e,status,reason,reviewer,confidence:'AI-assisted contextual engineering acceptance; not professional approval',linguisticDecision:before?'REVIEWED_UNCHANGED':'NEW_TRANSLATION_REVIEWED',specialistReviewRequired:specialist,specialistReason:before?.specialistReason||'Payment/banking explanation and national terminology require qualified review before commercial use.',terminologyReferences:before?.terminologyReferences||['INVOICEPICO_TERMINOLOGY_GLOSSARY.md','D_1_3_2_ET_SV_TERMINOLOGY_GLOSSARY.md'],oldTranslation:before?.value??null,newTranslation:e.value};
+ });
+ const cp={...current,locales:[locale],entries};write(`review-checkpoint-${locale}.json`,cp);
+ const actual=await inventory([locale]),map=new Map(entries.map(e=>[e.key,e]));const first=actual.entries.map(e=>reconcileReview(e,map.get(e.key))),second=first.map(e=>reconcileReview(e,e));assert.equal(first.filter(e=>e.status==='PENDING').length,0);assert.deepEqual(second,first);summary[locale]={records:entries.length,pending:0,secondReconciliationStable:true,newSources:4,existingTranslationsChanged:0,decisions:decisions.filter(e=>e.locale===locale).reduce((a,e)=>(a[e.disposition]=(a[e.disposition]||0)+1,a),{})};
+}
+const facts=read('baseline/facts.json');for(const [file,hash] of Object.entries(facts.priorReviewHashes)){const actual=crypto.createHash('sha256').update(fs.readFileSync(new URL('../../../../'+file,HERE))).digest('hex');assert.equal(actual,hash,'Historical evidence changed: '+file)}
+write('localization-context-decisions.json',{reviewKind:'AI-assisted scoped context review, not a new full-language batch',explicitSourceKeys:[...explicit],entries:decisions,remaining19LocaleSemanticReview:'PENDING; four necessary new translations supplied, no certification'});
+const reusedTierLabels=['Invoice','Receipt','Invoice layout','Classic','Modern','Compact','Dedicated signature area','Additional fees','Tax percentage','Payment tracking','Create payment reminder','Recurring invoices','Clients','Items & services','Encrypted exports','Country document layout'];
+write('reused-tier-context-review.json',{reviewer:'AI-assisted contextual review, 2026-12-19; no independent professional approval',reason:'Existing complete labels reviewed in the actual tier-feature list. Simple supports document/payment/data features; the three style names and visual signature area describe existing Entrepreneur controls. No promise of automatic sending, bank synchronization, unlimited storage or certified payroll/signature.',entries:current.entries.filter(e=>reusedTierLabels.includes(e.key)).map(e=>({key:e.key,locale:e.locale,value:e.value,consumer:'src/tier-presentation.js → app.js priceCard/shared demo selector',decision:'APPROVED_REUSE_WITH_UNCHANGED_WORDING',specialistApproval:'PENDING where applicable'}))});
+write('checkpoint-reconciliation.json',{result:'PASS',locales:summary,priorFourCheckpointsBytePreserved:true});console.log(JSON.stringify(summary,null,2));

@@ -69,9 +69,9 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
                 page.wait_for_timeout(100)
             page.wait_for_timeout(500);page.wait_for_selector('main#page-content')
             new_runtime=page.evaluate("async()=>({version:(await import('./src/app-config.js')).INVOICEPICO_CONFIG.version,keys:(await import('./src/i18n.js')).TRANSLATION_SOURCE_KEYS.length})")
-            if new_runtime!={'version':new_version,'keys':1175}:
-                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1175},'result':'FAIL'},indent=2),encoding='utf-8')
-            assert new_runtime=={'version':new_version,'keys':1175},new_runtime
+            if new_runtime!={'version':new_version,'keys':1179}:
+                (OUT/'update-diagnostic-before-fix.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','oldRuntime':old_runtime,'afterNewCacheActivation':new_runtime,'expected':{'version':new_version,'keys':1179},'result':'FAIL'},indent=2),encoding='utf-8')
+            assert new_runtime=={'version':new_version,'keys':1179},new_runtime
             assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")==before
             verified=page.evaluate("async text=>{const b=await import('./src/backup.js');return (await b.verifyBackup(text,'C4 synthetic update backup only')).version}",backup);assert verified==2
             context.set_offline(True);page.reload();page.wait_for_selector('main#page-content');core=page.evaluate("async()=>(await import('../CompanyToolsCore/src/v1/index.js')).CORE_VERSION");assert core=='1.0.0'
@@ -87,6 +87,15 @@ with tempfile.TemporaryDirectory(prefix='c4-update-') as temp:
                 assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active')))")==before
                 assert page.evaluate("async text=>{const b=await import('./src/backup.js');return (await b.verifyBackup(text,'C4 synthetic update backup only')).version}",backup)==2
                 et_sv_offline.append({'locale':locale,'actualUi':customers,'searchablePdfHeading':heading,'pdfPages':len(pdfdoc),'retainedDatabaseAndV2Backup':True})
+            # Inspect the changed D141 consumers offline, not just version/key counts.
+            reveal_control(page.locator('[data-interface-language]').first).select_option('en');page.evaluate("location.hash='#/app/billing'");page.wait_for_selector('.price-card')
+            simple=page.locator('.price-card').nth(0).locator('.plan-list').inner_text();advanced=page.locator('.price-card').nth(1).locator('.plan-list').inner_text();entrepreneur=page.locator('.price-card').nth(2).locator('.plan-list').inner_text()
+            for claim in ['Quotes and credit notes','Line and invoice discounts','Camera-assisted contact import']:assert claim in simple and claim not in advanced
+            assert 'Invoice layout: Classic / Modern / Compact' in entrepreneur and 'Document layout previews' not in entrepreneur;assert 'Unlimited invoices and receipts' not in simple
+            page.evaluate("location.hash='#/app/settings'");page.wait_for_selector('#settings-form');reveal_control(page.locator('#settings-form [name="iban"]'))
+            assert "Enter the account holder's name, IBAN and BIC supplied by your bank. Account ownership is not verified." in page.locator('#settings-form').inner_text()
+            assert 'Payment profile controls available reference types. It does not change language, currency or document layout.' in page.locator('#settings-form').inner_text()
+            assert page.evaluate("async()=>JSON.stringify(await (await import('./src/db.js')).readWorkspace(localStorage.getItem('invoicepico_active'))) ")==before
             context.close();browser.close()
-            (OUT/'service-worker-update.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','freshRuntimeAssets':True,'httpVersions':[old_version,new_version],'oldRuntime':old_runtime,'newRuntime':new_runtime,'offlineUpdate':interrupted,'oldCacheRetainsWorkingAppOffline':True,'newReleaseActivates':True,'oldCacheRemoved':True,'exactDatabaseRetained':True,'existingV2FileReadable':True,'coreOffline':core,'reviewedTranslationsOffline':offline_text,'etSvOfflineUiAndPdfs':et_sv_offline},ensure_ascii=False,indent=2),encoding='utf-8');print('PASS actual committed-to-current interrupted HTTP service-worker update, data/backup retention and final Core offline')
+            (OUT/'service-worker-update.json').write_text(json.dumps({'baselineCommit':baseline,'staticHttpCache':'public, max-age=3600; content-based ETags','freshRuntimeAssets':True,'httpVersions':[old_version,new_version],'oldRuntime':old_runtime,'newRuntime':new_runtime,'offlineUpdate':interrupted,'oldCacheRetainsWorkingAppOffline':True,'newReleaseActivates':True,'oldCacheRemoved':True,'exactDatabaseRetained':True,'existingV2FileReadable':True,'coreOffline':core,'reviewedTranslationsOffline':offline_text,'etSvOfflineUiAndPdfs':et_sv_offline,'newPaymentExplanationsOffline':True,'correctedTierClaimsOffline':True},ensure_ascii=False,indent=2),encoding='utf-8');print('PASS actual committed-to-current interrupted HTTP service-worker update, data/backup retention, current payment/tier copy and final Core offline')
     finally:server.shutdown();thread.join(timeout=3);server.server_close()

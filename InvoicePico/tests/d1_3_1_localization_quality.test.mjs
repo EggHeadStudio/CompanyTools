@@ -1,3 +1,5 @@
+import {PAYMENT_EXPLANATIONS} from '../src/i18n-d1-4-1.js';
+const D141_KEYS=new Set(Object.values(PAYMENT_EXPLANATIONS));
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,7 +14,7 @@ test('D.1.3.1 every EN/FI key has an explicit contextual review, including uncha
  for(const locale of ['en','fi']){
   const entries=review.entries.filter(entry=>entry.locale===locale);
   assert.equal(entries.length,1175);assert.equal(new Set(entries.map(entry=>entry.key)).size,1175);
-  assert.deepEqual(new Set(entries.map(entry=>entry.key)),new Set(TRANSLATION_SOURCE_KEYS));
+  assert.deepEqual(new Set(entries.map(entry=>entry.key)),new Set(TRANSLATION_SOURCE_KEYS.filter(k=>!D141_KEYS.has(k))));
   for(const entry of entries){assert.notEqual(entry.status,'PENDING');assert.ok(entry.reason&&entry.confidence&&entry.contexts&&entry.terminologyReferences.length);assert.equal(entry.reviewer.kind,'AI_ASSISTED_CONTEXTUAL_REVIEW');assert.equal(entry.reviewer.independentProfessionalCertification,false);assert.equal(t(entry.key,locale),entry.newTranslation);assert.equal(entry.revision,reviewRevision(entry));assert.deepEqual(placeholders(entry.value),placeholders(entry.key));if(entry.specialistReviewRequired)assert.equal(entry.status,'REQUIRES_SPECIALIST_REVIEW')}
  }
 });
@@ -36,7 +38,7 @@ test('D.1.3.1 independently specified important financial, privacy and grammar c
 });
 test('D.1.3.1 all 23 catalogs complete; original other-language values remain unchanged',()=>{
  assert.equal(LANGUAGES.length,23);
- for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],1175);for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code));assert.deepEqual(placeholders(t(key,code)),placeholders(key))}}
+ for(const {code} of LANGUAGES){assert.equal(TRANSLATION_KEY_COUNTS[code],1179);for(const key of TRANSLATION_SOURCE_KEYS){assert.ok(hasTranslation(key,code));assert.deepEqual(placeholders(t(key,code)),placeholders(key))}}
  // Capture the original full 23-locale baseline independently of final source.
  const all=read('baseline/all-locale-values.json');
  for(const [locale,entries] of Object.entries(all))if(!['en','fi'].includes(locale))for(const [key,value] of Object.entries(entries))assert.equal(t(key,locale),reviewedExpectation(key,locale,value),locale+': '+key);

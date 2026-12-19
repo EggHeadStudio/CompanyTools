@@ -1,0 +1,110 @@
+[
+  {
+    "file": "fi-light-swedish-agreement-390.png",
+    "card": {
+      "x": 52,
+      "y": 159.796875,
+      "width": 286,
+      "height": 489
+    },
+    "fixedBars": [
+      {
+        "x": 35,
+        "y": 857,
+        "width": 320,
+        "height": 67,
+        "top": 857,
+        "right": 355,
+        "bottom": 924,
+        "left": 35
+      },
+      {
+        "x": 0,
+        "y": 939,
+        "width": 390,
+        "height": 61,
+        "top": 939,
+        "right": 390,
+        "bottom": 1000,
+        "left": 0
+      }
+    ],
+    "actualViewport": [
+      390,
+      1000
+    ],
+    "noActionBarIntersection": true
+  },
+  {
+    "file": "sv-light-reference-help-390.png",
+    "card": {
+      "x": 52,
+      "y": 159.796875,
+      "width": 286,
+      "height": 375
+    },
+    "fixedBars": [
+      {
+        "x": 35,
+        "y": 825.796875,
+        "width": 320,
+        "height": 67,
+        "top": 825.796875,
+        "right": 355,
+        "bottom": 892.796875,
+        "left": 35
+      },
+      {
+        "x": 0,
+        "y": 939,
+        "width": 390,
+        "height": 61,
+        "top": 939,
+        "right": 390,
+        "bottom": 1000,
+        "left": 0
+      }
+    ],
+    "actualViewport": [
+      390,
+      1000
+    ],
+    "noActionBarIntersection": true
+  },
+  {
+    "file": "fi-dark-swedish-agreement-390.png",
+    "card": {
+      "x": 52,
+      "y": 160.796875,
+      "width": 286,
+      "height": 489
+    },
+    "fixedBars": [
+      {
+        "x": 35,
+        "y": 857,
+        "width": 320,
+        "height": 67,
+        "top": 857,
+        "right": 355,
+        "bottom": 924,
+        "left": 35
+      },
+      {
+        "x": 0,
+        "y": 939,
+        "width": 390,
+        "height": 61,
+        "top": 939,
+        "right": 390,
+        "bottom": 1000,
+        "left": 0
+      }
+    ],
+    "actualViewport": [
+      390,
+      1000
+    ],
+    "noActionBarIntersection": true
+  }
+]

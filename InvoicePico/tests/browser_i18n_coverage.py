@@ -203,6 +203,13 @@ with sync_playwright() as p:
             if section.evaluate('e=>e.open')!=wanted:
                 reveal_control(section.locator(':scope > summary')).click()
     go('/app/settings');expand_sections();add('/app/settings#expanded-sections')
+    # One additional meaningful state: unsaved Swedish agreement setup, including
+    # the separate reference explainer. Every original state/assertion remains.
+    go('/app/settings');expand_sections()
+    reveal_control(page.locator('[name="paymentProfileCountry"]')).select_option('SE')
+    reveal_control(page.locator('[name="swedishOcrMode"]')).select_option('ocr4')
+    reveal_control(page.locator('[name="swedishOcrLengths"]')).fill('12, 14')
+    add('/app/settings#payment-setup')
     invoice_hash=screens['/app/doc/invoice']['hash']
     go_hash(invoice_hash);expand_sections();add('/app/doc/invoice#expanded-sections')
     go_hash(invoice_hash);reveal_control(page.locator('[data-action="editor-new-client"]')).click();page.wait_for_selector('[data-form="client"]');add('/app/doc/invoice#new-client-modal');reveal_control(page.locator('[data-action="close-modal"]')).click()
@@ -226,6 +233,11 @@ with sync_playwright() as p:
             open_backup_review(route.endswith('legacy-review'));return
         go_hash(screens[route]['hash'])
         if route.endswith('#expanded-sections'):expand_sections()
+        elif route.endswith('#payment-setup'):
+            expand_sections()
+            reveal_control(page.locator('[name="paymentProfileCountry"]')).select_option('SE')
+            reveal_control(page.locator('[name="swedishOcrMode"]')).select_option('ocr4')
+            reveal_control(page.locator('[name="swedishOcrLengths"]')).fill('12, 14')
         elif route.startswith('/app/settings'):compact_sections(company=True)
         elif route.startswith('/app/doc/'):compact_sections()
         if route.endswith('#document-actions'):expand_document_actions()

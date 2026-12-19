@@ -1,0 +1,27 @@
+{
+  "group": 1,
+  "routes": [
+    "/signin",
+    "/legal",
+    "/legal/data-backups",
+    "/legal/cookies-storage",
+    "/app/dashboard",
+    "/app/clients",
+    "/app/backups",
+    "/app/billing",
+    "/app/legal/terms",
+    "/app/legal/billing",
+    "/app/legal/responsible-computing",
+    "/app/doc/invoice",
+    "/app/doc/credit",
+    "/app/catalog#new-item-modal",
+    "/app/backups#legacy-review",
+    "/app/doc/invoice#payment-modal",
+    "/app/doc/invoice#reminder-modal",
+    "/app/settings#expanded-sections",
+    "/app/doc/invoice#new-client-modal",
+    "/app/doc/converted#document-actions"
+  ],
+  "exitCode": 4294967295,
+  "seconds": 664.2
+}

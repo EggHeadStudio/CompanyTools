@@ -1,10 +1,18 @@
 # InvoicePico development status
 
-**Status reviewed:** 18 December 2026
+**Status reviewed:** 19 December 2026
 
-**Current translation catalog:** 1,175 source keys in each of 23 locales after D.1.3.2 (zero new sources in this batch; D.1.3.1 added four sources /92 values). Counts are reported from the actual merged catalog.
+**Current translation catalog:** 1,179 keys ×23 locales. D.1.4.1 adds four complete payment explanations /92 translated values; all original values are preserved.
 
-## Current D.1.3.2 closure — 0.9.44
+## Current D.1.4.1 closure — 0.9.45
+
+**Scoped product/UI engineering acceptance COMPLETE; commercial readiness BLOCKED.** Payment settings now prioritize ordinary account details, with accessible Bankgirot/reference/code disclosures and retained values/focus. Shared demo-tier copy follows the actual unchanged capability guards. A frozen display-only branding configuration owns current visible product/family/studio names while protecting all technical, business and legal identities.
+
+Fresh final-source **227 app /19 Core tests**, both syntax gates, independent Core harness, **57 browser suites**, **59×23×8 =10,856 global cases**, **184 active validations**, **1,008 direct new product layout visits**, banking/financial/Unicode PDF/backup/recovery and actual **0.9.44→0.9.45 offline update PASS**. All 28 protected sources, Core 1.0.0, schemas and v1/v2 formats remain unchanged. Four reviewed checkpoints reconcile; 19 full semantic locale reviews and external professional/physical-device approvals remain pending. D11-008/009/010 are resolved in this defined scope; D11-011 stays blocked and D11-014 remains the historical unreproduced observation. No commit, push, deployment, account portal or commerce activation.
+
+[Release report](RELEASE_CLOSURE_D_1_4_1_REPORT.md), [actual capability matrix](D_1_4_1_CAPABILITY_AND_TIER_MATRIX.md), [payment UX](D_1_4_1_PAYMENT_SETTINGS_UX_ACCEPTANCE.md), [display branding contract](D_1_4_1_DISPLAY_BRANDING_CONTRACT.md), [independent acceptance](evidence/d1_4_1/final/acceptance.json).
+
+## Previous D.1.3.2 closure — 0.9.44
 
 **Scoped Estonian/Swedish linguistic engineering acceptance COMPLETE; commercial activation BLOCKED.** Every selected catalog entry has an explicit AI-assisted contextual decision: **1,175 ET +1,175 SV =2,350 reviews**, **429 ET /432 SV existing corrections**, **1,489 unchanged accepted values**, **zero new sources**. The other 21 dictionaries remain bit-for-value unchanged. Independent native/professional certification is not claimed; **1,372 sensitive record flags** remain separately pending.
 

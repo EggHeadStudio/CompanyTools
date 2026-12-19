@@ -1,0 +1,14 @@
+[
+  {
+    "file": "InvoicePico/assets/bg_desktop.webp",
+    "baseline": "6b969bee7e3c4bff4bed6bb3ce28f6fa28684a46957e12ca4201e7a851544367",
+    "baselineProvenance": "Immutable captured baseline HEAD Git object, independently cross-checked against the prior committed D132 protected-source manifest and unchanged current bytes; recovered after execution, not presented as an initial filesystem hash",
+    "baselineHead": "dd1614893d56f9627fcf87424f1cf6e6d317b499"
+  },
+  {
+    "file": "InvoicePico/assets/bg_mobile.webp",
+    "baseline": "1fa12cdbb4c9b3d61713ea5869ea9b2e23d96f2dbe159a554a5752374984e7db",
+    "baselineProvenance": "Immutable captured baseline HEAD Git object, independently cross-checked against the prior committed D132 protected-source manifest and unchanged current bytes; recovered after execution, not presented as an initial filesystem hash",
+    "baselineHead": "dd1614893d56f9627fcf87424f1cf6e6d317b499"
+  }
+]

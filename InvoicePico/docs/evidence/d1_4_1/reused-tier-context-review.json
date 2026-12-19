@@ -1,0 +1,518 @@
+{
+  "reviewer": "AI-assisted contextual review, 2026-12-19; no independent professional approval",
+  "reason": "Existing complete labels reviewed in the actual tier-feature list. Simple supports document/payment/data features; the three style names and visual signature area describe existing Entrepreneur controls. No promise of automatic sending, bank synchronization, unlimited storage or certified payroll/signature.",
+  "entries": [
+    {
+      "key": "Clients",
+      "locale": "en",
+      "value": "Customers",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Clients",
+      "locale": "fi",
+      "value": "Asiakkaat",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Clients",
+      "locale": "et",
+      "value": "Kliendid",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Clients",
+      "locale": "sv",
+      "value": "Kunder",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Items & services",
+      "locale": "en",
+      "value": "Items & services",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Items & services",
+      "locale": "fi",
+      "value": "Tuotteet ja palvelut",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Items & services",
+      "locale": "et",
+      "value": "Tooted ja teenused",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Items & services",
+      "locale": "sv",
+      "value": "Produkter och tjänster",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice",
+      "locale": "en",
+      "value": "Invoice",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice",
+      "locale": "fi",
+      "value": "Lasku",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice",
+      "locale": "et",
+      "value": "Arve",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice",
+      "locale": "sv",
+      "value": "Faktura",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Receipt",
+      "locale": "en",
+      "value": "Receipt",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Receipt",
+      "locale": "fi",
+      "value": "Kuitti",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Receipt",
+      "locale": "et",
+      "value": "Kviitung",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Receipt",
+      "locale": "sv",
+      "value": "Kvitto",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Additional fees",
+      "locale": "en",
+      "value": "Additional fees",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Additional fees",
+      "locale": "fi",
+      "value": "Lisämaksut",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Additional fees",
+      "locale": "et",
+      "value": "Lisatasud",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Additional fees",
+      "locale": "sv",
+      "value": "Tilläggsavgifter",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Dedicated signature area",
+      "locale": "en",
+      "value": "Dedicated signature area",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Dedicated signature area",
+      "locale": "fi",
+      "value": "Oma allekirjoitusalue",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Dedicated signature area",
+      "locale": "et",
+      "value": "Eraldi allkirjaväli",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Dedicated signature area",
+      "locale": "sv",
+      "value": "Separat fält för underskrift",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Classic",
+      "locale": "en",
+      "value": "Classic",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Classic",
+      "locale": "fi",
+      "value": "Klassinen",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Classic",
+      "locale": "et",
+      "value": "Klassikaline",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Classic",
+      "locale": "sv",
+      "value": "Klassisk",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Modern",
+      "locale": "en",
+      "value": "Modern",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Modern",
+      "locale": "fi",
+      "value": "Moderni",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Modern",
+      "locale": "et",
+      "value": "Moodne",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Modern",
+      "locale": "sv",
+      "value": "Modern",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Compact",
+      "locale": "en",
+      "value": "Compact",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Compact",
+      "locale": "fi",
+      "value": "Tiivis",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Compact",
+      "locale": "et",
+      "value": "Kompaktne",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Compact",
+      "locale": "sv",
+      "value": "Kompakt",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Tax percentage",
+      "locale": "en",
+      "value": "Tax percentage",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Tax percentage",
+      "locale": "fi",
+      "value": "Veroprosentti",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Tax percentage",
+      "locale": "et",
+      "value": "Maksumäär (%)",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Tax percentage",
+      "locale": "sv",
+      "value": "Momssats (%)",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice layout",
+      "locale": "en",
+      "value": "Invoice layout",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice layout",
+      "locale": "fi",
+      "value": "Laskun asettelu",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice layout",
+      "locale": "et",
+      "value": "Arve paigutus",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Invoice layout",
+      "locale": "sv",
+      "value": "Fakturalayout",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Country document layout",
+      "locale": "en",
+      "value": "Country document layout",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Country document layout",
+      "locale": "fi",
+      "value": "Asiakirjan maatyyli",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Country document layout",
+      "locale": "et",
+      "value": "Riigipõhine dokumendipaigutus",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Country document layout",
+      "locale": "sv",
+      "value": "Landbaserad dokumentlayout",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Payment tracking",
+      "locale": "en",
+      "value": "Payment tracking",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Payment tracking",
+      "locale": "fi",
+      "value": "Maksujen seuranta",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Payment tracking",
+      "locale": "et",
+      "value": "Maksete jälgimine",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Payment tracking",
+      "locale": "sv",
+      "value": "Betalningsuppföljning",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Create payment reminder",
+      "locale": "en",
+      "value": "Create payment reminder",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Create payment reminder",
+      "locale": "fi",
+      "value": "Luo maksumuistutus",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Create payment reminder",
+      "locale": "et",
+      "value": "Loo maksemeeldetuletus",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Create payment reminder",
+      "locale": "sv",
+      "value": "Skapa betalningspåminnelse",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Recurring invoices",
+      "locale": "en",
+      "value": "Recurring invoices",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Recurring invoices",
+      "locale": "fi",
+      "value": "Toistuvat laskut",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Recurring invoices",
+      "locale": "et",
+      "value": "Korduvad arved",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Recurring invoices",
+      "locale": "sv",
+      "value": "Återkommande fakturor",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Encrypted exports",
+      "locale": "en",
+      "value": "Encrypted exports",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Encrypted exports",
+      "locale": "fi",
+      "value": "Salatut varmuuskopiot",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Encrypted exports",
+      "locale": "et",
+      "value": "Krüptitud ekspordid",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    },
+    {
+      "key": "Encrypted exports",
+      "locale": "sv",
+      "value": "Krypterad export",
+      "consumer": "src/tier-presentation.js → app.js priceCard/shared demo selector",
+      "decision": "APPROVED_REUSE_WITH_UNCHANGED_WORDING",
+      "specialistApproval": "PENDING where applicable"
+    }
+  ]
+}

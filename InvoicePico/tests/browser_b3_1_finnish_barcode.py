@@ -100,6 +100,7 @@ with sync_playwright() as playwright:
     assert page.locator('[data-visibility-field="virtualBankBarcode"]').is_disabled()
 
     overflow=[]
+    reveal_control(page.locator('.finnish-payment-code-card'))
     for width in WIDTHS:
         page.set_viewport_size({'width':width,'height':950})
         result=page.evaluate('({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,card:document.querySelector(".finnish-payment-code-card")?.getBoundingClientRect().width})')

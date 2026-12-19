@@ -1,0 +1,425 @@
+{
+  "sourceOfTruth": "Unchanged model/runtime guards, not marketing copy",
+  "plans": {
+    "simple": {
+      "label": "Simple",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt"
+      ],
+      "maxProfiles": 1,
+      "capabilities": {
+        "document.branding": false,
+        "document.customLogo": false,
+        "document.accentColor": false,
+        "document.logoSizing": false,
+        "document.layoutPresets": false,
+        "document.signature": false,
+        "workspace.branding": false
+      }
+    },
+    "advanced": {
+      "label": "Advanced",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt"
+      ],
+      "maxProfiles": 2,
+      "capabilities": {
+        "document.branding": true,
+        "document.customLogo": true,
+        "document.accentColor": true,
+        "document.logoSizing": false,
+        "document.layoutPresets": false,
+        "document.signature": false,
+        "workspace.branding": false
+      }
+    },
+    "entrepreneur": {
+      "label": "Entrepreneur",
+      "features": [
+        "invoice",
+        "quote",
+        "credit",
+        "receipt",
+        "payslip"
+      ],
+      "maxProfiles": 10,
+      "capabilities": {
+        "document.branding": true,
+        "document.customLogo": true,
+        "document.accentColor": true,
+        "document.logoSizing": true,
+        "document.layoutPresets": true,
+        "document.signature": true,
+        "workspace.branding": true
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "feature": "invoice",
+      "guard": "PLANS[plan].features + app.js planEnabled/newDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Existing document lifecycle/validation still applies."
+    },
+    {
+      "feature": "quote",
+      "guard": "PLANS[plan].features + app.js planEnabled/newDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Existing document lifecycle/validation still applies."
+    },
+    {
+      "feature": "receipt",
+      "guard": "PLANS[plan].features + app.js planEnabled/newDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Existing document lifecycle/validation still applies."
+    },
+    {
+      "feature": "credit",
+      "guard": "PLANS[plan].features + app.js planEnabled/newDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Existing document lifecycle/validation still applies."
+    },
+    {
+      "feature": "payslip",
+      "guard": "PLANS[plan].features + app.js planEnabled/newDocument",
+      "support": {
+        "simple": false,
+        "advanced": false,
+        "entrepreneur": true
+      },
+      "note": "Manual statement template; no statutory payroll engine."
+    },
+    {
+      "feature": "lineDiscounts",
+      "guard": "app.js editorLine; model.js calculateDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "invoiceDiscounts",
+      "guard": "app.js invoiceFields; model.js calculateDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "additionalFees",
+      "guard": "app.js invoiceFields shipping; model.js calculateDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "vatTax",
+      "guard": "app.js editorLine; model.js calculateDocument",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "paymentReferences",
+      "guard": "app.js paymentReferenceFields; model.js paymentReferenceSchemesForProfile",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Conditional on actual profile/account/currency/reference/agreement; never universal bank acceptance."
+    },
+    {
+      "feature": "nationalBanking",
+      "guard": "payment-code-fi.js/payment-code-epc.js validators; payment-reference.js",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Conditional on actual profile/account/currency/reference/agreement; never universal bank acceptance."
+    },
+    {
+      "feature": "paymentTracking",
+      "guard": "app.js invoicePaymentCard; db.js recordInvoicePayment",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Local records, no bank synchronization."
+    },
+    {
+      "feature": "paymentReminders",
+      "guard": "payment-reminders.js resolvePaymentReminderEligibility",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "recurringTemplates",
+      "guard": "recurring-invoices.js; db.js saveRecurringTemplate",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Manual generation of drafts, no automatic sending."
+    },
+    {
+      "feature": "customers",
+      "guard": "app.js clients/open-client",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "productsAndServices",
+      "guard": "app.js catalog/open-item",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "pdfExport",
+      "guard": "app.js download-pdf; pdf.js generatePdf",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "ocrContactRecognition",
+      "guard": "app.js scan; ocr.js local engine",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "encryptedBackups",
+      "guard": "backup.js + backup-validation.js; no plan restriction",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Encrypted exported v1/v2 files; no cloud archive."
+    },
+    {
+      "feature": "localStorage",
+      "guard": "db.js + storage-health.js; same workspace store",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "countryDocumentLayouts",
+      "guard": "app.js countryLayoutField; model.js COUNTRY_LAYOUTS; no plan gate",
+      "support": {
+        "simple": true,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Common implemented behavior; existing validation and lifecycle guards apply."
+    },
+    {
+      "feature": "logoCustomization",
+      "guard": "planHasCapability(plan,'document.customLogo')",
+      "support": {
+        "simple": false,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Existing capability unchanged."
+    },
+    {
+      "feature": "documentAccent",
+      "guard": "planHasCapability(plan,'document.accentColor')",
+      "support": {
+        "simple": false,
+        "advanced": true,
+        "entrepreneur": true
+      },
+      "note": "Existing capability unchanged."
+    },
+    {
+      "feature": "logoSizePlacement",
+      "guard": "planHasCapability(plan,'document.logoSizing')",
+      "support": {
+        "simple": false,
+        "advanced": false,
+        "entrepreneur": true
+      },
+      "note": "Existing capability unchanged."
+    },
+    {
+      "feature": "documentStylePresets",
+      "guard": "planHasCapability(plan,'document.layoutPresets')",
+      "support": {
+        "simple": false,
+        "advanced": false,
+        "entrepreneur": true
+      },
+      "note": "Existing capability unchanged."
+    },
+    {
+      "feature": "signatureMark",
+      "guard": "planHasCapability(plan,'document.signature')",
+      "support": {
+        "simple": false,
+        "advanced": false,
+        "entrepreneur": true
+      },
+      "note": "Visual mark; suppressed for payroll statements."
+    },
+    {
+      "feature": "workspaceAccent",
+      "guard": "planHasCapability(plan,'workspace.branding')",
+      "support": {
+        "simple": false,
+        "advanced": false,
+        "entrepreneur": true
+      },
+      "note": "Existing capability unchanged."
+    }
+  ],
+  "profileCountMetadata": {
+    "simple": 1,
+    "advanced": 2,
+    "entrepreneur": 10,
+    "enforcedPurchasedQuota": false
+  },
+  "presentation": [
+    [
+      "simple",
+      "Simple",
+      "The beautiful essentials",
+      "Invoice",
+      "Receipt",
+      "Quotes and credit notes",
+      "Line and invoice discounts",
+      "Additional fees",
+      "Tax percentage",
+      "Payment tracking",
+      "Create payment reminder",
+      "Recurring invoices",
+      "Clients",
+      "Items & services",
+      "Camera-assisted contact import",
+      "PDF export",
+      "Private on-device storage",
+      "Encrypted exports",
+      "Country document layout"
+    ],
+    [
+      "advanced",
+      "Advanced",
+      "More flexibility, same calm design",
+      "Everything in Simple",
+      "Custom logo and document accent color"
+    ],
+    [
+      "entrepreneur",
+      "Entrepreneur",
+      "Your business document studio",
+      "Everything in Advanced",
+      "Payroll statements (manual)",
+      "Logo size and placement",
+      {
+        "label": "Invoice layout",
+        "choices": [
+          "Classic",
+          "Modern",
+          "Compact"
+        ]
+      },
+      "Workspace accent styling",
+      "Dedicated signature area"
+    ]
+  ],
+  "discrepancies": [
+    {
+      "claim": "Quotes and credit notes",
+      "previousPlacement": "Advanced plan list",
+      "actualGuard": "PLANS.simple.features includes quote/credit",
+      "baselineConfirmed": true,
+      "actualRenderedAvailability": "All three tiers; see final/product-ux/acceptance.json",
+      "correctedExplanation": "Simple also supports quote and credit; no exclusivity.",
+      "test": "d1_4_1_product_clarity.test.mjs + browser_d1_4_1_product_ux.py"
+    },
+    {
+      "claim": "Line and invoice discounts",
+      "previousPlacement": "Advanced plan list",
+      "actualGuard": "No plan restriction in existing editor/scan handlers",
+      "baselineConfirmed": true,
+      "actualRenderedAvailability": "All three tiers; see final/product-ux/acceptance.json",
+      "correctedExplanation": "Simple supports both discounts.",
+      "test": "d1_4_1_product_clarity.test.mjs + browser_d1_4_1_product_ux.py"
+    },
+    {
+      "claim": "Camera-assisted contact import",
+      "previousPlacement": "Advanced plan list",
+      "actualGuard": "No plan restriction in existing editor/scan handlers",
+      "baselineConfirmed": true,
+      "actualRenderedAvailability": "All three tiers; see final/product-ux/acceptance.json",
+      "correctedExplanation": "No tier gate; available in Simple subject to device support.",
+      "test": "d1_4_1_product_clarity.test.mjs + browser_d1_4_1_product_ux.py"
+    }
+  ],
+  "commercial": {
+    "authentication": false,
+    "checkout": false,
+    "paidSubscriptions": false,
+    "serverEntitlements": false,
+    "accountPortal": false
+  }
+}

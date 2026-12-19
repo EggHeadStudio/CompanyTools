@@ -6,7 +6,7 @@ Final acceptance rejects missing groups, duplicate states or changed runtime.
 import concurrent.futures,hashlib,json,os,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];REPO=ROOT.parent
-BATCH=os.environ.get('INVOICEPICO_ACCEPTANCE_BATCH','d1_3_1');assert BATCH in ['d1_3_1','d1_3_2'];OUT=ROOT/f'docs/evidence/{BATCH}/final/matrix';OUT.mkdir(parents=True,exist_ok=True)
+BATCH=os.environ.get('INVOICEPICO_ACCEPTANCE_BATCH','d1_3_1');assert BATCH in ['d1_3_1','d1_3_2','d1_4_1'];OUT=ROOT/f'docs/evidence/{BATCH}/final/matrix';OUT.mkdir(parents=True,exist_ok=True)
 routes=json.loads((OUT.parent/'matrix-routes.json').read_text(encoding='utf-8'))
 assert len(routes)==len(set(routes))
 files=list((ROOT/'src').rglob('*.js'))+list((REPO/'CompanyToolsCore/src').rglob('*.js'))+[ROOT/'styles.css',ROOT/'sw.js',ROOT/'tests/browser_i18n_coverage.py',ROOT/'tests/ux_controls.py']

@@ -1,0 +1,12 @@
+[
+  {
+    "operation": "report-writing",
+    "actualReturnCode": 0,
+    "log": "report-writing.log"
+  },
+  {
+    "operation": "attestation-after-docs",
+    "actualReturnCode": 0,
+    "log": "attestation-after-docs.log"
+  }
+]

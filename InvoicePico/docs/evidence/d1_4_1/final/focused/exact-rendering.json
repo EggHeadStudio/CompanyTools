@@ -1,0 +1,3197 @@
+{
+  "cases": [
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "en",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "fi",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "et",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "sv",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "nb",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "da",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "de",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "es",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "tr",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "fr",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "it",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "nl",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "pl",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "uk",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "cs",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "sk",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "hu",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "ro",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "el",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "lt",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "lv",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "fi",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "sv",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "et",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "en",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "fi",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "locale": "en",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "en",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "et",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "da",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "de",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "es",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "it",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "el",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "et",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "en",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 135
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "locale": "en",
+      "checks": 135
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "nb",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "da",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "de",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "es",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "tr",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "fr",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "it",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "nl",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "pl",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "uk",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "cs",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "sk",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "hu",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "ro",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "el",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "lt",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "lv",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 390,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "da",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "de",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "es",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "it",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "el",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/signin",
+      "width": 1440,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "en",
+      "checks": 63
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "fi",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "et",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "sv",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "nb",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "da",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "de",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "es",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "tr",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "fr",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "it",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "nl",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "pl",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "uk",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "cs",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "sk",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "hu",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "ro",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "el",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "lt",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "lv",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "fi",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "sv",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "et",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "en",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "fi",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 390,
+      "locale": "en",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "en",
+      "checks": 63
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "et",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "da",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "de",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "es",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "it",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "el",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "et",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "en",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 62
+    },
+    {
+      "route": "/app/backups",
+      "width": 1440,
+      "locale": "en",
+      "checks": 62
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "en",
+      "checks": 191
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "fi",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "et",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "sv",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "nb",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "da",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "de",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "es",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "tr",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "fr",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "it",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "nl",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "pl",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "uk",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "cs",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "sk",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "hu",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "ro",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "el",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "lt",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "lv",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "fi",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "sv",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "et",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "en",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "fi",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 390,
+      "locale": "en",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "en",
+      "checks": 191
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "et",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "da",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "de",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "es",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "it",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "el",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "et",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "en",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 174
+    },
+    {
+      "route": "/app/settings",
+      "width": 1440,
+      "locale": "en",
+      "checks": 174
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "en",
+      "checks": 50
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "fi",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "et",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "sv",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "nb",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "da",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "de",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "es",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "tr",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "fr",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "it",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "nl",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "pl",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "uk",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "cs",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "sk",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "hu",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "ro",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "el",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "lt",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "lv",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "fi",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "sv",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "et",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "en",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "fi",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 390,
+      "locale": "en",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "en",
+      "checks": 50
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "et",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "da",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "de",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "es",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "it",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "el",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "et",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "en",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 49
+    },
+    {
+      "route": "/app/help",
+      "width": 1440,
+      "locale": "en",
+      "checks": 49
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "en",
+      "checks": 53
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "fi",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "et",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "sv",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "nb",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "da",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "de",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "es",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "tr",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "fr",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "it",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "nl",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "pl",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "uk",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "cs",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "sk",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "hu",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "ro",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "el",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "lt",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "lv",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "fi",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "sv",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "et",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "en",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "fi",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 390,
+      "locale": "en",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "en",
+      "checks": 53
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "et",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "da",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "de",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "es",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "it",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "el",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "et",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "en",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 52
+    },
+    {
+      "route": "/app/legal/terms",
+      "width": 1440,
+      "locale": "en",
+      "checks": 52
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "en",
+      "checks": 37
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "fi",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "et",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "sv",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "nb",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "da",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "de",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "es",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "tr",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "fr",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "it",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "nl",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "pl",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "uk",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "cs",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "sk",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "hu",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "ro",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "el",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "lt",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "lv",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "fi",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "sv",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "et",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "en",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "fi",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 390,
+      "locale": "en",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "en",
+      "checks": 37
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "et",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "da",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "de",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "es",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "it",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "el",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "et",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "en",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 36
+    },
+    {
+      "route": "/app/clients",
+      "width": 1440,
+      "locale": "en",
+      "checks": 36
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "en",
+      "checks": 42
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "fi",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "et",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "sv",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "nb",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "da",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "de",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "es",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "tr",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "fr",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "it",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "nl",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "pl",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "uk",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "cs",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "sk",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "hu",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "ro",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "el",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "lt",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "lv",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "fi",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "sv",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "et",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "en",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "fi",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 390,
+      "locale": "en",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "en",
+      "checks": 42
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "et",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "da",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "de",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "es",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "it",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "el",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "et",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "en",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 41
+    },
+    {
+      "route": "/app/catalog",
+      "width": 1440,
+      "locale": "en",
+      "checks": 41
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "en",
+      "checks": 41
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "nb",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "da",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "de",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "es",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "tr",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "fr",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "it",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "nl",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "pl",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "pt-PT",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "pt-BR",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "uk",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "cs",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "sk",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "hu",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "ro",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "el",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "lt",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "lv",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 390,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "en",
+      "checks": 41
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "nb",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "da",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "de",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "es",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "tr",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "fr",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "it",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "nl",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "pl",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "pt-PT",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "pt-BR",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "uk",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "cs",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "sk",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "hu",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "ro",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "el",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "lt",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "lv",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "sv",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "et",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "en",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "fi",
+      "checks": 40
+    },
+    {
+      "route": "/app/recurring",
+      "width": 1440,
+      "locale": "en",
+      "checks": 40
+    }
+  ],
+  "totalChecks": 36528,
+  "financialDialogSwitching": [
+    {
+      "form": "invoice-payment",
+      "initialLocale": "lv",
+      "switches": 27,
+      "unsavedFieldPreserved": true,
+      "persistedWorkspaceUnchanged": true
+    },
+    {
+      "form": "create-credit-note",
+      "initialLocale": "lv",
+      "switches": 27,
+      "unsavedFieldPreserved": true,
+      "persistedWorkspaceUnchanged": true
+    },
+    {
+      "form": "payment-reminder",
+      "initialLocale": "lv",
+      "switches": 27,
+      "unsavedFieldPreserved": true,
+      "persistedWorkspaceUnchanged": true
+    },
+    {
+      "form": "payment-reversal",
+      "initialLocale": "lv",
+      "switches": 27,
+      "unsavedFieldPreserved": true,
+      "persistedWorkspaceUnchanged": true
+    }
+  ],
+  "explicitDiscardConfirmations": [
+    "Leave this page with unsaved changes?",
+    "Leave this page with unsaved changes?",
+    "Leave this page with unsaved changes?",
+    "Leave this page with unsaved changes?"
+  ],
+  "sourceLookupDom": [
+    {
+      "source": "Export an encrypted backup",
+      "lookup": "Vie salattu varmuuskopio",
+      "textContent": "Vie salattu varmuuskopio",
+      "innerText": "Vie salattu varmuuskopio",
+      "html": "<h2 style=\"font-size:21px;letter-spacing:-.04em\">Vie salattu varmuuskopio</h2>",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    },
+    {
+      "source": "Export an encrypted backup",
+      "lookup": "Vie salattu varmuuskopio",
+      "textContent": "Vie salattu varmuuskopio",
+      "innerText": "Vie salattu varmuuskopio",
+      "html": "<h2 style=\"font-size:21px;letter-spacing:-.04em\">Vie salattu varmuuskopio</h2>",
+      "before": "none",
+      "after": "none",
+      "transform": "none"
+    }
+  ],
+  "pageErrors": [],
+  "physicalDevice": false
+}

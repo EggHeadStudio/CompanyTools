@@ -31,6 +31,10 @@ NATURAL_LOCALE_FORMS = {
     ("sv", "Status"), ("nb", "Status"), ("da", "Status"), ("de", "Status"),
     ("nl", "Status"), ("pl", "Status"), ("pt-BR", "Status"),
     ("fr", "Client"), ("ro", "Client"), ("fr", "Actions"),
+    # Existing native style names now shown in the public layout-choice list.
+    # Same exact pairs as the established global/A.3.2 gates, asserted below.
+    ("sv", "Modern"), ("de", "Modern"), ("tr", "Modern"), ("fr", "Compact"),
+    ("nl", "Modern"), ("nl", "Compact"), ("ro", "Modern"), ("ro", "Compact"),
 }
 
 
@@ -51,7 +55,7 @@ def surface_snapshot(page, selector):
       while(walker.nextNode()){
         const node=walker.currentNode,el=node.parentElement,value=(node.nodeValue||'').trim();
         if(!value||el.closest(ignored)||el.closest('option'))continue;
-        if(/^[·—–.,;:!?]+$/.test(value))continue;
+        if(/^[·—–.,;:!?/]+$/.test(value))continue;
         texts.push(value);
       }
       const attrs=[];
@@ -105,6 +109,10 @@ with sync_playwright() as p:
         choose(locale)
         assert page.locator(".landing h1").inner_text().strip() != "Business documents, beautifully simple." if locale != "en" else True
         actual = surface_snapshot(page, ".landing")
+        expected_native_styles={"sv":["Modern"],"de":["Modern"],"tr":["Modern"],"fr":["Compact"],"nl":["Modern","Compact"],"ro":["Modern","Compact"]}
+        for expected_style in expected_native_styles.get(locale,[]):
+            assert tr(expected_style,locale)==expected_style
+            assert expected_style in page.locator('.price-card').nth(2).locator('.plan-list').inner_text()
         baseline = source_surfaces["/"]
         assert len(actual["texts"]) == len(baseline["texts"]), f"Landing text-node structure changed in {locale}"
         assert len(actual["attrs"]) == len(baseline["attrs"]), f"Landing attribute structure changed in {locale}"

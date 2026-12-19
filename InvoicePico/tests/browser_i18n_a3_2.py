@@ -53,7 +53,7 @@ def snapshot(page, root):
         const n=walker.currentNode,p=n.parentElement,v=(n.nodeValue||'').trim();
         if(!v||p.closest(ignored)||p.closest(customPreview)||p.closest('input,textarea,select,option,[contenteditable="true"]'))continue;
         if(p.closest('[data-i18n-key]'))continue;
-        if(/^[\\u00b7\\u2013\\u2014.,;:!?]+$/.test(v))continue;
+        if(/^[\\u00b7\\u2013\\u2014.,;:!?/]+$/.test(v))continue;
         rows.push(['text',v]);
       }
       for(const e of root.querySelectorAll('[data-i18n-key]')){

@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "locales": {
+    "en": {
+      "records": 1179,
+      "pending": 0,
+      "secondReconciliationStable": true,
+      "newSources": 4,
+      "existingTranslationsChanged": 0,
+      "decisions": {
+        "EXISTING_REVIEW_MECHANICALLY_RELOCATED": 852,
+        "DISPLAY_BINDING_REVIEW": 29,
+        "TIER_OR_DISPLAY_CONTEXT_REVIEW": 26,
+        "NEW_CONTEXT_REVIEW": 4
+      }
+    },
+    "fi": {
+      "records": 1179,
+      "pending": 0,
+      "secondReconciliationStable": true,
+      "newSources": 4,
+      "existingTranslationsChanged": 0,
+      "decisions": {
+        "EXISTING_REVIEW_MECHANICALLY_RELOCATED": 852,
+        "DISPLAY_BINDING_REVIEW": 29,
+        "TIER_OR_DISPLAY_CONTEXT_REVIEW": 26,
+        "NEW_CONTEXT_REVIEW": 4
+      }
+    },
+    "et": {
+      "records": 1179,
+      "pending": 0,
+      "secondReconciliationStable": true,
+      "newSources": 4,
+      "existingTranslationsChanged": 0,
+      "decisions": {
+        "EXISTING_REVIEW_MECHANICALLY_RELOCATED": 852,
+        "DISPLAY_BINDING_REVIEW": 29,
+        "TIER_OR_DISPLAY_CONTEXT_REVIEW": 26,
+        "NEW_CONTEXT_REVIEW": 4
+      }
+    },
+    "sv": {
+      "records": 1179,
+      "pending": 0,
+      "secondReconciliationStable": true,
+      "newSources": 4,
+      "existingTranslationsChanged": 0,
+      "decisions": {
+        "EXISTING_REVIEW_MECHANICALLY_RELOCATED": 852,
+        "DISPLAY_BINDING_REVIEW": 29,
+        "TIER_OR_DISPLAY_CONTEXT_REVIEW": 26,
+        "NEW_CONTEXT_REVIEW": 4
+      }
+    }
+  },
+  "priorFourCheckpointsBytePreserved": true
+}

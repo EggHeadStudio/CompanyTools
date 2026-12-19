@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "contexts": [
+    {
+      "touch": false,
+      "draftSwitches": 6,
+      "dynamicDialogs": 4,
+      "switchesPerDialog": 6,
+      "activeValidationTranslated": true,
+      "nativeLifecycleOnly": true,
+      "restoreReviewSwitches": 4,
+      "nonEurChartSwitches": 4,
+      "sourceLinkSwitchChecks": 8,
+      "settingsPlanCaptionChecks": 2,
+      "userDataAndFinancialRecordsUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "touch": true,
+      "draftSwitches": 6,
+      "dynamicDialogs": 4,
+      "switchesPerDialog": 6,
+      "activeValidationTranslated": true,
+      "nativeLifecycleOnly": true,
+      "restoreReviewSwitches": 4,
+      "nonEurChartSwitches": 4,
+      "sourceLinkSwitchChecks": 8,
+      "settingsPlanCaptionChecks": 2,
+      "userDataAndFinancialRecordsUnchanged": true,
+      "pageErrors": []
+    }
+  ]
+}
